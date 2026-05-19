@@ -3,13 +3,14 @@
 # * appointment_google_reserve
 #
 # Weblate <noreply-mt-weblate@weblate.org>, 2026.
+# "Marta (wacm)" <wacm@odoo.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-12-29 18:46+0000\n"
-"PO-Revision-Date: 2026-03-30 06:18+0000\n"
-"Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
+"PO-Revision-Date: 2026-04-15 14:29+0000\n"
+"Last-Translator: \"Marta (wacm)\" <wacm@odoo.com>\n"
 "Language-Team: Polish <https://translate.odoo.com/projects/odoo-18/"
 "appointment_google_reserve/pl/>\n"
 "Language: pl\n"
@@ -28,7 +29,7 @@ msgid ""
 "cannot be used with the Google Bookings integration."
 msgstr ""
 "%(appointment_type_name)s: Typ spotkania %(appointment_category)s nie może "
-"być wykorzystany w integracji Rezerwacji Google."
+"być użyty w integracji z Zarezerwuj z Google."
 
 #. module: appointment_google_reserve
 #. odoo-python
@@ -37,8 +38,8 @@ msgid ""
 "%(appointment_type_name)s: Please configure your Google Reserve Merchant for"
 " Google Reserve."
 msgstr ""
-"%(appointment_type_name)s: Skonfiguruj Google Reserve Merchant dla Google "
-"Reserve."
+"%(appointment_type_name)s: Skonfiguruj swoje konto Sprzedawcy w Rezerwacjach "
+"Google dla Rezerwacji Google."
 
 #. module: appointment_google_reserve
 #. odoo-python
@@ -47,14 +48,14 @@ msgid ""
 "%(appointment_type_name)s: The Google Bookings integration only works in the"
 " auto-assign mode."
 msgstr ""
-"%(appointment_type_name)s: Integracja Rezerwacji Google działa jedynie w "
+"%(appointment_type_name)s: Integracja Zarezerwuj z Google działa tylko w "
 "trybie automatycznego przypisywania."
 
 #. module: appointment_google_reserve
 #: model_terms:ir.ui.view,arch_db:appointment_google_reserve.appointment_type_view_form
 msgid "<i class=\"ms-2 fa fa-info-circle\" title=\"Required for Google Reserve\"/>"
 msgstr ""
-"<i class=\"ms-2 fa fa-info-circle\" title=\"Wymagane dla Rezerwacji "
+"<i class=\"ms-2 fa fa-info-circle\" title=\"Wymagane na potrzeby Rezerwacji "
 "Google\"/>"
 
 #. module: appointment_google_reserve
@@ -63,8 +64,8 @@ msgid ""
 "<span class=\"fa fa-check fa-fw me-1\"/>Your Google Reserve Synchronization "
 "is active."
 msgstr ""
-"<span class=\"fa fa-check fa-fw me-1\"/>Synchronizacja Rezerwacji Google "
-"jest aktywna."
+"<span class=\"fa fa-check fa-fw me-1\"/>Twoja synchronizacja Rezerwacji "
+"Google jest aktywna."
 
 #. module: appointment_google_reserve
 #: model_terms:ir.ui.view,arch_db:appointment_google_reserve.appointment_type_view_form
@@ -89,12 +90,12 @@ msgstr "Adres"
 #. module: appointment_google_reserve
 #: model:ir.model,name:appointment_google_reserve.model_appointment_resource
 msgid "Appointment Resource"
-msgstr "Zasoby spotkania"
+msgstr "Zasób spotkania"
 
 #. module: appointment_google_reserve
 #: model:ir.model,name:appointment_google_reserve.model_appointment_type
 msgid "Appointment Type"
-msgstr "Rodzaj spotkania"
+msgstr "Typ spotkania"
 
 #. module: appointment_google_reserve
 #: model:ir.actions.server,name:appointment_google_reserve.ir_cron_iap_google_reserve_availabilities_ir_actions_server
@@ -114,7 +115,7 @@ msgstr "Metoda przypisania"
 #. module: appointment_google_reserve
 #: model:ir.model.fields,field_description:appointment_google_reserve.field_google_reserve_merchant__message_attachment_count
 msgid "Attachment Count"
-msgstr "Liczba załączników"
+msgstr "Ilość załączników"
 
 #. module: appointment_google_reserve
 #: model:ir.model.fields,field_description:appointment_google_reserve.field_google_reserve_merchant__mobile_blacklisted
@@ -134,7 +135,7 @@ msgstr "Kategoria biznesowa"
 #. module: appointment_google_reserve
 #: model:ir.model,name:appointment_google_reserve.model_calendar_event
 msgid "Calendar Event"
-msgstr "Wydarzenie w kalendarzu"
+msgstr "Wydarzenie kalendarza"
 
 #. module: appointment_google_reserve
 #: model:ir.model.fields,help:appointment_google_reserve.field_appointment_type__google_reserve_merchant_id
@@ -144,7 +145,7 @@ msgstr "Skonfiguruj dane swojej firmy dla Rezerwacji Google"
 #. module: appointment_google_reserve
 #: model:ir.model.fields,field_description:appointment_google_reserve.field_google_reserve_merchant__create_uid
 msgid "Created by"
-msgstr "Utworzył(a)"
+msgstr "Utworzone przez"
 
 #. module: appointment_google_reserve
 #: model:ir.model.fields,field_description:appointment_google_reserve.field_google_reserve_merchant__create_date
@@ -159,7 +160,7 @@ msgstr "Dezaktywuj Rezerwacje Google"
 #. module: appointment_google_reserve
 #: model_terms:ir.ui.view,arch_db:appointment_google_reserve.appointment_type_view_form
 msgid "Disable Synchronization"
-msgstr "Wyłącz synchronizację"
+msgstr "Zdezaktywuj synchronizację"
 
 #. module: appointment_google_reserve
 #: model_terms:ir.ui.view,arch_db:appointment_google_reserve.appointment_type_view_form
@@ -188,12 +189,12 @@ msgstr ""
 #. module: appointment_google_reserve
 #: model:ir.model.fields,field_description:appointment_google_reserve.field_google_reserve_merchant__message_follower_ids
 msgid "Followers"
-msgstr "Obserwatorzy"
+msgstr "Obserwujący"
 
 #. module: appointment_google_reserve
 #: model:ir.model.fields,field_description:appointment_google_reserve.field_google_reserve_merchant__message_partner_ids
 msgid "Followers (Partners)"
-msgstr "Obserwatorzy (partnerzy)"
+msgstr "Obserwujący (Partnerzy)"
 
 #. module: appointment_google_reserve
 #: model:ir.model.fields,field_description:appointment_google_reserve.field_calendar_event__is_google_reserve
@@ -238,8 +239,8 @@ msgid ""
 "Google Reserve requires a complete address.Including a Country, a City, a "
 "Postal Code and a Street"
 msgstr ""
-"Rezerwacje Google wymagają podania pełnego adresu, w tym kraju, miasta, kodu "
-"pocztowego i ulicy."
+"Rezerwacje Google wymagają podania pełnego adresu. Włącznie z ulica, kodem "
+"pocztowym, miastem i krajem."
 
 #. module: appointment_google_reserve
 #: model:ir.model.fields,field_description:appointment_google_reserve.field_google_reserve_merchant__has_message
@@ -252,7 +253,7 @@ msgid ""
 "Hold a second — are you sure you want to stop showing on Google Reserve? "
 "Changes can take up to 24 hours to take effect."
 msgstr ""
-"Chwileczkę — czy na pewno chcesz przestać wyświetlać się w Rezerwacjach "
+"Chwila moment — czy na pewno chcesz przestać wyświetlać się w Rezerwacjach "
 "Google? Zmiany mogą zacząć obowiązywać dopiero po upływie 24 godzin."
 
 #. module: appointment_google_reserve
@@ -261,8 +262,8 @@ msgid ""
 "How users and resources will be assigned to meetings customers book on your "
 "website."
 msgstr ""
-"W jaki sposób użytkownicy i zasoby będą przypisywane do spotkań "
-"rezerwowanych przez klientów na stronie WWW."
+"Jak użytkownicy i zasoby będą przypisywanie do spotkań, które klienci "
+"rezerwują na Twojej stronie internetowej."
 
 #. module: appointment_google_reserve
 #: model_terms:ir.ui.view,arch_db:appointment_google_reserve.appointment_type_view_form
@@ -277,14 +278,15 @@ msgstr "ID"
 #. module: appointment_google_reserve
 #: model:ir.model.fields,help:appointment_google_reserve.field_google_reserve_merchant__message_needaction
 msgid "If checked, new messages require your attention."
-msgstr "Jeśli zaznaczone, nowe wiadomości wymagają twojej uwagi."
+msgstr "Jeśli ta opcja jest zaznaczona, nowe wiadomości wymagają Twojej uwagi."
 
 #. module: appointment_google_reserve
 #: model:ir.model.fields,help:appointment_google_reserve.field_google_reserve_merchant__message_has_error
 #: model:ir.model.fields,help:appointment_google_reserve.field_google_reserve_merchant__message_has_sms_error
 msgid "If checked, some messages have a delivery error."
 msgstr ""
-"Jeśli zaznaczone, niektóre wiadomości napotkały błędy podczas doręczenia."
+"Jeśli ta opcja jest zaznaczona, niektóre wiadomości napotkały błędy podczas "
+"doręczenia."
 
 #. module: appointment_google_reserve
 #: model:ir.model.fields,help:appointment_google_reserve.field_google_reserve_merchant__phone_sanitized_blacklisted
@@ -293,7 +295,7 @@ msgid ""
 " mass mailing sms anymore, from any list"
 msgstr ""
 "Jeśli oczyszczony numer telefonu znajduje się na czarnej liście, kontakt nie "
-"będzie już otrzymywał masowych wiadomości sms z żadnej listy."
+"będzie już otrzymywał zbiorczych wiadomości sms z żadnej listy."
 
 #. module: appointment_google_reserve
 #: model:ir.model.fields,help:appointment_google_reserve.field_google_reserve_merchant__mobile_blacklisted
@@ -320,17 +322,17 @@ msgstr ""
 #. module: appointment_google_reserve
 #: model:ir.model.fields,field_description:appointment_google_reserve.field_google_reserve_merchant__message_is_follower
 msgid "Is Follower"
-msgstr "Jest obserwatorem"
+msgstr "Jest obserwującym"
 
 #. module: appointment_google_reserve
 #: model:ir.model.fields,field_description:appointment_google_reserve.field_google_reserve_merchant__write_uid
 msgid "Last Updated by"
-msgstr "Ostatnio aktualizowane przez"
+msgstr "Ostatnio zaktualizowane przez"
 
 #. module: appointment_google_reserve
 #: model:ir.model.fields,field_description:appointment_google_reserve.field_google_reserve_merchant__write_date
 msgid "Last Updated on"
-msgstr "Data ostatniej aktualizacji"
+msgstr "Ostatnia aktualizacja"
 
 #. module: appointment_google_reserve
 #: model:ir.model.fields,field_description:appointment_google_reserve.field_google_reserve_merchant__name
@@ -340,7 +342,7 @@ msgstr "Nazwa sprzedawcy"
 #. module: appointment_google_reserve
 #: model:ir.model.fields,field_description:appointment_google_reserve.field_google_reserve_merchant__message_has_error
 msgid "Message Delivery error"
-msgstr "Błąd doręczenia wiadomości"
+msgstr "Błąd dostarczania wiadomości"
 
 #. module: appointment_google_reserve
 #: model:ir.model.fields,field_description:appointment_google_reserve.field_google_reserve_merchant__message_ids
@@ -365,12 +367,12 @@ msgstr "Liczba błędów"
 #. module: appointment_google_reserve
 #: model:ir.model.fields,help:appointment_google_reserve.field_google_reserve_merchant__message_needaction_counter
 msgid "Number of messages requiring action"
-msgstr "Liczba wiadomości wymagających akcji"
+msgstr "Liczba wiadomości wymagających działania"
 
 #. module: appointment_google_reserve
 #: model:ir.model.fields,help:appointment_google_reserve.field_google_reserve_merchant__message_has_error_counter
 msgid "Number of messages with delivery error"
-msgstr "Liczba wiadomości z błędami przy doręczeniu"
+msgstr "Liczba wiadomości z błędem dostarczenia"
 
 #. module: appointment_google_reserve
 #. odoo-python
@@ -379,14 +381,14 @@ msgid ""
 "Only Appointment Managers can enable or disable the Google Reserve "
 "Integration"
 msgstr ""
-"Tylko menadżerowie spotkań mogą aktywować lub dezaktywować integrację "
+"Tylko menadżerowie Spotkań mogą aktywować lub dezaktywować integrację "
 "Rezerwacji Google"
 
 #. module: appointment_google_reserve
 #. odoo-python
 #: code:addons/appointment_google_reserve/models/appointment_type.py:0
 msgid "Only Appointment Managers can enable the Google Reserve Integration"
-msgstr "Tylko menadżerowie spotkań mogą aktywować integrację Rezerwacji Google"
+msgstr "Tylko menadżerowie Spotkań mogą aktywować integrację Rezerwacji Google"
 
 #. module: appointment_google_reserve
 #: model:ir.model.fields,field_description:appointment_google_reserve.field_google_reserve_merchant__phone
@@ -396,7 +398,7 @@ msgstr "Telefon"
 #. module: appointment_google_reserve
 #: model:ir.model.fields,field_description:appointment_google_reserve.field_google_reserve_merchant__phone_sanitized_blacklisted
 msgid "Phone Blacklisted"
-msgstr "Numer na czarnej liście"
+msgstr "Telefon na czarnej liście"
 
 #. module: appointment_google_reserve
 #: model:ir.model.fields,field_description:appointment_google_reserve.field_google_reserve_merchant__phone_mobile_search
@@ -415,14 +417,14 @@ msgid ""
 "your setup is complete — changes may take up to 24 hours to appear once "
 "live."
 msgstr ""
-"Chcesz zsynchronizować typ spotkania z Google Rezerwacje? Upewnij się, że "
+"Chcesz zsynchronizować typ spotkania z Rezerwacji Google? Upewnij się, że "
 "konfiguracja jest kompletna — zmiany mogą pojawić się dopiero po upływie 24 "
 "godzin od wprowadzenia."
 
 #. module: appointment_google_reserve
 #: model:ir.model,name:appointment_google_reserve.model_resource_calendar_leaves
 msgid "Resource Time Off Detail"
-msgstr "Szczegóły czasu wolnego zasobów"
+msgstr "Szczegóły czasu wolnego zasobu"
 
 #. module: appointment_google_reserve
 #: model:appointment.type,name:appointment_google_reserve.appointment_type_restaurant
@@ -432,7 +434,7 @@ msgstr "Rest'Odoo"
 #. module: appointment_google_reserve
 #: model:ir.model.fields,field_description:appointment_google_reserve.field_google_reserve_merchant__message_has_sms_error
 msgid "SMS Delivery error"
-msgstr "Błąd dostarczenia wiadomości SMS"
+msgstr "Błąd dostarczania SMS"
 
 #. module: appointment_google_reserve
 #: model:ir.model.fields,field_description:appointment_google_reserve.field_google_reserve_merchant__phone_sanitized
@@ -442,7 +444,7 @@ msgstr "Oczyszczony numer"
 #. module: appointment_google_reserve
 #: model_terms:ir.ui.view,arch_db:appointment_google_reserve.appointment_type_view_form
 msgid "Stop syncing"
-msgstr "Zatrzymaj synchronizację"
+msgstr "Przestań synchronizować"
 
 #. module: appointment_google_reserve
 #: model_terms:ir.ui.view,arch_db:appointment_google_reserve.appointment_type_view_form
@@ -473,12 +475,12 @@ msgstr "Wiadomości"
 #. module: appointment_google_reserve
 #: model:ir.model.fields,field_description:appointment_google_reserve.field_google_reserve_merchant__website_url
 msgid "Website URL"
-msgstr "Adres strony internetowej"
+msgstr "URL strony internetowej"
 
 #. module: appointment_google_reserve
 #: model:ir.model.fields,help:appointment_google_reserve.field_google_reserve_merchant__website_message_ids
 msgid "Website communication history"
-msgstr "Historia komunikacji"
+msgstr "Historia komunikacji ze strony"
 
 #. module: appointment_google_reserve
 #: model_terms:ir.ui.view,arch_db:appointment_google_reserve.google_reserve_merchant_view_form

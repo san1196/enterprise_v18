@@ -3724,3 +3724,31 @@ class TestBankRecWidget(TestBankRecWidgetCommon):
 
         # No cash basis move should be created for the bank journal entry
         self.assertFalse(st_line.move_id.tax_cash_basis_created_move_ids)
+
+    def test_early_payment_discount_multi_bill_statement(self):
+        if self.env['ir.module.module']._get('accountant').state != 'installed':
+            self.skipTest("Accountant module is not installed")
+
+        self.company_data['default_journal_bank'].outbound_payment_method_line_ids.payment_account_id = False
+        payment_terms = self.env['account.payment.term'].create({
+            'name': "2/7 Net 30",
+            'company_id': self.company_data['company'].id,
+            'discount_percentage': 2,
+            'discount_days': 7,
+            'early_discount': True,
+        })
+
+        inv_line_with_epd = self._create_invoice_line('in_invoice',
+            invoice_date='2017-01-10',
+            invoice_payment_term_id=payment_terms.id,
+            invoice_line_ids=[{'price_unit': 100.0, 'tax_ids': []}],
+        )
+        payment = self.env['account.payment.register'].with_context(active_model='account.move', active_ids=inv_line_with_epd.move_id.ids).create({
+            'payment_date': '2017-01-10',
+        })._create_payments()
+
+        st_line = self._create_st_line(-100.0, date='2017-01-11')
+        wizard = self.env['bank.rec.widget'].with_context(default_st_line_id=st_line.id).new({})
+        wizard._action_add_new_amls(inv_line_with_epd)
+        wizard._action_validate()
+        self.assertEqual(payment.state, 'paid')

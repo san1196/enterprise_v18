@@ -131,8 +131,7 @@ export class ThankYouDialog extends Component {
                         window.open(`https://odoo.com/app/sign`);
                     }
                     if (session.is_frontend) {
-                        const signatureRequestId = this.signInfo.get("documentId");
-                        window.location.assign(`/my/signature/${signatureRequestId}`);
+                        window.location.assign(`/my/signatures`);
                     } else {
                         this.props.close();
                         this.env.services.action.doAction(this.closeAction, this.closeContext);

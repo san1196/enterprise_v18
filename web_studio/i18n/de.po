@@ -8,13 +8,14 @@
 # Larissa Manderfeld, 2025
 #
 # "Larissa Manderfeld (lman)" <lman@odoo.com>, 2025, 2026.
+# Weblate <noreply-mt-weblate@weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-13 18:45+0000\n"
-"PO-Revision-Date: 2026-03-30 06:14+0000\n"
-"Last-Translator: \"Larissa Manderfeld (lman)\" <lman@odoo.com>\n"
+"POT-Creation-Date: 2026-04-17 18:44+0000\n"
+"PO-Revision-Date: 2026-04-18 18:31+0000\n"
+"Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: German <https://translate.odoo.com/projects/odoo-18/"
 "web_studio/de/>\n"
 "Language: de\n"
@@ -1929,6 +1930,12 @@ msgid "Forward"
 msgstr "Weiterleiten"
 
 #. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/ir_ui_view.py:0
+msgid "Future Activities"
+msgstr "Anstehende Aktivitäten"
+
+#. module: web_studio
 #. odoo-javascript
 #: code:addons/web_studio/static/src/client_action/editor/editor_menu/editor_menu.js:0
 #: code:addons/web_studio/static/src/studio_service.js:0
@@ -2419,6 +2426,12 @@ msgstr "Zuletzt aktualisiert von"
 #: model:ir.model.fields,field_description:web_studio.field_studio_export_wizard_data__write_date
 msgid "Last Updated on"
 msgstr "Zuletzt aktualisiert am"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/ir_ui_view.py:0
+msgid "Late Activities"
+msgstr "Verspätete Aktivitäten"
 
 #. module: web_studio
 #. odoo-javascript
@@ -4244,6 +4257,12 @@ msgstr "Zeitleistenansichten"
 msgid "To <b>customize a field</b>, click on its <i>label</i>."
 msgstr ""
 "Um ein <b>Feld anzupassen</b>, klicken Sie auf seine <i>Bezeichnung</i>."
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/ir_ui_view.py:0
+msgid "Today Activities"
+msgstr "Heutige Aktivitäten"
 
 #. module: web_studio
 #. odoo-javascript

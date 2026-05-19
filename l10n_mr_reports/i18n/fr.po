@@ -1,20 +1,24 @@
 # Translation of Odoo Server.
 # This file contains the translation of the following modules:
-# 	* l10n_mr_reports
+# * l10n_mr_reports
 #
+# "Dylan Kiss (dyki)" <dyki@odoo.com>, 2026.
+# "Manon Rondou (ronm)" <ronm@odoo.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 17.0+e\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-12-29 19:03+0000\n"
-"PO-Revision-Date: 2025-01-30 16:24+0000\n"
-"Last-Translator: \n"
-"Language-Team: \n"
-"Language: \n"
+"PO-Revision-Date: 2026-05-16 09:04+0000\n"
+"Last-Translator: \"Manon Rondou (ronm)\" <ronm@odoo.com>\n"
+"Language-Team: French <https://translate.odoo.com/projects/odoo-18-l10n/"
+"l10n_mr_reports/fr/>\n"
+"Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: \n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
+"X-Generator: Weblate 5.17\n"
 
 #. module: l10n_mr_reports
 #: model:account.report.line,name:l10n_mr_reports.account_financial_report_mr_amortized_receivables
@@ -64,10 +68,8 @@ msgstr "Dotations aux provisions réglementées"
 
 #. module: l10n_mr_reports
 #: model:account.report.line,name:l10n_mr_reports.account_financial_report_mr_customer_allowances
-#, fuzzy
-#| msgid "Creditor customers"
 msgid "Allowances granted to customers"
-msgstr "Clients créditeurs"
+msgstr ""
 
 #. module: l10n_mr_reports
 #: model:account.report.line,name:l10n_mr_reports.account_financial_report_mr_attendance_fees
@@ -276,10 +278,8 @@ msgstr "Impôts directs et taxes assimilées"
 
 #. module: l10n_mr_reports
 #: model:account.report.line,name:l10n_mr_reports.account_financial_report_mr_discounts_granted_sales
-#, fuzzy
-#| msgid "Discounts, allowances and rebates granted"
 msgid "Discounts and rebates granted on sales"
-msgstr "Remises, ristournes et rabais accordés"
+msgstr ""
 
 #. module: l10n_mr_reports
 #: model:account.report.line,name:l10n_mr_reports.account_financial_report_mr_discounts_granted
@@ -578,10 +578,8 @@ msgstr "Subventions d’exploitation et subventions d’équilibre"
 
 #. module: l10n_mr_reports
 #: model:account.report.line,name:l10n_mr_reports.account_financial_report_mr_other_personal_charges
-#, fuzzy
-#| msgid "Other social charges"
 msgid "Other Personnel charges"
-msgstr "Autres charges sociales"
+msgstr ""
 
 #. module: l10n_mr_reports
 #: model:account.report.line,name:l10n_mr_reports.account_financial_report_mr_exceptional_charges
@@ -667,7 +665,7 @@ msgstr "Produits des activités annexes"
 #. module: l10n_mr_reports
 #: model:account.report,name:l10n_mr_reports.account_financial_report_mr_pnl
 msgid "Profit and loss"
-msgstr ""
+msgstr "Compte de résultat"
 
 #. module: l10n_mr_reports
 #: model:account.report.line,name:l10n_mr_reports.account_financial_report_mr_provision_personnel_invoiced
@@ -751,10 +749,8 @@ msgstr "Reprises sur amortissements et provisions"
 
 #. module: l10n_mr_reports
 #: model:account.report.line,name:l10n_mr_reports.account_financial_report_mr_reversals_operating_prov
-#, fuzzy
-#| msgid "Reversals of depreciation and provisions"
 msgid "Reversals of operating provisions"
-msgstr "Reprises sur amortissements et provisions"
+msgstr ""
 
 #. module: l10n_mr_reports
 #: model:account.report.line,name:l10n_mr_reports.account_financial_report_mr_reversals_prov_depreciation
@@ -783,10 +779,8 @@ msgstr "Vente de marchandises (production vendue)"
 
 #. module: l10n_mr_reports
 #: model:account.report.line,name:l10n_mr_reports.account_financial_report_mr_sales_goods_b
-#, fuzzy
-#| msgid "Sales of goods and Production sold"
 msgid "Sales of goods B"
-msgstr "Ventes de marchandises. Production vendue"
+msgstr ""
 
 #. module: l10n_mr_reports
 #: model:account.report.line,name:l10n_mr_reports.account_financial_report_mr_goods_production_sales

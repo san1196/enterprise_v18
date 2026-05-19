@@ -7,13 +7,13 @@
 # Wil Odoo, 2025
 # Sarah Park, 2025
 #
-# "Kwanghee Park (kwpa)" <kwpa@odoo.com>, 2025.
+# "Kwanghee Park (kwpa)" <kwpa@odoo.com>, 2025, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-12-29 18:48+0000\n"
-"PO-Revision-Date: 2025-11-27 03:17+0000\n"
+"PO-Revision-Date: 2026-04-17 09:57+0000\n"
 "Last-Translator: \"Kwanghee Park (kwpa)\" <kwpa@odoo.com>\n"
 "Language-Team: Korean <https://translate.odoo.com/projects/odoo-18/"
 "pos_urban_piper/ko/>\n"
@@ -22,7 +22,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 5.14.3\n"
+"X-Generator: Weblate 5.16.2\n"
 
 #. module: pos_urban_piper
 #. odoo-javascript
@@ -349,12 +349,12 @@ msgstr "이 양식을 작성하고 사용자 이름과 API 키를 받으세요."
 #. module: pos_urban_piper
 #: model_terms:ir.ui.view,arch_db:pos_urban_piper.res_config_settings_view_form_pos_urban_piper
 msgid "Fiscal Position"
-msgstr "재정 위치"
+msgstr "재정 포지션"
 
 #. module: pos_urban_piper
 #: model:ir.model.fields,help:pos_urban_piper.field_pos_config__urbanpiper_fiscal_position_id
 msgid "Fiscal position for Urban Piper sync menu."
-msgstr "Urban Piper 동기화 메뉴의 재정 위치."
+msgstr "Urban Piper 동기화 메뉴의 재정 포지션."
 
 #. module: pos_urban_piper
 #: model_terms:ir.ui.view,arch_db:pos_urban_piper.res_config_settings_view_form_pos_urban_piper
@@ -942,7 +942,7 @@ msgstr "Urbanpiper를 통한 온라인 배송에 사용되는 배송업체."
 #. module: pos_urban_piper
 #: model:ir.model.fields,help:pos_urban_piper.field_res_config_settings__pos_urbanpiper_fiscal_position_id
 msgid "The fiscal position used for UrbanPiper transactions."
-msgstr "Urbanpiper 거래에 사용되는 재정 상태입니다."
+msgstr "Urbanpiper 거래에 사용되는 재정 포지션입니다."
 
 #. module: pos_urban_piper
 #: model:ir.model.fields,help:pos_urban_piper.field_res_config_settings__pos_urbanpiper_payment_methods_ids
@@ -1000,7 +1000,7 @@ msgstr "Urban Piper 설정"
 #. module: pos_urban_piper
 #: model:ir.model.fields,field_description:pos_urban_piper.field_pos_config__urbanpiper_fiscal_position_id
 msgid "Urban Piper Fiscal Position"
-msgstr "Urban Piper 재정 상태"
+msgstr "Urban Piper 재정 포지션"
 
 #. module: pos_urban_piper
 #: model_terms:ir.ui.view,arch_db:pos_urban_piper.res_config_settings_view_form_pos_urban_piper
@@ -1052,7 +1052,7 @@ msgstr "UrbanPiper 배송 제공업체가 필요합니다."
 #. module: pos_urban_piper
 #: model:ir.model.fields,field_description:pos_urban_piper.field_res_config_settings__pos_urbanpiper_fiscal_position_id
 msgid "UrbanPiper Fiscal Position"
-msgstr "UrbanPiper 재정 상태"
+msgstr "UrbanPiper 재정 포지션"
 
 #. module: pos_urban_piper
 #: model:ir.model.fields,field_description:pos_urban_piper.field_res_config_settings__pos_urbanpiper_pricelist_id

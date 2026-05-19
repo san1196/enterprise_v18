@@ -1,6 +1,7 @@
 /** @odoo-module **/
 
 import BarcodePickingModel from '@stock_barcode/models/barcode_picking_model';
+import { formatFloat } from "@web/core/utils/numbers";
 import { _t } from "@web/core/l10n/translation";
 import { user } from '@web/core/user';
 
@@ -175,6 +176,7 @@ export default class BarcodePickingBatchModel extends BarcodePickingModel {
         if (this.config.group_lines_by_product) {
             // Make a second grouping by product.
             const lines = [...groupedLines];
+            const param = { digits: [false, this.precision], thousandsSep: "", decimalPoint: "." };
             const groupedLinesByKey = {};
             for (let index = lines.length - 1; index >= 0; index--) {
                 const line = lines[index];
@@ -204,7 +206,13 @@ export default class BarcodePickingBatchModel extends BarcodePickingModel {
                     qtyDemand += this.getQtyDemand(subline);
                     qtyDone += this.getQtyDone(subline);
                 }
-                const groupedLine = this._groupBatchSublines(sublines, ids, virtual_ids, qtyDemand, qtyDone);
+                const groupedLine = this._groupBatchSublines(
+                    sublines,
+                    ids,
+                    virtual_ids,
+                    parseFloat(formatFloat(qtyDemand, param)),
+                    parseFloat(formatFloat(qtyDone, param))
+                );
                 lines.push(groupedLine);
             }
             this._groupedLines = this._sortLine(lines);

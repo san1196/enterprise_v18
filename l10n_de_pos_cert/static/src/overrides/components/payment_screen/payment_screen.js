@@ -40,7 +40,7 @@ patch(PaymentScreen.prototype, {
             if (this.currentOrder.isTransactionInactive()) {
                 try {
                     this.env.services.ui.block();
-                    this.pos.transactionMutex.exec(async () => {
+                    await this.pos.transactionMutex.exec(async () => {
                         return await this.pos.createTransaction(this.currentOrder);
                     });
                 } catch (error) {

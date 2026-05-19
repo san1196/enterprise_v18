@@ -39,9 +39,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-10 18:47+0000\n"
-"PO-Revision-Date: 2026-04-03 10:34+0000\n"
-"Last-Translator: Saara Hakanen <sahak@odoo.com>\n"
+"POT-Creation-Date: 2026-04-17 18:45+0000\n"
+"PO-Revision-Date: 2026-04-18 09:16+0000\n"
+"Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Finnish <https://translate.odoo.com/projects/odoo-18/"
 "hr_payroll/fi/>\n"
 "Language: fi\n"
@@ -2944,6 +2944,12 @@ msgstr "Sääntöparametria koodilla \"%(code)s\" ei löytynyt %(date)s"
 #. module: hr_payroll
 #. odoo-python
 #: code:addons/hr_payroll/models/hr_payslip.py:0
+msgid "No running contract over payslip period"
+msgstr "Ei voimassa olevaa sopimusta palkkalaskelman ajanjaksolle"
+
+#. module: hr_payroll
+#. odoo-python
+#: code:addons/hr_payroll/models/hr_payslip.py:0
 msgid "Non-recurring performance-related benefits"
 msgstr "Ei-toistuvat suoritusperusteiset edut"
 
@@ -4508,12 +4514,6 @@ msgstr "Palkkalaskelmat lisätään nyt erään"
 #. module: hr_payroll
 #. odoo-python
 #: code:addons/hr_payroll/models/hr_payslip.py:0
-msgid "The period selected does not match the contract validity period."
-msgstr "Valittu ajanjakso ei vastaa sopimuksen voimassaoloaikaa."
-
-#. module: hr_payroll
-#. odoo-python
-#: code:addons/hr_payroll/models/hr_payslip.py:0
 msgid "The selected payslips should be linked to the same batch"
 msgstr "Valittujen palkkalaskelmaten on liityttävä samaan erään"
 
@@ -5486,6 +5486,9 @@ msgstr "xxxxxxxxxxxxxx"
 #: model:mail.template,subject:hr_payroll.mail_template_new_payslip
 msgid "{{ object.employee_id.name }}, a new payslip is available for you"
 msgstr "{{ object.employee_id.name }}, uusi palkkalaskelma on saatavilla"
+
+#~ msgid "The period selected does not match the contract validity period."
+#~ msgstr "Valittu ajanjakso ei vastaa sopimuksen voimassaoloaikaa."
 
 #~ msgid "100"
 #~ msgstr "100"

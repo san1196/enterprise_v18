@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-12-29 18:49+0000\n"
-"PO-Revision-Date: 2026-04-01 07:18+0000\n"
+"PO-Revision-Date: 2026-04-16 10:37+0000\n"
 "Last-Translator: \"Junko Augias (juau)\" <juau@odoo.com>\n"
 "Language-Team: Japanese <https://translate.odoo.com/projects/odoo-18/"
 "spreadsheet_dashboard_account_accountant/ja/>\n"
@@ -386,14 +386,14 @@ msgstr "流動資産 – 流動負債"
 #: code:addons/spreadsheet_dashboard_account_accountant/data/files/accounting_dashboard.json:0
 #: code:addons/spreadsheet_dashboard_account_accountant/data/files/accounting_sample_dashboard.json:0
 msgid "Current expense"
-msgstr "経常費"
+msgstr "当期費用"
 
 #. module: spreadsheet_dashboard_account_accountant
 #. odoo-javascript
 #: code:addons/spreadsheet_dashboard_account_accountant/data/files/accounting_dashboard.json:0
 #: code:addons/spreadsheet_dashboard_account_accountant/data/files/accounting_sample_dashboard.json:0
 msgid "Current income"
-msgstr "現在の収入"
+msgstr "当期収入"
 
 #. module: spreadsheet_dashboard_account_accountant
 #. odoo-javascript
@@ -1036,8 +1036,8 @@ msgstr "直接費と間接費に問題がある可能性があります"
 msgid ""
 "possible issue in payment terms agreement with clients to get paid faster"
 msgstr ""
-"取引先との支払い条件合意において、より早く支払いを受けるために問題がある可能"
-"性があります"
+"取引先との支払条件合意において、より早く支払いを受けるために問題がある可能性"
+"があります"
 
 #. module: spreadsheet_dashboard_account_accountant
 #. odoo-javascript

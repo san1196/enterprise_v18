@@ -331,7 +331,9 @@ class GeneralLedgerCustomHandler(models.AbstractModel):
                 original_values_by_group = defaultdict(float)
                 for line in m.invoice_line_ids:
                     line_taxes = line.tax_ids.compute_all(line.amount_currency, line.currency_id, partner=line.partner_id, handle_price_include=False)
-                    tax_amounts = {tax_data['id']: tax_data['amount'] for tax_data in line_taxes['taxes']}
+                    tax_amounts = defaultdict(float)
+                    for tax_data in line_taxes['taxes']:
+                        tax_amounts[tax_data['id']] += tax_data['amount']
                     for tax in line.tax_ids:
                         original_values_by_group[tax.tax_group_id] += tax_amounts[tax.id]
                         amls_by_group[tax.tax_group_id].append(line)

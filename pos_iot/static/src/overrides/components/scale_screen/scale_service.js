@@ -50,7 +50,7 @@ patch(PosScaleService.prototype, {
     },
 
     _handleScaleMessage(data) {
-        if (data.status.status === "error") {
+        if (data.status.status === "error" || data.status === "error") {
             throw new Error(`Cannot weigh product - ${data.status.message_body}`);
         } else {
             return data.value || data.result || 0;

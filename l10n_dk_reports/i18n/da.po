@@ -4,13 +4,14 @@
 #
 # Weblate <noreply-mt-weblate@weblate.org>, 2025.
 # "Dylan Kiss (dyki)" <dyki@odoo.com>, 2025.
+# Odoo Translation Bot <c3p@odoo.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-04-10 19:07+0000\n"
-"PO-Revision-Date: 2025-11-08 12:32+0000\n"
-"Last-Translator: \"Dylan Kiss (dyki)\" <dyki@odoo.com>\n"
+"PO-Revision-Date: 2026-05-02 09:30+0000\n"
+"Last-Translator: Odoo Translation Bot <c3p@odoo.com>\n"
 "Language-Team: Danish <https://translate.odoo.com/projects/odoo-18-l10n/"
 "l10n_dk_reports/da/>\n"
 "Language: da\n"
@@ -18,7 +19,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.12.2\n"
+"X-Generator: Weblate 5.17\n"
 
 #. module: l10n_dk_reports
 #: model:account.report.line,name:l10n_dk_reports.account_report_bs_a
@@ -94,7 +95,7 @@ msgstr "CSV"
 #. module: l10n_dk_reports
 #: model:account.report.line,name:l10n_dk_reports.account_report_bs_a_ca_cce
 msgid "Cash and cash equivalents"
-msgstr "Likvide beholdninger"
+msgstr "Kurstab på likvider, bankgæld og prioritetsgæld"
 
 #. module: l10n_dk_reports
 #: model:account.report.line,name:l10n_dk_reports.account_report_pl_pla_gpl_cifgwip
@@ -273,7 +274,7 @@ msgstr ""
 #. module: l10n_dk_reports
 #: model:account.report.line,name:l10n_dk_reports.account_report_pl_pla_plbt_iigea_ipi
 msgid "Income from participating interests"
-msgstr "Indtægter af kapitalinteresser"
+msgstr "Indtægter af kapitalandele i kapitalinteresser"
 
 #. module: l10n_dk_reports
 #: model:account.report.line,name:l10n_dk_reports.account_report_bs_a_fa_ifa
@@ -283,7 +284,7 @@ msgstr "Immaterielle anlægsaktiver"
 #. module: l10n_dk_reports
 #: model:account.report.line,name:l10n_dk_reports.account_report_bs_a_ca_i
 msgid "Inventories"
-msgstr "Varebeholdninger"
+msgstr "Omsætningsaktiver"
 
 #. module: l10n_dk_reports
 #: model:account.report.line,name:l10n_dk_reports.account_report_bs_a_fa_tfa_ip
@@ -380,7 +381,7 @@ msgstr ""
 #. module: l10n_dk_reports
 #: model:account.report.line,name:l10n_dk_reports.account_report_bs_a_fa_tfa_offte
 msgid "Other fixtures and fittings, tools and equipment"
-msgstr "Andre anlæg, driftsmateriel og inventar"
+msgstr "Andre anlæg, driftsmateriel og inventar, bogført værdi primo"
 
 #. module: l10n_dk_reports
 #: model:account.report.line,name:l10n_dk_reports.account_report_bs_a_fa_tfa_offtemucao
@@ -448,7 +449,7 @@ msgstr ""
 #. module: l10n_dk_reports
 #: model:account.report.line,name:l10n_dk_reports.account_report_pl_pla_ply_ot
 msgid "Other taxes"
-msgstr "Andre skatter"
+msgstr "Øvrige afgifter"
 
 #. module: l10n_dk_reports
 #: model:account.report.line,name:l10n_dk_reports.account_report_pl_pla_gpl_owc
@@ -539,7 +540,7 @@ msgstr "Modtagne forudbetalinger fra kunder (kortfristet)"
 #: model:account.report,name:l10n_dk_reports.account_report_pl
 #: model:ir.actions.client,name:l10n_dk_reports.action_account_report_pl
 msgid "Profit and Loss"
-msgstr "Resultatopgørelse"
+msgstr "RESULTATOPGØRELSE"
 
 #. module: l10n_dk_reports
 #: model:account.report.line,name:l10n_dk_reports.account_report_pl_pla_plbt
@@ -646,7 +647,7 @@ msgstr "SAF-T"
 #. module: l10n_dk_reports
 #: model:account.report.line,name:l10n_dk_reports.account_report_pl_pla_gpl_ee_oee_sc
 msgid "Sales costs"
-msgstr "Salgsomkostninger"
+msgstr "Salgsmæssige omkostninger"
 
 #. module: l10n_dk_reports
 #: model:account.report.line,name:l10n_dk_reports.account_report_bs_a_ca_si

@@ -959,7 +959,7 @@ class TestQualityCheck(TestQualityCommon):
         receipt.action_confirm()
         self.assertEqual(len(receipt.check_ids), 1)
         move.quantity = 0
-        move.move_line_ids = [Command.create({
+        move.with_context(auto_conso=True).move_line_ids = [Command.create({
             'product_id': product_lot.id,
             'product_uom_id': product_lot.uom_id.id,
             'quantity': 2,

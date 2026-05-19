@@ -83,9 +83,12 @@ registry.category("web_tour.tours").add("PreparationDisplayTourInternalNotes", {
             ProductScreen.clickDisplayedProduct("Coca-Cola"),
             ProductScreen.addInternalNote("Test Internal Notes"),
             ProductScreen.orderlineIsToOrder("Coca-Cola"),
+            ProductScreen.clickDisplayedProduct("water"),
+            ProductScreen.addInternalNote("Test Internal Notes water", "Note"),
             ProductScreen.clickOrderButton(),
             ProductScreen.orderlinesHaveNoChange(),
-            ProductScreen.clickDisplayedProduct("Coca-Cola"),
+            ProductScreen.clickInternalNoteButton(),
+            Dialog.cancel(),
             ProductScreen.clickOrderButton(),
             ProductScreen.orderlinesHaveNoChange(),
             Order.hasLine({
@@ -93,7 +96,7 @@ registry.category("web_tour.tours").add("PreparationDisplayTourInternalNotes", {
                 internalNote: "Test Internal Notes",
             }),
             Order.hasLine({
-                productName: "Coca-Cola",
+                productName: "water",
                 internalNote: "",
             }),
             Chrome.clickPlanButton(),

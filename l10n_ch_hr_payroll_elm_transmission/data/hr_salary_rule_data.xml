@@ -6334,8 +6334,8 @@ if payslip.l10n_ch_is_code and not payslip.l10n_ch_after_departure_payment == 'N
         is_salary = result_rules['ISSALARY']['total']
         is_dt_salary = result_rules['ISDTSALARY']['total']
         min_is, rate = payslip._find_rate(payslip.l10n_ch_is_code, is_dt_salary)
-        is_amount = max(is_salary * rate / 100, 0) # todo: fix min amount
-        result = -is_amount
+        is_amount = max(is_salary * rate / 100, 0)
+        result = -max(is_amount, min_is)
         payslip._log_is_line(is_canton=canton, municipality=municipality, is_code=code, code='IS', amount=is_amount)
     else:
         total_is = 0

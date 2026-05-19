@@ -775,6 +775,13 @@ class TestBarcodeBatchClientAction(TestBarcodeClientAction):
                 'product_id': self.productlot1.id,
                 'product_uom_qty': 4,
                 'picking_id': receipt1.id,
+            }, {
+                'name': 'receipt1 product3 move',
+                'location_id': self.supplier_location.id,
+                'location_dest_id': self.stock_location.id,
+                'product_id': self.product3.id,
+                'product_uom_qty': 4.4,
+                'picking_id': receipt1.id,
             }, {  # receipt2 moves.
                 'name': 'receipt2 productlot1 move',
                 'location_id': self.supplier_location.id,
@@ -790,6 +797,13 @@ class TestBarcodeBatchClientAction(TestBarcodeClientAction):
                 'product_id': self.product1.id,
                 'product_uom_qty': 2,
                 'product_uom': self.product1.uom_id.id,
+                'picking_id': receipt2.id,
+            }, {
+                'name': 'receipt2 product3 move',
+                'location_id': self.supplier_location.id,
+                'location_dest_id': self.stock_location.id,
+                'product_id': self.product3.id,
+                'product_uom_qty': 48.8,
                 'picking_id': receipt2.id,
             }, {
                 'name': 'receipt2 product2 move',

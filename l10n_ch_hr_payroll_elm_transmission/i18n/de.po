@@ -16,7 +16,7 @@ msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-04-10 19:07+0000\n"
-"PO-Revision-Date: 2026-04-11 09:32+0000\n"
+"PO-Revision-Date: 2026-04-15 09:55+0000\n"
 "Last-Translator: \"Larissa Manderfeld (lman)\" <lman@odoo.com>\n"
 "Language-Team: German <https://translate.odoo.com/projects/odoo-18-l10n/"
 "l10n_ch_hr_payroll_elm_transmission/de/>\n"
@@ -782,7 +782,7 @@ msgstr "<strong>Austrittsdatum: </strong>"
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_accident_group__group_unit__a
 msgid "A"
-msgstr ""
+msgstr "A"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #. odoo-python
@@ -1545,7 +1545,7 @@ msgstr "Ausstehende Korrektur des Unternehmens"
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_accident_group__group_unit__b
 msgid "B"
-msgstr ""
+msgstr "B"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_tax_rate_import_wizard__canton__be
@@ -1739,7 +1739,7 @@ msgstr "Basel-Stadt"
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_accident_group__group_unit__c
 msgid "C"
-msgstr ""
+msgstr "C"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_swissdec_job_result__domain__fak-caf
@@ -2709,7 +2709,7 @@ msgstr "Kundennummer:"
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_accident_group__group_unit__d
 msgid "D"
-msgstr ""
+msgstr "D"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__res_company__l10n_ch_transmission_language__de
@@ -3175,7 +3175,7 @@ msgstr "FAK-Abrechnung"
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_accident_group__group_unit__e
 msgid "E"
-msgstr ""
+msgstr "E"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #. odoo-python
@@ -3529,7 +3529,7 @@ msgstr "Mehrarbeit"
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_accident_group__group_unit__f
 msgid "F"
-msgstr ""
+msgstr "F"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields,field_description:l10n_ch_hr_payroll_elm_transmission.field_l10n_ch_salary_certificate_profile__l10n_ch_cs_free_transport
@@ -3804,7 +3804,7 @@ msgstr "Weiterbildung (Lohnausweis)"
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_accident_group__group_unit__g
 msgid "G"
-msgstr ""
+msgstr "G"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields,field_description:l10n_ch_hr_payroll_elm_transmission.field_l10n_ch_salary_certificate_profile__l10n_ch_cs_free_meals
@@ -4085,7 +4085,7 @@ msgstr "Gruppeneinheit"
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_accident_group__group_unit__h
 msgid "H"
-msgstr ""
+msgstr "H"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__hr_employee__l10n_ch_pre_defined_tax_scale__hen
@@ -4233,7 +4233,7 @@ msgstr "Ehemann des Eigentümers"
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__hr_salary_rule__l10n_ch_wage_statement__i
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_accident_group__group_unit__i
 msgid "I"
-msgstr ""
+msgstr "I"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields,field_description:l10n_ch_hr_payroll_elm_transmission.field_hr_employee_is_line_correction__id
@@ -4809,7 +4809,7 @@ msgstr ""
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__hr_salary_rule__l10n_ch_wage_statement__j
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_accident_group__group_unit__j
 msgid "J"
-msgstr ""
+msgstr "J"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_tax_rate_import_wizard__canton__ju
@@ -4902,7 +4902,7 @@ msgstr "Jura"
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__hr_salary_rule__l10n_ch_wage_statement__k
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_accident_group__group_unit__k
 msgid "K"
-msgstr ""
+msgstr "K"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #. odoo-javascript
@@ -4919,7 +4919,7 @@ msgstr "Art der Unterkunft"
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__hr_salary_rule__l10n_ch_wage_statement__l
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_accident_group__group_unit__l
 msgid "L"
-msgstr ""
+msgstr "L"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields,field_description:l10n_ch_hr_payroll_elm_transmission.field_hr_salary_rule__l10n_ch_13th_month_hourly_included
@@ -5725,7 +5725,7 @@ msgstr "Kapitalleistung mit Vorsorgecharakter"
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__hr_salary_rule__l10n_ch_wage_statement__m
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_accident_group__group_unit__m
 msgid "M"
-msgstr ""
+msgstr "M"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__hr_employee__l10n_ch_pre_defined_tax_scale__men
@@ -6084,7 +6084,7 @@ msgstr "Veränderungen"
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_accident_group__group_unit__n
 msgid "N"
-msgstr ""
+msgstr "N"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #. odoo-javascript
@@ -6467,7 +6467,7 @@ msgstr "Anzahl der Nachrichten mit Zustellungsfehler."
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__hr_salary_rule__l10n_ch_yearly_statement__o
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_accident_group__group_unit__o
 msgid "O"
-msgstr ""
+msgstr "O"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.ui.menu,name:l10n_ch_hr_payroll_elm_transmission.menu_l10n_ch_avs_split
@@ -6726,7 +6726,7 @@ msgstr "Überstunden 150 %"
 #: model:hr.salary.rule,name:l10n_ch_hr_payroll_elm_transmission.l10n_ch_elm_rule_1068
 #: model:hr.work.entry.type,name:l10n_ch_hr_payroll_elm_transmission.l10n_ch_swissdec_overtime_200_wt
 msgid "Overtime 200%"
-msgstr ""
+msgstr "Überstunden 200 %"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:hr.salary.rule,name:l10n_ch_hr_payroll_elm_transmission.l10n_ch_elm_rule_1067
@@ -6737,7 +6737,7 @@ msgstr "Überstunden nach Austritt"
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__hr_salary_rule__l10n_ch_yearly_statement__p
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_accident_group__group_unit__p
 msgid "P"
-msgstr ""
+msgstr "P"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model_terms:ir.ui.view,arch_db:l10n_ch_hr_payroll_elm_transmission.res_config_settings_view_form
@@ -7142,7 +7142,7 @@ msgstr "Gesetzliche Feiertage"
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__hr_salary_rule__l10n_ch_yearly_statement__q
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_accident_group__group_unit__q
 msgid "Q"
-msgstr ""
+msgstr "Q"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #. odoo-javascript
@@ -7154,7 +7154,7 @@ msgstr "Qualitätsniveau"
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__hr_salary_rule__l10n_ch_yearly_statement__r
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_accident_group__group_unit__r
 msgid "R"
-msgstr ""
+msgstr "R"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model_terms:ir.ui.view,arch_db:l10n_ch_hr_payroll_elm_transmission.l10n_ch_elm_report_payslip
@@ -7379,7 +7379,7 @@ msgstr "Umkehrung in Anteile"
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__hr_salary_rule__l10n_ch_yearly_statement__s
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_accident_group__group_unit__s
 msgid "S"
-msgstr ""
+msgstr "S"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__hr_employee__l10n_ch_pre_defined_tax_scale__sfn
@@ -7413,7 +7413,7 @@ msgstr "SMS-Zustellungsfehler"
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_tax_rate_import_wizard__canton__so
 msgid "SO"
-msgstr "Verkaufsauftrag"
+msgstr "SO"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model_terms:ir.ui.view,arch_db:l10n_ch_hr_payroll_elm_transmission.report_wage_types_document
@@ -8504,7 +8504,7 @@ msgstr "System Datum/Uhrzeit:"
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__hr_salary_rule__l10n_ch_yearly_statement__t
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_accident_group__group_unit__t
 msgid "T"
-msgstr ""
+msgstr "T"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_tax_rate_import_wizard__canton__tg
@@ -9067,7 +9067,7 @@ msgstr "Typ"
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_accident_group__group_unit__u
 msgid "U"
-msgstr ""
+msgstr "U"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields,field_description:l10n_ch_hr_payroll_elm_transmission.field_l10n_ch_lpp_insurance__uid_bfs
@@ -9206,7 +9206,7 @@ msgstr "Uri"
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_accident_group__group_unit__v
 msgid "V"
-msgstr ""
+msgstr "V"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_tax_rate_import_wizard__canton__vd
@@ -9336,7 +9336,7 @@ msgstr "Virtuelle Teilnahme"
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_accident_group__group_unit__w
 msgid "W"
-msgstr ""
+msgstr "W"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model_terms:ir.ui.view,arch_db:l10n_ch_hr_payroll_elm_transmission.report_company_master_data_document
@@ -9732,13 +9732,13 @@ msgstr "Arbeitsort"
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_accident_group__group_unit__x
 msgid "X"
-msgstr ""
+msgstr "X"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__hr_salary_rule__l10n_ch_wage_statement__y
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_accident_group__group_unit__y
 msgid "Y"
-msgstr ""
+msgstr "Y"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields,field_description:l10n_ch_hr_payroll_elm_transmission.field_ch_yearly_report__year
@@ -9875,7 +9875,7 @@ msgstr "Ihre Anfrage wird von der Institution bearbeitet"
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_accident_group__group_unit__z
 msgid "Z"
-msgstr ""
+msgstr "Z"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_tax_rate_import_wizard__canton__zg
@@ -10006,7 +10006,7 @@ msgstr "Straße …"
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model_terms:ir.ui.view,arch_db:l10n_ch_hr_payroll_elm_transmission.view_l10n_ch_avs_splits_form
 msgid "µ"
-msgstr ""
+msgstr "µ"
 
 #~ msgid "50 %"
 #~ msgstr "50 %"

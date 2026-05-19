@@ -2790,6 +2790,19 @@ registry.category("web_tour.tours").add('test_receipt_scan_package_and_location_
     { trigger: ".o_barcode_line.o_selected:not(.o_line_completed)", run: "scan lot-03" },
     { trigger: ".o_barcode_line.o_selected:not(.o_line_completed)", run: "scan lot-03" },
     { trigger: ".o_barcode_line.o_selected.o_line_completed", run: "scan pack-128" },
+    // Try to validate without setting a destination and check we are blocked by the
+    // barcode_validation_after_dest_location setting
+    {
+        content: "Trigger validation, even if it is not highlithed",
+        trigger: ".o_validate_page.btn-secondary",
+        run: "click",
+    },
+    {
+        trigger: ".o_notification_bar.bg-danger",
+        run: () => {
+            helper.assertErrorMessage("Destination location must be scanned");
+        },
+    },
     // Scans another destination: only the packaged lines should go to this location.
     { trigger: ".o_barcode_line [name='package']", run: "scan shelf3" },
     {
@@ -3845,6 +3858,29 @@ registry.category("web_tour.tours").add('test_highlight_packs', { steps: () => [
             helper.assertValidateEnabled(true);
             const packageLine = document.querySelector('.o_barcode_line[data-package="PACK002"]');
             helper.assertLineIsHighlighted(packageLine, true);
+        },
+    },
+    {
+        trigger: 'button.o_exit',
+        run: "click",
+    },
+    {
+        trigger: 'button.o_button_operations',
+        run: "click",
+    },
+    {
+        trigger: '.o_kanban_record:contains("Delivery Orders")',
+        run: "click",
+    },
+    {
+        trigger: '.o_kanban_record:contains("Full Package Delivery")',
+        run: "click",
+    },
+    {
+        trigger: '.o_barcode_client_action',
+        run: function () {
+            const pack2Line = document.querySelector('.o_barcode_line[data-package="PACK002"]');
+            helper.assertLineQty(pack2Line, "1/1");
         },
     },
 

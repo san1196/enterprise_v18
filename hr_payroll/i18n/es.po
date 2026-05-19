@@ -14,8 +14,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-10 18:47+0000\n"
-"PO-Revision-Date: 2026-03-20 14:23+0000\n"
+"POT-Creation-Date: 2026-04-17 18:45+0000\n"
+"PO-Revision-Date: 2026-04-18 09:16+0000\n"
 "Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Spanish <https://translate.odoo.com/projects/odoo-18/"
 "hr_payroll/es/>\n"
@@ -2931,6 +2931,12 @@ msgstr ""
 #. module: hr_payroll
 #. odoo-python
 #: code:addons/hr_payroll/models/hr_payslip.py:0
+msgid "No running contract over payslip period"
+msgstr "No hay contrato vigente durante el período de la nómina"
+
+#. module: hr_payroll
+#. odoo-python
+#: code:addons/hr_payroll/models/hr_payslip.py:0
 msgid "Non-recurring performance-related benefits"
 msgstr "Beneficios no recurrentes relacionados con el rendimiento"
 
@@ -4503,13 +4509,6 @@ msgstr "Los recibos de nómina ya se añadieron al lote"
 #. module: hr_payroll
 #. odoo-python
 #: code:addons/hr_payroll/models/hr_payslip.py:0
-msgid "The period selected does not match the contract validity period."
-msgstr ""
-"El periodo seleccionado no coincide con el periodo de validez del contrato. "
-
-#. module: hr_payroll
-#. odoo-python
-#: code:addons/hr_payroll/models/hr_payslip.py:0
 msgid "The selected payslips should be linked to the same batch"
 msgstr ""
 "Los recibos de nómina seleccionados deben estar vinculados al mismo lote"
@@ -5498,6 +5497,11 @@ msgid "{{ object.employee_id.name }}, a new payslip is available for you"
 msgstr ""
 "{{ object.employee_id.name }}, hay un nuevo recibo de nómina disponible para "
 "usted"
+
+#~ msgid "The period selected does not match the contract validity period."
+#~ msgstr ""
+#~ "El periodo seleccionado no coincide con el periodo de validez del "
+#~ "contrato. "
 
 #~ msgid "100"
 #~ msgstr "100"

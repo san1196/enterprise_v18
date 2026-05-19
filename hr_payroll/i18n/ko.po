@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-10 18:47+0000\n"
+"POT-Creation-Date: 2026-04-17 18:45+0000\n"
 "PO-Revision-Date: 2026-02-14 09:16+0000\n"
 "Last-Translator: \"Kwanghee Park (kwpa)\" <kwpa@odoo.com>\n"
 "Language-Team: Korean <https://translate.odoo.com/projects/odoo-18/"
@@ -2896,6 +2896,12 @@ msgstr "'%(code)s' 코드가 %(date)s에서 발견되었으나 규칙 매개 변
 #. module: hr_payroll
 #. odoo-python
 #: code:addons/hr_payroll/models/hr_payslip.py:0
+msgid "No running contract over payslip period"
+msgstr ""
+
+#. module: hr_payroll
+#. odoo-python
+#: code:addons/hr_payroll/models/hr_payslip.py:0
 msgid "Non-recurring performance-related benefits"
 msgstr "반복되지 않는 성과 관련 혜택"
 
@@ -4445,12 +4451,6 @@ msgstr "급여 명세서가 배치에 추가됩니다"
 #. module: hr_payroll
 #. odoo-python
 #: code:addons/hr_payroll/models/hr_payslip.py:0
-msgid "The period selected does not match the contract validity period."
-msgstr "선택된 기간이 계약 기간과 일치하지 않습니다."
-
-#. module: hr_payroll
-#. odoo-python
-#: code:addons/hr_payroll/models/hr_payslip.py:0
 msgid "The selected payslips should be linked to the same batch"
 msgstr "선택한 급여 명세서는 동일한 배치에 연결되어야 합니다."
 
@@ -5417,6 +5417,9 @@ msgstr "xxxxxxxxxxxx"
 #: model:mail.template,subject:hr_payroll.mail_template_new_payslip
 msgid "{{ object.employee_id.name }}, a new payslip is available for you"
 msgstr "{{ object.employee_id.name }}, a new payslip is available for you"
+
+#~ msgid "The period selected does not match the contract validity period."
+#~ msgstr "선택된 기간이 계약 기간과 일치하지 않습니다."
 
 #~ msgid "100"
 #~ msgstr "100"

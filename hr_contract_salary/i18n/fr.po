@@ -12,8 +12,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-10 18:49+0000\n"
-"PO-Revision-Date: 2026-03-12 14:11+0000\n"
+"POT-Creation-Date: 2026-05-15 17:52+0000\n"
+"PO-Revision-Date: 2026-04-29 19:01+0000\n"
 "Last-Translator: \"Manon Rondou (ronm)\" <ronm@odoo.com>\n"
 "Language-Team: French <https://translate.odoo.com/projects/odoo-18/"
 "hr_contract_salary/fr/>\n"
@@ -23,7 +23,7 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : ((n != 0 && n % "
 "1000000 == 0) ? 1 : 2);\n"
-"X-Generator: Weblate 5.16.2\n"
+"X-Generator: Weblate 5.17\n"
 
 #. module: hr_contract_salary
 #: model:ir.model.fields,help:hr_contract_salary.field_hr_contract_salary_personal_info__impacts_net_salary
@@ -2410,7 +2410,7 @@ msgstr ""
 #. module: hr_contract_salary
 #: model:ir.model.constraint,message:hr_contract_salary.constraint_hr_contract_salary_offer_check_validity_days_count
 msgid "The validity should not be negative."
-msgstr ""
+msgstr "La validité ne peut pas être négative."
 
 #. module: hr_contract_salary
 #: model_terms:ir.ui.view,arch_db:hr_contract_salary.salary_package_benefits
@@ -2657,11 +2657,6 @@ msgid "e.g. Meal Vouchers"
 msgstr "par ex. chèques-repas"
 
 #. module: hr_contract_salary
-#: model_terms:ir.ui.view,arch_db:hr_contract_salary.hr_contract_salary_offer_view_form
-msgid "e.g. Permanent, Replacement, Short term"
-msgstr "ex. : Permanent, Remplacement, Court terme"
-
-#. module: hr_contract_salary
 #: model_terms:ir.actions.act_window,help:hr_contract_salary.hr_contract_salary_offer_recruitment_action
 msgid "here"
 msgstr "ici"
@@ -2683,6 +2678,9 @@ msgid ""
 msgstr ""
 "{{ object.company_id.name }}: Offre d'emploi - "
 "{{ object.employee_contract_id.name }}"
+
+#~ msgid "e.g. Permanent, Replacement, Short term"
+#~ msgstr "ex. : Permanent, Remplacement, Court terme"
 
 #~ msgid "00.00.00-000.00"
 #~ msgstr "00.00.00-000.00"

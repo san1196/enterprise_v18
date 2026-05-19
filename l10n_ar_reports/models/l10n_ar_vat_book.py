@@ -418,7 +418,8 @@ class ArgentinianReportCustomHandler(models.AbstractModel):
             invoice_number, pos_number = self._vat_book_get_pos_and_invoice_invoice_number(inv)
             doc_code, doc_number = self._vat_book_get_partner_document_code_and_number(inv.partner_id)
 
-            amounts = inv._l10n_ar_get_amounts()
+            base_lines, _tax_lines = inv._get_rounded_base_and_tax_lines()
+            amounts = inv._l10n_ar_get_amounts(base_lines=base_lines)
             vat_amount = amounts['vat_amount']
             vat_exempt_base_amount = amounts['vat_exempt_base_amount']
             vat_untaxed_base_amount = amounts['vat_untaxed_base_amount']

@@ -1,23 +1,26 @@
 # Translation of Odoo Server.
 # This file contains the translation of the following modules:
-# 	* account_saft_import
+# * account_saft_import
 #
 # Translators:
 # Wil Odoo, 2024
 #
+# "Nurul Aini Akrima Sabila (nuaas)" <nuaas@odoo.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-12-29 18:46+0000\n"
-"PO-Revision-Date: 2024-09-25 09:44+0000\n"
-"Last-Translator: Wil Odoo, 2024\n"
-"Language-Team: Indonesian (https://app.transifex.com/odoo/teams/41243/id/)\n"
+"PO-Revision-Date: 2026-04-29 19:07+0000\n"
+"Last-Translator: \"Nurul Aini Akrima Sabila (nuaas)\" <nuaas@odoo.com>\n"
+"Language-Team: Indonesian <https://translate.odoo.com/projects/odoo-18/"
+"account_saft_import/id/>\n"
 "Language: id\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 5.17\n"
 
 #. module: account_saft_import
 #: model:ir.model,name:account_saft_import.model_account_saft_import_wizard
@@ -127,7 +130,7 @@ msgstr "Impor SAF-T"
 #. odoo-python
 #: code:addons/account_saft_import/wizard/import_wizard.py:0
 msgid "SAF-T opening balance move"
-msgstr "Pergerakkan saldo buka SAF-T"
+msgstr "Pergerakan saldo buka SAF-T"
 
 #. module: account_saft_import
 #: model_terms:ir.ui.view,arch_db:account_saft_import.account_saft_import_form

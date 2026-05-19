@@ -754,8 +754,7 @@ export default class BarcodePickingModel extends BarcodeModel {
         if (!this.pageLines.length && !this.packageLines.length) {
             return false;
         }
-        if (this.config.restrict_scan_dest_location == 'mandatory' &&
-            !this.lastScanned.destLocation && (this.selectedLine || this.lastScanned.packageId)) {
+        if (this._needsScanDestinationBeforeValidation()) {
             return false;
         }
         for (let line of this.pageLines) {
@@ -941,9 +940,18 @@ export default class BarcodePickingModel extends BarcodeModel {
         return pickingTypeCode === 'outgoing' && !signature && this.groups.group_stock_sign_delivery;
     }
 
+    _needsScanDestinationBeforeValidation() {
+        return (
+            (this.config.restrict_scan_dest_location == "mandatory" ||
+                (this.config.restrict_scan_dest_location == "optional" &&
+                    this.config.barcode_validation_after_dest_location)) &&
+            !this.lastScanned.destLocation &&
+            (this.selectedLine || this.lastScanned.packageId)
+        );
+    }
+
     async _validate() {
-        if (this.config.restrict_scan_dest_location == 'mandatory' &&
-            !this.lastScanned.destLocation && (this.selectedLine || this.lastScanned.packageId)) {
+        if (this._needsScanDestinationBeforeValidation()) {
             return this.notification(_t("Destination location must be scanned"), { type: "danger" });
         }
         if (this.config.lines_need_to_be_packed &&

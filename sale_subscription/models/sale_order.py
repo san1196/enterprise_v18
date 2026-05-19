@@ -94,7 +94,7 @@ class SaleOrder(models.Model):
                                         copy=False)
     payment_term_id = fields.Many2one(tracking=True)
     currency_id = fields.Many2one(tracking=True)
-    last_reminder_date = fields.Date(help="Last time when we sent a payment reminder")
+    last_reminder_date = fields.Date(help="Last time when we sent a payment reminder", copy=False)
 
     ###################
     # KPI / reporting #
@@ -580,25 +580,8 @@ class SaleOrder(models.Model):
         return orders
 
     def write(self, vals):
-        new_user_id = vals.get('user_id')
-        valid_state_update = vals.get('subscription_state') in SUBSCRIPTION_PROGRESS_STATE
         res = super().write(vals)
-        if new_user_id or valid_state_update:
-            for order in self:
-                if not order.is_subscription or order.subscription_state not in SUBSCRIPTION_PROGRESS_STATE:
-                    continue
-                # Update the user responsible of the contact to align the values
-                current_partner_user = order.partner_id.user_id
-                subscription_user = order.user_id
-                if subscription_user != current_partner_user:
-                    partner_to_remove = current_partner_user.partner_id - order.partner_id
-                    order.message_unsubscribe(partner_ids=partner_to_remove.ids)
-                    partners_to_update = order.partner_id
-                    # If the partner is a company, keep all child contacts in sync so
-                    # portal users see the updated salesperson as well.
-                    if order.partner_id.is_company:
-                        partners_to_update |= order.partner_id.child_ids
-                    partners_to_update.sudo().write({'user_id': subscription_user.id})
+        self._reset_sub_salesperson(vals)
         return res
 
     @api.ondelete(at_uninstall=False)
@@ -1196,6 +1179,27 @@ class SaleOrder(models.Model):
             return self.env.ref('sale_subscription.sale_subscription_action')
         else:
             return super(SaleOrder, self)._get_portal_return_action()
+
+    def _reset_sub_salesperson(self, vals):
+        """update salesperson on customer if salesperson on subscription is get changed."""
+        new_user_id = vals.get('user_id')
+        valid_state_update = vals.get('subscription_state') in SUBSCRIPTION_PROGRESS_STATE
+        if new_user_id or valid_state_update:
+            for order in self:
+                if not order.is_subscription or order.subscription_state not in SUBSCRIPTION_PROGRESS_STATE:
+                    continue
+                # Update the user responsible of the contact to align the values
+                current_partner_user = order.partner_id.user_id
+                subscription_user = order.user_id
+                if subscription_user != current_partner_user:
+                    partner_to_remove = current_partner_user.partner_id - order.partner_id
+                    order.message_unsubscribe(partner_ids=partner_to_remove.ids)
+                    partners_to_update = order.partner_id
+                    # If the partner is a company, keep all child contacts in sync so
+                    # portal users see the updated salesperson as well.
+                    if order.partner_id.is_company:
+                        partners_to_update |= order.partner_id.child_ids
+                    partners_to_update.sudo().write({'user_id': subscription_user.id})
 
     ####################
     # Invoicing Methods #

@@ -553,7 +553,9 @@ class TestCFDIInvoiceWorkflow(TestMxEdiCommon):
         # New payment.
         payment2 = self.env['account.payment.register']\
             .with_context(active_model='account.move', active_ids=invoice.ids)\
-            .create({})\
+            .create({
+                'payment_date': '2017-08-01',
+            })\
             ._create_payments()
         invoice.invalidate_recordset(fnames=['l10n_mx_edi_update_payments_needed'])
         self.assertRecordValues(invoice, [{
@@ -582,7 +584,9 @@ class TestCFDIInvoiceWorkflow(TestMxEdiCommon):
         payment2.move_id.line_ids.remove_move_reconcile()
         payment3 = self.env['account.payment.register']\
             .with_context(active_model='account.move', active_ids=invoice.ids)\
-            .create({})\
+            .create({
+                'payment_date': '2017-08-04',
+            })\
             ._create_payments()
 
         with freeze_time('2017-08-04'), self.with_mocked_pac_sign_success():

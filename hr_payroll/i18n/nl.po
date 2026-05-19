@@ -15,8 +15,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-10 18:47+0000\n"
-"PO-Revision-Date: 2026-03-03 16:48+0000\n"
+"POT-Creation-Date: 2026-04-17 18:45+0000\n"
+"PO-Revision-Date: 2026-04-30 11:28+0000\n"
 "Last-Translator: Bren Driesen <brdri@odoo.com>\n"
 "Language-Team: Dutch <https://translate.odoo.com/projects/odoo-18/hr_payroll/"
 "nl/>\n"
@@ -25,7 +25,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.16.1\n"
+"X-Generator: Weblate 5.17\n"
 
 #. module: hr_payroll
 #. odoo-python
@@ -1819,7 +1819,7 @@ msgstr "Functie werknemer"
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.report_payslip
 msgid "Employee Information"
-msgstr "Werknemers informatie"
+msgstr "Werknemersinformatie"
 
 #. module: hr_payroll
 #. odoo-javascript
@@ -2927,6 +2927,12 @@ msgstr "Geen regelparameter met de code \"%(code)s\" gevonden voor %(date)s"
 #. module: hr_payroll
 #. odoo-python
 #: code:addons/hr_payroll/models/hr_payslip.py:0
+msgid "No running contract over payslip period"
+msgstr "Geen lopend contract in deze loonstrookperiode"
+
+#. module: hr_payroll
+#. odoo-python
+#: code:addons/hr_payroll/models/hr_payslip.py:0
 msgid "Non-recurring performance-related benefits"
 msgstr "Niet-terugkerende prestatiegerelateerde voordelen"
 
@@ -3392,7 +3398,7 @@ msgstr "Loonadministratie: gegevens bijwerken"
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payroll_report__payslip_id
 #: model_terms:ir.ui.view,arch_db:hr_payroll.view_hr_payslip_form
 msgid "Payslip"
-msgstr "Loonstrookje"
+msgstr "Loonstrook"
 
 #. module: hr_payroll
 #. odoo-python
@@ -4449,7 +4455,7 @@ msgid ""
 "The following payslips company differs from the batch's company:\n"
 "%s"
 msgstr ""
-"De volgende loonstrookjes van het bedrijf verschillen van het bedrijf van de "
+"De volgende loonstroken van het bedrijf verschillen van het bedrijf van de "
 "batch:\n"
 "%s"
 
@@ -4494,14 +4500,6 @@ msgstr "De loonstroken moeten de status Concept of Wachten hebben."
 #: code:addons/hr_payroll/static/src/views/add_payslips_hook.js:0
 msgid "The payslips(s) are now added to the batch"
 msgstr "De loonstro(o)k(en) worden nu toegevoegd aan de batch"
-
-#. module: hr_payroll
-#. odoo-python
-#: code:addons/hr_payroll/models/hr_payslip.py:0
-msgid "The period selected does not match the contract validity period."
-msgstr ""
-"De geselecteerde periode komt niet overeen met de geldigheidsperiode van het "
-"contract."
 
 #. module: hr_payroll
 #. odoo-python
@@ -4584,7 +4582,7 @@ msgid ""
 "available in all payslip."
 msgstr ""
 "Deze invoer is alleen beschikbaar in die structuur. Indien leeg, staat deze "
-"op alle loonstrookjes."
+"op alle loonstroken."
 
 #. module: hr_payroll
 #: model:ir.model.fields,help:hr_payroll.field_hr_contract_history__time_credit
@@ -4939,8 +4937,8 @@ msgstr ""
 "Vul de ontbrekende werkboekingen aan van %(employee_name)s:%"
 "(time_intervals_str)s \n"
 "\n"
-"Ontbrekende werkboekingen zijn als de Bermudadriehoek voor loonstrookjes. "
-"Laten we voorkomen dat de verdiensten van je collega's in het nietd "
+"Ontbrekende werkboekingen zijn als de Bermudadriehoek voor loonstroken. "
+"Laten we voorkomen dat de verdiensten van je collega's in het niets "
 "verdwijnen!"
 
 #. module: hr_payroll
@@ -5490,6 +5488,11 @@ msgid "{{ object.employee_id.name }}, a new payslip is available for you"
 msgstr ""
 "{{ object.employee_id.name }}, er is een nieuwe loonstrook voor je "
 "beschikbaar"
+
+#~ msgid "The period selected does not match the contract validity period."
+#~ msgstr ""
+#~ "De geselecteerde periode komt niet overeen met de geldigheidsperiode van "
+#~ "het contract."
 
 #~ msgid "100"
 #~ msgstr "100"

@@ -26,6 +26,6 @@ class AccountEdiProxyClientUser(models.Model):
                     uuid=uuid,
                 ),
             )
-            return res
+            return res or True
 
         return res

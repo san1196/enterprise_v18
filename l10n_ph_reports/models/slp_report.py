@@ -32,7 +32,7 @@ class SlpCustomHandler(models.AbstractModel):
             # 44A
             options['report_grids_map']['gross_amount'].append('44A')
             options['report_grids_map']['taxable_amount'].append('44A')
-            options['report_grids_map']['capital_goods_amount'].append('44A')
+            options['report_grids_map']['non_capital_goods_amount'].append('44A')
             options['report_grids_map']['gross_taxable_amount'].append('44A')
             # 44B
             options['report_grids_map']['tax_amount'].append('44B')

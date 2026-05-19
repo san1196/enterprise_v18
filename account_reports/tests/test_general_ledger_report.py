@@ -513,6 +513,46 @@ class TestGeneralLedgerReport(TestAccountReportsCommon, odoo.tests.HttpCase):
             options,
         )
 
+        asset_account = self.env['account.chart.template'].ref('current_assets')  # Account Code: 101000
+        capital_account = self.env['account.chart.template'].ref('capital')  # Account Code: 301000
+        move = self.env['account.move'].create({
+            'move_type': 'entry',
+            'date': fields.Date.from_string('2017-02-01'),
+            'journal_id': self.company_data['default_journal_sale'].id,
+            'line_ids': [
+                Command.create({'debit': 1000.0, 'credit': 0.0, 'account_id': capital_account.id}),
+                Command.create({'debit': 0.0, 'credit': 1000.0, 'account_id': asset_account.id}),
+            ],
+        })
+        move.action_post()
+        options['filter_search_bar'] = '10'
+        self.assertLinesValues(
+            self.report._get_lines(options),
+            #   Name                                     Debit          Credit          Balance
+            [   0,                                       4,             5,              6],
+            [
+                ('101000 Current Assets',                   0.0,       1000.0,          -1000.0),
+                ('INV/2017/00002',                          0.0,       1000.0,          -1000.0),
+                ('Total 101000 Current Assets',             0.0,       1000.0,          -1000.0),
+                ('121000 Account Receivable',            1000.0,          0.0,           1000.0),
+                ('INV/2017/00001',                       1000.0,          0.0,           1000.0),
+                ('Total 121000 Account Receivable',      1000.0,          0.0,           1000.0),
+                ('211000 Account Payable',                100.0,          0.0,            100.0),
+                ('211010 Account Payable',                 50.0,          0.0,             50.0),
+                ('301000 Capital',                       1000.0,          0.0,           1000.0),
+                ('INV/2017/00002',                       1000.0,          0.0,           1000.0),
+                ('Total 301000 Capital',                 1000.0,          0.0,           1000.0),
+                ('400010 Product Sales',                    0.0,        200.0,           -200.0),
+                ('BNK1/2017/00001',                         0.0,        200.0,           -200.0),
+                ('Total 400010 Product Sales',              0.0,        200.0,           -200.0),
+                ('600010 Expenses',                       200.0,          0.0,            200.0),
+                ('BNK1/2017/00001',                       200.0,          0.0,            200.0),
+                ('Total 600010 Expenses',                 200.0,          0.0,            200.0),
+                ('Total',                                2350.0,       1200.0,           1150.0),
+            ],
+            options,
+        )
+
         options['filter_search_bar'] = '999'
 
         self.assertLinesValues(
@@ -771,4 +811,37 @@ class TestGeneralLedgerReport(TestAccountReportsCommon, odoo.tests.HttpCase):
             ['400000',      'Product Sales',           '',              '',          '',         '',   '0.00',  '50.00',  '-50.00'],
             [      '',          move_2.name, '2010-01-15',     'test line', 'partner_a',  '-50.000',   '0.00',  '50.00',  '-50.00'],
             [      '',              'Total',           '',              '',          '',         '', '150.00', '150.00',    '0.00'],
+        ])
+
+    def test_general_ledger_export_csv_currency_integer(self):
+        self.env.user.groups_id |= self.env.ref('base.group_multi_currency')
+        foreign_currency = self.env['res.currency'].create({
+            'name': 'Gold Coin',
+            'symbol': '☺',
+            'rounding': 0.001,
+        })
+        foreign_curr_account = self.env['account.account'].create({
+            'name': 'Foreign Currency Account',
+            'code': '181000',
+            'account_type': 'asset_current',
+            'currency_id': foreign_currency.id,
+        })
+        move = self.env['account.move'].create({
+            'move_type': 'entry',
+            'date': '2010-01-01',
+            'line_ids': [
+                Command.create({'account_id': foreign_curr_account.id, 'debit': 100.0, 'credit': 0.0, 'amount_currency': 200.0, 'currency_id': foreign_currency.id}),
+                Command.create({'account_id': self.company_data['default_account_expense'].id, 'debit': 0.0, 'credit': 100.0}),
+            ],
+        })
+        move.action_post()
+
+        options = self._generate_options(self.report, '2010-01-01', '2010-01-31')
+        self.assertCSVExportLinesValues(options, [
+            [  'Code',                     'Name',       'Date', 'Communication', 'Partner', 'Currency',  'Debit', 'Credit', 'Balance'],
+            ['181000', 'Foreign Currency Account',           '',              '',        '',  '200.000', '100.00',   '0.00',  '100.00'],
+            [      '',                  move.name, '2010-01-01',              '',        '',  '200.000', '100.00',   '0.00',  '100.00'],
+            ['600000',                 'Expenses',           '',              '',        '',         '',   '0.00', '100.00', '-100.00'],
+            [      '',                  move.name, '2010-01-01',              '',        '',         '',   '0.00', '100.00', '-100.00'],
+            [      '',                    'Total',           '',              '',        '',         '', '100.00', '100.00',    '0.00'],
         ])

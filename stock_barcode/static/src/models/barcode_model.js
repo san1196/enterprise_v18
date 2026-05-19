@@ -226,6 +226,7 @@ export default class BarcodeModel extends EventBus {
         }
         const lines = [...this.pageLines];
         const groupedLinesByKey = {};
+        const param = { digits: [false, this.precision], thousandsSep: "", decimalPoint: "." };
         for (let index = lines.length - 1; index >= 0; index--) {
             const line = lines[index];
             if (line.parentLine) {
@@ -255,7 +256,13 @@ export default class BarcodeModel extends EventBus {
                 qtyDemand += this.getQtyDemand(subline);
                 qtyDone += this.getQtyDone(subline);
             }
-            const groupedLine = this._groupSublines(sublines, ids, virtual_ids, qtyDemand, qtyDone);
+            const groupedLine = this._groupSublines(
+                sublines,
+                ids,
+                virtual_ids,
+                parseFloat(formatFloat(qtyDemand, param)),
+                parseFloat(formatFloat(qtyDone, param))
+            );
             lines.push(groupedLine);
         }
         // Before to return the line, we sort them to have new lines always on

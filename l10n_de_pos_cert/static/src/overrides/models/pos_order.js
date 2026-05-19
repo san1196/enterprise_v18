@@ -11,9 +11,9 @@ patch(PosOrder.prototype, {
             this.uiState = {
                 ...this.uiState,
                 tx_revision: this.uiState.tx_revision || 1,
+                transactionState: this.uiState.transactionState || "inactive",
             };
             this.fiskalyUuid = this.fiskalyUuid || "";
-            this.transactionState = this.transactionState || "inactive"; // Used to know when we need to create the fiskaly transaction
 
             // Init the tssInformation with the values from the config
             this.l10n_de_fiskaly_transaction_uuid = vals.l10n_de_fiskaly_transaction_uuid || false;
@@ -45,19 +45,19 @@ patch(PosOrder.prototype, {
         return this.config.is_company_country_germany;
     },
     isTransactionInactive() {
-        return this.transactionState === "inactive";
+        return this.uiState.transactionState === "inactive";
     },
     transactionStarted() {
-        this.transactionState = "started";
+        this.uiState.transactionState = "started";
     },
     isTransactionStarted() {
-        return this.transactionState === "started";
+        return this.uiState.transactionState === "started";
     },
     transactionFinished() {
-        this.transactionState = "finished";
+        this.uiState.transactionState = "finished";
     },
     isTransactionFinished() {
-        return this.transactionState === "finished" || this.l10n_de_fiskaly_time_start;
+        return this.uiState.transactionState === "finished" || this.l10n_de_fiskaly_time_start;
     },
     // @Override
     export_for_printing(baseUrl, headerData) {

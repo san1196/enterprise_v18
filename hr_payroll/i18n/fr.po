@@ -14,8 +14,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-10 18:47+0000\n"
-"PO-Revision-Date: 2026-03-13 15:05+0000\n"
+"POT-Creation-Date: 2026-04-17 18:45+0000\n"
+"PO-Revision-Date: 2026-05-08 09:18+0000\n"
 "Last-Translator: \"Manon Rondou (ronm)\" <ronm@odoo.com>\n"
 "Language-Team: French <https://translate.odoo.com/projects/odoo-18/"
 "hr_payroll/fr/>\n"
@@ -25,7 +25,7 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : ((n != 0 && n % "
 "1000000 == 0) ? 1 : 2);\n"
-"X-Generator: Weblate 5.16.2\n"
+"X-Generator: Weblate 5.17\n"
 
 #. module: hr_payroll
 #. odoo-python
@@ -2936,6 +2936,12 @@ msgstr ""
 #. module: hr_payroll
 #. odoo-python
 #: code:addons/hr_payroll/models/hr_payslip.py:0
+msgid "No running contract over payslip period"
+msgstr "Aucun contrat en cours pendant la période de la fiche de paie"
+
+#. module: hr_payroll
+#. odoo-python
+#: code:addons/hr_payroll/models/hr_payslip.py:0
 msgid "Non-recurring performance-related benefits"
 msgstr "Avantages non récurrents liés à la performance"
 
@@ -3620,7 +3626,7 @@ msgstr "Fin de la période"
 #: model:ir.model.fields.selection,name:hr_payroll.selection__hr_payroll_report__work_entry_source__planning
 #: model:ir.model.fields.selection,name:hr_payroll.selection__hr_work_entry_report__work_entry_source__planning
 msgid "Planning"
-msgstr "Planning"
+msgstr "Planification"
 
 #. module: hr_payroll
 #. odoo-python
@@ -4505,14 +4511,6 @@ msgstr "Les fiches de paie doivent être en brouillon ou en attente."
 #: code:addons/hr_payroll/static/src/views/add_payslips_hook.js:0
 msgid "The payslips(s) are now added to the batch"
 msgstr "La ou les fiches de paie sont désormais ajoutées au lot"
-
-#. module: hr_payroll
-#. odoo-python
-#: code:addons/hr_payroll/models/hr_payslip.py:0
-msgid "The period selected does not match the contract validity period."
-msgstr ""
-"La période sélectionnée ne correspond pas à la période de validité du "
-"contrat."
 
 #. module: hr_payroll
 #. odoo-python
@@ -5520,6 +5518,11 @@ msgid "{{ object.employee_id.name }}, a new payslip is available for you"
 msgstr ""
 "{{ object.employee_id.name }}, une nouvelle fiche de paie est disponible "
 "pour vous"
+
+#~ msgid "The period selected does not match the contract validity period."
+#~ msgstr ""
+#~ "La période sélectionnée ne correspond pas à la période de validité du "
+#~ "contrat."
 
 #~ msgid "100"
 #~ msgstr "100"

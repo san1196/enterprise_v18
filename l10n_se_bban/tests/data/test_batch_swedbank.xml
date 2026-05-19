@@ -82,6 +82,9 @@
           <Id>
             <Othr>
               <Id>96602675632</Id>
+              <SchmeNm>
+                <Cd>BBAN</Cd>
+              </SchmeNm>
             </Othr>
           </Id>
         </CdtrAcct>

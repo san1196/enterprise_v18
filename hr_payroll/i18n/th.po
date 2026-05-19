@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-10 18:47+0000\n"
+"POT-Creation-Date: 2026-04-17 18:45+0000\n"
 "PO-Revision-Date: 2024-09-25 09:44+0000\n"
 "Last-Translator: Wil Odoo, 2025\n"
 "Language-Team: Thai (https://app.transifex.com/odoo/teams/41243/th/)\n"
@@ -2877,6 +2877,12 @@ msgstr "ไม่พบพารามิเตอร์กฎที่มีร
 #. module: hr_payroll
 #. odoo-python
 #: code:addons/hr_payroll/models/hr_payslip.py:0
+msgid "No running contract over payslip period"
+msgstr ""
+
+#. module: hr_payroll
+#. odoo-python
+#: code:addons/hr_payroll/models/hr_payslip.py:0
 msgid "Non-recurring performance-related benefits"
 msgstr ""
 
@@ -4410,12 +4416,6 @@ msgstr "ขณะนี้มีการเพิ่มสลิปเงิน
 #. module: hr_payroll
 #. odoo-python
 #: code:addons/hr_payroll/models/hr_payslip.py:0
-msgid "The period selected does not match the contract validity period."
-msgstr "ระยะเวลาที่เลือกไม่ตรงกับระยะเวลาที่มีผลบังคับใช้ของสัญญา"
-
-#. module: hr_payroll
-#. odoo-python
-#: code:addons/hr_payroll/models/hr_payslip.py:0
 msgid "The selected payslips should be linked to the same batch"
 msgstr "สลิปเงินเดือนที่เลือกควรเชื่อมโยงกับชุดเดียวกัน"
 
@@ -5358,6 +5358,9 @@ msgstr "xxxxxxxxxxxx"
 #: model:mail.template,subject:hr_payroll.mail_template_new_payslip
 msgid "{{ object.employee_id.name }}, a new payslip is available for you"
 msgstr "{{ object.employee_id.name }} มีสลิปเงินเดือนใหม่พร้อมให้คุณ"
+
+#~ msgid "The period selected does not match the contract validity period."
+#~ msgstr "ระยะเวลาที่เลือกไม่ตรงกับระยะเวลาที่มีผลบังคับใช้ของสัญญา"
 
 #~ msgid "100"
 #~ msgstr "100"

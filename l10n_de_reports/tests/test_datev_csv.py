@@ -1231,3 +1231,55 @@ class TestDatevCSV(AccountTestInvoicingCommon):
                        '', '1601', payment_move.name, payment_move.line_ids[0].name], data)
         self.assertIn(['0,00', 'S', 'XYZ', '1,0', '100,00', 'EUR', str(move.partner_id.id + 100000000), '26600000',
                       '', '3101', exchange_move.name, exchange_move.line_ids[0].name], data)
+
+    def test_datev_in_invoice_tax_with_multiple_repartition_lines(self):
+        report = self.env.ref('account_reports.general_ledger_report')
+        options = report.get_options(previous_options={'date': {
+            'date_from': '2026-01-01',
+            'date_to': '2026-01-31',
+        }})
+
+        foreign_currency = self.env['res.currency'].create({
+            'name': "foreign currency",
+            'symbol': 'abc',
+            'rounding': 0.01,
+            'rate_ids': [
+                Command.create({'name': '2025-01-01', 'rate': 3}),
+            ],
+        })
+
+        tax_account = self.company_data['default_account_tax_purchase']
+
+        tax = self.env['account.tax'].create({
+            'name': 'multiple repartition line tax',
+            'amount_type': 'percent',
+            'amount': 10.0,
+            'type_tax_use': 'purchase',
+            'repartition_line_ids': [
+                Command.create({'document_type': 'invoice', 'repartition_type': 'base'}),
+                Command.create({'document_type': 'invoice', 'repartition_type': 'tax', 'account_id': tax_account.id, 'factor_percent': 50.0}),
+                Command.create({'document_type': 'invoice', 'repartition_type': 'tax', 'account_id': tax_account.id, 'factor_percent': 50.0}),
+                Command.create({'document_type': 'refund', 'repartition_type': 'base'}),
+                Command.create({'document_type': 'refund', 'repartition_type': 'tax', 'account_id': tax_account.id, 'factor_percent': 50.0}),
+                Command.create({'document_type': 'refund', 'repartition_type': 'tax', 'account_id': tax_account.id, 'factor_percent': 50.0}),
+            ]
+        })
+
+        move = self.env['account.move'].create([{
+            'move_type': 'in_invoice',
+            'partner_id': self.partner_a.id,
+            'date': '2026-01-01',
+            'invoice_date': '2026-01-01',
+            'currency_id': foreign_currency.id,
+            'invoice_line_ids': [Command.create({
+                'price_unit': 100.00,
+                'tax_ids': [tax.id],
+            })]
+        }])
+        move.action_post()
+        f = StringIO(self.env[report.custom_handler_model_name]._l10n_de_datev_get_csv(options, move))
+        reader = csv.reader(f, delimiter=';', quotechar='"', quoting=2)
+        data = [[x[0], x[1], x[2], x[6], x[7], x[8]] for x in reader][2:]
+        self.assertEqual([
+            ['103,33', 'S', 'for', '34000000', str(move.partner_id.id + 700000000), ''],
+        ], data)

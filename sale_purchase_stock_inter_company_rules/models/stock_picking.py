@@ -12,7 +12,7 @@ class StockPicking(models.Model):
         for picking in self:
             if not picking.sale_id or picking.picking_type_code not in ('outgoing', 'dropship'):
                 continue
-            company_rec = self.env['res.company']._find_company_from_partner(picking.sale_id.partner_id.id)
+            company_rec = self.env['res.company']._find_company_from_partner(picking.sudo().sale_id.partner_id.id)
             if company_rec and company_rec.intercompany_sync_delivery_receipt:
                 # Fetch linked Sale Order
                 sale_order = picking.sale_id

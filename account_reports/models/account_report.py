@@ -4237,6 +4237,8 @@ class AccountReport(models.Model):
                     SELECT %(expression_id)s, text_value
                     FROM account_report_external_value
                     WHERE %(where_clause)s AND target_report_expression_id = %(expression_id)s
+                    ORDER BY date DESC, id DESC
+                    LIMIT 1
                 """
             monetary_query = """
                 SELECT
@@ -5637,8 +5639,9 @@ class AccountReport(models.Model):
             if line.get('expand_function'):
                 result.append(line)
             elif markups[line['id']] == 'total':
-                # Keep the total only if its parent still has real children.
-                if line.get('parent_id') in parents_with_non_total_child:
+                # Keep report-level totals (no parent), and keep section totals only if
+                # their parent still has non-total children.
+                if line.get('parent_id') is None or line.get('parent_id') in parents_with_non_total_child:
                     result.append(line)
             elif line['id'] in parents_with_non_total_child:
                 result.append(line)

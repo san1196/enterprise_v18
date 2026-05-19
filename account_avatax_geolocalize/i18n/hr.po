@@ -5,13 +5,14 @@
 # Translators:
 # Bole <bole@dajmi5.com>, 2024
 # Alen Komljen <alen@uvid.hr>, 2025.
+# Weblate <noreply-mt-weblate@weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-12-29 18:46+0000\n"
-"PO-Revision-Date: 2025-08-08 10:53+0000\n"
-"Last-Translator: Alen Komljen <alen@uvid.hr>\n"
+"PO-Revision-Date: 2026-04-18 18:31+0000\n"
+"Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Croatian <https://translate.odoo.com/projects/odoo-18/"
 "account_avatax_geolocalize/hr/>\n"
 "Language: hr\n"
@@ -20,12 +21,12 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
-"X-Generator: Weblate 5.12.2\n"
+"X-Generator: Weblate 5.16.2\n"
 
 #. module: account_avatax_geolocalize
 #: model_terms:ir.ui.view,arch_db:account_avatax_geolocalize.res_partner_form_inherit
 msgid "Compute Localization"
-msgstr ""
+msgstr "Izračunaj lokalizaciju"
 
 #. module: account_avatax_geolocalize
 #: model_terms:ir.ui.view,arch_db:account_avatax_geolocalize.res_partner_form_inherit
@@ -51,7 +52,7 @@ msgstr "Osvježi"
 #. module: account_avatax_geolocalize
 #: model_terms:ir.ui.view,arch_db:account_avatax_geolocalize.res_partner_form_inherit
 msgid "Refresh Localization"
-msgstr ""
+msgstr "Osvježi lokalizaciju"
 
 #. module: account_avatax_geolocalize
 #: model:ir.model,name:account_avatax_geolocalize.model_avatax_validate_address

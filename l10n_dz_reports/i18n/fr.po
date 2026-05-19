@@ -3,13 +3,14 @@
 # * l10n_dz_reports
 #
 # "Dylan Kiss (dyki)" <dyki@odoo.com>, 2025.
+# "Manon Rondou (ronm)" <ronm@odoo.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0+e\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-12-29 19:02+0000\n"
-"PO-Revision-Date: 2025-11-08 12:33+0000\n"
-"Last-Translator: \"Dylan Kiss (dyki)\" <dyki@odoo.com>\n"
+"PO-Revision-Date: 2026-05-16 09:04+0000\n"
+"Last-Translator: \"Manon Rondou (ronm)\" <ronm@odoo.com>\n"
 "Language-Team: French <https://translate.odoo.com/projects/odoo-18-l10n/"
 "l10n_dz_reports/fr/>\n"
 "Language: fr\n"
@@ -17,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 5.12.2\n"
+"X-Generator: Weblate 5.17\n"
 
 #. module: l10n_dz_reports
 #: model:account.report.line,name:l10n_dz_reports.l10n_dz_pl_II_1
@@ -342,12 +343,12 @@ msgstr "Primes et réserves"
 #. module: l10n_dz_reports
 #: model:account.report,name:l10n_dz_reports.l10n_dz_pl
 msgid "Profit and Loss"
-msgstr "Compte de résultats"
+msgstr "Compte de résultat"
 
 #. module: l10n_dz_reports
 #: model:ir.actions.client,name:l10n_dz_reports.action_account_report_dz_pl
 msgid "Profit and loss"
-msgstr "Compte de résultats"
+msgstr "Compte de résultat"
 
 #. module: l10n_dz_reports
 #: model:account.report.line,name:l10n_dz_reports.l10n_dz_bs_property

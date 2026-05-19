@@ -792,6 +792,7 @@ class SignRequest(models.Model):
             for p in range(0, old_pdf.getNumPages()):
                 page = old_pdf.getPage(p)
                 page.mergePage(item_pdf.getPage(p))
+                page.compressContentStreams()
                 new_pdf.addPage(page)
 
             if isEncrypted:

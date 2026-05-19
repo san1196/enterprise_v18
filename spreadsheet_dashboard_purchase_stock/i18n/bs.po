@@ -2,13 +2,13 @@
 # This file contains the translation of the following modules:
 # * spreadsheet_dashboard_purchase_stock
 #
-# Weblate <noreply-mt-weblate@weblate.org>, 2025.
+# Weblate <noreply-mt-weblate@weblate.org>, 2025, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-12-29 18:49+0000\n"
-"PO-Revision-Date: 2025-11-17 16:41+0000\n"
+"PO-Revision-Date: 2026-04-29 20:10+0000\n"
 "Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Bosnian <https://translate.odoo.com/projects/odoo-18/"
 "spreadsheet_dashboard_purchase_stock/bs/>\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
-"X-Generator: Weblate 5.12.2\n"
+"X-Generator: Weblate 5.17\n"
 
 #. module: spreadsheet_dashboard_purchase_stock
 #. odoo-javascript
@@ -31,13 +31,13 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/spreadsheet_dashboard_purchase_stock/data/files/purchase_and_vendors_sample_dashboard.json:0
 msgid "Acoustic Bloc Screens"
-msgstr ""
+msgstr "Akustični blok paneli"
 
 #. module: spreadsheet_dashboard_purchase_stock
 #. odoo-javascript
 #: code:addons/spreadsheet_dashboard_purchase_stock/data/files/purchase_and_vendors_sample_dashboard.json:0
 msgid "Average Cost"
-msgstr ""
+msgstr "Prosječni trošak"
 
 #. module: spreadsheet_dashboard_purchase_stock
 #. odoo-javascript
@@ -77,19 +77,19 @@ msgstr ""
 #: code:addons/spreadsheet_dashboard_purchase_stock/data/files/purchase_and_vendors_dashboard.json:0
 #: code:addons/spreadsheet_dashboard_purchase_stock/data/files/purchase_and_vendors_sample_dashboard.json:0
 msgid "Buyer"
-msgstr ""
+msgstr "Kupac"
 
 #. module: spreadsheet_dashboard_purchase_stock
 #. odoo-javascript
 #: code:addons/spreadsheet_dashboard_purchase_stock/data/files/purchase_and_vendors_sample_dashboard.json:0
 msgid "Corner Desk Left Sit"
-msgstr ""
+msgstr "Corner Desk Left Sit"
 
 #. module: spreadsheet_dashboard_purchase_stock
 #. odoo-javascript
 #: code:addons/spreadsheet_dashboard_purchase_stock/data/files/purchase_and_vendors_sample_dashboard.json:0
 msgid "Corner Desk Right Sit"
-msgstr ""
+msgstr "Corner Desk Right Sit"
 
 #. module: spreadsheet_dashboard_purchase_stock
 #. odoo-javascript
@@ -103,20 +103,20 @@ msgstr "Broj"
 #: code:addons/spreadsheet_dashboard_purchase_stock/data/files/purchase_and_vendors_dashboard.json:0
 #: code:addons/spreadsheet_dashboard_purchase_stock/data/files/purchase_and_vendors_sample_dashboard.json:0
 msgid "Days to Confirm"
-msgstr ""
+msgstr "Dani za potvrdu"
 
 #. module: spreadsheet_dashboard_purchase_stock
 #. odoo-javascript
 #: code:addons/spreadsheet_dashboard_purchase_stock/data/files/purchase_and_vendors_dashboard.json:0
 #: code:addons/spreadsheet_dashboard_purchase_stock/data/files/purchase_and_vendors_sample_dashboard.json:0
 msgid "Days to Receive"
-msgstr ""
+msgstr "Dani za zaprimanje"
 
 #. module: spreadsheet_dashboard_purchase_stock
 #. odoo-javascript
 #: code:addons/spreadsheet_dashboard_purchase_stock/data/files/purchase_and_vendors_sample_dashboard.json:0
 msgid "Drawer Black"
-msgstr ""
+msgstr "Drawer Black"
 
 #. module: spreadsheet_dashboard_purchase_stock
 #. odoo-javascript
@@ -135,7 +135,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/spreadsheet_dashboard_purchase_stock/data/files/purchase_and_vendors_sample_dashboard.json:0
 msgid "Flipover"
-msgstr ""
+msgstr "Flipover"
 
 #. module: spreadsheet_dashboard_purchase_stock
 #. odoo-javascript
@@ -159,7 +159,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/spreadsheet_dashboard_purchase_stock/data/files/purchase_and_vendors_sample_dashboard.json:0
 msgid "Large Desk"
-msgstr ""
+msgstr "Large Desk"
 
 #. module: spreadsheet_dashboard_purchase_stock
 #. odoo-javascript
@@ -190,7 +190,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/spreadsheet_dashboard_purchase_stock/data/files/purchase_and_vendors_sample_dashboard.json:0
 msgid "Office Chair Black"
-msgstr ""
+msgstr "Kancelarijska stolica crna"
 
 #. module: spreadsheet_dashboard_purchase_stock
 #. odoo-javascript
@@ -306,13 +306,13 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/spreadsheet_dashboard_purchase_stock/data/files/purchase_and_vendors_sample_dashboard.json:0
 msgid "Qty Ordered"
-msgstr ""
+msgstr "Kol. naručeno"
 
 #. module: spreadsheet_dashboard_purchase_stock
 #. odoo-javascript
 #: code:addons/spreadsheet_dashboard_purchase_stock/data/files/purchase_and_vendors_sample_dashboard.json:0
 msgid "Qty Received"
-msgstr ""
+msgstr "Kol. zaprimljeno"
 
 #. module: spreadsheet_dashboard_purchase_stock
 #. odoo-javascript

@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-20 19:06+0000\n"
-"PO-Revision-Date: 2026-03-20 19:06+0000\n"
+"POT-Creation-Date: 2026-05-08 18:17+0000\n"
+"PO-Revision-Date: 2026-05-08 18:17+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -38,8 +38,9 @@ msgstr ""
 #. module: l10n_nl_reports_sbr_icp
 #: model:ir.model.fields,help:l10n_nl_reports_sbr_icp.field_l10n_nl_reports_sbr_icp_icp_wizard__is_test
 msgid ""
-"Check this if you want the system to use the pre-production environment with"
-" test certificates."
+"Check this if you want the system to use the pre-production environment. A "
+"valid PKIoverheid certificate is required for both pre-production and "
+"production environments."
 msgstr ""
 
 #. module: l10n_nl_reports_sbr_icp

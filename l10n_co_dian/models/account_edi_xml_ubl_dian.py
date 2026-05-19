@@ -550,7 +550,7 @@ class AccountEdiXmlUBLDian(models.AbstractModel):
         return vals_list
 
     def _get_sts_namespace(self, invoice):
-        if invoice.l10n_co_edi_debit_note or invoice.move_type == 'out_refund':
+        if invoice.l10n_co_edi_debit_note:
             return "http://www.dian.gov.co/contratos/facturaelectronica/v1/Structures"
         else:
             return "dian:gov:co:facturaelectronica:Structures-2-1"
@@ -1082,7 +1082,7 @@ class AccountEdiXmlUBLDian(models.AbstractModel):
             'cbc': "urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2",
             'ds': "http://www.w3.org/2000/09/xmldsig#",
             'ext': "urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2",
-            'sts': "dian:gov:co:facturaelectronica:Structures-2-1" if vals['document_type'] == 'invoice'
+            'sts': "dian:gov:co:facturaelectronica:Structures-2-1" if vals['document_type'] in ['invoice', 'credit_note']
                 else "http://www.dian.gov.co/contratos/facturaelectronica/v1/Structures",
             'xades': "http://uri.etsi.org/01903/v1.3.2#",
         }
@@ -1259,7 +1259,7 @@ class AccountEdiXmlUBLDian(models.AbstractModel):
         nsmap.update({
             'ds': "http://www.w3.org/2000/09/xmldsig#",
             'sts': "dian:gov:co:facturaelectronica:Structures-2-1"
-                if vals['document_type'] == 'invoice'
+                if vals['document_type'] in ['invoice', 'credit_note']
                 else "http://www.dian.gov.co/contratos/facturaelectronica/v1/Structures",
             'xades': "http://uri.etsi.org/01903/v1.3.2#",
             'xades141': "http://uri.etsi.org/01903/v1.4.1#",

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-20 19:06+0000\n"
+"POT-Creation-Date: 2026-05-08 18:17+0000\n"
 "PO-Revision-Date: 2024-04-15 17:49+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -44,11 +44,10 @@ msgstr "Kan rapport worden verzonden"
 #. module: l10n_nl_reports_sbr_icp
 #: model:ir.model.fields,help:l10n_nl_reports_sbr_icp.field_l10n_nl_reports_sbr_icp_icp_wizard__is_test
 msgid ""
-"Check this if you want the system to use the pre-production environment with "
-"test certificates."
+"Check this if you want the system to use the pre-production environment. A "
+"valid PKIoverheid certificate is required for both pre-production and "
+"production environments."
 msgstr ""
-"Vink dit aan als je de pre-productieomgeving met testcertificaten wilt "
-"gebruiken."
 
 #. module: l10n_nl_reports_sbr_icp
 #: model_terms:ir.ui.view,arch_db:l10n_nl_reports_sbr_icp.l10n_nl_reports_sbr_icp_icp_wizard_form
@@ -309,3 +308,10 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:l10n_nl_reports_sbr_icp.icp_report_sbr_nt19
 msgid "iso4217:EUR"
 msgstr "iso4217:EUR"
+
+#~ msgid ""
+#~ "Check this if you want the system to use the pre-production environment "
+#~ "with test certificates."
+#~ msgstr ""
+#~ "Vink dit aan als je de pre-productieomgeving met testcertificaten wilt "
+#~ "gebruiken."

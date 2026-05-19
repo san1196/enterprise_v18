@@ -9,13 +9,13 @@
 # Anders Wallenquist <anders.wallenquist@vertel.se>, 2024
 # Jakob Krabbe <jakob.krabbe@vertel.se>, 2024
 # Lasse L, 2024
-# Weblate <noreply-mt-weblate@weblate.org>, 2025.
+# Weblate <noreply-mt-weblate@weblate.org>, 2025, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-12-29 18:46+0000\n"
-"PO-Revision-Date: 2025-12-27 09:02+0000\n"
+"PO-Revision-Date: 2026-04-29 19:47+0000\n"
 "Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Swedish <https://translate.odoo.com/projects/odoo-18/"
 "account_bank_statement_import_camt/sv/>\n"
@@ -24,7 +24,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.14.3\n"
+"X-Generator: Weblate 5.17\n"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
@@ -141,6 +141,8 @@ msgid ""
 "Address:\n"
 "%s"
 msgstr ""
+"Adress:\n"
+"%s"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
@@ -608,49 +610,49 @@ msgstr "Direktdebitering"
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Direct Debit Payment"
-msgstr ""
+msgstr "Direktdebitering"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Direct Debit under reserve"
-msgstr ""
+msgstr "Direktdebitering med förbehåll"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Discounted Draft"
-msgstr ""
+msgstr "Diskonterad växel"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Dishonoured/Unpaid Draft"
-msgstr ""
+msgstr "Ej infriad växel"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Dividend Option"
-msgstr ""
+msgstr "Utdelningsalternativ"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Dividend Reinvestment"
-msgstr ""
+msgstr "Återinvesterad utdelning"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Documentary Collection"
-msgstr ""
+msgstr "Dokumentinkasso"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Documentary Credit"
-msgstr ""
+msgstr "Remburs"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
@@ -662,109 +664,109 @@ msgstr "Nationell kreditöverföring"
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Draft Maturity Change"
-msgstr ""
+msgstr "Ändrat steg i utkastets utveckling"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Drafts/BillOfOrders"
-msgstr ""
+msgstr "Utkast/Ordar"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Drawdown"
-msgstr ""
+msgstr "Kredituttag"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Drawing"
-msgstr ""
+msgstr "Tar ut"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Dutch Auction"
-msgstr ""
+msgstr "Holländsk auktion"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/models/account_journal.py:0
 msgid "End to end ID: %s"
-msgstr ""
+msgstr "ID från början till slut: %s"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/models/account_journal.py:0
 msgid "Entry Info: %s"
-msgstr ""
+msgstr "Information om bokföringspost: %s"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Equity Premium Reserve"
-msgstr ""
+msgstr "Överkursfond"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Equity mark broker owned"
-msgstr ""
+msgstr "Eget kapital ägt av aktiemäklare"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Equity mark client owned"
-msgstr ""
+msgstr "Eget kapital ägt av kund"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Exchange"
-msgstr ""
+msgstr "Växling"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Exchange Rate Adjustment"
-msgstr ""
+msgstr "Justering av växlingskurs"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Exchange Traded"
-msgstr ""
+msgstr "Växling på börsen"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Exchange Traded CCP"
-msgstr ""
+msgstr "Växling på börsen med en CCP (Central motpart)"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Exchange Traded Non-CCP"
-msgstr ""
+msgstr "Växling på börsen utan en CCP (Central motpart)"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Extended Domain"
-msgstr ""
+msgstr "Utökad domän"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "External Account Transfer"
-msgstr ""
+msgstr "Extern kontoöverföring"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Factor Update"
-msgstr ""
+msgstr "Uppdatering av faktor"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
@@ -776,61 +778,61 @@ msgstr "Avgifter"
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Fees, Commission , Taxes, Charges and Interest"
-msgstr ""
+msgstr "Avgifter, provision, skatter, kostnader och räntor"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Final Maturity"
-msgstr ""
+msgstr "Sista steg"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Final Payment"
-msgstr ""
+msgstr "Sista betalning"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Financial Institution Credit Transfer"
-msgstr ""
+msgstr "Finansinstitut för kreditöverföringar"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Financial Institution Direct Debit Payment"
-msgstr ""
+msgstr "Finansinstitut för betalningar med autogiro"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Financial Institution Own Account Transfer"
-msgstr ""
+msgstr "Finansinstitut för överföring till eget konto"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Fixed Deposit Interest Amount"
-msgstr ""
+msgstr "Räntebelopp för tidsbunden inlåning"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Fixed Term Deposits"
-msgstr ""
+msgstr "Tidsbundna inlåningar"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Fixed Term Loans"
-msgstr ""
+msgstr "Tidsbundna lån"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Float adjustment"
-msgstr ""
+msgstr "Justering av flyttal"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
@@ -884,127 +886,127 @@ msgstr "Kundägd säkerhet för terminer"
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Freeze of funds"
-msgstr ""
+msgstr "Frysning av kapital"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Full Call / Early Redemption"
-msgstr ""
+msgstr "Fullt köp / Förtidsbetalning"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Future Variation Margin"
-msgstr ""
+msgstr "Framtida variationsmarginaler"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Futures"
-msgstr ""
+msgstr "Terminskontrakt"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Futures Commission"
-msgstr ""
+msgstr "Provision från terminskontrakt"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Futures Residual Amount"
-msgstr ""
+msgstr "Restbelopp för terminskontrakt"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Guarantees"
-msgstr ""
+msgstr "Garantier"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Inspeci/Share Exchange"
-msgstr ""
+msgstr "Inspeci/Växling av aktier"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/models/account_journal.py:0
 msgid "Instruction ID: %s"
-msgstr ""
+msgstr "Instruktions-ID: %s"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Interest"
-msgstr ""
+msgstr "Ränta"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Interest Payment"
-msgstr ""
+msgstr "Räntebetalning"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Interest Payment with Principle"
-msgstr ""
+msgstr "Räntebetalning med amortering"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Internal Account Transfer"
-msgstr ""
+msgstr "Intern kontoöverföring"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Internal Book Transfer"
-msgstr ""
+msgstr "Intern bokföringsöverföring"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Intra Company Transfer"
-msgstr ""
+msgstr "Överföring mellan företag"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Invoice Accepted with Differed Due Date"
-msgstr ""
+msgstr "Faktura godkänd med ett annat förfallodatum"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Issued Cash Concentration Transactions"
-msgstr ""
+msgstr "Beviljade kassakoncentrationstransaktioner"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Issued Cheques"
-msgstr ""
+msgstr "Utfärdade checkar"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Issued Credit Transfers"
-msgstr ""
+msgstr "Beviljade kreditöverföringar"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Issued Direct Debits"
-msgstr ""
+msgstr "Beviljade autogiron"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Issued Real Time Credit Transfer"
-msgstr ""
+msgstr "Beviljade direkta kreditöverföringar"
 
 #. module: account_bank_statement_import_camt
 #: model:ir.model,name:account_bank_statement_import_camt.model_account_journal
@@ -1015,7 +1017,7 @@ msgstr "Journal"
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Lack"
-msgstr ""
+msgstr "Brist på"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
@@ -1033,7 +1035,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Lending income"
-msgstr ""
+msgstr "Lånad inkomst"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
@@ -1081,7 +1083,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Margin Payments"
-msgstr ""
+msgstr "Marginalbetalningar"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
@@ -1099,7 +1101,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Merger"
-msgstr ""
+msgstr "Sammanslagning"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
@@ -1150,6 +1152,8 @@ msgid ""
 "No exchange rate was found to convert an amount into the currency of the "
 "journal"
 msgstr ""
+"Ingen växlingskurs hittades för att kunna omvandla belopp till journalens "
+"valuta"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
@@ -1203,13 +1207,13 @@ msgstr ""
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "OTC"
-msgstr ""
+msgstr "OTC"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "OTC CCP"
-msgstr ""
+msgstr "OTC CCP"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
@@ -1251,7 +1255,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "OTC Non-CCP"
-msgstr ""
+msgstr "OTC Icke-CCP"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
@@ -1269,7 +1273,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Open Cheque"
-msgstr ""
+msgstr "Öppna check"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
@@ -1359,7 +1363,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Placement"
-msgstr ""
+msgstr "Placering"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
@@ -1413,7 +1417,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Precious Metal"
-msgstr ""
+msgstr "Ädelmetaller"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
@@ -1455,19 +1459,19 @@ msgstr ""
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Received Cheques"
-msgstr ""
+msgstr "Mottagna checkar"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Received Credit Transfers"
-msgstr ""
+msgstr "Mottagna kreditöverföringar"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Received Direct Debits"
-msgstr ""
+msgstr "Mottagna direktbetalningar"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
@@ -1497,7 +1501,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Reimbursements"
-msgstr ""
+msgstr "Återbetalningar"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
@@ -1509,7 +1513,7 @@ msgstr "Förnya"
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Repayment"
-msgstr ""
+msgstr "Återbetalning"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
@@ -1527,7 +1531,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Reset Payment"
-msgstr ""
+msgstr "Återställ betalning"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
@@ -1779,7 +1783,7 @@ msgstr "Skatter"
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Tender"
-msgstr ""
+msgstr "Anbud"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python
@@ -1791,7 +1795,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/account_bank_statement_import_camt/lib/camt.py:0
 msgid "Trade"
-msgstr ""
+msgstr "Handel"
 
 #. module: account_bank_statement_import_camt
 #. odoo-python

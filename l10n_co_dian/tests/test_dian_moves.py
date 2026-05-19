@@ -212,6 +212,8 @@ class TestDianMoves(TestCoDianCommon):
         )
         xml = self._generate_xml(credit_note)
         self._assert_document_dian(xml, "l10n_co_dian/tests/attachments/credit_note_20.xml")
+        self.assertFalse('xmlns:sts="http://www.dian.gov.co/contratos/facturaelectronica/v1/Structures"' in xml.decode())
+        self.assertTrue('xmlns:sts="dian:gov:co:facturaelectronica:Structures-2-1"' in xml.decode())
 
     def test_credit_note_20_new(self):
         self.env['ir.config_parameter'].sudo().set_param('account_edi_ubl_cii.use_new_dict_to_xml_helpers', True)
@@ -229,6 +231,8 @@ class TestDianMoves(TestCoDianCommon):
         xml = self._generate_xml(credit_note)
         self.env['l10n_co_dian.document']._create_document(xml, credit_note, state='invoice_accepted')
         self._assert_document_dian(xml, "l10n_co_dian/tests/attachments/credit_note_22.xml")
+        self.assertFalse('xmlns:sts="http://www.dian.gov.co/contratos/facturaelectronica/v1/Structures"' in xml.decode())
+        self.assertTrue('xmlns:sts="dian:gov:co:facturaelectronica:Structures-2-1"' in xml.decode())
 
     def test_credit_note_22_new(self):
         self.env['ir.config_parameter'].sudo().set_param('account_edi_ubl_cii.use_new_dict_to_xml_helpers', True)

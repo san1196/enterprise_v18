@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-20 19:06+0000\n"
+"POT-Creation-Date: 2026-05-08 18:17+0000\n"
 "PO-Revision-Date: 2024-04-15 17:45+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -53,11 +53,10 @@ msgstr "Kan rapport worden verzonden"
 #. module: l10n_nl_reports_sbr
 #: model:ir.model.fields,help:l10n_nl_reports_sbr.field_l10n_nl_reports_sbr_tax_report_wizard__is_test
 msgid ""
-"Check this if you want the system to use the pre-production environment with "
-"test certificates."
+"Check this if you want the system to use the pre-production environment. A "
+"valid PKIoverheid certificate is required for both pre-production and "
+"production environments."
 msgstr ""
-"Vink dit aan als je de pre-productieomgeving met testcertificaten wilt "
-"gebruiken."
 
 #. module: l10n_nl_reports_sbr
 #: model_terms:ir.ui.view,arch_db:l10n_nl_reports_sbr.l10n_nl_reports_sbr_tax_report_wizard_form
@@ -389,6 +388,12 @@ msgstr ""
 "het later nog eens."
 
 #. module: l10n_nl_reports_sbr
+#. odoo-python
+#: code:addons/l10n_nl_reports_sbr/wizard/l10n_nl_reports_sbr_tax_report_wizard.py:0
+msgid "The signing certificate is not trusted."
+msgstr ""
+
+#. module: l10n_nl_reports_sbr
 #: model:ir.model.fields,help:l10n_nl_reports_sbr.field_l10n_nl_reports_sbr_tax_report_wizard__tax_consultant_number
 msgid ""
 "The tax consultant number of the office aware of the content of this report."
@@ -460,3 +465,10 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:l10n_nl_reports_sbr.tax_report_sbr_nt19
 msgid "iso4217:EUR"
 msgstr "iso4217:EUR"
+
+#~ msgid ""
+#~ "Check this if you want the system to use the pre-production environment "
+#~ "with test certificates."
+#~ msgstr ""
+#~ "Vink dit aan als je de pre-productieomgeving met testcertificaten wilt "
+#~ "gebruiken."

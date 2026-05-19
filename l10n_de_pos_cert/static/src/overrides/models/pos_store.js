@@ -196,6 +196,13 @@ patch(PosStore.prototype, {
             const result = await response.json();
             if (!response.ok) {
                 const errorCode = await this.handleRequestError(result, order, retryCount);
+                if (errorCode === "revision_mismatch") {
+                    const newPayload = payload.replace(
+                        /tx_revision=\d+/,
+                        `tx_revision=${order.uiState.tx_revision}`
+                    );
+                    return await this.transactionCall(newPayload, data, order, retryCount + 1);
+                }
                 if (errorCode === "retry") {
                     return await this.transactionCall(payload, data, order, retryCount + 1);
                 }
@@ -211,7 +218,13 @@ patch(PosStore.prototype, {
         }
     },
     async handleRequestError(result, order, retryCount) {
-        if (result.status_code === 401) {
+        if (result.code === "E_TX_UPSERT" && order && !retryCount) {
+            // The local tx_revision is out of sync (e.g. order was started on another
+            // device). Fetch the real revision from Fiskaly; transactionCall will then
+            // rebuild the payload and retry.
+            await this.fetchTransaction(order);
+            return "revision_mismatch";
+        } else if (result.status_code === 401) {
             if (!retryCount) {
                 await this._authenticate();
                 return "retry";
@@ -252,13 +265,44 @@ patch(PosStore.prototype, {
         }
         return newLine;
     },
+    async fetchTransaction(order) {
+        const txId = order.l10n_de_fiskaly_transaction_uuid;
+        if (!txId) {
+            return;
+        }
+        let token = this.getApiToken();
+        if (!token) {
+            await this._authenticate();
+            token = this.getApiToken();
+        }
+        const response = await fetch(`${this.getApiUrl()}/tss/${this.getTssId()}/tx/${txId}`, {
+            headers: {
+                Authorization: `Bearer ${token}`,
+                "Content-Type": "application/json",
+            },
+            method: "GET",
+        });
+        if (response.ok) {
+            const result = await response.json();
+            // Sync the revision so subsequent PUT calls use the correct value.
+            order.uiState.tx_revision = result.revision + 1;
+            if (result.state === "ACTIVE") {
+                order.transactionStarted();
+            }
+        }
+    },
     async handleFiskalyCancellation(order) {
         try {
             this.env.services.ui.block();
-            if (this.isCountryGermanyAndFiskaly() && order.isTransactionStarted()) {
-                await this.cancelTransaction(order);
+            if (this.isCountryGermanyAndFiskaly()) {
+                if (order.l10n_de_fiskaly_transaction_uuid && order.isTransactionInactive()) {
+                    await this.fetchTransaction(order);
+                }
+                if (order.isTransactionStarted()) {
+                    await this.cancelTransaction(order);
+                }
             }
-            order.transactionState = "inactive";
+            order.uiState.transactionState = "inactive";
             order.l10n_de_fiskaly_transaction_uuid = "";
             order.uiState.tx_revision = 1;
         } catch (error) {
