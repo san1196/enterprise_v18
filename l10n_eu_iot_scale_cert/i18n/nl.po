@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-04-10 19:07+0000\n"
-"PO-Revision-Date: 2026-03-14 18:21+0000\n"
+"PO-Revision-Date: 2026-05-23 18:21+0000\n"
 "Last-Translator: Bren Driesen <brdri@odoo.com>\n"
 "Language-Team: Dutch <https://translate.odoo.com/projects/odoo-18-l10n/"
 "l10n_eu_iot_scale_cert/nl/>\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.16.2\n"
+"X-Generator: Weblate 5.17\n"
 
 #. module: l10n_eu_iot_scale_cert
 #. odoo-javascript
@@ -61,7 +61,7 @@ msgstr "Gecertificeerd Odoo-kassasysteem"
 #. odoo-javascript
 #: code:addons/l10n_eu_iot_scale_cert/static/src/pos_overrides/components/product_screen/certified_product_screen.js:0
 msgid "Certified Scale error"
-msgstr ""
+msgstr "Fout met gecertificeerde schaal"
 
 #. module: l10n_eu_iot_scale_cert
 #. odoo-javascript
@@ -193,7 +193,7 @@ msgstr "Fout bij het wegen"
 #. odoo-javascript
 #: code:addons/l10n_eu_iot_scale_cert/static/src/pos_overrides/models/pos_store.js:0
 msgid "The kilogram unit of measure has insufficient rounding accuracy"
-msgstr ""
+msgstr "De maateenheid kilogram heeft onvoldoende afrondingsnauwkeurigheid"
 
 #. module: l10n_eu_iot_scale_cert
 #. odoo-javascript
@@ -225,7 +225,7 @@ msgstr "Waarschuwing"
 #. odoo-javascript
 #: code:addons/l10n_eu_iot_scale_cert/static/src/customer_display_overrides/customer_display.xml:0
 msgid "Weighing Product:"
-msgstr ""
+msgstr "Product wegen:"
 
 #. module: l10n_eu_iot_scale_cert
 #. odoo-javascript
@@ -238,6 +238,7 @@ msgstr "Met een"
 #: code:addons/l10n_eu_iot_scale_cert/static/src/pos_overrides/components/product_screen/certified_product_screen.js:0
 msgid "You cannot change quantity of a product which needs to be weighed"
 msgstr ""
+"Je kunt de hoeveelheid van een product dat gewogen moet worden niet aanpassen"
 
 #. module: l10n_eu_iot_scale_cert
 #. odoo-javascript
@@ -260,7 +261,7 @@ msgstr "korting"
 #. odoo-javascript
 #: code:addons/l10n_eu_iot_scale_cert/static/src/pos_overrides/components/orderline/certified_orderline.xml:0
 msgid "x"
-msgstr ""
+msgstr "x"
 
 #~ msgid "Gross Weight:"
 #~ msgstr "Brutogewicht:"

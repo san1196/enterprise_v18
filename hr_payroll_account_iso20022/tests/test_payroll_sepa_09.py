@@ -10,9 +10,10 @@ from odoo.tests import tagged
 
 @tagged('external_l10n', 'post_install', '-at_install', '-standard')
 class TestPayrollSEPANewCreditTransferXmlValidity(TestPayrollSEPACreditTransferCommon):
-    @test_xsd(path='account_sepa/schemas/pain.001.001.09.xsd')
+    @test_xsd(path='account_iso20022/schemas/pain.001.001.09.xsd')
     def test_hr_payroll_account_iso20022_09(self):
         self.bank_journal.sepa_pain_version = 'pain.001.001.09'
+        self.env['ir.config_parameter'].sudo().set_param('account_iso20022.force_iso_20022_pain_09', True)
         payslip_employee = self.env['hr.payslip.employees'].create({
             'employee_ids': [(4, self.hr_employee_john.id)]
         })
@@ -24,7 +25,7 @@ class TestPayrollSEPANewCreditTransferXmlValidity(TestPayrollSEPACreditTransferC
             'payslip_run_id': self.payslip_run.id,
             'export_format': 'sepa',
             'journal_id': self.bank_journal.id,
-        })._create_sepa_binary()
+        }).with_context(payment_method='iso20022')._create_sepa_binary()
 
         self.assertTrue(file, 'SEPA payment has not been created!')
 

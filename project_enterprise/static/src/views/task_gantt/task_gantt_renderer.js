@@ -49,6 +49,9 @@ export class TaskGanttRenderer extends GanttRenderer {
                 pill.className += " opacity-25";
             }
         }
+        if (enrichedPill?._progress) {
+            enrichedPill._progress = enrichedPill._progress * 100;
+        }
         return enrichedPill;
     }
 
@@ -224,7 +227,7 @@ export class TaskGanttRenderer extends GanttRenderer {
                 sticky: true,
                 buttons: [
                     {
-                        name: "Undo",
+                        name: _t("Undo"),
                         icon: "fa-undo",
                         onClick: async () => {
                             const ids = Object.keys(old_vals_per_task_id).map(Number);

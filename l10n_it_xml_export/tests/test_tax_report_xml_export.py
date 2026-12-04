@@ -84,7 +84,6 @@ class TestItalianTaxReportXmlExport(TestItalianTaxReport):
             "AnnoImposta",
             "PartitaIVA",
             "PIVAControllante",
-            "UltimoMese",
             "CFDichiarante",
             "CodiceCaricaDichiarante",
             "CodiceFiscaleSocieta",
@@ -122,7 +121,6 @@ class TestItalianTaxReportXmlExport(TestItalianTaxReport):
                     <iv:Frontespizio>
                         <iv:AnnoImposta>2025</iv:AnnoImposta>
                         <iv:PartitaIVA>78926680725</iv:PartitaIVA>
-                        <iv:UltimoMese>5</iv:UltimoMese>
                         <iv:CodiceCaricaDichiarante>1</iv:CodiceCaricaDichiarante>
                         <iv:CodiceFiscaleSocieta>78926680725</iv:CodiceFiscaleSocieta>
                         <iv:FirmaDichiarazione>1</iv:FirmaDichiarazione>
@@ -185,7 +183,6 @@ class TestItalianTaxReportXmlExport(TestItalianTaxReport):
                     <iv:Frontespizio>
                         <iv:AnnoImposta>2025</iv:AnnoImposta>
                         <iv:PartitaIVA>78926680725</iv:PartitaIVA>
-                        <iv:UltimoMese>5</iv:UltimoMese>
                         <iv:CodiceCaricaDichiarante>1</iv:CodiceCaricaDichiarante>
                         <iv:CodiceFiscaleSocieta>78926680725</iv:CodiceFiscaleSocieta>
                         <iv:FirmaDichiarazione>1</iv:FirmaDichiarazione>

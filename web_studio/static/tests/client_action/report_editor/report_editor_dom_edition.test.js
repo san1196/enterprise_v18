@@ -26,19 +26,14 @@ before(() => {
     }
 });
 
-import { QWebPlugin } from "@html_editor/others/qweb_plugin";
-import { MAIN_PLUGINS } from "@html_editor/plugin_sets";
-import { QWebTablePlugin } from "@web_studio/client_action/report_editor/report_editor_wysiwyg/qweb_table_plugin";
-
-const REPORT_EDITOR_PLUGINS = [...MAIN_PLUGINS, QWebPlugin, QWebTablePlugin];
-const baseConfig = {
-    Plugins: REPORT_EDITOR_PLUGINS,
-    classList: ["odoo-editor-qweb"],
-};
+import { getReportEditorPlugins } from "@web_studio/client_action/report_editor/report_editor_wysiwyg/report_editor_wysiwyg";
 
 function getEditorOptions() {
     return {
-        config: { ...baseConfig },
+        config: {
+            Plugins: getReportEditorPlugins(),
+            classList: ["odoo-editor-qweb"],
+        },
         props: {
             iframe: true,
             copyCss: true,
@@ -233,6 +228,44 @@ ${"                    "}
         </q-table>`);
 });
 
+test("remove last column does not crash", async () => {
+    const { editor } = await setupEditor(
+        `<div style="width: 100px; margin-top: 50px; margin-left: 50px;">
+        <q-table>
+            <q-thead>
+                <q-tr>
+                    <q-th>HEAD1</q-th>
+                </q-tr>
+            </q-thead>
+            <q-tbody>
+                <q-tr>
+                    <q-td>1[]</q-td>
+                </q-tr>
+            </q-tbody>
+        </q-table></div>`,
+        getEditorOptions()
+    );
+
+    await hover(queryFirst(":iframe q-th"));
+    await contains(".o-overlay-container .o-we-table-menu").click();
+    await contains(".o-dropdown-item:contains(Delete)").click();
+
+    const el = editor.getElContent();
+    expect(getContent(el.firstElementChild)).toBe(`
+        <q-table>
+            <q-thead>
+                <q-tr>
+${"                    "}
+                </q-tr>
+            </q-thead>
+            <q-tbody>
+                <q-tr>
+${"                    "}
+                </q-tr>
+            </q-tbody>
+        </q-table>`);
+});
+
 test("remove column colspan", async () => {
     const { editor, el } = await setupEditor(
         `<div style="width: 100px; margin-top: 50px; margin-left: 50px;">
@@ -411,4 +444,10 @@ test("move outside table menu shouldn't remove it if the menu is close, we shoul
     await animationFrame();
     expect(".o-overlay-container .o-we-table-menu").toHaveCount(0);
     expect(".o-dropdown-item").toHaveCount(0);
+});
+
+test("theme colors are not available", async () => {
+    await setupEditor(`<div><span>some [text]</span></div>`, getEditorOptions());
+    await contains(".o-we-toolbar .o-select-color-foreground").click();
+    expect(".o_colorpicker_section").toHaveInnerHTML("");
 });

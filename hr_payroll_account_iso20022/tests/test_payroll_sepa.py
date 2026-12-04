@@ -15,6 +15,9 @@ class TestPayrollSEPACreditTransferCommon(TestHrPayrollAccountCommon):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        cls.hr_employee_john.resource_calendar_id = cls.env.ref('resource.resource_calendar_std')
+        cls.hr_employee_john.address_id.country_id = cls.env.ref('base.us')
+        cls.hr_employee_john.work_contact_id.country_id = cls.env.ref('base.us')
         cls.env.company.currency_id = cls.env.ref('base.USD')
         cls.env.user.company_id.write({
             'iso20022_orgid_id': "0468651441",
@@ -188,7 +191,9 @@ class TestPayrollSEPACreditTransferCommon(TestHrPayrollAccountCommon):
             'struct_ids': [(4, cls.hr_structure_mangaka.id)],
             'default_struct_id': cls.hr_structure_mangaka.id,
         })
-
+        cls.hr_employee_john.contract_ids.write({'structure_type_id': hr_structure_type.id})
+        cls.hr_contract_john.resource_calendar_id = cls.env.ref('resource.resource_calendar_std')
+        cls.hr_payslip_john.write({'struct_id': cls.hr_structure_mangaka.id})
         cls.hr_contract_miura = cls.env['hr.contract'].create({
             'name': 'Miura contract',
             'date_end': fields.Date.to_string(datetime.now() + timedelta(days=365)),
@@ -336,10 +341,16 @@ class TestPayrollSEPACreditTransfer(TestPayrollSEPACreditTransferCommon):
 @tagged('external_l10n', 'post_install', '-at_install', '-standard')
 class TestPayrollSEPACreditTransferXmlValidity(TestPayrollSEPACreditTransferCommon):
 
-    @test_xsd(path='account_sepa/schemas/pain.001.001.03.xsd')
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.bank_journal.sepa_pain_version = 'pain.001.001.03'
+
+    @test_xsd(path='account_iso20022/schemas/pain.001.001.03.xsd')
     def test_00_hr_payroll_account_iso20022(self):
         """ Checking the process of payslip when you create a SEPA payment. """
 
+        self.hr_payslip_john.compute_sheet()
         self.hr_payslip_john.action_payslip_done()
         file = self.env['hr.payroll.payment.report.wizard'].create({
             'payslip_ids': self.hr_payslip_john.ids,
@@ -349,12 +360,12 @@ class TestPayrollSEPACreditTransferXmlValidity(TestPayrollSEPACreditTransferComm
         })._create_sepa_binary()
         return etree.fromstring(base64.b64decode(file))
 
-    @test_xsd(path='account_sepa/schemas/pain.001.001.03.xsd')
+    @test_xsd(path='account_iso20022/schemas/pain.001.001.03.xsd')
     def test_01_hr_payroll_account_iso20022(self):
         """ Checking the process of payslip run when you create a SEPA payment. """
 
         payslip_employee = self.env['hr.payslip.employees'].create({
-            'employee_ids': [Command.set(self.hr_employee_john.id)]
+            'employee_ids': [Command.set([self.hr_employee_john.id])]
         })
         payslip_employee.with_context(active_id=self.payslip_run.id).compute_sheet()
         self.payslip_run.action_validate()

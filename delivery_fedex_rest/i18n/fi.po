@@ -18,8 +18,8 @@ msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-02-20 18:48+0000\n"
-"PO-Revision-Date: 2026-03-20 14:22+0000\n"
-"Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
+"PO-Revision-Date: 2026-11-09 11:33+0000\n"
+"Last-Translator: Saara Hakanen <sahak@odoo.com>\n"
 "Language-Team: Finnish <https://translate.odoo.com/projects/odoo-18/"
 "delivery_fedex_rest/fi/>\n"
 "Language: fi\n"
@@ -27,7 +27,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.16.2\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: delivery_fedex_rest
 #: model_terms:ir.ui.view,arch_db:delivery_fedex_rest.view_delivery_carrier_form_with_provider_fedex
@@ -136,23 +136,23 @@ msgstr ""
 #. module: delivery_fedex_rest
 #: model:ir.model.fields,field_description:delivery_fedex_rest.field_stock_package_type__package_carrier_type
 msgid "Carrier"
-msgstr "Huolitsija"
+msgstr "Kuljetusyritys"
 
 #. module: delivery_fedex_rest
 #: model:ir.model.fields.selection,name:delivery_fedex_rest.selection__delivery_carrier__fedex_rest_residential_address__check
 msgid "Check using FedEx Address API"
-msgstr "Tarkista käyttämällä FedEx Address API:ta"
+msgstr "Tarkista käyttämällä FedEx-osoitteen rajapintaa"
 
 #. module: delivery_fedex_rest
 #: model:ir.model.fields.selection,name:delivery_fedex_rest.selection__delivery_carrier__fedex_rest_droppoff_type__contact_fedex_to_schedule
 msgid "Contact FedEx for pickup"
-msgstr "Ota yhteyttä FedExiin järjestääksesi noudon"
+msgstr "Ota yhteyttä FedExiin noutoa varten"
 
 #. module: delivery_fedex_rest
 #. odoo-python
 #: code:addons/delivery_fedex_rest/models/fedex_request.py:0
 msgid "Could not decode response"
-msgstr "Vastauksen koodausta ei voitu tulkita."
+msgstr "Vastauksen purkaminen epäonnistui"
 
 #. module: delivery_fedex_rest
 #: model:ir.model.fields,help:delivery_fedex_rest.field_delivery_carrier__fedex_rest_residential_address
@@ -185,7 +185,7 @@ msgstr "EPL2"
 #. module: delivery_fedex_rest
 #: model:ir.model.fields.selection,name:delivery_fedex_rest.selection__delivery_carrier__fedex_rest_documentation_type__etd
 msgid "Electronic Trade Documents"
-msgstr "Electronic Trade Documents (lähetysten asiakirjat sähköisesti)"
+msgstr "Sähköiset kauppa-asiakirjat"
 
 #. module: delivery_fedex_rest
 #: model:ir.model.fields,field_description:delivery_fedex_rest.field_delivery_carrier__fedex_rest_email_notifications
@@ -205,12 +205,12 @@ msgstr ""
 #. module: delivery_fedex_rest
 #: model_terms:ir.ui.view,arch_db:delivery_fedex_rest.view_delivery_carrier_form_with_provider_fedex
 msgid "Extra Data"
-msgstr "Lisätiedot"
+msgstr "Lisädata"
 
 #. module: delivery_fedex_rest
 #: model:ir.model.fields,field_description:delivery_fedex_rest.field_delivery_carrier__fedex_rest_extra_data_rate_request
 msgid "Extra data for rate"
-msgstr "Lisätiedot hintaa varten"
+msgstr "Lisädata hintaa varten"
 
 #. module: delivery_fedex_rest
 #: model:ir.model.fields,field_description:delivery_fedex_rest.field_delivery_carrier__fedex_rest_extra_data_return_request
@@ -261,7 +261,7 @@ msgstr "FedEx käyttöoikeustunnus "
 #. module: delivery_fedex_rest
 #: model:ir.model.fields,field_description:delivery_fedex_rest.field_delivery_carrier__fedex_rest_account_number
 msgid "FedEx Account Number"
-msgstr "FedExin tilinumero"
+msgstr "FedEx-tilinumero"
 
 #. module: delivery_fedex_rest
 #: model:ir.model.fields,field_description:delivery_fedex_rest.field_delivery_carrier__fedex_rest_droppoff_type
@@ -411,7 +411,7 @@ msgstr "FedEx SameDay® City"
 #. module: delivery_fedex_rest
 #: model:ir.model.fields,field_description:delivery_fedex_rest.field_delivery_carrier__fedex_rest_service_type
 msgid "FedEx Service Type"
-msgstr "FedEx Service Type"
+msgstr "FedEx-palvelun tyyppi"
 
 #. module: delivery_fedex_rest
 #: model:ir.model.fields.selection,name:delivery_fedex_rest.selection__delivery_carrier__fedex_rest_service_type__standard_overnight
@@ -441,12 +441,12 @@ msgstr "FedEx® Regional Economy Freight"
 #. module: delivery_fedex_rest
 #: model:ir.model.fields,field_description:delivery_fedex_rest.field_uom_uom__fedex_code
 msgid "Fedex Code"
-msgstr "Fedex-Koodi"
+msgstr "Fedex-koodi"
 
 #. module: delivery_fedex_rest
 #: model_terms:ir.ui.view,arch_db:delivery_fedex_rest.view_delivery_carrier_form_with_provider_fedex
 msgid "Fedex Configuration"
-msgstr "Fedexin määritykset"
+msgstr "FedEx-asetukset"
 
 #. module: delivery_fedex_rest
 #: model_terms:ir.ui.view,arch_db:delivery_fedex_rest.view_delivery_carrier_form_with_provider_fedex
@@ -639,7 +639,7 @@ msgstr "Tulosta PDF"
 #. module: delivery_fedex_rest
 #: model:ir.model,name:delivery_fedex_rest.model_uom_uom
 msgid "Product Unit of Measure"
-msgstr "Tuotteen yksikkö"
+msgstr "Tuotteen mittayksikkö"
 
 #. module: delivery_fedex_rest
 #: model:ir.model.fields,field_description:delivery_fedex_rest.field_delivery_carrier__delivery_type
@@ -744,7 +744,7 @@ msgstr "Toimitustavat"
 #. odoo-python
 #: code:addons/delivery_fedex_rest/models/fedex_request.py:0
 msgid "Something went wrong, please try again later!!"
-msgstr "Jokin meni pieleen, yritä myöhemmin uudelleen!!!"
+msgstr "Jokin meni pieleen, yritä myöhemmin uudelleen!"
 
 #. module: delivery_fedex_rest
 #: model:ir.model,name:delivery_fedex_rest.model_stock_package_type
@@ -816,19 +816,18 @@ msgid ""
 "provided the regular tax id on the company will be used with type "
 "BUSINESS_NATIONAL."
 msgstr ""
-"Tätä käytetään pääasiallisena yrityksen verotunnisteena FedEx:illä, kun "
-"kyseessä on tyyppi BUSINESS_UNION, ja lisätään luotavaan laskuun. Käytä "
-"tätä, kun sinun on käytettävä IOSS- tai EORI-numeroa kansallisen veronumeron "
-"lisäksi. Jos tätä ei ole saataville, käytetään yrityksen tavanomaista "
-"verotunnusta BUSINESS_NATIONAL tyyppinä."
+"Annetaan FedExille yrityksen pääasiallisena verotunnisteena BUSINESS_UNION -"
+"tyypille, luotavaan laskuun lisättäväksi. Käytä tätä, kun sinun on "
+"käytettävä IOSS- tai EORI-numeroa kansallisen veronumeron lisäksi. Jos tätä "
+"ei ole saatavilla, käytetään yrityksen tavanomaista verotunnusta "
+"BUSINESS_NATIONAL tyypille."
 
 #. module: delivery_fedex_rest
 #. odoo-python
 #: code:addons/delivery_fedex_rest/models/fedex_request.py:0
 msgid "You must setup a client ID and secret on the carrier first"
 msgstr ""
-"Sinun täytyy ensin määrittää asiakastunnus ja salainen tunnus "
-"kuljetusyritykseen"
+"Sinun täytyy ensin määrittää kuljetusyritykselle asiakastunnus ja -salaus"
 
 #. module: delivery_fedex_rest
 #: model:ir.model.fields.selection,name:delivery_fedex_rest.selection__delivery_carrier__fedex_rest_label_file_type__zplii

@@ -8,6 +8,7 @@ import re
 import uuid
 from ast import literal_eval
 from collections import Counter, OrderedDict, defaultdict
+from itertools import product
 
 import requests
 from dateutil.relativedelta import relativedelta
@@ -19,13 +20,15 @@ import odoo
 from odoo import _, api, Command, fields, models
 from odoo.exceptions import AccessError, MissingError, UserError, ValidationError
 from odoo.osv import expression
-from odoo.tools import groupby, image_process, SQL, create_index
+from odoo.tools import groupby, image_process, SQL, create_index, split_every
 from odoo.tools.mimetypes import get_extension
 from odoo.tools.misc import clean_context
 from odoo.tools.pdf import PdfFileReader
 from odoo.addons.mail.tools import link_preview
 
 _logger = logging.getLogger(__name__)
+
+ACCESS_UPDATE_BATCH_SIZE = 1_000
 
 
 def _sanitize_file_extension(extension):
@@ -839,7 +842,7 @@ class Document(models.Model):
         if len(self.ids) > 1 and notify:
             raise UserError(_("Impossible to invite partners on multiple documents at once."))
 
-        if self.shortcut_document_id:
+        if all(bool(document.shortcut_document_id) for document in self):
             raise UserError(_("You can not update the access of a shortcut, update its target instead."))
 
         # Check inputs as we are going to bypass the ORM in the private method(s)
@@ -887,10 +890,14 @@ class Document(models.Model):
         """
         self.flush_model()
         shortcuts_to_check_owner_target_access = self.browse()
-        for field, value in (
-            ('access_internal', access_internal),
-            ('access_via_link', access_via_link),
-            ('is_access_via_link_hidden', is_access_via_link_hidden),
+        # Bound child_of expansion without changing the full selection in self.
+        for (field, value), root_ids in product(
+            (
+                ('access_internal', access_internal),
+                ('access_via_link', access_via_link),
+                ('is_access_via_link_hidden', is_access_via_link_hidden),
+            ),
+            split_every(ACCESS_UPDATE_BATCH_SIZE, self.ids, list),
         ):
             if value is None:
                 continue
@@ -901,7 +908,7 @@ class Document(models.Model):
                 # the update is done only "target -> shortcut",
                 # but not "shortcut -> target"
                 ('shortcut_document_id', '=', False),
-                ('id', 'child_of', self.ids),
+                ('id', 'child_of', root_ids),
             ]
             candidates_domain = expression.AND([candidates_domain, self._get_access_update_domain()])
 
@@ -937,7 +944,7 @@ class Document(models.Model):
                       FROM documents_and_shortcuts AS doc
                         -- document | document.children_ids | document.shortcut_ids
                      WHERE documents_document.id = doc.id
-            """, field=SQL(field), value=value, root_ids=self.ids, candidates=candidates))
+            """, field=SQL.identifier(field), value=value, root_ids=root_ids, candidates=candidates))
 
         self.invalidate_model([
             'access_internal',
@@ -1112,6 +1119,23 @@ class Document(models.Model):
             'context': {'searchpanel_default_folder_id': self.id}
         }
 
+    def get_formview_action(self, access_uid=None):
+        """Returns the action used to open a many2one field into the documents view."""
+        action = self.env["ir.actions.act_window"]._for_xml_id("documents.document_action")
+        default_folder_id = (
+            "TRASH" if not self.active
+            else self.id if self.type == "folder" else self.folder_id.id
+        )
+        context = {
+            **self.env.context,
+            "no_documents_unique_folder_id": True,
+            "searchpanel_default_folder_id": default_folder_id,
+            "documents_init_document_id": self.id if self.type != "folder" or not self.active else False,
+            "documents_show_default_breadcrumb": True,
+        }
+        action.update({"context": context, "help": _("Upload a file or drag it here")})
+        return action
+
     def toggle_is_pinned_folder(self):
         # TODO: remove in master
         self.ensure_one()
@@ -1188,7 +1212,7 @@ class Document(models.Model):
             # first pinned action should be displayed first
             last_action = self.env['ir.embedded.actions'].search(
                 [], order='sequence DESC', limit=1)
-            embedded_action = self.env['ir.embedded.actions'].create({
+            self.env['ir.embedded.actions'].create({
                 'name': action.name,
                 'parent_action_id': self.env.ref("documents.document_action").id,
                 'action_id': action.id,
@@ -1197,10 +1221,6 @@ class Document(models.Model):
                 'groups_ids': self.env.ref('base.group_user').ids,
                 'sequence': last_action.sequence + 1 if last_action else 1,
             })
-            action_name_translations = action._fields['name']._get_stored_translations(action)
-            for lang, translation in action_name_translations.items():
-                if self.env['res.lang']._lang_get(lang):
-                    embedded_action.with_context(lang=lang).name = translation
 
         return self.get_documents_actions(folder_id)
 
@@ -1567,8 +1587,6 @@ class Document(models.Model):
         if not all(self.mapped('active')):
             raise UserError(_('You cannot duplicate document(s) in the Trash.'))
 
-        # As we avoid to propagate the folder permission by setting access_ids to False (see copy_data), user has no
-        # right to create the document. So after checking permission, we execute the copy in sudo.
         self.env['documents.document'].check_access('create')
         self.check_access('read')
         documents_order = {doc.id: idx for idx, doc in enumerate(self)}
@@ -1590,14 +1608,7 @@ class Document(models.Model):
         folders = (self - shortcuts).filtered(lambda d: d.type == 'folder')
         if folders:
             embedded_actions = self._get_folder_embedded_actions(folders.ids)
-            new_folders = folders.sudo()._copy_with_access(default=default).sudo(False)
-
-            # move in "My Drive" if needed
-            self.browse([
-                new_folder.id
-                for old_folder, new_folder in zip(folders, new_folders)
-                if old_folder._cannot_create_sibling()
-            ]).sudo().write({'folder_id': False})
+            new_folders = folders._copy_with_access_in_allowed_folder(default)
 
             for old_folder, new_folder in zip(folders, new_folders):
                 if folder_embedded_actions := embedded_actions.get(old_folder.id):
@@ -1613,34 +1624,30 @@ class Document(models.Model):
                 if is_manager and old_folder.is_pinned_folder and not owner_id_in_default:  # Otherwise copies in My Drive
                     new_folder.owner_id = old_folder.owner_id
 
-        if not skip_documents and (documents_sudo := (self - shortcuts - folders).sudo()):
-            new_binaries_sudo = documents_sudo._copy_with_access(default=default)
-            for old_document_sudo, new_binary_sudo in zip(documents_sudo, new_binaries_sudo):
-                new_documents[documents_order[old_document_sudo.id]] = new_binary_sudo.sudo(False)
+        if not skip_documents and (documents := (self - shortcuts - folders)):
+            new_binaries = documents._copy_with_access_in_allowed_folder(default)
+            for old_document, new_binary in zip(documents, new_binaries):
+                new_documents[documents_order[old_document.id]] = new_binary
                 if (
                     is_manager
                     and 'owner_id' not in (default or {})
-                    and (not old_document_sudo.folder_id and not old_document_sudo.owner_id.active)
+                    and (not old_document.folder_id and not old_document.owner_id.active)
                 ):
-                    new_binary_sudo.owner_id = old_document_sudo.owner_id
-            # move in "My Drive" if needed
-            self.browse([
-                new_binary_sudo.id for new_binary_sudo in new_binaries_sudo
-                if new_binary_sudo.sudo(self.env.su)._cannot_create_sibling()
-            ]).sudo().write({'folder_id': False})
+                    new_binary.owner_id = old_document.owner_id
 
-            if to_copy_attachment_sudo := documents_sudo._copy_attachment_filter(default):
-                new_attachments_iterator = iter(to_copy_attachment_sudo.attachment_id.with_context(no_document=True).copy())
-                for old_document_sudo, new_binary_sudo in zip(documents_sudo, new_binaries_sudo):
-                    if old_document_sudo._copy_attachment_filter(default):
+            if to_copy_attachment := documents._copy_attachment_filter(default):
+                new_attachments_iterator = iter(to_copy_attachment.attachment_id.with_context(no_document=True).copy(
+                    {'res_model': False, 'res_id': False}))
+                for old_document, new_binary in zip(documents, new_binaries):
+                    if old_document._copy_attachment_filter(default):
                         new_attachment = next(new_attachments_iterator)
-                        new_binary_sudo.write({
+                        new_binary.write({
                             'attachment_id': new_attachment.id,
                             # Avoid recompute based on attachment_id
-                            'name': new_binary_sudo.name,
-                            'is_multipage': new_binary_sudo.is_multipage,
+                            'name': new_binary.name,
+                            'is_multipage': new_binary.is_multipage,
                             'url_preview_image': False,
-                            'res_id': new_binary_sudo.id,
+                            'res_id': new_binary.id,
                             'res_model': 'documents.document',
                         })
 
@@ -1665,6 +1672,16 @@ class Document(models.Model):
         if default and 'attachment_id' in default:
             return self.env['documents.document']
         return self.filtered('attachment_id')
+
+    def _copy_with_access_in_allowed_folder(self, default):
+        """Copy documents with their access, in "My Drive" if the user cannot create in the source folder."""
+        if default and 'folder_id' in default:
+            return self._copy_with_access(default)
+        to_my_drive = self.filtered(lambda d: d._cannot_create_sibling())
+        in_same_folder = self - to_my_drive
+        copy_by_document = dict(zip(in_same_folder, in_same_folder._copy_with_access(default)))
+        copy_by_document.update(zip(to_my_drive, to_my_drive._copy_with_access({**(default or {}), 'folder_id': False})))
+        return self.browse([copy_by_document[document].id for document in self])
 
     def _copy_with_access(self, default):
         """Copy documents with their access. !Assumes that access rights were checked before! """
@@ -1745,13 +1762,6 @@ class Document(models.Model):
         active_documents = to_archive_sudo.filtered(self._active_name).sudo(False)
         if not active_documents:
             return
-
-        # As document archiving leads to deletion
-        message = _("You do not have sufficient access rights to delete these documents.")
-        try:
-            active_documents.check_access('unlink')
-        except UserError as e:
-            raise AccessError(message) from e
 
         active_documents._raise_if_unauthorized_archive()
         active_documents._raise_if_used_folder()
@@ -1983,10 +1993,11 @@ class Document(models.Model):
                     for d in documents_to_move):
                 raise AccessError(_("You are not allowed to move (some of) these documents."))
 
-        if vals.get('active') is False:
-            if self.env.user.share:
+        if (to_active := vals.get('active')) is not None:
+            if self.env.user.share and not self.env.su:
                 raise UserError(_("You are not allowed to (un)archive documents."))
-            self.check_access('unlink')  # As archived gc leads to unlink after `deletion_delay` days.
+            if not to_active:
+                self.check_access('unlink')  # As archived gc leads to unlink after `deletion_delay` days.
 
         attachment_id = vals.get('attachment_id')
         if attachment_id:
@@ -2098,13 +2109,21 @@ class Document(models.Model):
 
         return write_result
 
+    @api.onchange("attachment_id")
+    def _onchange_attachment_id(self):
+        self.attachment_id.check('read')
+
     @api.model
     def _pdf_split(self, new_files=None, open_files=None, vals=None):
         vals = vals or {}
+        # Create as the current user to be allowed to add the accesses, then give the documents to the owner
+        owner_id = vals.pop('owner_id', None)
         new_attachments = self.env['ir.attachment']._pdf_split(new_files=new_files, open_files=open_files)
         new_documents = self.create([
             dict(vals, attachment_id=attachment.id) for attachment in new_attachments
         ])
+        if owner_id is not None:
+            new_documents.owner_id = owner_id
         # Prevent concurrent update error on accessing these documents for the first time on exiting the split tool
         env_partner = self.env.user.partner_id
         documents_not_member = new_documents.filtered(lambda d: env_partner not in d.access_ids.partner_id)
@@ -2280,12 +2299,23 @@ class Document(models.Model):
                 removable_parent_folders.unlink()
         return res
 
+    def _check_access(self, operation: str):
+        """Prevent unlink when not the owner and no edit permission on the containing folder."""
+        res = super()._check_access(operation)
+        if self.env.su or operation != 'unlink':
+            return res
+        forbidden_documents = res[0] if res else self.browse()
+        forbidden_documents |= self.filtered(
+            lambda d: d.owner_id != self.env.user and d.folder_id and d.folder_id.user_permission != 'edit')
+        if forbidden_documents:
+            # Hide potentially unknown inaccessible content's name.
+            message = _("You do not have sufficient access rights to delete these documents.")
+            return forbidden_documents, lambda: AccessError(message)
+        return res
+
     @api.ondelete(at_uninstall=False)
     def _unlink_except_unauthorized(self):
-        try:
-            self.check_access('unlink')
-        except UserError as e:  # Hide potentially unknown inaccessible content's name.
-            raise UserError(_("You are not allowed to delete all these items.")) from e
+        """deprecated: legacy hook as the logic is now included in `_check_access`. todo: remove in master."""
         self._raise_if_unauthorized_archive()
 
     @api.ondelete(at_uninstall=False)
@@ -2299,10 +2329,7 @@ class Document(models.Model):
                 raise ValidationError(_("Impossible to delete folders used by other applications."))
 
     def _raise_if_unauthorized_archive(self):
-        """Check that the user is owner of documents or has edit permission on the containing folder."""
-        if unowned_documents_folders := self.filtered(lambda d: d.active and d.owner_id != self.env.user).folder_id:
-            if any(folder.user_permission != 'edit' for folder in unowned_documents_folders):
-                raise UserError(_("You do not have sufficient access rights to delete these documents."))
+        """deprecated: legacy hook as the logic is now included in `_check_access`. todo: remove in master."""
 
     def _unlink_shortcut_if_target_inaccessible(self):
         """As a fix in stable version, delete shortcuts when target is no longer accessible to the owner."""

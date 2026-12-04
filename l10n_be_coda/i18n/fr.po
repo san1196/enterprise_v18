@@ -1,25 +1,28 @@
 # Translation of Odoo Server.
 # This file contains the translation of the following modules:
-# 	* l10n_be_coda
+# * l10n_be_coda
 #
 # Translators:
 # Martin Trigaux, 2023
 # Jolien De Paepe, 2023
 #
+# Weblate <noreply-mt-weblate@weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0+e\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-12-29 19:01+0000\n"
-"PO-Revision-Date: 2023-02-03 07:08+0000\n"
-"Last-Translator: Jolien De Paepe, 2023\n"
-"Language-Team: French (https://app.transifex.com/odoo/teams/41243/fr/)\n"
+"PO-Revision-Date: 2026-11-03 16:39+0000\n"
+"Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
+"Language-Team: French <https://translate.odoo.com/projects/odoo-18/"
+"l10n_be_coda/fr/>\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % "
-"1000000 == 0 ? 1 : 2;\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : ((n != 0 && n % "
+"1000000 == 0) ? 1 : 2);\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: l10n_be_coda
 #. odoo-python
@@ -508,6 +511,9 @@ msgid ""
 "Error %(error_code)s:\n"
 "Movement data records of type 2.%(type)s are not supported"
 msgstr ""
+"Erreur %(error_code)s :\n"
+"Les enregistrements de données de mouvement de type 2.%(type)s ne sont pas "
+"pris en charge"
 
 #. module: l10n_be_coda
 #. odoo-python
@@ -516,6 +522,8 @@ msgid ""
 "Error %(error_code)s: CODA V%(version)s statements are not supported, please "
 "contact your bank"
 msgstr ""
+"Erreur %(error_code)s : les extraits CODA V%(version)s ne sont pas pris en "
+"charge, veuillez contacter votre banque"
 
 #. module: l10n_be_coda
 #. odoo-python
@@ -524,6 +532,9 @@ msgid ""
 "Error %(error_code)s: CODA parsing error on information data record 3.2, seq "
 "nr %(seq_nr)s! Please report this issue via your Odoo support channel."
 msgstr ""
+"Erreur %(error_code)s : erreur d’analyse CODA sur l’enregistrement de "
+"données d’information 3.2, numéro de séquence %(seq_nr)s ! Veuillez signaler "
+"ce problème via votre canal de support Odoo."
 
 #. module: l10n_be_coda
 #. odoo-python
@@ -532,6 +543,9 @@ msgid ""
 "Error %(error_code)s: CODA parsing error on information data record 3.3, seq "
 "nr %(seq_nr)s! Please report this issue via your Odoo support channel."
 msgstr ""
+"Erreur %(error_code)s : erreur d’analyse CODA sur l’enregistrement de "
+"données d’information 3.3, numéro de séquence %(seq_nr)s ! Veuillez signaler "
+"ce problème via votre canal de support Odoo."
 
 #. module: l10n_be_coda
 #. odoo-python
@@ -540,6 +554,9 @@ msgid ""
 "Error %(error_code)s: CODA parsing error on movement data record 2.2, seq nr "
 "%(seq_nr)s! Please report this issue via your Odoo support channel."
 msgstr ""
+"Erreur %(error_code)s : erreur d’analyse CODA sur l’enregistrement de "
+"données de mouvement 2.2, numéro de séquence %(seq_nr)s ! Veuillez signaler "
+"ce problème via votre canal de support Odoo."
 
 #. module: l10n_be_coda
 #. odoo-python
@@ -548,6 +565,9 @@ msgid ""
 "Error %(error_code)s: CODA parsing error on movement data record 2.3, seq nr "
 "%(seq_nr)s! Please report this issue via your Odoo support channel."
 msgstr ""
+"Erreur %(error_code)s : erreur d’analyse CODA sur l’enregistrement de "
+"données de mouvement 2.3, numéro de séquence %(seq_nr)s ! Veuillez signaler "
+"ce problème via votre canal de support Odoo."
 
 #. module: l10n_be_coda
 #. odoo-python
@@ -556,12 +576,15 @@ msgid ""
 "Error %(error_code)s: Foreign bank accounts with BBAN structure are not "
 "supported."
 msgstr ""
+"Erreur %(error_code)s : les comptes bancaires étrangers avec une structure "
+"BBAN ne sont pas pris en charge."
 
 #. module: l10n_be_coda
 #. odoo-python
 #: code:addons/l10n_be_coda/models/account_journal.py:0
 msgid "Error %(error_code)s: Unsupported bank account structure."
 msgstr ""
+"Erreur %(error_code)s : structure de compte bancaire non prise en charge."
 
 #. module: l10n_be_coda
 #. odoo-python
@@ -817,7 +840,7 @@ msgstr "Frais et commissions divers"
 #. odoo-python
 #: code:addons/l10n_be_coda/models/account_journal.py:0
 msgid "Name: %(name)s, Town: %(city)s"
-msgstr ""
+msgstr "Nom : %(name)s, Ville : %(city)s"
 
 #. module: l10n_be_coda
 #. odoo-python
@@ -1581,7 +1604,7 @@ msgstr "Type de transaction R"
 #. odoo-python
 #: code:addons/l10n_be_coda/models/account_journal.py:0
 msgid "Type of structured communication not supported: %(type)s"
-msgstr ""
+msgstr "Type de communication structurée non pris en charge : %(type)s"
 
 #. module: l10n_be_coda
 #. odoo-python
@@ -1761,7 +1784,7 @@ msgstr "montant de la facture"
 #. odoo-python
 #: code:addons/l10n_be_coda/models/account_journal.py:0
 msgid "amount on which % is calculated"
-msgstr ""
+msgstr "montant sur lequel le % est calculé"
 
 #. module: l10n_be_coda
 #. odoo-python
@@ -2133,7 +2156,7 @@ msgstr "pourcentage"
 #. odoo-python
 #: code:addons/l10n_be_coda/models/account_journal.py:0
 msgid "period from %(start)s to %(end)s"
-msgstr ""
+msgstr "période du %(start)s au %(end)s"
 
 #. module: l10n_be_coda
 #. odoo-python

@@ -15,13 +15,15 @@
 # Daniel Reis, 2025
 # Humberto Sousa <humberto.sousa@smartimprove.pt>, 2025.
 # Weblate <noreply-mt-weblate@weblate.org>, 2025.
+# "Pedro Silva (Exo)" <pedrocs@exo.pt>, 2026.
+# Cristina Paniagua Ramiro <crpan@odoo.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-10 18:47+0000\n"
-"PO-Revision-Date: 2025-11-17 14:19+0000\n"
-"Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
+"POT-Creation-Date: 2026-04-17 18:45+0000\n"
+"PO-Revision-Date: 2026-10-20 12:33+0000\n"
+"Last-Translator: Cristina Paniagua Ramiro <crpan@odoo.com>\n"
 "Language-Team: Portuguese <https://translate.odoo.com/projects/odoo-18/"
 "hr_payroll/pt/>\n"
 "Language: pt\n"
@@ -30,7 +32,7 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : ((n != 0 && n % "
 "1000000 == 0) ? 1 : 2);\n"
-"X-Generator: Weblate 5.12.2\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: hr_payroll
 #. odoo-python
@@ -41,14 +43,14 @@ msgstr " (Meio dia)"
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payroll_report__count
 msgid "# Payslip"
-msgstr "Nº de holerites"
+msgstr "# Recibo de Vencimento"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_contract__payslips_count
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_contract_history__payslips_count
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_salary_attachment__payslip_count
 msgid "# Payslips"
-msgstr "Nº de holerites"
+msgstr "# Recibos de Vencimento"
 
 #. module: hr_payroll
 #. odoo-python
@@ -67,6 +69,12 @@ msgid ""
 "- Salary rule: %(name)s (%(code)s)\n"
 "- Error: %(error_message)s"
 msgstr ""
+"%(error_type)s\r\n"
+"- Funcionário: %(employee)s\r\n"
+"- Contrato: %(contract)s\r\n"
+"- Recibo de Vencimento: %(payslip)s\r\n"
+"- Regra salarial: %(name)s (%(code)s)\r\n"
+"- Erro: %(error_message)s"
 
 #. module: hr_payroll
 #. odoo-python
@@ -92,13 +100,13 @@ msgstr "%s (cópia)"
 #: model:ir.actions.report,print_report_name:hr_payroll.action_report_light_payslip
 #: model:ir.actions.report,print_report_name:hr_payroll.action_report_payslip
 msgid "'Payslip - %s' % (object.name)"
-msgstr "'Holerite - %s' % (object.name)"
+msgstr "'Recibo de Vencimento - %s' % (object.name)"
 
 #. module: hr_payroll
 #. odoo-python
 #: code:addons/hr_payroll/models/hr_payslip.py:0
 msgid "(%s Payslips)"
-msgstr "(%s holerites)"
+msgstr "(%s Recibos de Vencimento)"
 
 #. module: hr_payroll
 #: model:ir.model.fields,help:hr_payroll.field_hr_payslip__state
@@ -111,13 +119,13 @@ msgid ""
 "                \n"
 "* When the user cancels a payslip, the status is 'Canceled'."
 msgstr ""
-"* Quando o holerite é criado, o status é 'Provisório'.\n"
+"* Quando o recibo de vencimento é criado, o estado é 'Provisório'.\n"
 "\n"
-"* Se o holerite está sendo verificado, o status é 'Aguardando'.\n"
+"* Se o recibo de vencimento está em verificação, o estado é 'A Aguardar'.\n"
 "\n"
-"* Se o holerite estiver confirmado, o status é 'Concluído'.\n"
+"* Se o recibo de vencimento estiver confirmado, o estado é 'Concluído'.\n"
 "\n"
-"* Quando o usuário cancela o holerite, o status é 'Cancelado'."
+"* Quando o utilizador cancela o recibo de vencimento, o estado é 'Cancelado'."
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.view_hr_payslip_form
@@ -127,12 +135,12 @@ msgstr "-> Relatório"
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_contract_view_kanban
 msgid "/ Hour"
-msgstr ""
+msgstr "/ Hora"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_contract_view_kanban
 msgid "/ Month"
-msgstr ""
+msgstr "/ Mês"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_contract_form_inherit
@@ -147,7 +155,7 @@ msgstr "/quinzena"
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_contract_form_inherit
 msgid "/ half-year"
-msgstr "/6 meses"
+msgstr "/semestre"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_contract_form_inherit
@@ -177,12 +185,12 @@ msgstr "/ano"
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_payroll_note_demo_content
 msgid "1. Save documents to terminated employees"
-msgstr ""
+msgstr "1. Guarde documentos para funcionários demitidos"
 
 #. module: hr_payroll
 #: model:hr.salary.rule,name:hr_payroll.hr_salary_rule_13th_month_salary
 msgid "13th pay salary"
-msgstr "13º salário"
+msgstr "13º pagamento do salário"
 
 #. module: hr_payroll
 #. odoo-python
@@ -193,7 +201,7 @@ msgstr "1º semestre de %s"
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_payroll_note_demo_content
 msgid "2. Index salaries for Marketing department"
-msgstr ""
+msgstr "2. Índice de salários do departamento de Marketing"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.contribution_register
@@ -209,7 +217,7 @@ msgstr "2º semestre de %s"
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_payroll_note_demo_content
 msgid "3. Create a new contract for Marc Demo with his new position"
-msgstr ""
+msgstr "3. Crie um novo contrato para Marc Demo com a sua nova posição"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_rule_parameter_view_form
@@ -221,11 +229,17 @@ msgid ""
 "Values.\n"
 "                        </span>"
 msgstr ""
+"<span class=\"bg-white opacity-75 w-100 h-100 o_salary_rule_overlay position-"
+"absolute top-0 end-0 w-100 h-100 text-center d-flex justify-content-center "
+"flex-column fs-3\">\n"
+"                            Guarde a sua Regra Salarial para adicionar "
+"Valores de Parâmetros.\n"
+"                        </span>"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.payroll_resource_calendar_view_form
 msgid "<span class=\"ms-2\"> hours/week</span>"
-msgstr ""
+msgstr "<span class=\"ms-2\"> horas/semana</span>"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.view_hr_payslip_form
@@ -235,8 +249,8 @@ msgid ""
 "                            </span>"
 msgstr ""
 "<span class=\"o_stat_text\">\n"
-"                            Registros de trabalho\n"
-"                            </span>"
+"Entradas de Trabalho\n"
+"</span>"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_contract_form_inherit
@@ -244,6 +258,8 @@ msgid ""
 "<span class=\"o_stat_text\"> Payslips </span>\n"
 "                            <span class=\"o_stat_value\"> New </span>"
 msgstr ""
+"<span class=\"o_stat_text\"> Recibos de Vencimento </span>\r\n"
+"                            <span class=\"o_stat_value\"> Novo </span>"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_work_entry_export_mixin_form_view
@@ -258,7 +274,7 @@ msgstr "<span class=\"o_stat_text\">Funcionários</span>"
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_payslip_run_form
 msgid "<span class=\"o_stat_text\">Payslips</span>"
-msgstr ""
+msgstr "<span class=\"o_stat_text\">Recibos de Vencimento</span>"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_contract_form_inherit
@@ -276,6 +292,9 @@ msgid ""
 "selected employee(s) based on the dates and credit note specified on "
 "Payslips Run.</span>"
 msgstr ""
+"<span nolabel=\"1\" colspan=\"2\">Este assistente irá gerar recibos de "
+"vencimento para todos os funcionários selecionados com base nas datas e "
+"notas de crédito especificadas na execução de Recibos de Vencimento.</span>"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_payroll_index_form_view
@@ -291,7 +310,7 @@ msgstr ""
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.payroll_resource_calendar_view_form
 msgid "<span> %</span>"
-msgstr ""
+msgstr "<span> %</span>"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_contract_form_inherit
@@ -321,7 +340,7 @@ msgstr "<span>Dias</span>"
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_salary_attachment_view_form
 msgid "<span>Payslips</span>"
-msgstr "<span>Holerites</span>"
+msgstr "<span>Recibos de Vencimento</span>"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.report_payslip
@@ -331,7 +350,7 @@ msgstr "<span>Total</span>"
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_rule_parameter_view_form
 msgid "<span>Versions</span>"
-msgstr ""
+msgstr "<span>Versões</span>"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.report_payslip
@@ -404,8 +423,8 @@ msgid ""
 "<strong>Congrats, Your first payslip is now finished. It's time for you to "
 "explore the Payroll app by yourself.</strong>"
 msgstr ""
-"<strong>Seu primeiro holerite já está pronto. Chegou a hora de você explorar "
-"o aplicativo Folha de pagamento por conta própria.</strong>"
+"<strong>O seu primeiro recibo de vencimento já está pronto. Chegou a hora de "
+"explorar o aplicativo Folha de Salários por conta própria.</strong>"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.contribution_register
@@ -440,11 +459,11 @@ msgstr ""
 "<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" style=\"width:100%; "
 "margin:0px auto;\"><tbody>\n"
 "    <tr><td valign=\"top\" style=\"text-align: left; font-size: 14px;\">\n"
-"        Olá, <t t-esc=\"object.employee_id.name\"/>, um novo holerite está "
-"disponível para você.<br/><br/>\n"
-"        Você pode acessar o PDF no seu portal do funcionário.<br/><br/>\n"
+"        Caro(a) <t t-esc=\"object.employee_id.name\"/>, um novo recibo de "
+"vencimento está disponível para si.<br/><br/>\n"
+"        Pode obter o PDF no seu portal do funcionário.<br/><br/>\n"
 "        Tenha um ótimo dia,<br/>\n"
-"        A equipe de RH\n"
+"        A equipa de RH\n"
 "    </td></tr>\n"
 "</tbody></table>\n"
 "            "
@@ -452,7 +471,7 @@ msgstr ""
 #. module: hr_payroll
 #: model:ir.model.constraint,message:hr_payroll.constraint_hr_work_entry_type_is_unforeseen_is_leave
 msgid "A unforeseen absence must be a leave."
-msgstr "Uma ausência imprevista deve ser uma licença."
+msgstr "Uma ausência imprevista deve ser considerada uma licença."
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.res_config_settings_view_form
@@ -478,7 +497,7 @@ msgstr "Ativo"
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_salary_attachment__active_amount
 msgid "Active Amount"
-msgstr "Valor ativo"
+msgstr "Montante Ativo"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip__activity_ids
@@ -490,7 +509,7 @@ msgstr "Atividades"
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip__activity_exception_decoration
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip_run__activity_exception_decoration
 msgid "Activity Exception Decoration"
-msgstr "Marcador da Exceção na Atividade"
+msgstr "Marcador de Exceções de Atividade"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip__activity_state
@@ -510,7 +529,7 @@ msgstr "Ícone de Tipo de Atividade"
 #: code:addons/hr_payroll/static/src/views/payslip_batch_form/payslip_batch_form.js:0
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_payslip_run_form
 msgid "Add Payslips"
-msgstr "Adicionar holerites"
+msgstr "Adicionar Recibos de Vencimento"
 
 #. module: hr_payroll
 #. odoo-javascript
@@ -527,7 +546,7 @@ msgstr "Adicionar um funcionário ao seu contrato"
 #. module: hr_payroll
 #: model_terms:ir.actions.act_window,help:hr_payroll.action_view_hr_payroll_structure_from_type
 msgid "Add a new salary structure"
-msgstr "Adicionar nova estrutura de salário"
+msgstr "Adicionar uma nova estrutura salarial"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.view_hr_payslip_form
@@ -559,7 +578,7 @@ msgstr "Tudo"
 #. module: hr_payroll
 #: model:ir.ui.menu,name:hr_payroll.menu_hr_payroll_employee_payslips
 msgid "All Payslips"
-msgstr ""
+msgstr "Todos os Recibos de Vencimento"
 
 #. module: hr_payroll
 #: model:hr.salary.rule.category,name:hr_payroll.ALW
@@ -601,7 +620,7 @@ msgstr "Valor a pagar"
 #. module: hr_payroll
 #: model:ir.model.fields,help:hr_payroll.field_hr_salary_attachment__monthly_amount
 msgid "Amount to pay each payslip."
-msgstr "Valor a ser pago em cada holerite."
+msgstr "Valor a ser pago em cada recibo de vencimento."
 
 #. module: hr_payroll
 #: model:ir.model.fields,help:hr_payroll.field_hr_salary_attachment__active_amount
@@ -609,8 +628,8 @@ msgid ""
 "Amount to pay for this payslip, Payslip Amount or less depending on the "
 "Remaining Amount."
 msgstr ""
-"Total a pagar nesse holerite, total do holerite ou menos, dependendo do "
-"valor restante."
+"Total a pagar neste recibo de vencimento, Valor do Recibo ou menos, "
+"dependendo do Valor Remanescente."
 
 #. module: hr_payroll
 #: model:ir.model.constraint,message:hr_payroll.constraint_hr_payroll_employee_declaration_unique_employee_sheet
@@ -631,8 +650,8 @@ msgid ""
 "Another refund payslip with the same amount has been found. Do you want to "
 "create a new one?"
 msgstr ""
-"Foi encontrado outro contracheque de reembolso com o mesmo valor. Deseja "
-"criar um novo?"
+"Foi encontrado outro recibo de reembolso com o mesmo valor. Deseja criar um "
+"novo?"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip_line__appears_on_payslip
@@ -679,13 +698,13 @@ msgid ""
 "Are you sure you want to delete this note? All content will be definitely "
 "lost."
 msgstr ""
-"Tem certeza de que deseja excluir esta nota? Todo o conteúdo será perdido "
-"definitivamente."
+"Tem certeza de que deseja excluir esta nota? Todo o conteúdo será "
+"definitivamente perdido."
 
 #. module: hr_payroll
 #: model:hr.salary.rule,name:hr_payroll.default_assignment_of_salary_rule
 msgid "Assignment of Salary"
-msgstr "Atribuição de salário"
+msgstr "Atribuição do Salário"
 
 #. module: hr_payroll
 #. odoo-python
@@ -693,8 +712,8 @@ msgstr "Atribuição de salário"
 msgid ""
 "At least one previous negative net could be reported on this payslip for %s"
 msgstr ""
-"Pelo menos um líquido negativo anterior poderia ser relatado nesse holerite "
-"para %s"
+"Pelo menos um valor líquido negativo anterior pode ser indicado neste recibo "
+"de vencimento para %s"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip__message_attachment_count
@@ -711,7 +730,7 @@ msgstr "Nome do Anexo"
 #. module: hr_payroll
 #: model:hr.salary.rule,name:hr_payroll.default_attachment_of_salary_rule
 msgid "Attachment of Salary"
-msgstr "Anexação de salário"
+msgstr "Penhora de Salário"
 
 #. module: hr_payroll
 #: model:ir.model.fields.selection,name:hr_payroll.selection__hr_payroll_report__work_entry_source__attendance
@@ -728,17 +747,17 @@ msgstr "Agosto"
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.report_payslip
 msgid "August 2023 Payslip"
-msgstr "Holerite de agosto de 2023"
+msgstr "Recibo de Vencimento de agosto de 2023"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip_input_type__struct_ids
 msgid "Availability in Structure"
-msgstr "Disponibilidade na estrutura"
+msgstr "Disponível na Estrutura"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip_input_type__available_in_attachments
 msgid "Available in adjustments"
-msgstr ""
+msgstr "Disponível em ajustes"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_payslip_input_type_view_search
@@ -758,12 +777,12 @@ msgstr "Avatar 128"
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_payroll_report_view_tree
 msgid "Average of Basic Wage"
-msgstr "Média do salário básico"
+msgstr "Média do Salário Base"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_payroll_report_view_tree
 msgid "Average of Net Wage"
-msgstr "Média do salário líquido"
+msgstr "Média de Salário Líquido"
 
 #. module: hr_payroll
 #. odoo-python
@@ -781,30 +800,30 @@ msgstr "Básico"
 #: code:addons/hr_payroll/models/hr_payslip.py:0
 #: model:hr.salary.rule,name:hr_payroll.default_basic_salary_rule
 msgid "Basic Salary"
-msgstr "Salário básico"
+msgstr "Salário Base"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payroll_report__basic_wage
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip__basic_wage
 msgid "Basic Wage"
-msgstr "Salário base"
+msgstr "Salário Base"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payroll_report__leave_basic_wage
 msgid "Basic Wage for Time Off"
-msgstr "Salário base por folga"
+msgstr "Salário Base para Ausências"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.view_hr_payslip_filter
 #: model_terms:ir.ui.view,arch_db:hr_payroll.view_hr_payslip_form
 msgid "Batch"
-msgstr "Po"
+msgstr "Lote"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip__payslip_run_id
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_payslip_run_form
 msgid "Batch Name"
-msgstr "Nome do lote"
+msgstr "Nome do Lote"
 
 #. module: hr_payroll
 #. odoo-javascript
@@ -816,7 +835,7 @@ msgstr "Lotes"
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_res_config_settings__module_l10n_be_hr_payroll
 msgid "Belgium Payroll"
-msgstr "Folha de pagamento da Bélgica"
+msgstr "Folha de Salários Belga"
 
 #. module: hr_payroll
 #: model:ir.model.fields.selection,name:hr_payroll.selection__hr_contract__schedule_pay__bi-monthly
@@ -833,7 +852,7 @@ msgstr "Bissemanal"
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_payroll_note_demo_content
 msgid "Board meeting summary:"
-msgstr ""
+msgstr "Resumo da reunião do conselho:"
 
 #. module: hr_payroll
 #: model:ir.model.fields.selection,name:hr_payroll.selection__hr_payroll_payment_report_wizard__export_format__csv
@@ -848,7 +867,7 @@ msgstr "Cálculos"
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_contract__calendar_changed
 msgid "Calendar Changed"
-msgstr "Calendário alterado"
+msgstr "Calendário Alterado"
 
 #. module: hr_payroll
 #: model:ir.actions.server,name:hr_payroll.action_hr_payroll_cancel_payroll
@@ -875,13 +894,14 @@ msgstr "Cancelada"
 #. odoo-python
 #: code:addons/hr_payroll/models/hr_payslip.py:0
 msgid "Cannot cancel a payslip that is done."
-msgstr "Não é possível cancelar um holerite que está feito."
+msgstr "Não é possível cancelar um recibo de vencimento concluído."
 
 #. module: hr_payroll
 #. odoo-python
 #: code:addons/hr_payroll/models/hr_payslip.py:0
 msgid "Cannot mark payslip as paid if not confirmed."
-msgstr "Não é possível marcar o holerite como pago se não for confirmado."
+msgstr ""
+"Não é possível marcar o recibo de vencimento como pago se não for confirmado."
 
 #. module: hr_payroll
 #: model:ir.model.fields,help:hr_payroll.field_hr_payroll_edit_payslip_worked_days_line__code
@@ -890,8 +910,8 @@ msgid ""
 "Careful, the Code is used in many references, changing it could lead to "
 "unwanted changes."
 msgstr ""
-"Cuidado, o código é usado em muitas referências e alterá-lo pode levar a "
-"mudanças indesejadas."
+"Cuidado, o Código é usado em muitas referências. Alterá-lo pode levar a "
+"alterações indesejadas."
 
 #. module: hr_payroll
 #: model:ir.model.fields,help:hr_payroll.field_hr_payroll_headcount_line__employee_type
@@ -899,7 +919,7 @@ msgid ""
 "Categorize your Employees by type. This field also has an impact on "
 "contracts. Only Employees, Students and Trainee will have contract history."
 msgstr ""
-"Categorize os seus funcionários por tipo. Esse campo também tem impacto "
+"Categorize os seus funcionários por tipo. Este campo também tem impacto "
 "sobre os contratos. Somente funcionários, alunos e estagiários terão "
 "histórico de contratos."
 
@@ -926,13 +946,13 @@ msgid ""
 "Check the <strong>Work Entries</strong> linked to your newly created "
 "Contract."
 msgstr ""
-"Verifique os <strong>registros de trabalho</strong> vinculados ao seu "
-"contrato recém-criado."
+"Verifique as <strong>Entradas de Trabalho</strong> ligadas ao seu contrato "
+"recentemente criado."
 
 #. module: hr_payroll
 #: model:hr.salary.rule,name:hr_payroll.default_child_support
 msgid "Child Support"
-msgstr "Auxílio-creche"
+msgstr "Pensão de Alimentos"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_salary_rule_category__children_ids
@@ -942,13 +962,13 @@ msgstr "Descendentes"
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.res_config_settings_view_form
 msgid "Choose a Payroll Localization"
-msgstr "Escolher uma Localização da Folha de Pagamentos"
+msgstr "Escolher uma Localização Salarial"
 
 #. module: hr_payroll
 #. odoo-javascript
 #: code:addons/hr_payroll/static/src/js/tours/hr_payroll.js:0
 msgid "Click here to create a new <strong>Contract</strong>."
-msgstr "Clique aqui para criar um novo <strong>contrato</strong>."
+msgstr "Clique aqui para criar um novo <strong>Contrato</strong>."
 
 #. module: hr_payroll
 #. odoo-javascript
@@ -956,7 +976,7 @@ msgstr "Clique aqui para criar um novo <strong>contrato</strong>."
 msgid ""
 "Click here to generate a <strong>Batch</strong> for the displayed Employees."
 msgstr ""
-"Clique aqui para gerar um <strong>lote</strong> para os funcionários "
+"Clique aqui para gerar um <strong>Lote</strong> para os Funcionários "
 "exibidos."
 
 #. module: hr_payroll
@@ -965,7 +985,7 @@ msgstr ""
 msgid ""
 "Click on <strong>Salary Information</strong> to access additional fields."
 msgstr ""
-"Clique em <strong>Informações salariais</strong> para acessar campos "
+"Clique em <strong>Informação Salarial</strong> para acessar campos "
 "adicionais."
 
 #. module: hr_payroll
@@ -973,7 +993,7 @@ msgstr ""
 #: code:addons/hr_payroll/static/src/js/tours/hr_payroll.js:0
 msgid "Click on Employees to pick one of your <strong>Employees</strong>."
 msgstr ""
-"Clique em Funcionários para escolher um de seus <strong>funcionários</"
+"Clique em Funcionários para escolher um de seus <strong>Funcionários</"
 "strong>."
 
 #. module: hr_payroll
@@ -983,27 +1003,27 @@ msgid ""
 "Click on Payroll to manage your employee's <strong>Work Entries</strong>, "
 "<strong>Contracts</strong> and <strong>Payslips</strong>."
 msgstr ""
-"Clique em Folha de pagamento para gerenciar os <strong>registros de "
-"trabalho</strong>, <strong>contratos</strong> e <strong>holerites</strong> "
-"de seus funcionários."
+"Clique em Folha de Salários para gerir <strong>Entradas de trabalho</"
+"strong>, <strong>Contratos</strong> e <strong>Recibos de Vencimento</strong> "
+"do seu funcionário."
 
 #. module: hr_payroll
 #. odoo-javascript
 #: code:addons/hr_payroll/static/src/js/tours/hr_payroll.js:0
 msgid "Click on the <strong>Payslip</strong>."
-msgstr "Clique em <strong>Holerite</strong>."
+msgstr "Clique no <strong>Recibo de Vencimento</strong>."
 
 #. module: hr_payroll
 #. odoo-javascript
 #: code:addons/hr_payroll/static/src/js/tours/hr_payroll.js:0
 msgid "Click on the <strong>Work Entries</strong> menu."
-msgstr "Clique no menu de <strong>registros de trabalho</strong>."
+msgstr "Clique no menu <strong>Entradas de trabalho</strong>."
 
 #. module: hr_payroll
 #. odoo-javascript
 #: code:addons/hr_payroll/static/src/components/dashboard/todo_list/todo_list.xml:0
 msgid "Close"
-msgstr "Encerrar"
+msgstr "Fechar"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip__paid_date
@@ -1013,7 +1033,7 @@ msgstr "Data de fecho"
 #. module: hr_payroll
 #: model:ir.model.fields.selection,name:hr_payroll.selection__hr_work_entry_type__round_days_type__half-up
 msgid "Closest"
-msgstr "Mais próximo"
+msgstr "Mais Próximo"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payroll_edit_payslip_line__code
@@ -1074,7 +1094,7 @@ msgstr "Contribuição da Empresa"
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_contract__full_time_required_hours
 msgid "Company Full Time"
-msgstr "Tempo integral da empresa"
+msgstr "Horário de Tempo Inteiro da Empresa"
 
 #. module: hr_payroll
 #: model:ir.model.fields.selection,name:hr_payroll.selection__hr_salary_attachment__state__close
@@ -1090,12 +1110,12 @@ msgstr "Cálculo"
 #: model:ir.actions.server,name:hr_payroll.action_hr_payroll_compute_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.view_hr_payslip_form
 msgid "Compute Sheet"
-msgstr "Folha de Cálculo"
+msgstr "Calcular Recibo"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip__compute_date
 msgid "Computed On"
-msgstr "Calculado em"
+msgstr "Calculado Em"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_salary_rule__condition_select
@@ -1128,7 +1148,7 @@ msgstr "Confirmar"
 #. odoo-javascript
 #: code:addons/hr_payroll/static/src/js/tours/hr_payroll.js:0
 msgid "Confirm the <strong>Payslip</strong>."
-msgstr "Confirme o <strong>holerite</strong>."
+msgstr "Confirme o <strong>Recibo de Vencimento</strong>."
 
 #. module: hr_payroll
 #: model:ir.model.fields.selection,name:hr_payroll.selection__hr_payslip_run__state__verify
@@ -1159,7 +1179,7 @@ msgstr "Contrato"
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip__contract_domain_ids
 msgid "Contract Domain"
-msgstr ""
+msgstr "Domínio do Contrato"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.res_config_settings_view_form
@@ -1169,7 +1189,7 @@ msgstr "Período de aviso de expiração do contrato"
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payroll_headcount_line__contract_names
 msgid "Contract Names"
-msgstr ""
+msgstr "Nomes de Contratos"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_payroll_structure_type_view_search
@@ -1184,12 +1204,12 @@ msgstr "Salário do contrato ("
 #. module: hr_payroll
 #: model:ir.model,name:hr_payroll.model_hr_contract_history
 msgid "Contract history"
-msgstr ""
+msgstr "Histórico do contrato"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_payroll_index_form_view
 msgid "Contract indexing"
-msgstr "Indexação de contrato"
+msgstr "Indexação de contratos"
 
 #. module: hr_payroll
 #: model:ir.actions.act_window,name:hr_payroll.action_hr_contract_repository
@@ -1214,12 +1234,12 @@ msgstr "Registos de Contribuição"
 #. module: hr_payroll
 #: model:hr.salary.rule,name:hr_payroll.hr_salary_rule_convanceallowance1
 msgid "Conveyance Allowance"
-msgstr "Auxílio-transporte"
+msgstr "Subsídio de Transporte"
 
 #. module: hr_payroll
 #: model:hr.salary.rule,name:hr_payroll.hr_salary_rule_ca_gravie
 msgid "Conveyance Allowance For Gravie"
-msgstr "Auxílio-transporte para Gravie"
+msgstr "Subsídio de Transporte Gravie"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip_input__amount
@@ -1247,7 +1267,7 @@ msgstr "Código do País"
 #. module: hr_payroll
 #: model:ir.actions.server,name:hr_payroll.action_hr_payroll_confirm_payroll
 msgid "Create Draft Entry"
-msgstr "Criar lançamento provisório"
+msgstr "Gerar Lançamento de Rascunho em Diário"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_salary_attachment_view_form
@@ -1263,12 +1283,12 @@ msgstr "Criar relatório de pagamento"
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.res_config_settings_view_form
 msgid "Create SEPA payment"
-msgstr "Criar pagamento SEPA"
+msgstr "Criar Pagamento SEPA"
 
 #. module: hr_payroll
 #: model:ir.actions.server,name:hr_payroll.action_new_salary_attachment
 msgid "Create Salary Attachment"
-msgstr "Criar anexo de salário"
+msgstr "Criar Anexo Salarial"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_work_entry_export_mixin__create_uid
@@ -1299,7 +1319,7 @@ msgstr "Criar uma nova estrutura salarial"
 #. odoo-javascript
 #: code:addons/hr_payroll/static/src/components/dashboard/todo_list/todo_list.xml:0
 msgid "Create new todo note"
-msgstr "Criar nova nota de tarefa a fazer"
+msgstr "Criar nova nota de tarefa"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payroll_dashboard_warning__create_uid
@@ -1392,7 +1412,7 @@ msgstr "Moeda"
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_work_entry_report_view_search
 msgid "Current month"
-msgstr "Mês atual"
+msgstr "Mês Atual"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payroll_headcount__is_name_custom
@@ -1435,7 +1455,7 @@ msgstr "Data para"
 #. module: hr_payroll
 #: model:ir.model.fields,help:hr_payroll.field_hr_salary_attachment__date_end
 msgid "Date at which this assignment has been set as completed or cancelled."
-msgstr "Data em que essa atribuição foi definida como concluída ou cancelada."
+msgstr "Data em que esta tarefa foi definida como concluída ou cancelada."
 
 #. module: hr_payroll
 #: model:ir.model.fields.selection,name:hr_payroll.selection__hr_work_entry_type__round_days__full
@@ -1469,17 +1489,17 @@ msgstr "Dias"
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payroll_report__count_leave
 msgid "Days of Paid Time Off"
-msgstr "Dias de folga remunerada"
+msgstr "Dias de Ausência Remunerada"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payroll_report__count_unforeseen_absence
 msgid "Days of Unforeseen Absence"
-msgstr "Dias de faltas inesperadas"
+msgstr "Dias de Ausência Imprevista"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payroll_report__count_leave_unpaid
 msgid "Days of Unpaid Time Off"
-msgstr "Dias de folga não remunerada"
+msgstr "Dias de Ausência Não Remunerada"
 
 #. module: hr_payroll
 #: model:ir.model.fields.selection,name:hr_payroll.selection__hr_work_entry_export_mixin__reference_month__12
@@ -1514,29 +1534,29 @@ msgstr "Dedução"
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payroll_structure__schedule_pay
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payroll_structure_type__default_schedule_pay
 msgid "Default Scheduled Pay"
-msgstr ""
+msgstr "Pagamento Programado Padrão"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payroll_structure_type__wage_type
 msgid "Default Wage Type"
-msgstr ""
+msgstr "Tipo de Rendimento Prédefinido"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payroll_structure_type__default_work_entry_type_id
 msgid "Default Work Entry Type"
-msgstr ""
+msgstr "Tipo de Entrada de Trabalho Padrão"
 
 #. module: hr_payroll
 #. odoo-javascript
 #: code:addons/hr_payroll/static/src/js/tours/hr_payroll.js:0
 msgid "Define a <strong>Wage</strong>."
-msgstr "Defina um <strong>salário</strong>."
+msgstr "Defina um <strong>Salário</strong>."
 
 #. module: hr_payroll
 #: model:ir.model.fields,help:hr_payroll.field_hr_payroll_structure__schedule_pay
 #: model:ir.model.fields,help:hr_payroll.field_hr_payroll_structure_type__default_schedule_pay
 msgid "Defines the frequency of the wage payment."
-msgstr "Define a frequência de pagamento do salário."
+msgstr "Define a periodicidade do pagamento do salário."
 
 #. module: hr_payroll
 #: model:ir.model.fields,help:hr_payroll.field_hr_payroll_edit_payslip_line__struct_id
@@ -1628,17 +1648,17 @@ msgstr "Nome a Exibir"
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.res_config_settings_view_form
 msgid "Display Payslip PDF File on a payslip form"
-msgstr ""
+msgstr "Mostrar o Ficheiro PDF do Recibo de Vencimento no Formulário do Recibo"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.payroll_hr_work_entry_type_view_form_inherit
 msgid "Display in Payslip"
-msgstr "Exibir no holerite"
+msgstr "Exibir no Recibo de Vencimento"
 
 #. module: hr_payroll
 #: model:res.groups,name:hr_payroll.group_payslip_display
 msgid "Display payslip PDF"
-msgstr "Exibir PDF do holerite"
+msgstr "Mostrar PDF do Recibo de Vencimento"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_salary_attachment__attachment
@@ -1667,12 +1687,12 @@ msgstr "Concluir Recibo"
 #. odoo-python
 #: code:addons/hr_payroll/models/hr_payslip.py:0
 msgid "Double Holiday Pay"
-msgstr ""
+msgstr "Subsídio de Férias em Dobro"
 
 #. module: hr_payroll
 #: model:ir.model.fields.selection,name:hr_payroll.selection__hr_work_entry_type__round_days_type__down
 msgid "Down"
-msgstr "Para baixo"
+msgstr "Baixo"
 
 #. module: hr_payroll
 #: model:ir.model.fields.selection,name:hr_payroll.selection__hr_payroll_employee_declaration__state__draft
@@ -1708,22 +1728,22 @@ msgstr "Alterar Linhas de Recibo de Salário"
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payroll_edit_payslip_line__edit_payslip_lines_wizard_id
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payroll_edit_payslip_worked_days_line__edit_payslip_lines_wizard_id
 msgid "Edit Payslip Lines Wizard"
-msgstr "Assistente de edição de linhas de holerite"
+msgstr "Assistente de Edição das Linhas do Recibo"
 
 #. module: hr_payroll
 #: model:ir.model,name:hr_payroll.model_hr_payroll_edit_payslip_worked_days_line
 msgid "Edit payslip line wizard worked days"
-msgstr "Assistente de edição de linhas do holerite - dias trabalhados"
+msgstr "Assistente de Edição da Linha do Recibo Dias Trabalhados"
 
 #. module: hr_payroll
 #: model:ir.model,name:hr_payroll.model_hr_payroll_edit_payslip_lines_wizard
 msgid "Edit payslip lines wizard"
-msgstr "Assistente de edição de linhas do holerite"
+msgstr "Assistente de Edição das Linhas do Recibo"
 
 #. module: hr_payroll
 #: model:ir.model,name:hr_payroll.model_hr_payroll_edit_payslip_line
 msgid "Edit payslip lines wizard line"
-msgstr "Assistente de edição de linhas do holerite - linha"
+msgstr "Linha do Assistente de Edição das Linhas do Recibo"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip__edited
@@ -1733,7 +1753,7 @@ msgstr "Alterado/a"
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_payroll_edit_payslip_lines_form_wizard
 msgid "Edition of Payslip Lines in the Payslip"
-msgstr "Edição das linhas de holerite no holerite"
+msgstr "Edição das Linhas do Recibo de Vencimento"
 
 #. module: hr_payroll
 #. odoo-python
@@ -1751,7 +1771,7 @@ msgstr "Contagem de funcionários elegíveis"
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip__email_cc
 msgid "Email cc"
-msgstr "Email cc"
+msgstr "E-mail cc"
 
 #. module: hr_payroll
 #: model:ir.model,name:hr_payroll.model_hr_employee
@@ -1776,7 +1796,7 @@ msgstr "Funcionário"
 #: model_terms:ir.ui.view,arch_db:hr_payroll.payroll_hr_employee_view_search
 #: model_terms:ir.ui.view,arch_db:hr_payroll.view_hr_payslip_filter
 msgid "Employee Code"
-msgstr ""
+msgstr "Código do Funcionário"
 
 #. module: hr_payroll
 #: model:ir.model,name:hr_payroll.model_hr_contract
@@ -1789,7 +1809,7 @@ msgstr "Contrato do Funcionário"
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payroll_headcount__employee_count
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_salary_attachment__employee_count
 msgid "Employee Count"
-msgstr "Total de funcionários"
+msgstr "Nº Funcionários"
 
 #. module: hr_payroll
 #. odoo-python
@@ -1820,7 +1840,7 @@ msgstr "Recibos de Vencimento do Funcionário"
 #. odoo-python
 #: code:addons/hr_payroll/models/hr_payslip.py:0
 msgid "Employee Trends"
-msgstr ""
+msgstr "Tendências dos Funcionários"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payroll_headcount_line__employee_type
@@ -1832,7 +1852,7 @@ msgstr "Tipo de funcionário"
 #. odoo-python
 #: code:addons/hr_payroll/wizard/hr_payroll_payment_report_wizard.py:0
 msgid "Employee address"
-msgstr ""
+msgstr "Endereço do Funcionário"
 
 #. module: hr_payroll
 #. odoo-python
@@ -1843,12 +1863,12 @@ msgstr "Nome do funcionário"
 #. module: hr_payroll
 #: model:hr.payroll.dashboard.warning,name:hr_payroll.hr_payroll_dashboard_warning_employee_with_different_company_on_contract
 msgid "Employee whose contracts and company are differents"
-msgstr ""
+msgstr "Funcionário cujos contratos e empresa são diferentes"
 
 #. module: hr_payroll
 #: model:ir.model.fields,help:hr_payroll.field_hr_contract__hourly_wage
 msgid "Employee's hourly gross wage."
-msgstr "Salário bruto por hora do funcionário."
+msgstr "Salário hora bruto do funcionário."
 
 #. module: hr_payroll
 #: model:ir.model.fields,help:hr_payroll.field_hr_contract__resource_calendar_id
@@ -1877,37 +1897,37 @@ msgstr "Funcionários"
 #. module: hr_payroll
 #: model:hr.payroll.dashboard.warning,name:hr_payroll.hr_payroll_dashboard_warning_employee_missing_from_open_batch
 msgid "Employees (With Running Contracts) missing from open batches"
-msgstr "Funcionários (com contratos em andamento) ausentes nos lotes abertos"
+msgstr "Funcionários (com contratos ativos) em falta nos lotes em aberto"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.view_hr_payslip_by_employees
 msgid "Employees Selection"
-msgstr ""
+msgstr "Seleção de Funcionários"
 
 #. module: hr_payroll
 #: model:hr.payroll.dashboard.warning,name:hr_payroll.hr_payroll_dashboard_warning_employee_ambiguous_contract
 msgid "Employees With Both New And Running Contracts"
-msgstr ""
+msgstr "Funcionários com Contratos Novos e Ativos"
 
 #. module: hr_payroll
 #: model:hr.payroll.dashboard.warning,name:hr_payroll.hr_payroll_dashboard_warning_employees_multiple_payslips
 msgid "Employees With Multiple Open Payslips of Same Type"
-msgstr "Funcionários com vários holerites em aberto do mesmo tipo"
+msgstr "Funcionários Com Vários Recibos de Vencimento em Aberto do Mesmo Tipo"
 
 #. module: hr_payroll
 #: model:hr.payroll.dashboard.warning,name:hr_payroll.hr_payroll_dashboard_warning_employee_without_bank_account
 msgid "Employees Without Bank account Number"
-msgstr "Funcionários sem número de conta bancária"
+msgstr "Funcionários Sem Número de Conta Bancária"
 
 #. module: hr_payroll
 #: model:hr.payroll.dashboard.warning,name:hr_payroll.hr_payroll_dashboard_warning_employee_without_identification
 msgid "Employees Without Identification Number"
-msgstr "Funcionários sem número de identificação"
+msgstr "Funcionários sem Número de Identificação"
 
 #. module: hr_payroll
 #: model:hr.payroll.dashboard.warning,name:hr_payroll.hr_payroll_dashboard_warning_employee_without_contract
 msgid "Employees Without Running Contracts"
-msgstr "Funcionários sem contratos em andamento"
+msgstr "Funcionários Sem Contratos Ativos"
 
 #. module: hr_payroll
 #: model:hr.payroll.dashboard.warning,name:hr_payroll.hr_payroll_dashboard_warning_nearly_expired_contracts
@@ -1918,7 +1938,7 @@ msgstr "Funcionários com contratos ativos quase terminando"
 #. odoo-python
 #: code:addons/hr_payroll/models/hr_payslip.py:0
 msgid "Employer Cost"
-msgstr "Custo do funcionário"
+msgstr "Custo para o Empregador"
 
 #. module: hr_payroll
 #: model:ir.model.fields,help:hr_payroll.field_hr_payroll_structure__hide_basic_on_pdf
@@ -1949,13 +1969,13 @@ msgstr "Erro"
 #: code:addons/hr_payroll/models/hr_salary_rule_category.py:0
 msgid "Error! You cannot create recursive hierarchy of Salary Rule Category."
 msgstr ""
-"Erro: não é possível criar uma hierarquia recorrente de categoria de regra "
-"salarial."
+"Erro! Não é possível criar uma hierarquia recursiva na Categoria de Regras "
+"Salariais."
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_salary_attachment__date_estimated_end
 msgid "Estimated End Date"
-msgstr "Data final estimada"
+msgstr "Data Final Estimada"
 
 #. module: hr_payroll
 #: model:ir.model.fields,help:hr_payroll.field_hr_payslip_line__partner_id
@@ -1971,18 +1991,18 @@ msgstr "Exportar"
 #. module: hr_payroll
 #: model:ir.model.fields,help:hr_payroll.field_hr_payslip_run__payment_report
 msgid "Export .csv file related to this batch"
-msgstr ""
+msgstr "Exportar um arquivo .csv relacionado com este recibo de vencimento"
 
 #. module: hr_payroll
 #: model:ir.model.fields,help:hr_payroll.field_hr_payslip__payment_report
 msgid "Export .csv file related to this payslip"
-msgstr "Exportar arquivo .csv relacionado a esse holerite"
+msgstr "Exportar arquivo .csv relacionado a este recibo de vencimento"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_work_entry_export_mixin_form_view
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_work_entry_export_mixin_list_view
 msgid "Export Employee Work Entries"
-msgstr "Exportar registros de trabalho do funcionário"
+msgstr "Exportar registos de trabalho do funcionário"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_work_entry_export_mixin__export_file
@@ -1997,12 +2017,12 @@ msgstr "Exportar nome de arquivo"
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payroll_payment_report_wizard__export_format
 msgid "Export Format"
-msgstr "Formato de exportação:"
+msgstr "Formato de Exportação"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.view_hr_payslip_form
 msgid "Export Payslip"
-msgstr "Exportar holerite"
+msgstr "Exportar Recibo de Vencimento"
 
 #. module: hr_payroll
 #: model:ir.model.fields.selection,name:hr_payroll.selection__hr_work_entry_export_mixin__reference_month__2
@@ -2014,14 +2034,14 @@ msgstr "Fevereiro"
 #. odoo-javascript
 #: code:addons/hr_payroll/static/src/js/tours/hr_payroll.js:0
 msgid "First, we'll create a new <strong>Contract</strong>."
-msgstr "Primeiro, criaremos um novo <strong>contrato</strong>."
+msgstr "Primeiro, criaremos um novo <strong>Contrato</strong>."
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip_line__amount_fix
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_salary_rule__amount_fix
 #: model:ir.model.fields.selection,name:hr_payroll.selection__hr_salary_rule__amount_select__fix
 msgid "Fixed Amount"
-msgstr "Valor fixo"
+msgstr "Montante Fixo"
 
 #. module: hr_payroll
 #: model:ir.model.fields.selection,name:hr_payroll.selection__hr_contract__wage_type__monthly
@@ -2047,7 +2067,7 @@ msgstr "Seguidores (Parceiros)"
 #: model:ir.model.fields,help:hr_payroll.field_hr_payslip__activity_type_icon
 #: model:ir.model.fields,help:hr_payroll.field_hr_payslip_run__activity_type_icon
 msgid "Font awesome icon e.g. fa-tasks"
-msgstr "Ícone do Font awesome ex. fa-tasks"
+msgstr "ícone do Font awesome ex. fa-tasks"
 
 #. module: hr_payroll
 #: model:ir.model.fields,help:hr_payroll.field_hr_payslip_line__amount_percentage
@@ -2072,7 +2092,7 @@ msgstr "De"
 #. odoo-python
 #: code:addons/hr_payroll/wizard/hr_payroll_payslips_by_employees.py:0
 msgid "From %(from_date)s to %(end_date)s"
-msgstr ""
+msgstr "De %(from_date)s até %(end_date)s"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_salary_rule_form
@@ -2110,12 +2130,12 @@ msgstr "Gerar Recibos de Vencimento"
 #: code:addons/hr_payroll/models/hr_payslip.py:0
 #: code:addons/hr_payroll/models/hr_payslip_run.py:0
 msgid "Generate a Payment Report"
-msgstr ""
+msgstr "Gerar um Relatório de Pagamento"
 
 #. module: hr_payroll
 #: model:ir.actions.server,name:hr_payroll.action_generate_payslips_from_work_entries
 msgid "Generate payslips"
-msgstr ""
+msgstr "Gerar Recibos de Vencimento"
 
 #. module: hr_payroll
 #: model:ir.model,name:hr_payroll.model_hr_payslip_employees
@@ -2130,18 +2150,18 @@ msgstr "PDF gerado"
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_payslip_run_form
 msgid "Generated Payslips"
-msgstr ""
+msgstr "Gerar Recibos de Vencimento"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_payroll_note_demo_content
 msgid "Give insurance card to new registered employees"
-msgstr ""
+msgstr "Fornecer cartão de seguro a novos funcionários registados"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payroll_report__gross_wage
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip__gross_wage
 msgid "Gross Wage"
-msgstr "Salário bruto"
+msgstr "Salário Bruto"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_payroll_employee_declaration_view_search
@@ -2155,12 +2175,12 @@ msgstr "Salário bruto"
 #: model_terms:ir.ui.view,arch_db:hr_payroll.view_hr_payslip_line_filter
 #: model_terms:ir.ui.view,arch_db:hr_payroll.view_hr_rule_filter
 msgid "Group By"
-msgstr "Agrupar Por"
+msgstr "Agrupar por"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_res_config_settings__group_payslip_display
 msgid "Group Payslip Display"
-msgstr ""
+msgstr "Exibição Agrupada dos Recibos de Vencimento"
 
 #. module: hr_payroll
 #: model:ir.model,name:hr_payroll.model_hr_payroll_payment_report_wizard
@@ -2170,12 +2190,12 @@ msgstr "Assistente de relatório de folha de pagamento de RH"
 #. module: hr_payroll
 #: model:ir.model,name:hr_payroll.model_hr_work_entry
 msgid "HR Work Entry"
-msgstr "RH - Registro de trabalho"
+msgstr "Entrada de Trabalho HR"
 
 #. module: hr_payroll
 #: model:ir.model,name:hr_payroll.model_hr_work_entry_type
 msgid "HR Work Entry Type"
-msgstr "Tipo de registro de trabalho de RH"
+msgstr "Tipo de Entrada de Trabalho HR"
 
 #. module: hr_payroll
 #: model:ir.model.fields.selection,name:hr_payroll.selection__hr_work_entry_type__round_days__half
@@ -2185,39 +2205,39 @@ msgstr "Meio dia"
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_salary_attachment__has_done_payslip
 msgid "Has Done Payslip"
-msgstr "Tem holerite concluído"
+msgstr "Tem Recibo de Vencimento Concluído"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip__has_message
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip_run__has_message
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_salary_attachment__has_message
 msgid "Has Message"
-msgstr "Tem Mensagem"
+msgstr "Há Mensagem"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip__has_negative_net_to_report
 msgid "Has Negative Net To Report"
-msgstr "Tem líquido negativo para relatar"
+msgstr "Tem Líquido Negativo a Reportar"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip__has_refund_slip
 msgid "Has Refund Slip"
-msgstr "Tem boleto de reembolso"
+msgstr "Tem Recibo de Reembolso"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_salary_attachment__has_similar_attachment
 msgid "Has Similar Attachment"
-msgstr "Tem um anexo semelhante"
+msgstr "Tem Anexo Semelhante"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_salary_attachment__has_similar_attachment_warning
 msgid "Has Similar Attachment Warning"
-msgstr "Aviso de 'Tem anexo semelhante'"
+msgstr "Aviso Anexo Semelhante"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_salary_attachment__has_total_amount
 msgid "Has Total Amount"
-msgstr "Tem valor total"
+msgstr "Tem Montante Total"
 
 #. module: hr_payroll
 #: model:ir.actions.act_window,name:hr_payroll.hr_payroll_headcount_action
@@ -2266,7 +2286,7 @@ msgstr "Ocultar básico no PDF"
 #: model:ir.model.fields.selection,name:hr_payroll.selection__hr_contract__wage_type__hourly
 #: model:ir.model.fields.selection,name:hr_payroll.selection__hr_payroll_structure_type__wage_type__hourly
 msgid "Hourly Wage"
-msgstr "Salário por hora"
+msgstr "Salário Hora"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.report_payslip
@@ -2282,12 +2302,12 @@ msgstr "Horas / semana"
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_contract__hours_per_week
 #: model:ir.model.fields,field_description:hr_payroll.field_resource_calendar__hours_per_week
 msgid "Hours per Week"
-msgstr "Horas por semana"
+msgstr "Horas por Semana"
 
 #. module: hr_payroll
 #: model:hr.salary.rule,name:hr_payroll.hr_salary_rule_houserentallowance1
 msgid "House Rent Allowance"
-msgstr "Auxílio-aluguel de casa"
+msgstr "Subsídio de Arrendamento de Casa"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payroll_dashboard_warning__id
@@ -2317,7 +2337,7 @@ msgstr "Auxílio-aluguel de casa"
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_salary_rule_category__id
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_work_entry_report__id
 msgid "ID"
-msgstr "Id."
+msgstr "ID"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip__activity_exception_icon
@@ -2336,7 +2356,7 @@ msgstr "Ícone para indicar uma exceção na atividade."
 #: model:ir.model.fields,help:hr_payroll.field_hr_payslip_run__message_needaction
 #: model:ir.model.fields,help:hr_payroll.field_hr_salary_attachment__message_needaction
 msgid "If checked, new messages require your attention."
-msgstr "Se marcado, há novas mensagens que requerem a sua atenção."
+msgstr "Se selecionado, há novas mensagens que requerem a sua atenção."
 
 #. module: hr_payroll
 #: model:ir.model.fields,help:hr_payroll.field_hr_payslip__message_has_error
@@ -2346,7 +2366,7 @@ msgstr "Se marcado, há novas mensagens que requerem a sua atenção."
 #: model:ir.model.fields,help:hr_payroll.field_hr_salary_attachment__message_has_error
 #: model:ir.model.fields,help:hr_payroll.field_hr_salary_attachment__message_has_sms_error
 msgid "If checked, some messages have a delivery error."
-msgstr "Se estiver marcado, algumas mensagens têm um erro na entrega."
+msgstr "Se estiver marcado, algumas mensagens têm um erro de entrega."
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.view_hr_payslip_by_employees
@@ -2354,12 +2374,14 @@ msgid ""
 "If empty, the default salary structure from the Salary structure type of the "
 "employee will be used"
 msgstr ""
+"Se vazio, a estrutura salarial predefinida do tipo de estrutura salarial do "
+"funcionário será usada"
 
 #. module: hr_payroll
 #: model:ir.model.fields,help:hr_payroll.field_hr_employee__is_non_resident
 #: model:ir.model.fields,help:hr_payroll.field_res_users__is_non_resident
 msgid "If recipient lives in a foreign country"
-msgstr "Se o destinatário mora em um país estrangeiro"
+msgstr "Se o destinatário reside em um país estrangeiro"
 
 #. module: hr_payroll
 #: model:ir.model.fields,help:hr_payroll.field_hr_payslip_input_type__is_quantity
@@ -2393,12 +2415,12 @@ msgstr "Imagem"
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip__image_128
 msgid "Image 128"
-msgstr "Imagem 128"
+msgstr "Image 128"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_contract_view_tree
 msgid "Index Contracts"
-msgstr "Indexar contratos"
+msgstr "Indexar Contratos"
 
 #. module: hr_payroll
 #: model:ir.actions.act_window,name:hr_payroll.action_hr_payroll_index
@@ -2434,7 +2456,7 @@ msgstr "Nota Interna"
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_employee__internet_invoice
 msgid "Internet Subscription Invoice"
-msgstr "Fatura de assinatura da internet"
+msgstr "Fatura de Subscrição de Internet"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip__message_is_follower
@@ -2447,32 +2469,32 @@ msgstr "É Seguidor"
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_contract__is_fulltime
 #: model:ir.model.fields,field_description:hr_payroll.field_resource_calendar__is_fulltime
 msgid "Is Full Time"
-msgstr "É tempo integral"
+msgstr "É a Tempo Inteiro"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip_worked_days__is_paid
 msgid "Is Paid"
-msgstr "Está Pago"
+msgstr "É Pago"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_payslip_line_view_search_register
 msgid "Is Register"
-msgstr "É registro"
+msgstr "Tem Registo"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip__is_regular
 msgid "Is Regular"
-msgstr "É regular"
+msgstr "É Regular"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip__is_superuser
 msgid "Is Superuser"
-msgstr "É superusuário"
+msgstr "É Superutilizador"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip__is_wrong_duration
 msgid "Is Wrong Duration"
-msgstr "É duração incorreta"
+msgstr "Tem Duração Incorreta"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip_input_type__is_quantity
@@ -2499,6 +2521,9 @@ msgid ""
 "basic salary per product can defined in expression like: result = "
 "inputs['SALEURO'].amount * contract.wage * 0.01."
 msgstr ""
+"É usado em computação. Por ex. uma regra para vendedores com 1%% de comissão "
+"do salário básico por produto pode ser definido em expressões do tipo: "
+"result = inputs['SALEURO'].amount * contract.wage * 0.01."
 
 #. module: hr_payroll
 #: model:ir.model.fields.selection,name:hr_payroll.selection__hr_work_entry_export_mixin__reference_month__1
@@ -2545,13 +2570,13 @@ msgstr "Junho"
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.payroll_report_view_search
 msgid "Last 365 Days Payslip"
-msgstr "Holerites dos últimos 365 dias"
+msgstr "Recibos dos Últimos 365 Dias"
 
 #. module: hr_payroll
 #. odoo-python
 #: code:addons/hr_payroll/models/hr_payslip.py:0
 msgid "Last Departures"
-msgstr "Últimas partidas"
+msgstr "Saídas Recentes"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_payslip_line_view_search_register
@@ -2632,7 +2657,7 @@ msgstr "Nome da linha"
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payroll_declaration_mixin__lines_count
 msgid "Lines Count"
-msgstr ""
+msgstr "Contagem de Linhas"
 
 #. module: hr_payroll
 #: model:ir.model.fields,help:hr_payroll.field_hr_salary_rule_category__parent_id
@@ -2646,12 +2671,12 @@ msgstr ""
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_payroll_note_demo_content
 msgid "Links:"
-msgstr ""
+msgstr "Links:"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip__paid
 msgid "Made Payment Order? "
-msgstr "Fez o pedido de pagamento? "
+msgstr "Emitiu Ordem de Pagamento? "
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip__message_main_attachment_id
@@ -2667,7 +2692,7 @@ msgstr "Março"
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_salary_attachment_view_form
 msgid "Mark as Completed"
-msgstr "Marcar como concluído"
+msgstr "Marcar como Concluído"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_payslip_run_form
@@ -2679,7 +2704,7 @@ msgstr "Marcar como pago"
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payroll_report__master_department_id
 #: model_terms:ir.ui.view,arch_db:hr_payroll.payroll_report_view_search
 msgid "Master Department"
-msgstr "Departamento principal"
+msgstr "Departamento Principal"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_salary_rule__condition_range_max
@@ -2695,14 +2720,14 @@ msgstr "Maio"
 #. module: hr_payroll
 #: model:hr.salary.rule,name:hr_payroll.hr_salary_rule_meal_voucher
 msgid "Meal Voucher"
-msgstr "Vale-refeição"
+msgstr "Vale Refeição"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip__message_has_error
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip_run__message_has_error
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_salary_attachment__message_has_error
 msgid "Message Delivery error"
-msgstr "Erro na Entrega de Mensagem"
+msgstr "Erro de Envio de Mensagem"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip__message_ids
@@ -2719,12 +2744,12 @@ msgstr "Gama mínima"
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_employee__mobile_invoice
 msgid "Mobile Subscription Invoice"
-msgstr "Fatura de assinatura de celular"
+msgstr "Fatura de Serviço Móvel"
 
 #. module: hr_payroll
 #: model:ir.model,name:hr_payroll.model_report_hr_payroll_contribution_register
 msgid "Model for Printing hr.payslip.line grouped by register"
-msgstr "Modelo para impressão de hr.payslip.line agrupado por registro"
+msgstr "Modelo de impressão de hr.payslip.line agrupado por registo"
 
 #. module: hr_payroll
 #. odoo-javascript
@@ -2737,13 +2762,13 @@ msgstr "Mensalmente"
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_salary_attachment_view_tree
 msgid "Monthly Amount"
-msgstr "Valor mensal"
+msgstr "Valor Mensal"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip__my_activity_date_deadline
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip_run__my_activity_date_deadline
 msgid "My Activity Deadline"
-msgstr "Prazo da Minha Atividade"
+msgstr "Prazo das Minhas Atividades"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payroll_dashboard_warning__name
@@ -2769,8 +2794,8 @@ msgid ""
 "Name to be set on a payslip. Example: 'End of the year bonus'. If not set, "
 "the default value is 'Salary Slip'"
 msgstr ""
-"Nome a ser definido em um holerite. Exemplo: \"Bônus de fim de ano\". Se não "
-"for definido, o valor padrão será 'Holerite'"
+"Nome a ser definido no recibo de vencimento. Exemplo: 'Bónus de final de "
+"ano'. Se não for definido, o valor padrão é 'Recibo de Vencimento'"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.report_light_payslip
@@ -2780,22 +2805,22 @@ msgstr "Nome:"
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip__negative_net_to_report_amount
 msgid "Negative Net To Report Amount"
-msgstr "Valor líquido negativo a reportar"
+msgstr "Valor Líquido a Reportar Negativo"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip__negative_net_to_report_display
 msgid "Negative Net To Report Display"
-msgstr "Exibição de líquido negativo a reportar"
+msgstr "Exibição de Valor Líquido a Reportar Negativo"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip__negative_net_to_report_message
 msgid "Negative Net To Report Message"
-msgstr "Mensagem de líquido negativo a reportar"
+msgstr "Mensagem de Valor Líquido a Reportar Negativo"
 
 #. module: hr_payroll
 #: model:mail.activity.type,name:hr_payroll.mail_activity_data_hr_payslip_negative_net
 msgid "Negative Net to Report"
-msgstr "Líquido negativo a reportar"
+msgstr "Valor Líquido a Reportar Negativo"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_salary_attachment__is_refund
@@ -2823,7 +2848,7 @@ msgstr "Salário Líquido"
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payroll_report__net_wage
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip__net_wage
 msgid "Net Wage"
-msgstr "Salário líquido"
+msgstr "Salário Líquido"
 
 #. module: hr_payroll
 #. odoo-python
@@ -2835,7 +2860,7 @@ msgstr "Novo"
 #. module: hr_payroll
 #: model:hr.payroll.dashboard.warning,name:hr_payroll.hr_payroll_dashboard_warning_new_contracts
 msgid "New Contracts"
-msgstr ""
+msgstr "Novos Contratos"
 
 #. module: hr_payroll
 #. odoo-python
@@ -2847,19 +2872,19 @@ msgstr "Novos Funcionários"
 #. odoo-python
 #: code:addons/hr_payroll/wizard/hr_payroll_payslips_by_employees.py:0
 msgid "New Payslip"
-msgstr "Novo holerite"
+msgstr "Novo Recibo de Vencimento"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip__activity_calendar_event_id
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip_run__activity_calendar_event_id
 msgid "Next Activity Calendar Event"
-msgstr "Próximo Evento do Calendário de Atividades"
+msgstr "Nova Atividade de Calendário"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip__activity_date_deadline
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip_run__activity_date_deadline
 msgid "Next Activity Deadline"
-msgstr "Data Limite Para a Próxima Atividade"
+msgstr "Prazo da Próxima Atividade"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip__activity_summary
@@ -2886,12 +2911,12 @@ msgstr "Não há número de identificação no funcionário !!!"
 #. module: hr_payroll
 #: model:ir.model.fields.selection,name:hr_payroll.selection__hr_work_entry_type__round_days__no
 msgid "No Rounding"
-msgstr "Sem arredondamento"
+msgstr "Sem Arredondamento"
 
 #. module: hr_payroll
 #: model:ir.model.constraint,message:hr_payroll.constraint_hr_employee_unique_registration_number
 msgid "No duplication of registration numbers is allowed"
-msgstr "Não é permitida a duplicação de números de registro"
+msgstr "Não é permitida a duplicação de números de registo"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip_input_type__default_no_end_date
@@ -2909,8 +2934,14 @@ msgstr ""
 #. module: hr_payroll
 #. odoo-python
 #: code:addons/hr_payroll/models/hr_payslip.py:0
-msgid "Non-recurring performance-related benefits"
+msgid "No running contract over payslip period"
 msgstr ""
+
+#. module: hr_payroll
+#. odoo-python
+#: code:addons/hr_payroll/models/hr_payslip.py:0
+msgid "Non-recurring performance-related benefits"
+msgstr "Benefícios não-recorrentes relacionados com desempenho"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_employee__is_non_resident
@@ -2931,8 +2962,8 @@ msgid ""
 "Note a description of your parameter, when it's used, how is it computed, "
 "what's the source, ..."
 msgstr ""
-"Anote uma descrição de seu parâmetro, quando ele é usado, como é calculado, "
-"qual é a origem..."
+"Anote uma descrição do seu parâmetro. Quando é usado, como é calculado, qual "
+"é a fonte, ..."
 
 #. module: hr_payroll
 #. odoo-python
@@ -2941,8 +2972,8 @@ msgid ""
 "Note: There are previous payslips with a negative amount for a total of %s "
 "to report."
 msgstr ""
-"Observação: há holerites anteriores com um valor negativo em um total de %s "
-"a reportar."
+"Nota: Existem recibos de vencimento anteriores com um valor negativo, "
+"totalizando %s a reportar."
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_salary_rule_category_form
@@ -2952,7 +2983,7 @@ msgstr "Notas"
 #. module: hr_payroll
 #: model_terms:ir.actions.act_window,help:hr_payroll.action_contribution_registers
 msgid "Nothing to show"
-msgstr "Nada para mostrar"
+msgstr "Nada a Mostrar"
 
 #. module: hr_payroll
 #: model:ir.model.fields.selection,name:hr_payroll.selection__hr_work_entry_export_mixin__reference_month__11
@@ -3011,8 +3042,7 @@ msgstr "Número de erros"
 msgid ""
 "Number of hours to work on the company schedule to be considered as fulltime."
 msgstr ""
-"Número de horas a serem trabalhadas no cronograma da empresa para ser "
-"considerado como tempo integral."
+"Número de horas no horário da empresa para ser considerado a tempo inteiro."
 
 #. module: hr_payroll
 #: model:ir.model.fields,help:hr_payroll.field_hr_payslip__message_needaction_counter
@@ -3026,12 +3056,13 @@ msgstr "Número de mensagens que requerem uma ação"
 #: model:ir.model.fields,help:hr_payroll.field_hr_payslip_run__message_has_error_counter
 #: model:ir.model.fields,help:hr_payroll.field_hr_salary_attachment__message_has_error_counter
 msgid "Number of messages with delivery error"
-msgstr "Número de mensagens com um erro na entrega"
+msgstr "Número de mensagens com um erro de entrega"
 
 #. module: hr_payroll
 #: model:ir.model.fields,help:hr_payroll.field_hr_salary_attachment__occurrences
 msgid "Number of times the salary attachment will appear on the payslip."
-msgstr "Número de vezes que o anexo de salário aparecerá no holerite."
+msgstr ""
+"Número de vezes que o anexo de salário aparecerá no recibo de vencimento."
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_salary_attachment__occurrences
@@ -3047,7 +3078,7 @@ msgstr "Outubro"
 #. module: hr_payroll
 #: model:res.groups,name:hr_payroll.group_hr_payroll_user
 msgid "Officer: Manage all contracts"
-msgstr "Administrador: gerenciar todos os contratos"
+msgstr "Responsável: Gerir todos os contratos"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_payroll_note_demo_content
@@ -3061,7 +3092,7 @@ msgid ""
 "On the first tab is the amount of worked time giving you a <strong>gross "
 "amount</strong>."
 msgstr ""
-"Na primeira aba está a quantidade de tempo trabalhado, o que lhe dá um "
+"No primeiro separador está a quantidade de tempo trabalhado, dando-lhe um "
 "<strong>valor bruto</strong>."
 
 #. module: hr_payroll
@@ -3071,8 +3102,8 @@ msgid ""
 "On the second tab is the computation of the rules linked to the Structure "
 "resulting in a <strong>net amount</strong>."
 msgstr ""
-"Na segunda aba, há o cálculo das regras vinculadas à estrutura, resultando "
-"em um <strong>valor líquido</strong>."
+"No segundo separador, está o cálculo das regras vinculadas à Estrutura, "
+"resultando em <strong>valor líquido</strong>."
 
 #. module: hr_payroll
 #. odoo-javascript
@@ -3081,13 +3112,13 @@ msgid ""
 "On the smartbutton, you can find all the <strong>Payslips</strong> included "
 "in the Batch."
 msgstr ""
-"No botão inteligente, você pode encontrar todos os <strong>holerites</"
-"strong> incluídos no lote."
+"No botão inteligente, pode encontrar todos os <strong>Recibos</strong> "
+"incluídos no Lote."
 
 #. module: hr_payroll
 #: model:ir.actions.server,name:hr_payroll.ir_actions_server_action_open_reporting
 msgid "Open Payroll Reporting"
-msgstr "Relatório de folha de pagamento em aberto"
+msgstr "Abrir Relatórios de Processamento Salarial"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.view_hr_payslip_form
@@ -3104,18 +3135,18 @@ msgstr "Outra Informação"
 #: model:ir.model.fields.selection,name:hr_payroll.selection__hr_salary_rule__condition_select__input
 #: model_terms:ir.ui.view,arch_db:hr_payroll.view_hr_employee_grade_form
 msgid "Other Input"
-msgstr "Outras entradas"
+msgstr "Outra Entrada"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payroll_structure__input_line_type_ids
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip_input___allowed_input_type_ids
 msgid "Other Input Line"
-msgstr "Outra linha de entrada"
+msgstr "Outra Linha de Entrada"
 
 #. module: hr_payroll
 #: model:ir.ui.menu,name:hr_payroll.menu_hr_payslip_entry_type_view
 msgid "Other Input Types"
-msgstr "Outros tipos de entrada"
+msgstr "Tipos de Outras Entradas"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.view_hr_payslip_form
@@ -3125,7 +3156,7 @@ msgstr "Outras Entradas"
 #. module: hr_payroll
 #: model:hr.work.entry.type,name:hr_payroll.hr_work_entry_type_out_of_contract
 msgid "Out of Contract"
-msgstr "Fora de contrato"
+msgstr "Fora do Contrato"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payroll_declaration_mixin__pdf_error
@@ -3152,17 +3183,17 @@ msgstr "Pago"
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_salary_attachment__paid_amount
 msgid "Paid Amount"
-msgstr "Valor pago"
+msgstr "Montante Pago"
 
 #. module: hr_payroll
 #: model:ir.model.fields.selection,name:hr_payroll.selection__hr_payroll_report__work_type__2
 msgid "Paid Time Off"
-msgstr "Licença remunerada"
+msgstr "Ausência Remunerada"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_rule_parameter_value__parameter_value
 msgid "Parameter Value"
-msgstr "Valor do parâmetro"
+msgstr "Valor do Parâmetro"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_salary_rule_category__parent_id
@@ -3173,12 +3204,12 @@ msgstr "Grupo Ascendente"
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_contract__time_credit
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_contract_search_inherit
 msgid "Part Time"
-msgstr "Meio período"
+msgstr "Tempo Parcial"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_contract__time_credit_type_id
 msgid "Part Time Work Entry Type"
-msgstr "Tipo de registro de trabalho de meio período"
+msgstr "Tipo de Entrada de Trabalho a Tempo Parcial"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_contract_form_inherit
@@ -3203,12 +3234,12 @@ msgstr "Período de pagamento:"
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip_line__slip_id
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip_worked_days__payslip_id
 msgid "Pay Slip"
-msgstr "Recibo de Salário"
+msgstr "Recibo de Vencimento"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payroll_edit_payslip_worked_days_line__slip_id
 msgid "PaySlip"
-msgstr "Holerite"
+msgstr "Recibo de Vencimento"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.contribution_register
@@ -3250,7 +3281,7 @@ msgstr "Folha de Salários"
 #. module: hr_payroll
 #: model:ir.actions.server,name:hr_payroll.action_reset_work_entries
 msgid "Payroll - Technical: Reset Work Entries"
-msgstr "Folha de pagamento - Técnico: redefinir registros de trabalho"
+msgstr "Folha de Salários - Técnico: Reinicializar Entradas de Trabalho"
 
 #. module: hr_payroll
 #: model:ir.actions.act_window,name:hr_payroll.payroll_report_action
@@ -3259,22 +3290,22 @@ msgstr "Folha de pagamento - Técnico: redefinir registros de trabalho"
 #: model_terms:ir.ui.view,arch_db:hr_payroll.payroll_report_view_pivot
 #: model_terms:ir.ui.view,arch_db:hr_payroll.payroll_report_view_search
 msgid "Payroll Analysis"
-msgstr "Análise de folha"
+msgstr "Análise Salarial"
 
 #. module: hr_payroll
 #: model:ir.model,name:hr_payroll.model_hr_payroll_report
 msgid "Payroll Analysis Report"
-msgstr "Relatório de análise de folha"
+msgstr "Relatório de Análise Salarial"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payroll_edit_payslip_worked_days_line__code
 msgid "Payroll Code"
-msgstr "Código da folha de pagamento"
+msgstr "Código Salarial"
 
 #. module: hr_payroll
 #: model:ir.actions.client,name:hr_payroll.hr_payroll_dashboard_open
 msgid "Payroll Dashboard"
-msgstr "Painel de Folha de Pagamento"
+msgstr "Painel de Controlo Salarial"
 
 #. module: hr_payroll
 #: model:ir.model,name:hr_payroll.model_hr_payroll_dashboard_warning
@@ -3301,7 +3332,7 @@ msgstr "Declaração de funcionário da folha de pagamento"
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.res_config_settings_view_form
 msgid "Payroll Entries"
-msgstr "Lançamentos de folhas de pagamento"
+msgstr "Lançamentos Salariais"
 
 #. module: hr_payroll
 #: model:ir.model,name:hr_payroll.model_hr_payroll_headcount
@@ -3311,57 +3342,57 @@ msgstr "Número de funcionários da folha de pagamento"
 #. module: hr_payroll
 #: model:ir.model,name:hr_payroll.model_hr_payroll_note
 msgid "Payroll Note"
-msgstr "Nota de folha de pagamento"
+msgstr "Nota Salarial"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.res_config_settings_view_form
 msgid "Payroll Rules"
-msgstr "Regras de folha de pagamento"
+msgstr "Regras Salariais"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.res_config_settings_view_form
 msgid "Payroll SEPA"
-msgstr "Folha de pagamento SEPA"
+msgstr "SEPA Salarial"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.view_hr_payroll_structure_filter
 msgid "Payroll Structures"
-msgstr "Estruturas da Folha de Salários"
+msgstr "Estruturas Salariais"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.res_config_settings_view_form
 msgid "Payroll rules that apply to your country"
-msgstr "Regras da folha de pagamento que se aplicam ao seu país"
+msgstr "Regras salariais aplicáveis ao seu país"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_payroll_note_demo_content
 msgid "Payroll tips &amp; tricks:"
-msgstr "Dicas de folha de pagamento:"
+msgstr "Dicas &amp; truques de Salários:"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_res_config_settings__module_hr_payroll_account
 msgid "Payroll with Accounting"
-msgstr "Folha de pagamento com Financeiro"
+msgstr "Salários com Contabilidade"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_res_config_settings__module_hr_payroll_account_iso20022
 msgid "Payroll with SEPA payment"
-msgstr "Folha de pagamento com pagamento SEPA"
+msgstr "Salários com Pagamentos SEPA"
 
 #. module: hr_payroll
 #: model:ir.actions.server,name:hr_payroll.ir_cron_generate_payslip_pdfs_ir_actions_server
 msgid "Payroll: Generate pdfs"
-msgstr "Folha de pagamento: gerar PDFs"
+msgstr "Salários: Gerar pdfs"
 
 #. module: hr_payroll
 #: model:mail.template,name:hr_payroll.mail_template_new_payslip
 msgid "Payroll: New Payslip"
-msgstr "Folha de pagamento: novo holerite"
+msgstr "Salários: Novo Recibo de Vencimento"
 
 #. module: hr_payroll
 #: model:ir.actions.server,name:hr_payroll.ir_cron_update_payroll_data_ir_actions_server
 msgid "Payroll: Update data"
-msgstr "Folha de pagamento: atualizar dados"
+msgstr "Salários: Atualizar dados"
 
 #. module: hr_payroll
 #. odoo-python
@@ -3373,13 +3404,14 @@ msgstr "Folha de pagamento: atualizar dados"
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payroll_report__payslip_id
 #: model_terms:ir.ui.view,arch_db:hr_payroll.view_hr_payslip_form
 msgid "Payslip"
-msgstr "Recibo de vencimento"
+msgstr "Recibo de Vencimento"
 
 #. module: hr_payroll
 #. odoo-python
 #: code:addons/hr_payroll/models/hr_payslip.py:0
 msgid "Payslip 'Date From' must be earlier than 'Date To'."
-msgstr "A 'Data de' da folha de pagamento deve ser anterior à 'Data até'."
+msgstr ""
+"A 'Data Inicial' do recibo de vencimento deve ser anterior à 'Data Final'."
 
 #. module: hr_payroll
 #: model:ir.actions.report,name:hr_payroll.action_report_light_payslip
@@ -3389,12 +3421,12 @@ msgstr "Contracheque (Light)"
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_salary_attachment__monthly_amount
 msgid "Payslip Amount"
-msgstr "Total de holerites"
+msgstr "Valor do Recibo de Vencimento"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_payslip_run_filter
 msgid "Payslip Batch"
-msgstr ""
+msgstr "Lote de Recibos de Vencimento"
 
 #. module: hr_payroll
 #: model:ir.model,name:hr_payroll.model_hr_payslip_run
@@ -3405,12 +3437,12 @@ msgstr "Lotes de Recibos de Vencimento"
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_employee__payslip_count
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip_run__payslip_count
 msgid "Payslip Count"
-msgstr "Contagem de holerites"
+msgstr "Contagem de Recibos de Vencimento"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.view_hr_payslip_by_employees
 msgid "Payslip Generation"
-msgstr ""
+msgstr "Geração de Recibos de Vencimento"
 
 #. module: hr_payroll
 #: model:ir.model,name:hr_payroll.model_hr_payslip_input
@@ -3422,13 +3454,13 @@ msgstr "Entrada do Recibo de Vencimento"
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_payslip_input_type_view_tree
 msgid "Payslip Input Name"
-msgstr "Nome da entrada da folha de pagamento"
+msgstr "Nome da Entrada do Recibo de Vencimento"
 
 #. module: hr_payroll
 #: model:ir.model,name:hr_payroll.model_hr_payslip_input_type
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_payslip_input_type_view_search
 msgid "Payslip Input Type"
-msgstr "Holerite - Tipo de entrada"
+msgstr "Tipo de Entrada do Recibo de Vencimento"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip__input_line_ids
@@ -3466,34 +3498,34 @@ msgstr "Nome do Recibo de Pagamento"
 #. module: hr_payroll
 #: model:ir.actions.act_window,name:hr_payroll.action_view_hr_payslip_input_type
 msgid "Payslip Other Input Types"
-msgstr "Holerite - Outros tipos de entrada"
+msgstr "Outros Tipos de Entrada do Recibo de Vencimento"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.res_config_settings_view_form
 msgid "Payslip PDF Display"
-msgstr ""
+msgstr "Visualização do Recibo de Vencimento em PDF"
 
 #. module: hr_payroll
 #. odoo-python
 #: code:addons/hr_payroll/wizard/hr_payroll_payment_report_wizard.py:0
 msgid "Payslip Period"
-msgstr "Período do holerite"
+msgstr "Período do Recibo de Vencimento"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payroll_payment_report_wizard__payslip_run_id
 msgid "Payslip Run"
-msgstr "Execução do holerite"
+msgstr "Execução do Recibo de Vencimento"
 
 #. module: hr_payroll
 #: model:ir.model,name:hr_payroll.model_hr_payslip_worked_days
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip__worked_days_line_ids
 msgid "Payslip Worked Days"
-msgstr "Dias Trabalhados do Recibos de vencimento dos dias trabalhado"
+msgstr "Folha de Pagamento Dias Trabalhados"
 
 #. module: hr_payroll
 #: model:ir.model.constraint,message:hr_payroll.constraint_hr_salary_attachment_check_monthly_amount
 msgid "Payslip amount must be strictly positive."
-msgstr ""
+msgstr "O valor do recibo deve ser estritamente positivo."
 
 #. module: hr_payroll
 #. odoo-python
@@ -3522,22 +3554,22 @@ msgstr "Lotes de Recibos de Vencimento"
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_payslip_run_tree
 msgid "Payslips Count"
-msgstr ""
+msgstr "Contagem de Recibos de Vencimento"
 
 #. module: hr_payroll
 #: model:hr.payroll.dashboard.warning,name:hr_payroll.hr_payroll_dashboard_warning_payslips_previous_contract
 msgid "Payslips Generated On Previous Contract"
-msgstr "Holerites gerados em contrato anterior"
+msgstr "Recibos de Vencimento Gerados no Contrato Anterior"
 
 #. module: hr_payroll
 #: model:ir.actions.act_window,name:hr_payroll.hr_payslip_action_view_to_pay
 msgid "Payslips To Pay"
-msgstr ""
+msgstr "Recibos a Pagar"
 
 #. module: hr_payroll
 #: model:hr.payroll.dashboard.warning,name:hr_payroll.hr_payroll_dashboard_warning_payslips_negative_net
 msgid "Payslips With Negative NET"
-msgstr "Holerites com NET negativo"
+msgstr "Recibos de Vencimento com NET negativo"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.view_hr_payslip_by_employees
@@ -3597,7 +3629,7 @@ msgstr "Planeamento"
 #. odoo-python
 #: code:addons/hr_payroll/models/hr_payroll_employee_declaration.py:0
 msgid "Please select the declarations for which you want to generate a PDF."
-msgstr ""
+msgstr "Por favor, selecione as declarações para as quais quer gerar um PDF."
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_payroll_headcount_view_form
@@ -3608,13 +3640,13 @@ msgstr "Preencher"
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.res_config_settings_view_form
 msgid "Post payroll slips in accounting"
-msgstr "Lançar holerites no financeiro"
+msgstr "Lançar os recibos de vencimento na contabilidade"
 
 #. module: hr_payroll
 #. odoo-python
 #: code:addons/hr_payroll/models/hr_payslip.py:0
 msgid "Previous Negative Payslip to Report"
-msgstr "Holerite negativo anterior a reportar"
+msgstr "Recibo de Vencimento Negativo Anterior a Reportar"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.view_hr_payslip_form
@@ -3625,18 +3657,18 @@ msgstr "Imprimir"
 #. module: hr_payroll
 #: model:hr.salary.rule,name:hr_payroll.hr_salary_rule_professionaltax1
 msgid "Professional Tax"
-msgstr "Imposto profissional"
+msgstr "Imposto Profissional"
 
 #. module: hr_payroll
 #. odoo-python
 #: code:addons/hr_payroll/models/hr_payslip.py:0
 msgid "Prorated end-of-year bonus"
-msgstr ""
+msgstr "Bónus de Final de Ano Proporcional"
 
 #. module: hr_payroll
 #: model:hr.salary.rule,name:hr_payroll.hr_salary_rule_providentfund1
 msgid "Provident Fund"
-msgstr "Fundo de previdência"
+msgstr "Fundo de Pensões"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payroll_dashboard_warning__evaluation_code
@@ -3689,7 +3721,7 @@ msgstr "Trimestral"
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip__queued_for_pdf
 msgid "Queued For Pdf"
-msgstr "Na fila para PDF"
+msgstr "Em Fila para Geração de PDF"
 
 #. module: hr_payroll
 #: model:ir.model.fields.selection,name:hr_payroll.selection__hr_payroll_employee_declaration__state__pdf_to_generate
@@ -3728,20 +3760,20 @@ msgstr "Classificações"
 #. module: hr_payroll
 #: model:ir.actions.server,name:hr_payroll.action_hr_payroll_recompute_whole_sheet
 msgid "Recompute Whole Sheet"
-msgstr "Recalcular folha inteira"
+msgstr "Recalcular Tudo"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.view_hr_payslip_form
 msgid "Recompute the payslip lines only, not the worked days / input lines"
 msgstr ""
-"Recalcular somente as linhas do holerite, mas não os dias trabalhados/linhas "
-"de entrada"
+"Recalcular apenas as linhas do recibo de vencimento, sem afetar os dias "
+"trabalhados ou as linhas de entrada"
 
 #. module: hr_payroll
 #. odoo-python
 #: code:addons/hr_payroll/models/hr_salary_attachment.py:0
 msgid "Recorded a new payment of %s."
-msgstr "Registrou um novo pagamento de %s."
+msgstr "Registado um novo pagamento de %s."
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip__number
@@ -3761,7 +3793,7 @@ msgstr "Ano de referência"
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.view_hr_payslip_form
 msgid "Refund"
-msgstr "Reembolsar"
+msgstr "Reembolso"
 
 #. module: hr_payroll
 #. odoo-python
@@ -3777,17 +3809,17 @@ msgstr "Notas de Crédito"
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_employee__registration_number
 msgid "Registration Number of the Employee"
-msgstr ""
+msgstr "Número de Registo do Funcionário"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payroll_structure_type__default_struct_id
 msgid "Regular Pay Structure"
-msgstr ""
+msgstr "Estrutura Salarial Regular"
 
 #. module: hr_payroll
 #: model:ir.model.fields.selection,name:hr_payroll.selection__hr_payroll_report__work_type__1
 msgid "Regular Working Day"
-msgstr "Dia útil normal"
+msgstr "Dia Normal de Trabalho"
 
 #. module: hr_payroll
 #. odoo-python
@@ -3804,17 +3836,17 @@ msgstr "Contracheques relacionadas"
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_salary_attachment__remaining_amount
 msgid "Remaining Amount"
-msgstr "Valor restante"
+msgstr "Valor Remanescente"
 
 #. module: hr_payroll
 #: model:ir.model.constraint,message:hr_payroll.constraint_hr_salary_attachment_check_remaining_amount
 msgid "Remaining amount must be positive."
-msgstr "O valor restante deve ser positivo."
+msgstr "O valor remanescente deve ser positivo."
 
 #. module: hr_payroll
 #: model:ir.model.fields,help:hr_payroll.field_hr_salary_attachment__remaining_amount
 msgid "Remaining amount to be paid."
-msgstr "Valor restante a ser pago."
+msgstr "Valor remanescente a pagar."
 
 #. module: hr_payroll
 #. odoo-javascript
@@ -3832,7 +3864,7 @@ msgstr "Data do relatório"
 #: model:ir.ui.menu,name:hr_payroll.menu_hr_payroll_report
 #: model_terms:ir.ui.view,arch_db:hr_payroll.payroll_hr_work_entry_type_view_form_inherit_contract
 msgid "Reporting"
-msgstr "A Reportar"
+msgstr "Relatórios"
 
 #. module: hr_payroll
 #. odoo-python
@@ -3843,7 +3875,7 @@ msgstr "Resolver conflitos"
 #. module: hr_payroll
 #: model:ir.model,name:hr_payroll.model_resource_calendar
 msgid "Resource Working Time"
-msgstr "Tempo de trabalho do recurso"
+msgstr "Horário de Trabalho do Funcionário"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip__activity_user_id
@@ -3854,7 +3886,7 @@ msgstr "Utilizador Responsável"
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_work_entry_type__round_days_type
 msgid "Round Type"
-msgstr "Tipo de arredondamento"
+msgstr "Tipo de Arredondamento"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_work_entry_type__round_days
@@ -3870,7 +3902,7 @@ msgstr "Regra"
 #. module: hr_payroll
 #: model:ir.ui.menu,name:hr_payroll.menu_hr_salary_rule_category
 msgid "Rule Categories"
-msgstr "Categorias de regras"
+msgstr "Categorias de Regras"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_salary_rule_form
@@ -3880,12 +3912,12 @@ msgstr "Nome da Regra"
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_rule_parameter_value__rule_parameter_id
 msgid "Rule Parameter"
-msgstr "Parâmetro da regra"
+msgstr "Parâmetro da Regra"
 
 #. module: hr_payroll
 #: model:ir.ui.menu,name:hr_payroll.menu_action_hr_salary_rule_parameter
 msgid "Rule Parameters"
-msgstr "Parâmetros da regra"
+msgstr "Parâmetros das Regras"
 
 #. module: hr_payroll
 #: model:ir.ui.menu,name:hr_payroll.menu_action_hr_salary_rule_form
@@ -3896,7 +3928,7 @@ msgstr "Regras"
 #: model:ir.model.fields.selection,name:hr_payroll.selection__hr_salary_attachment__state__open
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_salary_attachment_view_form
 msgid "Running"
-msgstr "Em Execução"
+msgstr "Ativo"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_employee__sim_card
@@ -3925,19 +3957,19 @@ msgstr "Salário"
 #: model:ir.model,name:hr_payroll.model_hr_salary_attachment
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_salary_attachment_view_form
 msgid "Salary Attachment"
-msgstr "Penhora de salário"
+msgstr "Penhora de Salário"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_contract__salary_attachments_count
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_contract_history__salary_attachment_count
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_employee__salary_attachment_count
 msgid "Salary Attachment Count"
-msgstr "Total de penhoras de salário"
+msgstr "Número de Penhoras de Salário"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip__salary_attachment_count
 msgid "Salary Attachment count"
-msgstr "Contagem de anexos de salário"
+msgstr "Número de Penhoras de Salário"
 
 #. module: hr_payroll
 #. odoo-python
@@ -3952,7 +3984,7 @@ msgstr "Contagem de anexos de salário"
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_salary_attachment_view_tree
 #: model_terms:ir.ui.view,arch_db:hr_payroll.view_hr_payslip_form
 msgid "Salary Attachments"
-msgstr "Penhoras de salário"
+msgstr "Penhoras de Salário"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_salary_rule_category_form
@@ -3987,17 +4019,17 @@ msgstr "Categoria da Regra Salarial"
 #: model:ir.model,name:hr_payroll.model_hr_rule_parameter
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_rule_parameter_view_form
 msgid "Salary Rule Parameter"
-msgstr "Parâmetro da regra salarial"
+msgstr "Parâmetro da Regra Salarial"
 
 #. module: hr_payroll
 #: model:ir.model,name:hr_payroll.model_hr_rule_parameter_value
 msgid "Salary Rule Parameter Value"
-msgstr "Valor do parâmetro da regra salarial"
+msgstr "Valor do Parâmetro da Regra Salarial"
 
 #. module: hr_payroll
 #: model:ir.actions.act_window,name:hr_payroll.hr_rule_parameter_action
 msgid "Salary Rule Parameters"
-msgstr "Parâmetros da regra salarial"
+msgstr "Parâmetros da Regra Salarial"
 
 #. module: hr_payroll
 #: model:ir.actions.act_window,name:hr_payroll.action_salary_rule_form
@@ -4039,7 +4071,7 @@ msgstr "Tipo de Estrutura do Salário"
 #: model:ir.actions.act_window,name:hr_payroll.action_view_hr_payroll_structure_from_type
 #: model:ir.actions.act_window,name:hr_payroll.action_view_hr_payroll_structure_list_form
 msgid "Salary Structures"
-msgstr "Estruturas Salariais"
+msgstr "Estruturas salariais"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_contract__schedule_pay
@@ -4081,7 +4113,7 @@ msgstr "Pesquisar Recibos de Vencimento"
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_salary_attachment_view_search
 msgid "Search Salary Attachment"
-msgstr "Buscar anexo de salário"
+msgstr "Pesquisar Penhoras de Salário"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.view_hr_rule_filter
@@ -4091,7 +4123,7 @@ msgstr "Procurar Regra de Salários"
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_payroll_structure_type_view_search
 msgid "Search Structure Type"
-msgstr "Buscar tipo de estrutura"
+msgstr "Pesquisar Tipo de Estrutura"
 
 #. module: hr_payroll
 #: model:ir.model.fields.selection,name:hr_payroll.selection__hr_contract__schedule_pay__semi-annually
@@ -4108,7 +4140,8 @@ msgstr "Duas vezes por mês"
 #. module: hr_payroll
 #: model:mail.template,description:hr_payroll.mail_template_new_payslip
 msgid "Sent to employee to notify them about their new payslip"
-msgstr "Enviado ao funcionário para notificá-lo sobre seu novo holerite"
+msgstr ""
+"Enviado ao funcionário para o notificar sobre o seu novo recibo de vencimento"
 
 #. module: hr_payroll
 #: model:ir.model.fields.selection,name:hr_payroll.selection__hr_work_entry_export_mixin__reference_month__9
@@ -4134,6 +4167,8 @@ msgid ""
 "Set a specific department if you wish to select all the employees from this "
 "department (and subdepartments) at once."
 msgstr ""
+"Defina um departamento específico se pretender selecionar de uma só vez "
+"todos os funcionários desse departamento (e dos seus subdepartamentos)."
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.view_hr_payslip_by_employees
@@ -4141,6 +4176,8 @@ msgid ""
 "Set a specific job if you wish to select all the employees from this job at "
 "once."
 msgstr ""
+"Defina um trabalho específico caso pretenda selecionar ao mesmo tempo todos "
+"os funcionários deste trabalho."
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.view_hr_payslip_by_employees
@@ -4148,29 +4185,31 @@ msgid ""
 "Set a specific structure type if you wish to select all the employees from "
 "this structure type at once."
 msgstr ""
+"Defina um tipo de estrtutura específica caso queira selecionar ao mesmo "
+"tempo todos os funcionários com este tipo de estrutura."
 
 #. module: hr_payroll
 #. odoo-javascript
 #: code:addons/hr_payroll/static/src/js/tours/hr_payroll.js:0
 msgid "Set the Contract as <strong><q>Running</q></strong>."
-msgstr "Defina o Contrato como <strong><q>em andamento</q></strong>."
+msgstr "Defina o Contrato como <strong><q>Ativo</q></strong>."
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_payslip_run_form
 #: model_terms:ir.ui.view,arch_db:hr_payroll.view_hr_payslip_form
 msgid "Set to Draft"
-msgstr "Definir como Rascunho"
+msgstr "Definir como rascunho"
 
 #. module: hr_payroll
 #: model:ir.actions.act_window,name:hr_payroll.action_hr_payroll_configuration
 #: model:ir.ui.menu,name:hr_payroll.menu_hr_payroll_global_settings
 msgid "Settings"
-msgstr "Configurações"
+msgstr "Definições"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.view_hr_payslip_filter
 msgid "Slips to Confirm"
-msgstr "Holerites a confirmar"
+msgstr "Recibos a Confirmar"
 
 #. module: hr_payroll
 #. odoo-python
@@ -4192,13 +4231,13 @@ msgstr ""
 #. odoo-python
 #: code:addons/hr_payroll/wizard/hr_payroll_payslips_by_employees.py:0
 msgid "Some work entries could not be validated."
-msgstr ""
+msgstr "Algumas entradas de trabalho não puderam ser validadas."
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_contract__standard_calendar_id
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_contract_history__standard_calendar_id
 msgid "Standard Calendar"
-msgstr "Calendário padrão"
+msgstr "Calendário Padrão"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payroll_report__date_from
@@ -4235,7 +4274,7 @@ msgstr ""
 "Estados baseados nas atividades\n"
 "Vencida: Ultrapassada a data planeada\n"
 "Hoje: Data da atividade é a de hoje\n"
-"Planeado: Atividades futuras."
+"Planeada: Atividades futuras."
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payroll_edit_payslip_line__struct_id
@@ -4248,7 +4287,7 @@ msgstr "Estrutura"
 #: model_terms:ir.ui.view,arch_db:hr_payroll.view_hr_employee_grade_form
 #: model_terms:ir.ui.view,arch_db:hr_payroll.view_hr_payroll_structure_filter
 msgid "Structure Name"
-msgstr "Nome da estrutura"
+msgstr "Nome da Estrutura"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payroll_structure_type__name
@@ -4256,18 +4295,18 @@ msgstr "Nome da estrutura"
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_payroll_structure_type_view_tree
 #: model_terms:ir.ui.view,arch_db:hr_payroll.view_hr_payroll_structure_filter
 msgid "Structure Type"
-msgstr "Tipo de estrutura"
+msgstr "Tipo de Estrutura"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payroll_structure_type__struct_type_count
 msgid "Structure Type Count"
-msgstr "Contagem de tipos de estrutura"
+msgstr "Número de Tipos de Estrutura"
 
 #. module: hr_payroll
 #: model:ir.actions.act_window,name:hr_payroll.action_hr_payroll_structure_type
 #: model:ir.ui.menu,name:hr_payroll.menu_hr_payroll_structure_type
 msgid "Structure Types"
-msgstr "Tipos de estrutura"
+msgstr "Tipos de Estruturas"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payroll_structure_type__struct_ids
@@ -4279,17 +4318,17 @@ msgstr "Estruturas"
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip__sum_worked_hours
 msgid "Sum Worked Hours"
-msgstr "Soma das horas trabalhadas"
+msgstr "Soma das Horas Trabalhadas"
 
 #. module: hr_payroll
 #: model:hr.salary.rule,name:hr_payroll.hr_salary_rule_sum_alw_category
 msgid "Sum of Allowance category"
-msgstr "Soma da categoria de auxílio"
+msgstr "Soma da Categoria de Subsídios"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_work_entry_report_view_tree
 msgid "Sum of Days"
-msgstr "Soma de dias"
+msgstr "Soma de Dias"
 
 #. module: hr_payroll
 #: model:ir.model.fields,help:hr_payroll.field_hr_payroll_dashboard_warning__color
@@ -4317,7 +4356,7 @@ msgid ""
 "The ISO country code in two chars. \n"
 "You can use this field for quick search."
 msgstr ""
-"O código ISO do país em dois caracteres.\n"
+"O código ISO do país em dois carateres.\n"
 "Pode utilizar este campo para procura rápida."
 
 #. module: hr_payroll
@@ -4326,8 +4365,8 @@ msgid ""
 "The Standard Calendar is the calendar used by the people working at a 100% "
 "rate. It's used here to compute your part-time percentage."
 msgstr ""
-"O Calendário Padrão é o calendário usado pelas pessoas que trabalham em uma "
-"taxa de 100%. Ele é usado aqui para calcular sua porcentagem de tempo "
+"O Calendário Padrão é o calendário usado pelas pessoas que trabalham com uma "
+"taxa de 100%. Ele é usado aqui para calcular a sua percentagem de tempo "
 "parcial."
 
 #. module: hr_payroll
@@ -4336,7 +4375,7 @@ msgid ""
 "The Work Entry checked as Unforeseen Absence will be counted in absenteeism "
 "at work report."
 msgstr ""
-"O registro de trabalho marcado como 'ausência imprevista' será contado no "
+"O Registo de Trabalho marcado como 'ausência imprevista' será contado no "
 "relatório de ausências no trabalho."
 
 #. module: hr_payroll
@@ -4376,7 +4415,7 @@ msgstr "O método de calculo para o valor da regra."
 #. module: hr_payroll
 #: model:ir.model.fields,help:hr_payroll.field_hr_payslip_input__contract_id
 msgid "The contract this input should be applied to"
-msgstr ""
+msgstr "O contrato em que esta entrada deve ser aplicada"
 
 #. module: hr_payroll
 #: model:ir.model.fields,help:hr_payroll.field_hr_payslip_worked_days__contract_id
@@ -4386,14 +4425,16 @@ msgstr "O contrato ao qual esses dias trabalhados devem ser aplicados"
 #. module: hr_payroll
 #: model:ir.model.fields,help:hr_payroll.field_hr_payslip__paid_date
 msgid "The date on which the payment is made to the employee."
-msgstr ""
+msgstr "A data na qual o pagamento ao funcionário é efetuado."
 
 #. module: hr_payroll
 #. odoo-python
 #: code:addons/hr_payroll/models/hr_payslip.py:0
 msgid ""
 "The duration of the payslip is not accurate according to the structure type."
-msgstr "A duração do holerite não é precisa de acordo com o tipo de estrutura."
+msgstr ""
+"A duração do recibo de vencimento não é precisa de acordo com o tipo de "
+"estrutura."
 
 #. module: hr_payroll
 #. odoo-python
@@ -4402,6 +4443,8 @@ msgid ""
 "The following %(model_name)s are missing a %(field_name)s:\n"
 "    • %(names)s"
 msgstr ""
+"Os seguintes %(model_name)s têm em falta um campo %(field_name)s:\r\n"
+"    • %(names)s"
 
 #. module: hr_payroll
 #. odoo-python
@@ -4410,7 +4453,8 @@ msgid ""
 "The following employees have a contract outside of the payslip period:\n"
 "%s"
 msgstr ""
-"Os seguintes funcionários têm um contrato fora do período do holerite:\n"
+"Os seguintes funcionários têm um contrato fora do período do recibo de "
+"vencimento:\n"
 "%s"
 
 #. module: hr_payroll
@@ -4420,7 +4464,8 @@ msgid ""
 "The following payslips company differs from the batch's company:\n"
 "%s"
 msgstr ""
-"A empresa dos holerites a seguir é diferente da empresa do lote:\n"
+"A empresa dos recibos de vencimento indicada a seguir é diferente da empresa "
+"do lote:\n"
 "%s"
 
 #. module: hr_payroll
@@ -4457,31 +4502,26 @@ msgstr ""
 #. odoo-python
 #: code:addons/hr_payroll/models/hr_payslip.py:0
 msgid "The payslips should be in Draft or Waiting state."
-msgstr "Os holerites devem estar com status 'rascunho' ou 'aguardando'."
+msgstr ""
+"Os recibos de vencimento devem estar com status 'rascunho' ou 'aguardando'."
 
 #. module: hr_payroll
 #. odoo-javascript
 #: code:addons/hr_payroll/static/src/views/add_payslips_hook.js:0
 msgid "The payslips(s) are now added to the batch"
-msgstr "Os holerites agora estão adicionados ao lote"
-
-#. module: hr_payroll
-#. odoo-python
-#: code:addons/hr_payroll/models/hr_payslip.py:0
-msgid "The period selected does not match the contract validity period."
-msgstr ""
-"O período selecionado não corresponde ao período de validade do contrato."
+msgstr "Os recibo de vencimento agora estão adicionados ao lote"
 
 #. module: hr_payroll
 #. odoo-python
 #: code:addons/hr_payroll/models/hr_payslip.py:0
 msgid "The selected payslips should be linked to the same batch"
-msgstr "Os holerites selecionados devem estar vinculados ao mesmo lote"
+msgstr ""
+"Os recibos de vencimento selecionados devem estar vinculados ao mesmo lote"
 
 #. module: hr_payroll
 #: model:ir.model.constraint,message:hr_payroll.constraint_hr_payroll_headcount_date_range
 msgid "The start date must be anterior to the end date."
-msgstr "A data de início deve ser anterior à de término"
+msgstr "A data de início deve ser anterior à de término."
 
 #. module: hr_payroll
 #: model:ir.model.fields,help:hr_payroll.field_hr_contract__time_credit_type_id
@@ -4489,15 +4529,15 @@ msgid ""
 "The work entry type used when generating work entries to fit full time "
 "working schedule."
 msgstr ""
-"O tipo de registro de trabalho usado ao gerar registros de trabalho para se "
+"O tipo de registo de trabalho usado ao gerar registos de trabalho para se "
 "adequar ao cronograma de trabalho em tempo integral."
 
 #. module: hr_payroll
 #: model:ir.model.fields,help:hr_payroll.field_hr_work_entry_type__unpaid_structure_ids
 msgid "The work entry won’t grant any money to employee in payslip."
 msgstr ""
-"O registro de trabalho não concederá nenhum dinheiro ao funcionário no "
-"holerite."
+"O registo de trabalho não concederá nenhum dinheiro ao funcionário no recibo "
+"de vencimento."
 
 #. module: hr_payroll
 #. odoo-python
@@ -4510,14 +4550,14 @@ msgstr "Não há nenhuma declaração a ser gerada para o período em questão"
 #: code:addons/hr_payroll/wizard/hr_payroll_payment_report_wizard.py:0
 msgid "There is no valid payslip (done and net wage > 0) to generate the file."
 msgstr ""
-"Não há holerite válido (concluído e com salário líquido > 0) para gerar o "
-"arquivo."
+"Não há recibo de vencimento válido (concluído e com salário líquido > 0) "
+"para gerar o arquivo."
 
 #. module: hr_payroll
 #. odoo-python
 #: code:addons/hr_payroll/wizard/hr_payroll_payment_report_wizard.py:0
 msgid "There should be at least one payslip to generate the file."
-msgstr "Deve haver pelo menos um holerite para gerar o arquivo."
+msgstr "Deve haver pelo menos um recibo de vencimento para gerar o arquivo."
 
 #. module: hr_payroll
 #. odoo-python
@@ -4526,18 +4566,21 @@ msgid ""
 "There's no contract set on payslip %(payslip)s for %(employee)s. Check that "
 "there is at least a contract set on the employee form."
 msgstr ""
+"Não há nenhum contrato ligado ao recibo de vencimento %(payslip)s para %"
+"(employee)s. Certifique-se que exista pelo menos um contrato na ficha do "
+"funcionário."
 
 #. module: hr_payroll
 #. odoo-python
 #: code:addons/hr_payroll/models/hr_payslip.py:0
 msgid "This action is forbidden on validated payslips."
-msgstr "Essa ação é proibida em holerites validados."
+msgstr "Essa ação é proibida em recibos de vencimento validados."
 
 #. module: hr_payroll
 #. odoo-python
 #: code:addons/hr_payroll/models/hr_payslip.py:0
 msgid "This action is restricted to payroll managers only."
-msgstr "Essa ação é restrita apenas aos gerentes de folha de pagamento."
+msgstr "Esta ação está restringida apenas aos gestores de salários."
 
 #. module: hr_payroll
 #: model:ir.model.fields,help:hr_payroll.field_hr_rule_parameter__code
@@ -4554,29 +4597,29 @@ msgid ""
 "available in all payslip."
 msgstr ""
 "Essa entrada estará disponível somente nessa estrutura. Se estiver vazio, "
-"estará disponível em todos os holerites."
+"estará disponível em todos os recibo de vencimento."
 
 #. module: hr_payroll
 #: model:ir.model.fields,help:hr_payroll.field_hr_contract_history__time_credit
 msgid "This is a credit time contract."
-msgstr ""
+msgstr "Isto é um contrato em tempo de crédito."
 
 #. module: hr_payroll
 #: model:ir.model.fields,help:hr_payroll.field_hr_work_entry__is_credit_time
 msgid "This is a credit time work entry."
-msgstr "Esse é um registro de trabalho de tempo de crédito."
+msgstr "Esse é um registo de trabalho de tempo de crédito."
 
 #. module: hr_payroll
 #. odoo-python
 #: code:addons/hr_payroll/models/hr_payslip.py:0
 msgid "This payslip can be erroneous :"
-msgstr "Esse holerite pode estar errado:"
+msgstr "Este recibo de vencimento pode estar errado:"
 
 #. module: hr_payroll
 #. odoo-python
 #: code:addons/hr_payroll/wizard/hr_payroll_edit_payslip_lines_wizard.py:0
 msgid "This payslip has been manually edited by %s."
-msgstr ""
+msgstr "Este recibo foi editado manualmente por %s."
 
 #. module: hr_payroll
 #. odoo-python
@@ -4588,12 +4631,12 @@ msgstr "Este recibo não foi validado. Isto não é um documento legal."
 #. module: hr_payroll
 #: model_terms:ir.actions.act_window,help:hr_payroll.payroll_report_action
 msgid "This report performs analysis on your payslip."
-msgstr "Esse relatório faz uma análise de seu holerite."
+msgstr "Este relatório realiza uma análise ao seu recibo de vencimento."
 
 #. module: hr_payroll
 #: model_terms:ir.actions.act_window,help:hr_payroll.hr_work_entry_report_action
 msgid "This report performs analysis on your work entries."
-msgstr "Esse relatório faz uma análise de seus registros de trabalho."
+msgstr "Este relatório realiza análises nas suas entradas de trabalho."
 
 #. module: hr_payroll
 #: model:ir.model.fields,help:hr_payroll.field_hr_salary_rule__condition_range
@@ -4602,15 +4645,15 @@ msgid ""
 "but you can also use categories code fields in lowercase as a variable names "
 "(hra, ma, lta, etc.) and the variable basic."
 msgstr ""
-"Isso será usado para calcular os valores de campos %; em geral, é em básico, "
+"Isso será usado para calcular os valores dos campos %; em geral, é em basic, "
 "mas também pode usar os campos de categorias de código em letras minúsculas "
-"como em nomes de variáveis (hra, ma, lta, etc) e variáveis básicos."
+"como em nomes de variáveis (hra, ma, lta, etc) e a variável basic."
 
 #. module: hr_payroll
 #. odoo-python
 #: code:addons/hr_payroll/wizard/hr_payroll_payslips_by_employees.py:0
 msgid "Time intervals to look for:%s"
-msgstr ""
+msgstr "Intervalos de tempo a procurar:%s"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payroll_headcount__date_to
@@ -4622,17 +4665,17 @@ msgstr "A"
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.view_hr_payslip_filter
 msgid "To Compute"
-msgstr "A calcular"
+msgstr "Calcular"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.view_hr_payslip_filter
 msgid "To Confirm"
-msgstr "A confirmar"
+msgstr "Confirmar"
 
 #. module: hr_payroll
 #: model:ir.ui.menu,name:hr_payroll.menu_hr_payroll_employee_payslips_to_pay
 msgid "To Pay"
-msgstr "Para Pagar"
+msgstr "A Pagar"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.report_light_payslip
@@ -4643,7 +4686,7 @@ msgstr "A pagar em"
 #. module: hr_payroll
 #: model_terms:ir.actions.act_window,help:hr_payroll.action_contribution_registers
 msgid "To see something in this report, compute a payslip."
-msgstr "Para ver algo nesse relatório, calcule um holerite."
+msgstr "Para ver algo neste relatório, calcule um recibo."
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payroll_edit_payslip_line__total
@@ -4668,7 +4711,7 @@ msgstr "Total de Dias de Trabalho"
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.view_hr_payslip_form
 msgid "Total Working Hours"
-msgstr "Total de horas de trabalho"
+msgstr "Total de Horas de Trabalho"
 
 #. module: hr_payroll
 #: model:ir.model.constraint,message:hr_payroll.constraint_hr_salary_attachment_check_total_amount
@@ -4677,7 +4720,7 @@ msgid ""
 "payslip amount."
 msgstr ""
 "O valor total deve ser estritamente positivo e maior ou igual ao valor do "
-"holerite."
+"recibo de vencimento."
 
 #. module: hr_payroll
 #: model:ir.model.fields,help:hr_payroll.field_hr_salary_attachment__total_amount
@@ -4687,7 +4730,7 @@ msgstr "Valor total a ser pago."
 #. module: hr_payroll
 #: model:ir.model.fields,help:hr_payroll.field_hr_payslip__sum_worked_hours
 msgid "Total hours of attendance and time off (paid or not)"
-msgstr "Total de horas de presença e de folga (pagas ou não)"
+msgstr "Total de horas de presença e de ausência (remuneradas ou não)"
 
 #. module: hr_payroll
 #: model:ir.model.constraint,message:hr_payroll.constraint_hr_rule_parameter__unique
@@ -4714,45 +4757,45 @@ msgstr "Tipo"
 #: model:ir.model.fields,help:hr_payroll.field_hr_payslip__activity_exception_decoration
 #: model:ir.model.fields,help:hr_payroll.field_hr_payslip_run__activity_exception_decoration
 msgid "Type of the exception activity on record."
-msgstr "Tipo de actividade excecional registada."
+msgstr "Tipo de atividade de exceção registada."
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_work_entry_type__is_unforeseen
 msgid "Unforeseen Absence"
-msgstr "Ausência inesperada"
+msgstr "Ausência Imprevista"
 
 #. module: hr_payroll
 #. odoo-python
 #: code:addons/hr_payroll/models/hr_payslip.py:0
 msgid "Unknown State"
-msgstr "Estado desconhecido"
+msgstr "Estado Desconhecido"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_payslip_run_form
 #: model_terms:ir.ui.view,arch_db:hr_payroll.payroll_hr_work_entry_type_view_form_inherit
 #: model_terms:ir.ui.view,arch_db:hr_payroll.view_hr_payslip_form
 msgid "Unpaid"
-msgstr "Não Pago"
+msgstr "Por pagar"
 
 #. module: hr_payroll
 #: model:ir.model.fields.selection,name:hr_payroll.selection__hr_payroll_report__work_type__3
 msgid "Unpaid Time Off"
-msgstr "Licença não remunerada"
+msgstr "Ausência Não Remunerada"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payroll_structure__unpaid_work_entry_type_ids
 msgid "Unpaid Work Entry Type"
-msgstr "Tipo de registro de trabalho não remunerado"
+msgstr "Tipo de Entrada de Trabalho Não Remunerado"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.view_hr_employee_grade_form
 msgid "Unpaid Work Entry Types"
-msgstr "Tipos de registros de trabalho não remunerado"
+msgstr "Tipos de Entrada de Trabalho Não Remunerado"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_work_entry_type__unpaid_structure_ids
 msgid "Unpaid in Structures Types"
-msgstr "Não pago em tipos de estruturas"
+msgstr "Não Remunerado nos Tipos de Estrutura"
 
 #. module: hr_payroll
 #. odoo-python
@@ -4767,13 +4810,13 @@ msgstr ""
 #. module: hr_payroll
 #: model:ir.model.fields.selection,name:hr_payroll.selection__hr_work_entry_type__round_days_type__up
 msgid "Up"
-msgstr "Para cima"
+msgstr "Acima"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payroll_structure__use_worked_day_lines
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip__use_worked_day_lines
 msgid "Use Worked Day Lines"
-msgstr "Usar linhas de dias trabalhados"
+msgstr "Usar Linhas de Dias Trabalhados"
 
 #. module: hr_payroll
 #: model:ir.model.fields,help:hr_payroll.field_hr_payslip_line__sequence
@@ -4801,13 +4844,13 @@ msgstr "Utilizador"
 #: model:res.groups,comment:hr_payroll.group_hr_payroll_user
 msgid "User can manage all contracts, work entries and create payslips."
 msgstr ""
-"O usuário pode gerenciar todos os contratos, registros de trabalho e criar "
-"holerites."
+"O utilizador pode gerir todos os contratos, registos de trabalho e criar "
+"recibo de vencimento."
 
 #. module: hr_payroll
 #: model:res.groups,comment:hr_payroll.group_hr_payroll_manager
 msgid "User have full access on the application."
-msgstr "O usuário tem acesso total ao aplicativo."
+msgstr "O utilizador tem acesso total ao aplicativo."
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_payslip_run_form
@@ -4839,12 +4882,12 @@ msgstr "Exibir no painel de custos do empregador"
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_salary_rule__appears_on_payroll_report
 msgid "View on Payroll Reporting"
-msgstr "Ver no relatório da folha de pagamento"
+msgstr "Ver nos Relatórios de Processamento Salarial"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_contract_view_kanban
 msgid "Wage :"
-msgstr ""
+msgstr "Vencimento :"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payroll_headcount_line__wage_on_payroll
@@ -4906,35 +4949,37 @@ msgid ""
 msgstr ""
 "Fique atento às lacunas no calendário de %(employee_name)s\n"
 "\n"
-"Complete os registros de trabalho que faltam de %(employee_name)s:%"
+"Complete os registos de trabalho que faltam de %(employee_name)s:%"
 "(time_intervals_str)s \n"
 "\n"
-"Registros de trabalho ausentes são como o Triângulo das Bermudas dos "
-"holerites. Vamos evitar que os ganhos do seu colega evaporem!"
+"Registos de trabalho ausentes são como o Triângulo das Bermudas dos valores "
+"salariais. Vamos evitar que os ganhos do seu colega evaporem!"
 
 #. module: hr_payroll
 #: model:ir.model.fields,help:hr_payroll.field_hr_work_entry_type__round_days_type
 msgid "Way of rounding the work entry type."
-msgstr "Forma de arredondar o tipo de registro de trabalho."
+msgstr "Forma de arredondar o tipo de registo de trabalho."
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_payroll_note_demo_content
 msgid "We have to improve our Payroll flow with the new Odoo process"
 msgstr ""
+"Temos de melhorar o nosso fluxo de Processamento Salarial com o novo "
+"processo do Odoo"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip__website_message_ids
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip_run__website_message_ids
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_salary_attachment__website_message_ids
 msgid "Website Messages"
-msgstr "Mensagens do Website"
+msgstr "Mensagens do Site da Web"
 
 #. module: hr_payroll
 #: model:ir.model.fields,help:hr_payroll.field_hr_payslip__website_message_ids
 #: model:ir.model.fields,help:hr_payroll.field_hr_payslip_run__website_message_ids
 #: model:ir.model.fields,help:hr_payroll.field_hr_salary_attachment__website_message_ids
 msgid "Website communication history"
-msgstr "Histórico de comunicação do website"
+msgstr "Histórico de comunicação do Site da Web"
 
 #. module: hr_payroll
 #. odoo-python
@@ -4960,8 +5005,8 @@ msgid ""
 "When the work entry is displayed in the payslip, the value is rounded "
 "accordingly."
 msgstr ""
-"Quando o registro de trabalho é exibido no holerite, o valor é arredondado "
-"de acordo."
+"Quando o registo de trabalho é exibido no recibo de vencimento, o valor é "
+"arredondado em conformidade."
 
 #. module: hr_payroll
 #: model:ir.model.fields,help:hr_payroll.field_hr_contract__calendar_changed
@@ -4985,7 +5030,7 @@ msgstr "Dias de Trabalho"
 #. module: hr_payroll
 #: model:ir.ui.menu,name:hr_payroll.menu_hr_payroll_work_entries_root
 msgid "Work Entries"
-msgstr "Registros de trabalho"
+msgstr "Entradas de Trabalho"
 
 #. module: hr_payroll
 #: model:ir.actions.act_window,name:hr_payroll.hr_work_entry_report_action
@@ -4993,18 +5038,18 @@ msgstr "Registros de trabalho"
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_work_entry_report_view_search
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_work_entry_report_view_tree
 msgid "Work Entries Analysis"
-msgstr "Análise de registros de trabalho"
+msgstr "Análise de registos de trabalho"
 
 #. module: hr_payroll
 #: model:ir.model,name:hr_payroll.model_hr_work_entry_report
 msgid "Work Entries Analysis Report"
-msgstr "Relatório de análise de registros de trabalho"
+msgstr "Relatório de análise de registos de trabalho"
 
 #. module: hr_payroll
 #. odoo-python
 #: code:addons/hr_payroll/models/hr_work_entry_export_mixin.py:0
 msgid "Work Entries Export"
-msgstr "Exportação de registros de trabalho"
+msgstr "Exportação de registos de trabalho"
 
 #. module: hr_payroll
 #. odoo-javascript
@@ -5013,47 +5058,47 @@ msgid ""
 "Work Entries are generated for each <strong>time period</strong> defined in "
 "the Working Schedule of the Contract."
 msgstr ""
-"Os registros de trabalho são gerados para cada <strong>período de tempo</"
+"Os registos de trabalho são gerados para cada <strong>período de tempo</"
 "strong> definido no cronograma de trabalho do contrato."
 
 #. module: hr_payroll
 #. odoo-python
 #: code:addons/hr_payroll/models/hr_work_entry_export_mixin.py:0
 msgid "Work Entries for %(employee)s"
-msgstr "Registros de trabalho para %(employee)s"
+msgstr "Registos de trabalho para %(employee)s"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_work_entry_export_employee_mixin__work_entry_ids
 msgid "Work Entry"
-msgstr "Registro de trabalho"
+msgstr "Registo de Trabalho"
 
 #. module: hr_payroll
 #: model:ir.ui.menu,name:hr_payroll.menu_hr_work_entry_report
 msgid "Work Entry Analysis"
-msgstr ""
+msgstr "Análise de Registos de Trabalho"
 
 #. module: hr_payroll
 #: model:ir.model,name:hr_payroll.model_hr_work_entry_export_employee_mixin
 msgid "Work Entry Export Employee"
-msgstr "Exportação de registros de trabalho do funcionário"
+msgstr "Exportação de registos de trabalho do funcionário"
 
 #. module: hr_payroll
 #: model:ir.model,name:hr_payroll.model_hr_work_entry_export_mixin
 msgid "Work Entry Export Mixin"
-msgstr "Mixin de exportação de registro de trabalho"
+msgstr "Mixin de Exportação de Registos de Trabalho"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payroll_report__work_entry_source
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_work_entry_report__work_entry_source
 msgid "Work Entry Source"
-msgstr "Origem do registro de trabalho"
+msgstr "Origem do Registo de Trabalho"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payroll_edit_payslip_worked_days_line__work_entry_type_id
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_work_entry_report__work_entry_type_id
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_work_entry_report_view_search
 msgid "Work Entry Type"
-msgstr "Tipo de Registo de Horas"
+msgstr "Tipo de Registo de Trabalho"
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_payroll_report__count_work_hours
@@ -5069,7 +5114,7 @@ msgstr "Período de aviso de expiração da permissão de trabalho"
 #: model:ir.model.fields,field_description:hr_payroll.field_resource_calendar__work_time_rate
 #: model_terms:ir.ui.view,arch_db:hr_payroll.payroll_resource_calendar_view_form
 msgid "Work Time Rate"
-msgstr ""
+msgstr "Taxa de Tempo de Trabalho"
 
 #. module: hr_payroll
 #. odoo-python
@@ -5077,13 +5122,13 @@ msgstr ""
 msgid ""
 "Work entries may not be generated for the period from %(start)s to %(end)s."
 msgstr ""
-"Os registros de trabalho não podem ser gerados para o período de %(start)s a "
-"%(end)s."
+"Os registos de trabalho não podem ser gerados para o período de %(start)s a %"
+"(end)s."
 
 #. module: hr_payroll
 #: model:ir.model.fields,help:hr_payroll.field_hr_payroll_structure_type__default_work_entry_type_id
 msgid "Work entry type for regular attendances."
-msgstr "Tipo de registro de trabalho para presenças regulares."
+msgstr "Tipo de registo de trabalho para presenças regulares."
 
 #. module: hr_payroll
 #: model:ir.model.fields,field_description:hr_payroll.field_hr_contract__work_time_rate
@@ -5097,6 +5142,7 @@ msgid ""
 "Work time rate versus full time working schedule, should be between 0 and "
 "100 %."
 msgstr ""
+"Taxa de tempo de trabalho versus horário completo. Deve estar entre 0 e 100%."
 
 #. module: hr_payroll
 #: model:ir.model.fields,help:hr_payroll.field_hr_contract__work_time_rate
@@ -5140,7 +5186,8 @@ msgstr "Linhas de dias trabalhados"
 #: model:ir.model.fields,help:hr_payroll.field_hr_payroll_structure__use_worked_day_lines
 #: model:ir.model.fields,help:hr_payroll.field_hr_payslip__use_worked_day_lines
 msgid "Worked days won't be computed/displayed in payslips."
-msgstr "Os dias trabalhados não serão computados/exibidos nos holerites."
+msgstr ""
+"Os dias trabalhados não serão computados/exibidos nos recibo de vencimento."
 
 #. module: hr_payroll
 #: model:ir.model,name:hr_payroll.model_hr_payroll_headcount_working_rate
@@ -5154,12 +5201,12 @@ msgstr "Taxa de trabalho"
 #: model:ir.model.fields.selection,name:hr_payroll.selection__hr_payroll_report__work_entry_source__calendar
 #: model:ir.model.fields.selection,name:hr_payroll.selection__hr_work_entry_report__work_entry_source__calendar
 msgid "Working Schedule"
-msgstr "Horário de trabalho"
+msgstr "Horário de Trabalho"
 
 #. module: hr_payroll
 #: model:hr.payroll.dashboard.warning,name:hr_payroll.hr_payroll_dashboard_warning_working_schedule_change
 msgid "Working Schedule Changes"
-msgstr ""
+msgstr "Alterações ao Horário de Trabalho"
 
 #. module: hr_payroll
 #. odoo-python
@@ -5259,8 +5306,7 @@ msgid ""
 "You are receiving this message because you are the HR Responsible of this "
 "employee."
 msgstr ""
-"Você está recebendo esta mensagem porque é o responsável de RH desse "
-"funcionário."
+"Está a receber esta mensagem porque é o responsável de RH desse funcionário."
 
 #. module: hr_payroll
 #. odoo-python
@@ -5268,12 +5314,14 @@ msgstr ""
 msgid ""
 "You can't delete a batch with payslips if they are not draft or cancelled."
 msgstr ""
+"Não pode eliminar um lote com recibos de vencimento caso estes não estejam "
+"em rascunho ou cancelados."
 
 #. module: hr_payroll
 #. odoo-python
 #: code:addons/hr_payroll/models/hr_payslip.py:0
 msgid "You can't validate a cancelled payslip."
-msgstr "Não é possível validar um holerite cancelado."
+msgstr "Não é possível validar um recibo de vencimento cancelado."
 
 #. module: hr_payroll
 #. odoo-python
@@ -5302,7 +5350,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/hr_payroll/models/hr_salary_attachment.py:0
 msgid "You cannot delete a running salary attachment!"
-msgstr ""
+msgstr "Não pode eliminar uma penhora de salário ativa!"
 
 #. module: hr_payroll
 #. odoo-python
@@ -5324,12 +5372,15 @@ msgid ""
 "You cannot reset a batch to draft if some of the payslips have already been "
 "paid."
 msgstr ""
+"Não pode redefinir um lote para rascunho caso alguns dos recibos já estejam "
+"pagos."
 
 #. module: hr_payroll
 #. odoo-python
 #: code:addons/hr_payroll/models/hr_payslip.py:0
 msgid "You cannot validate a payslip on which the contract is cancelled"
 msgstr ""
+"Não é possível validar um recibo de vencimento cujo contrato esteja cancelado"
 
 #. module: hr_payroll
 #. odoo-python
@@ -5338,21 +5389,20 @@ msgid ""
 "You have selected non running contracts, if you really need to index them, "
 "please do it by hand"
 msgstr ""
-"Você selecionou contratos que não estão em andamento; se realmente precisar "
-"indexá-los, faça isso manualmente"
+"Selecionou contratos que não estão ativos. Se realmente precisar de os "
+"indexar, faça-o manualmente"
 
 #. module: hr_payroll
 #. odoo-python
 #: code:addons/hr_payroll/models/hr_work_entry_export_mixin.py:0
 msgid "You must be logged in a %(country_code)s company to use this feature"
-msgstr ""
-"Você deve estar logado em uma empresa %(country_code)s para usar esse recurso"
+msgstr "Deve estar logado numa empresa %(country_code)s para usar esse recurso"
 
 #. module: hr_payroll
 #. odoo-python
 #: code:addons/hr_payroll/models/hr_payroll_declaration_mixin.py:0
 msgid "You must be logged in a %s company to use this feature"
-msgstr "Você deve estar conectado a uma empresa %s para usar esse recurso"
+msgstr "Deve estar conetado a uma empresa %s para usar esse recurso"
 
 #. module: hr_payroll
 #. odoo-python
@@ -5366,14 +5416,15 @@ msgstr ""
 #. odoo-python
 #: code:addons/hr_payroll/models/hr_payslip_line.py:0
 msgid "You must set a contract to create a payslip line."
-msgstr "É necessário definir um contrato para criar uma linha de holerite."
+msgstr ""
+"É necessário definir um contrato para criar uma linha de recibo de "
+"vencimento."
 
 #. module: hr_payroll
 #. odoo-python
 #: code:addons/hr_payroll/models/hr_payroll_structure_type.py:0
 msgid "You should also be logged into a company in %s to set this country."
-msgstr ""
-"Você também deve estar conectado a uma empresa em %s para definir esse país."
+msgstr "Também deve estar conetado a uma empresa em %s para definir esse país."
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_work_entry_export_employee_mixin_list_view
@@ -5388,7 +5439,7 @@ msgstr "códigos de país"
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_payslip_run_form
 msgid "e.g. April 2021"
-msgstr ""
+msgstr "p. ex. Abril de 2021"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_payslip_input_type_view_form
@@ -5428,7 +5479,7 @@ msgstr "headcount_id"
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_payroll_note_demo_content
 msgid "https://www.odoo.com/fr_FR/slides/slide/manage-payroll-1002"
-msgstr "https://www.odoo.com/pt_BR/slides/slide/manage-payroll-1002"
+msgstr "https://www.odoo.com/fr_FR/slides/slide/manage-payroll-1002"
 
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.report_light_payslip
@@ -5451,7 +5502,12 @@ msgstr "xxxxxxxxxxxx"
 #: model:mail.template,subject:hr_payroll.mail_template_new_payslip
 msgid "{{ object.employee_id.name }}, a new payslip is available for you"
 msgstr ""
-"{{ object.employee_id.name }}, um novo holerite está disponível para você"
+"{{ object.employee_id.name }}, um novo recibo de vencimento está disponível "
+"para si"
+
+#~ msgid "The period selected does not match the contract validity period."
+#~ msgstr ""
+#~ "O período selecionado não corresponde ao período de validade do contrato."
 
 #~ msgid "100"
 #~ msgstr "100"

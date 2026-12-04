@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-12-29 18:48+0000\n"
+"POT-Creation-Date: 2026-10-24 17:49+0000\n"
 "PO-Revision-Date: 2024-09-25 09:44+0000\n"
 "Last-Translator: Tiffany Chang, 2025\n"
 "Language-Team: Persian (https://app.transifex.com/odoo/teams/41243/fa/)\n"
@@ -42,6 +42,7 @@ msgid "Created on"
 msgstr "ایجادشده در"
 
 #. module: quality_control_worksheet
+#: model:ir.model.fields,field_description:quality_control_worksheet.x_quality_check_worksheet_template_2_ir_model_fields_x_date
 #: model_terms:ir.ui.view,arch_db:quality_control_worksheet.report_custom_x_quality_check_worksheet_template_2
 msgid "Date"
 msgstr "تاریخ"
@@ -73,6 +74,7 @@ msgid "Last Updated on"
 msgstr "آخرین بروز رسانی در"
 
 #. module: quality_control_worksheet
+#: model:ir.model.fields,field_description:quality_control_worksheet.x_quality_check_worksheet_template_2_ir_model_fields_x_length
 #: model_terms:ir.ui.view,arch_db:quality_control_worksheet.report_custom_x_quality_check_worksheet_template_2
 msgid "Length"
 msgstr "طول"
@@ -111,6 +113,7 @@ msgid "Previous"
 msgstr "قبلی"
 
 #. module: quality_control_worksheet
+#: model:ir.model.fields,field_description:quality_control_worksheet.x_quality_check_worksheet_template_2_ir_model_fields_x_product
 #: model_terms:ir.ui.view,arch_db:quality_control_worksheet.report_custom_x_quality_check_worksheet_template_2
 msgid "Product"
 msgstr "محصول"
@@ -149,6 +152,7 @@ msgid "Quality Worksheet Templates"
 msgstr ""
 
 #. module: quality_control_worksheet
+#: model:ir.model.fields,field_description:quality_control_worksheet.x_quality_check_worksheet_template_2_ir_model_fields_x_responsible
 #: model_terms:ir.ui.view,arch_db:quality_control_worksheet.report_custom_x_quality_check_worksheet_template_2
 msgid "Responsible"
 msgstr "پاسخگو"
@@ -175,6 +179,7 @@ msgid "Wizard for Quality Check Pop Up"
 msgstr "ویزار پاپ آپ کنترل کیفیت"
 
 #. module: quality_control_worksheet
+#: model:ir.model.fields,field_description:quality_control_worksheet.x_quality_check_worksheet_template_2_ir_model_fields_x_texture
 #: model_terms:ir.ui.view,arch_db:quality_control_worksheet.report_custom_x_quality_check_worksheet_template_2
 msgid "Wood Texture"
 msgstr ""

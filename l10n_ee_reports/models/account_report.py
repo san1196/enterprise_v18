@@ -472,13 +472,16 @@ class EstonianKmdInfReportCustomHandler(models.AbstractModel):
             threshold_value = self._convert_threshold_to_company_currency(1000, options)
 
             if kmd_inf_part == 'a':
+                # The threshold applies to the invoice total excluding VAT: all the lines of an invoice containing a
+                # taxable supply are counted, including its 0% and exempt lines (KMS § 27 (1^2)).
                 extra_where = SQL("""
                     AND res_partner.is_company
                     AND EXISTS (
                         SELECT 1
-                        FROM account_move_line_account_tax_rel rel
+                        FROM account_move_line aml
+                        JOIN account_move_line_account_tax_rel rel ON rel.account_move_line_id = aml.id
                         JOIN account_tax ON account_tax.id = rel.account_tax_id
-                        WHERE rel.account_move_line_id = account_move_line.id
+                        WHERE aml.move_id = account_move_line__move_id.id
                         AND account_tax.amount != 0
                     )
                 """)

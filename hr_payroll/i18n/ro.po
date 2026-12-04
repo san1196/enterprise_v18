@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-10 18:47+0000\n"
+"POT-Creation-Date: 2026-04-17 18:45+0000\n"
 "PO-Revision-Date: 2024-09-25 09:44+0000\n"
 "Last-Translator: Larisa_nexterp, 2025\n"
 "Language-Team: Romanian (https://app.transifex.com/odoo/teams/41243/ro/)\n"
@@ -2927,6 +2927,12 @@ msgstr ""
 #. module: hr_payroll
 #. odoo-python
 #: code:addons/hr_payroll/models/hr_payslip.py:0
+msgid "No running contract over payslip period"
+msgstr ""
+
+#. module: hr_payroll
+#. odoo-python
+#: code:addons/hr_payroll/models/hr_payslip.py:0
 msgid "Non-recurring performance-related benefits"
 msgstr "Beneficii ocazionale legate de performanță"
 
@@ -4496,13 +4502,6 @@ msgstr "Fluturașii de salariu au fost adăugați la lot"
 #. module: hr_payroll
 #. odoo-python
 #: code:addons/hr_payroll/models/hr_payslip.py:0
-msgid "The period selected does not match the contract validity period."
-msgstr ""
-"Perioada selectată nu corespunde perioadei de valabilitate a contractului."
-
-#. module: hr_payroll
-#. odoo-python
-#: code:addons/hr_payroll/models/hr_payslip.py:0
 msgid "The selected payslips should be linked to the same batch"
 msgstr "Fluturașii de salariu selectați trebuie să fie legați de același lot"
 
@@ -5496,6 +5495,10 @@ msgid "{{ object.employee_id.name }}, a new payslip is available for you"
 msgstr ""
 "{{ object.employee_id.name }}, un nou fluturaș de salariu este disponibil "
 "pentru dvs"
+
+#~ msgid "The period selected does not match the contract validity period."
+#~ msgstr ""
+#~ "Perioada selectată nu corespunde perioadei de valabilitate a contractului."
 
 #~ msgid "100"
 #~ msgstr "100"

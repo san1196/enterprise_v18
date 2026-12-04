@@ -34,7 +34,6 @@ class TestMpsMps(common.TransactionCase):
         """
         super().setUpClass()
 
-        cls.mps_dates_month = cls.env.company._get_date_range()
         cls.manufacture_route = cls.env.ref('mrp.route_warehouse0_manufacture')
 
         cls.table = cls.env['product.product'].create({
@@ -164,6 +163,10 @@ class TestMpsMps(common.TransactionCase):
         ])
         cls.mps = cls.mps_table | cls.mps_wardrobe | cls.mps_chair |\
             cls.mps_drawer | cls.mps_table_leg | cls.mps_screw | cls.mps_bolt
+
+    def setUp(self):
+        super().setUp()
+        self.mps_dates_month = self.env.company._get_date_range()
 
     def test_basic_state(self):
         """ Testing master product scheduling default values for client

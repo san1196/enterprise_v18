@@ -116,6 +116,12 @@ class MarketingActivity(models.Model):
                     _('You are trying to set the activity "%(parent_activity)s" as "%(parent_type)s" while its child "%(activity)s" has the trigger type "%(trigger_type)s"\nPlease modify one of those activities before saving.',
                       parent_activity=activity.parent_id.name, parent_type=activity.parent_id.activity_type, activity=activity.name, trigger_type=trigger_string))
 
+    @api.constrains('activity_domain')
+    def _check_activity_domain(self):
+        """ Check that the filter domain is valid for the current user """
+        for activity in self:
+            self.env['marketing.campaign']._check_restricted_domain(activity.model_name, activity.activity_domain)
+
     @api.depends('activity_type')
     def _compute_mass_mailing_id_mailing_type(self):
         for activity in self:
@@ -254,6 +260,10 @@ class MarketingActivity(models.Model):
     def write(self, values):
         if any(activity.campaign_id.state == 'running' for activity in self) and any(field in values for field in ('interval_number', 'interval_type')):
             values['require_sync'] = True
+        if 'parent_id' in values and self.trace_ids and not all(t.is_test for t in self.trace_ids):
+            # Prevent modifying relationships when real traces exist, as it could create duplicates
+            # and would require a full trace resynchronization in some cases.
+            raise ValidationError(_("Error! You can't modify the hierarchy of an active Activity."))
         return super(MarketingActivity, self).write(values)
 
     def _get_full_statistics(self):

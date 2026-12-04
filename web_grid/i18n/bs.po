@@ -5,13 +5,13 @@
 # Translators:
 # Martin Trigaux, 2018
 # Boško Stojaković <bluesoft83@gmail.com>, 2018
-# Weblate <noreply-mt-weblate@weblate.org>, 2025.
+# Weblate <noreply-mt-weblate@weblate.org>, 2025, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server saas~11.5+e\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-12-29 18:49+0000\n"
-"PO-Revision-Date: 2025-12-31 10:28+0000\n"
+"PO-Revision-Date: 2026-04-29 18:59+0000\n"
 "Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Bosnian <https://translate.odoo.com/projects/odoo-18/web_grid/"
 "bs/>\n"
@@ -21,25 +21,25 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
-"X-Generator: Weblate 5.14.3\n"
+"X-Generator: Weblate 5.17\n"
 
 #. module: web_grid
 #: model:ir.model,name:web_grid.model_ir_actions_act_window_view
 msgid "Action Window View"
-msgstr ""
+msgstr "Prikaz prozora akcije"
 
 #. module: web_grid
 #. odoo-javascript
 #: code:addons/web_grid/static/src/views/grid_controller.xml:0
 #: code:addons/web_grid/static/src/views/grid_renderer.js:0
 msgid "Add a Line"
-msgstr ""
+msgstr "Dodaj stavku"
 
 #. module: web_grid
 #. odoo-javascript
 #: code:addons/web_grid/static/src/views/grid_renderer.xml:0
 msgid "Add a line"
-msgstr ""
+msgstr "Dodaj stavku"
 
 #. module: web_grid
 #: model:ir.model,name:web_grid.model_base
@@ -94,7 +94,7 @@ msgstr "Ništa"
 #. odoo-javascript
 #: code:addons/web_grid/static/src/views/grid_renderer.xml:0
 msgid "Previous"
-msgstr ""
+msgstr "Prethodni"
 
 #. module: web_grid
 #. odoo-javascript

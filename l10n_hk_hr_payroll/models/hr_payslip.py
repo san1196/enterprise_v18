@@ -218,7 +218,7 @@ class Payslip(models.Model):
         return header
 
     def _generate_hsbc_autopay(self, header_data: dict, payments_data: dict) -> str:
-        acc_number = re.sub(r"[^0-9]", "", header_data['autopay_partner_bank_id'].acc_number)
+        acc_number = header_data['autopay_partner_bank_id'].sanitized_acc_number
         header = (
             f'PHF{header_data["payment_set_code"]}{header_data["ref"]:<12}{header_data["payment_date"]:%Y%m%d}'
             f'{acc_number + "SA" + header_data["currency"]:<35}'

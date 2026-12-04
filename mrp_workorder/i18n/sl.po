@@ -12,8 +12,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-10 18:48+0000\n"
-"PO-Revision-Date: 2026-01-17 18:25+0000\n"
+"POT-Creation-Date: 2026-10-24 17:46+0000\n"
+"PO-Revision-Date: 2026-10-05 17:40+0000\n"
 "Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Slovenian <https://translate.odoo.com/projects/odoo-18/"
 "mrp_workorder/sl/>\n"
@@ -23,19 +23,19 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=4; plural=n%100==1 ? 0 : n%100==2 ? 1 : n%100==3 || "
 "n%100==4 ? 2 : 3;\n"
-"X-Generator: Weblate 5.14.3\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: mrp_workorder
 #. odoo-python
 #: code:addons/mrp_workorder/wizard/propose_change.py:0
 msgid "%(user_name)s suggests to delete this instruction"
-msgstr ""
+msgstr "%(user_name)s predlaga brisanje tega navodila"
 
 #. module: mrp_workorder
 #. odoo-python
 #: code:addons/mrp_workorder/wizard/propose_change.py:0
 msgid "%(user_name)s suggests to use this document as instruction"
-msgstr ""
+msgstr "%(user_name)s predlaga uporabo tega dokumenta kot navodila"
 
 #. module: mrp_workorder
 #. odoo-javascript
@@ -62,7 +62,7 @@ msgstr ""
 #. module: mrp_workorder
 #: model_terms:ir.ui.view,arch_db:mrp_workorder.mrp_workorder_view_form_tablet
 msgid "<span invisible=\"employee_name\">Log In </span>"
-msgstr ""
+msgstr "<span invisible=\"employee_name\">Prijava </span>"
 
 #. module: mrp_workorder
 #: model_terms:ir.ui.view,arch_db:mrp_workorder.mrp_workorder_view_gantt
@@ -80,7 +80,7 @@ msgstr "<strong>Datum ustavitve: </strong>"
 #: model_terms:ir.ui.view,arch_db:mrp_workorder.mrp_workorder_view_gantt
 #: model_terms:ir.ui.view,arch_db:mrp_workorder.workcenter_line_gantt_production
 msgid "<strong>Workcenter: </strong>"
-msgstr ""
+msgstr "<strong>Delovni center: </strong>"
 
 #. module: mrp_workorder
 #: model:ir.model.fields,field_description:mrp_workorder.field_mrp_bom__activity_ids
@@ -146,7 +146,7 @@ msgstr "Dodaj zapis v beležko"
 #. module: mrp_workorder
 #: model:ir.model,name:mrp_workorder.model_mrp_production_additional_workorder
 msgid "Additional Workorder"
-msgstr ""
+msgstr "Dodatni delovni nalog"
 
 #. module: mrp_workorder
 #: model_terms:ir.ui.view,arch_db:mrp_workorder.mrp_production_form_view
@@ -154,11 +154,13 @@ msgid ""
 "Additional instructions that can be created and visualised from both here "
 "and the shop floor interface."
 msgstr ""
+"Dodatna navodila, ki jih je mogoče ustvariti in prikazati tako tukaj kot v "
+"vmesniku proizvodne delavnice."
 
 #. module: mrp_workorder
 #: model:ir.model.fields,field_description:mrp_workorder.field_mrp_workorder__all_employees_allowed
 msgid "All Employees Allowed"
-msgstr ""
+msgstr "Vsi zaposleni dovoljeni"
 
 #. module: mrp_workorder
 #. odoo-javascript
@@ -169,12 +171,12 @@ msgstr "Vsi PN"
 #. module: mrp_workorder
 #: model:ir.model.fields,field_description:mrp_workorder.field_mrp_workorder__allow_producing_quantity_change
 msgid "Allow Changes to Producing Quantity"
-msgstr ""
+msgstr "Dovoli spremembe proizvedene količine"
 
 #. module: mrp_workorder
 #: model:ir.model.fields,field_description:mrp_workorder.field_quality_point_test_type__allow_registration
 msgid "Allow Registration"
-msgstr ""
+msgstr "Dovoli registracijo"
 
 #. module: mrp_workorder
 #: model_terms:ir.ui.view,arch_db:mrp_workorder.mrp_workcenter_form_view_inherit
@@ -195,7 +197,7 @@ msgstr "Dodeljeno"
 #. module: mrp_workorder
 #: model_terms:ir.ui.view,arch_db:mrp_workorder.view_employee_form_account
 msgid "Attendance/Point of Sale/Manufacturing"
-msgstr ""
+msgstr "Prisotnost/Prodajna točka/Proizvodnja"
 
 #. module: mrp_workorder
 #: model_terms:ir.ui.view,arch_db:mrp_workorder.mrp_production_tree_view_planning
@@ -205,7 +207,7 @@ msgstr "Razpoložljivost"
 #. module: mrp_workorder
 #: model:ir.model,name:mrp_workorder.model_report_mrp_report_bom_structure
 msgid "BOM Overview Report"
-msgstr ""
+msgstr "Poročilo s pregledom kosovnice"
 
 #. module: mrp_workorder
 #. odoo-javascript
@@ -241,28 +243,29 @@ msgstr "Blok"
 #: code:addons/mrp_workorder/wizard/propose_change.py:0
 msgid "BoM feedback %(step)s (%(production)s - %(operation)s)"
 msgstr ""
+"Povratne informacije o kosovnici %(step)s (%(production)s - %(operation)s)"
 
 #. module: mrp_workorder
 #. odoo-python
 #: code:addons/mrp_workorder/models/quality.py:0
 msgid "BoM feedback (%(production)s - %(operation)s)"
-msgstr ""
+msgstr "Povratne informacije o kosovnici (%(production)s - %(operation)s)"
 
 #. module: mrp_workorder
 #: model:ir.model.fields,field_description:mrp_workorder.field_quality_point__bom_product_ids
 msgid "Bom Product"
-msgstr ""
+msgstr "Proizvod kosovnice"
 
 #. module: mrp_workorder
 #. odoo-javascript
 #: code:addons/mrp_workorder/static/src/components/pin_popup.xml:0
 msgid "C"
-msgstr ""
+msgstr "C"
 
 #. module: mrp_workorder
 #: model_terms:ir.ui.view,arch_db:mrp_workorder.mrp_workorder_view_form_tablet
 msgid "CONTINUE"
-msgstr ""
+msgstr "NADALJUJ"
 
 #. module: mrp_workorder
 #. odoo-javascript
@@ -273,7 +276,7 @@ msgstr "Prekliči"
 #. module: mrp_workorder
 #: model:ir.model,name:mrp_workorder.model_change_production_qty
 msgid "Change Production Qty"
-msgstr ""
+msgstr "Spremeni količino proizvodnje"
 
 #. module: mrp_workorder
 #: model:ir.model.fields,field_description:mrp_workorder.field_mrp_workorder__check_ids
@@ -349,12 +352,12 @@ msgstr "Potrdi"
 #. module: mrp_workorder
 #: model:ir.model.fields,field_description:mrp_workorder.field_mrp_workorder__connected_employee_ids
 msgid "Connected Employee"
-msgstr ""
+msgstr "Povezani zaposleni"
 
 #. module: mrp_workorder
 #: model:ir.model.fields,field_description:mrp_workorder.field_quality_check__consumption
 msgid "Consumption"
-msgstr ""
+msgstr "Poraba"
 
 #. module: mrp_workorder
 #. odoo-javascript
@@ -382,7 +385,7 @@ msgstr "Lastna cena"
 #. odoo-javascript
 #: code:addons/mrp_workorder/static/src/components/viewer.js:0
 msgid "Could not display the selected %s"
-msgstr ""
+msgstr "Izbranega %s ni bilo mogoče prikazati"
 
 #. module: mrp_workorder
 #: model_terms:ir.actions.act_window,help:mrp_workorder.mrp_stock_picking_type_action
@@ -404,7 +407,7 @@ msgstr "Ustvarjeno"
 #. module: mrp_workorder
 #: model_terms:ir.ui.view,arch_db:mrp_workorder.mrp_workorder_view_form_tablet
 msgid "Creates a new serial/lot number"
-msgstr ""
+msgstr "Ustvari novo serijsko/lot številko"
 
 #. module: mrp_workorder
 #: model:ir.model.fields,field_description:mrp_workorder.field_mrp_workcenter__currency_id
@@ -415,7 +418,7 @@ msgstr "Valuta"
 #. module: mrp_workorder
 #: model:ir.model.fields,field_description:mrp_workorder.field_mrp_workorder__current_quality_check_id
 msgid "Current Quality Check"
-msgstr ""
+msgstr "Trenutno preverjanje kakovosti"
 
 #. module: mrp_workorder
 #: model:ir.model.fields.selection,name:mrp_workorder.selection__quality_point__source_document__step
@@ -446,12 +449,12 @@ msgstr "Definira tip točke kontrole kakovosti."
 #. odoo-javascript
 #: code:addons/mrp_workorder/static/src/mrp_display/dialog/mrp_menu_dialog.xml:0
 msgid "Delete a Step"
-msgstr ""
+msgstr "Izbriši korak"
 
 #. module: mrp_workorder
 #: model:ir.model.fields,field_description:mrp_workorder.field_quality_check__is_deleted
 msgid "Deleted in production"
-msgstr ""
+msgstr "Izbrisano v proizvodnji"
 
 #. module: mrp_workorder
 #. odoo-javascript
@@ -488,11 +491,14 @@ msgstr "Opravljeno"
 #. module: mrp_workorder
 #: model:ir.model.fields,field_description:mrp_workorder.field_mrp_workorder__done_check_ids
 msgid "Done Check"
-msgstr ""
+msgstr "Preverjanje dokončanja"
 
 #. module: mrp_workorder
 #. odoo-javascript
+#. odoo-python
+#: code:addons/mrp_workorder/report/mrp_report_mo_overview.py:0
 #: code:addons/mrp_workorder/static/src/components/working_employee_popup.xml:0
+#: code:addons/mrp_workorder/tests/test_report_mo_overview.py:0
 #: model:ir.model,name:mrp_workorder.model_hr_employee
 #: model:ir.model.fields,field_description:mrp_workorder.field_mrp_production_additional_workorder__employee_assigned_ids
 #: model:ir.model.fields,field_description:mrp_workorder.field_mrp_workcenter_productivity__employee_id
@@ -532,7 +538,7 @@ msgstr "Zagotovite sledljivost skladiščenega izdelka v vašem skladišču."
 #. odoo-javascript
 #: code:addons/mrp_workorder/static/src/mrp_display/hooks/employee_hooks.js:0
 msgid "Error during log out!"
-msgstr ""
+msgstr "Napaka med odjavo!\n"
 
 #. module: mrp_workorder
 #: model:ir.model.fields,field_description:mrp_workorder.field_mrp_production_additional_workorder__duration_expected
@@ -543,7 +549,7 @@ msgstr "Pričakovano trajanje"
 #. odoo-javascript
 #: code:addons/mrp_workorder/static/src/mrp_display/dialog/mrp_quality_check_confirmation_dialog.xml:0
 msgid "Fail"
-msgstr ""
+msgstr "Neuspešno"
 
 #. module: mrp_workorder
 #. odoo-javascript
@@ -560,7 +566,7 @@ msgstr "Končano"
 #. module: mrp_workorder
 #: model:ir.model.fields,field_description:mrp_workorder.field_quality_check__finished_lot_id
 msgid "Finished Lot/Serial"
-msgstr ""
+msgstr "Končan lot/serijska"
 
 #. module: mrp_workorder
 #: model_terms:ir.ui.view,arch_db:mrp_workorder.mrp_workorder_view_form_inherit_workorder
@@ -570,12 +576,12 @@ msgstr "Končan lot/serijska številka"
 #. module: mrp_workorder
 #: model:ir.model.fields,field_description:mrp_workorder.field_mrp_workorder__finished_product_check_ids
 msgid "Finished Product Check"
-msgstr ""
+msgstr "Preverjanje končanega izdelka"
 
 #. module: mrp_workorder
 #: model:ir.model.fields,field_description:mrp_workorder.field_quality_check__finished_product_sequence
 msgid "Finished Product Sequence Number"
-msgstr ""
+msgstr "Zaporedna številka končnega izdelka"
 
 #. module: mrp_workorder
 #: model:ir.model.fields,help:mrp_workorder.field_mrp_bom__activity_type_icon
@@ -624,7 +630,7 @@ msgstr "Ikona za označevanje izjemne aktivnosti."
 #: model:ir.model.fields,field_description:mrp_workorder.field_quality_check__worksheet_document
 #: model:ir.model.fields,field_description:mrp_workorder.field_quality_point__worksheet_document
 msgid "Image/PDF"
-msgstr ""
+msgstr "Slika/PDF"
 
 #. module: mrp_workorder
 #. odoo-javascript
@@ -645,12 +651,14 @@ msgid ""
 "In case of Quality Check by Quantity, Move Line on which the Quality Check "
 "applies"
 msgstr ""
+"Pri preverjanju kakovosti po količini: vrstica premika, na katero se nanaša "
+"preverjanje kakovosti"
 
 #. module: mrp_workorder
 #. odoo-javascript
 #: code:addons/mrp_workorder/static/src/mrp_display/dialog/mrp_menu_dialog.js:0
 msgid "Indicate after which step you would like to add this one"
-msgstr ""
+msgstr "Navedite, za katerim korakom želite dodati ta korak"
 
 #. module: mrp_workorder
 #: model:ir.model.fields,field_description:mrp_workorder.field_mrp_production_additional_workorder__blocked_by_workorder_id
@@ -673,7 +681,7 @@ msgstr "Navodila"
 #: code:addons/mrp_workorder/models/quality.py:0
 #: code:addons/mrp_workorder/wizard/propose_change.py:0
 msgid "Instruction:"
-msgstr ""
+msgstr "Navodila:"
 
 #. module: mrp_workorder
 #: model:ir.model.fields,field_description:mrp_workorder.field_mrp_routing_workcenter__quality_point_count
@@ -691,36 +699,38 @@ msgstr ""
 #: model:ir.model.fields,help:mrp_workorder.field_mrp_workorder__move_line_ids
 msgid "Inventory moves for which you must scan a lot number at this work order"
 msgstr ""
+"Premiki zaloge, pri katerih morate pri tem delovnem nalogu skenirati "
+"številko lota"
 
 #. module: mrp_workorder
 #: model:ir.model.fields,field_description:mrp_workorder.field_quality_check__component_tracking
 msgid "Is Component Tracked"
-msgstr ""
+msgstr "Ali je komponenta sledena"
 
 #. module: mrp_workorder
 #: model:ir.model.fields,field_description:mrp_workorder.field_mrp_workorder__is_last_unfinished_wo
 msgid "Is Last Work Order To Process"
-msgstr ""
+msgstr "Ali je zadnji delovni nalog za obdelavo"
 
 #. module: mrp_workorder
 #: model:ir.model.fields,field_description:mrp_workorder.field_mrp_workorder__is_last_lot
 msgid "Is Last lot"
-msgstr ""
+msgstr "Ali je zadnja serija"
 
 #. module: mrp_workorder
 #: model:ir.model.fields,field_description:mrp_workorder.field_mrp_workorder__is_first_started_wo
 msgid "Is The first Work Order"
-msgstr ""
+msgstr "Je prvi delovni nalog"
 
 #. module: mrp_workorder
 #: model:ir.model.fields,field_description:mrp_workorder.field_quality_point__is_workorder_step
 msgid "Is Workorder Step"
-msgstr ""
+msgstr "Je korak delovnega naloga"
 
 #. module: mrp_workorder
 #: model:ir.model.fields,field_description:mrp_workorder.field_quality_check__is_user_working
 msgid "Is the Current User Working"
-msgstr ""
+msgstr "Ali trenutni uporabnik dela"
 
 #. module: mrp_workorder
 #: model:ir.model.fields,field_description:mrp_workorder.field_mrp_production_additional_workorder__write_uid
@@ -738,7 +748,7 @@ msgstr "Zadnjič posodobljeno"
 #. odoo-javascript
 #: code:addons/mrp_workorder/static/src/mrp_display/mrp_display.xml:0
 msgid "Load Samples"
-msgstr ""
+msgstr "Naloži vzorce"
 
 #. module: mrp_workorder
 #. odoo-javascript
@@ -817,7 +827,7 @@ msgstr "Označi kot opravljeno"
 #. module: mrp_workorder
 #: model_terms:ir.ui.view,arch_db:mrp_workorder.mrp_workorder_view_form_tablet
 msgid "Mark as Done and Close MO"
-msgstr ""
+msgstr "Označi kot dokončano in zapri proizvodni nalog"
 
 #. module: mrp_workorder
 #. odoo-javascript
@@ -846,7 +856,7 @@ msgstr "Premakni na delovno postajo"
 #. module: mrp_workorder
 #: model:ir.model.fields,field_description:mrp_workorder.field_mrp_workorder__move_line_ids
 msgid "Moves to Track"
-msgstr ""
+msgstr "Premiki za sledenje"
 
 #. module: mrp_workorder
 #: model:ir.model.fields,field_description:mrp_workorder.field_mrp_bom__my_activity_date_deadline
@@ -878,25 +888,25 @@ msgstr "Moji delovni nalogi"
 #. module: mrp_workorder
 #: model:ir.model.fields,field_description:mrp_workorder.field_propose_change__note
 msgid "New Instruction"
-msgstr ""
+msgstr "Nova navodila"
 
 #. module: mrp_workorder
 #. odoo-python
 #: code:addons/mrp_workorder/wizard/propose_change.py:0
 msgid "New Instruction suggested by %(user_name)s"
-msgstr ""
+msgstr "Novo navodilo, ki ga je predlagal/-a %(user_name)s"
 
 #. module: mrp_workorder
 #. odoo-python
 #: code:addons/mrp_workorder/models/quality.py:0
 msgid "New Step suggested by %(user_name)s"
-msgstr ""
+msgstr "Nov korak, ki ga je predlagal/-a %(user_name)s"
 
 #. module: mrp_workorder
 #. odoo-python
 #: code:addons/mrp_workorder/wizard/propose_change.py:0
 msgid "New Title suggested:"
-msgstr ""
+msgstr "Predlagan nov naslov:"
 
 #. module: mrp_workorder
 #: model_terms:ir.ui.view,arch_db:mrp_workorder.mrp_view_employee_filter
@@ -933,7 +943,7 @@ msgstr "Tip naslednje aktivnosti"
 #. module: mrp_workorder
 #: model:ir.model.fields,field_description:mrp_workorder.field_quality_check__next_check_id
 msgid "Next Check"
-msgstr ""
+msgstr "Naslednje preverjanje"
 
 #. module: mrp_workorder
 #. odoo-javascript
@@ -969,7 +979,7 @@ msgstr "Beležke"
 #. module: mrp_workorder
 #: model:ir.model.fields,help:mrp_workorder.field_mrp_routing_workcenter__employee_ratio
 msgid "Number of employees needed to complete operation."
-msgstr ""
+msgstr "Število zaposlenih, potrebnih za dokončanje operacije."
 
 #. module: mrp_workorder
 #. odoo-javascript
@@ -1012,7 +1022,7 @@ msgstr "Pregled"
 #. module: mrp_workorder
 #: model_terms:ir.ui.view,arch_db:mrp_workorder.mrp_workorder_view_form_tablet
 msgid "PAUSE"
-msgstr ""
+msgstr "PREMOR"
 
 #. module: mrp_workorder
 #: model:ir.model.fields.selection,name:mrp_workorder.selection__quality_point__test_report_type__pdf
@@ -1029,13 +1039,13 @@ msgstr "PDF datoteka"
 #. odoo-javascript
 #: code:addons/mrp_workorder/static/src/mrp_display/dialog/mrp_quality_check_confirmation_dialog.xml:0
 msgid "Pass"
-msgstr ""
+msgstr "Opravljeno"
 
 #. module: mrp_workorder
 #. odoo-javascript
 #: code:addons/mrp_workorder/static/src/components/pin_popup.xml:0
 msgid "Password?"
-msgstr ""
+msgstr "Geslo?"
 
 #. module: mrp_workorder
 #. odoo-javascript
@@ -1081,7 +1091,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/mrp_workorder/models/quality.py:0
 msgid "Please enter a positive quantity."
-msgstr ""
+msgstr "Prosimo, vnesite pozitivno količino."
 
 #. module: mrp_workorder
 #. odoo-python
@@ -1090,23 +1100,25 @@ msgid ""
 "Please set the quantity you are currently producing. It should be different "
 "from zero."
 msgstr ""
+"Prosimo, nastavite količino, ki jo trenutno proizvajate. Različna mora biti "
+"od nič."
 
 #. module: mrp_workorder
 #. odoo-python
 #: code:addons/mrp_workorder/models/mrp_workorder.py:0
 msgid "Please unblock the work center to start the work order"
-msgstr ""
+msgstr "Prosimo, odblokirajte delovni center, da začnete delovni nalog"
 
 #. module: mrp_workorder
 #. odoo-python
 #: code:addons/mrp_workorder/models/quality.py:0
 msgid "Please upload a picture."
-msgstr ""
+msgstr "Prosimo, naložite sliko."
 
 #. module: mrp_workorder
 #: model:ir.model.fields,field_description:mrp_workorder.field_quality_check__previous_check_id
 msgid "Previous Check"
-msgstr ""
+msgstr "Prejšnja kontrola"
 
 #. module: mrp_workorder
 #. odoo-javascript
@@ -1118,7 +1130,7 @@ msgstr "Tiskanje nalepk"
 #. module: mrp_workorder
 #: model:quality.point.test_type,name:mrp_workorder.test_type_print_label
 msgid "Print label"
-msgstr ""
+msgstr "Tiskanje nalepke"
 
 #. module: mrp_workorder
 #: model:ir.model,name:mrp_workorder.model_stock_move_line
@@ -1128,7 +1140,7 @@ msgstr "Premiki zaloge"
 #. module: mrp_workorder
 #: model:ir.model.fields,field_description:mrp_workorder.field_quality_point__component_id
 msgid "Product To Register"
-msgstr ""
+msgstr "Izdelek za registracijo"
 
 #. module: mrp_workorder
 #: model:ir.model.fields,field_description:mrp_workorder.field_mrp_production_additional_workorder__production_id
@@ -1160,18 +1172,18 @@ msgstr "Predlagaj spremembo"
 #. module: mrp_workorder
 #: model:ir.model,name:mrp_workorder.model_propose_change
 msgid "Propose a change in the production"
-msgstr ""
+msgstr "Predlagaj spremembo v proizvodnji"
 
 #. module: mrp_workorder
 #: model:ir.model,name:mrp_workorder.model_quality_alert
 #: model:ir.model.fields,field_description:mrp_workorder.field_mrp_workorder__quality_alert_ids
 msgid "Quality Alert"
-msgstr ""
+msgstr "Opozorilo o kakovosti"
 
 #. module: mrp_workorder
 #: model:ir.model.fields,field_description:mrp_workorder.field_mrp_workorder__quality_alert_count
 msgid "Quality Alert Count"
-msgstr ""
+msgstr "Število opozoril o kakovosti"
 
 #. module: mrp_workorder
 #: model:ir.model,name:mrp_workorder.model_quality_check
@@ -1181,7 +1193,7 @@ msgstr "Preverjanje kakovosti"
 #. module: mrp_workorder
 #: model:ir.model.fields,field_description:mrp_workorder.field_mrp_workorder__quality_check_fail
 msgid "Quality Check Fail"
-msgstr ""
+msgstr "Napaka pri preverjanju kakovosti"
 
 #. module: mrp_workorder
 #: model:ir.model.fields,field_description:mrp_workorder.field_mrp_workorder__quality_check_todo
@@ -1191,12 +1203,12 @@ msgstr "Preverjanje kakovosti za obdelavo"
 #. module: mrp_workorder
 #: model:ir.model,name:mrp_workorder.model_quality_point
 msgid "Quality Control Point"
-msgstr ""
+msgstr "Kontrolna točka kakovosti"
 
 #. module: mrp_workorder
 #: model:ir.model,name:mrp_workorder.model_quality_point_test_type
 msgid "Quality Control Test Type"
-msgstr ""
+msgstr "Vrsta preskusa nadzora kakovosti"
 
 #. module: mrp_workorder
 #: model:ir.model.fields,field_description:mrp_workorder.field_mrp_routing_workcenter__quality_point_ids
@@ -1217,7 +1229,7 @@ msgstr "Točka kakovosti bo veljala za vsak izbran izdelek."
 #. module: mrp_workorder
 #: model:ir.model.fields,field_description:mrp_workorder.field_mrp_workorder__quality_state
 msgid "Quality State"
-msgstr ""
+msgstr "Stanje kakovosti"
 
 #. module: mrp_workorder
 #. odoo-javascript
@@ -1248,7 +1260,7 @@ msgstr "Razlog:"
 #. module: mrp_workorder
 #: model_terms:ir.ui.view,arch_db:mrp_workorder.mrp_workorder_view_form_tablet
 msgid "Record production"
-msgstr ""
+msgstr "Evidentiraj proizvodnjo"
 
 #. module: mrp_workorder
 #. odoo-javascript
@@ -1259,12 +1271,12 @@ msgstr "Registriraj %s"
 #. module: mrp_workorder
 #: model:quality.point.test_type,name:mrp_workorder.test_type_register_byproducts
 msgid "Register By-products"
-msgstr ""
+msgstr "Registriraj stranske proizvode"
 
 #. module: mrp_workorder
 #: model:quality.point.test_type,name:mrp_workorder.test_type_register_consumed_materials
 msgid "Register Consumed Materials"
-msgstr ""
+msgstr "Evidentiranje porabljenega materiala"
 
 #. module: mrp_workorder
 #. odoo-javascript
@@ -1288,7 +1300,7 @@ msgstr ""
 #. module: mrp_workorder
 #: model:ir.model.fields,field_description:mrp_workorder.field_quality_point__bom_active
 msgid "Related Bill of Material Active"
-msgstr ""
+msgstr "Aktivna povezana kosovnica"
 
 #. module: mrp_workorder
 #: model:ir.model.fields,field_description:mrp_workorder.field_quality_check__component_remaining_qty
@@ -1298,7 +1310,7 @@ msgstr ""
 #. module: mrp_workorder
 #: model:ir.model.fields.selection,name:mrp_workorder.selection__propose_change__change_type__remove_step
 msgid "Remove Current Step"
-msgstr ""
+msgstr "Odstrani trenutni korak"
 
 #. module: mrp_workorder
 #: model:ir.model.fields,field_description:mrp_workorder.field_quality_point__test_report_type
@@ -1318,7 +1330,7 @@ msgstr "Odgovorni uporabnik"
 #. module: mrp_workorder
 #: model:ir.model.fields,field_description:mrp_workorder.field_quality_check__result
 msgid "Result"
-msgstr ""
+msgstr "Rezultat"
 
 #. module: mrp_workorder
 #. odoo-javascript
@@ -1347,7 +1359,7 @@ msgstr "Izberi novo delovno postajo"
 #. odoo-javascript
 #: code:addons/mrp_workorder/static/src/mrp_display/dialog/mrp_menu_dialog.js:0
 msgid "Select the step you want to modify"
-msgstr ""
+msgstr "Izberite korak, ki ga želite spremeniti"
 
 #. module: mrp_workorder
 #: model_terms:ir.ui.view,arch_db:mrp_workorder.mrp_workorder_view_form_tablet
@@ -1358,13 +1370,13 @@ msgstr "Serijska"
 #. module: mrp_workorder
 #: model:ir.model.fields.selection,name:mrp_workorder.selection__propose_change__change_type__set_picture
 msgid "Set Picture"
-msgstr ""
+msgstr "Nastavi sliko"
 
 #. module: mrp_workorder
 #. odoo-javascript
 #: code:addons/mrp_workorder/static/src/mrp_display/dialog/mrp_menu_dialog.xml:0
 msgid "Set a New picture"
-msgstr ""
+msgstr "Nastavi novo sliko"
 
 #. module: mrp_workorder
 #. odoo-javascript
@@ -1403,12 +1415,12 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/mrp_workorder/static/src/components/viewer.xml:0
 msgid "Slides viewer"
-msgstr ""
+msgstr "Pregledovalnik prosojnic"
 
 #. module: mrp_workorder
 #: model:product.template,description_sale:mrp_workorder.product_template_stool
 msgid "Small wooden stool"
-msgstr ""
+msgstr "Majhen lesen stolček"
 
 #. module: mrp_workorder
 #: model:ir.model.fields.selection,name:mrp_workorder.selection__quality_point__source_document__operation
@@ -1442,7 +1454,7 @@ msgstr ""
 #. module: mrp_workorder
 #: model:ir.model.fields,field_description:mrp_workorder.field_propose_change__step_id
 msgid "Step to change"
-msgstr ""
+msgstr "Korak za spremembo"
 
 #. module: mrp_workorder
 #: model:ir.actions.act_window,name:mrp_workorder.action_mrp_workorder_show_steps
@@ -1461,7 +1473,7 @@ msgstr "Premik zaloge"
 #: model:ir.model.fields,field_description:mrp_workorder.field_mrp_workorder__move_line_id
 #: model:ir.model.fields,field_description:mrp_workorder.field_quality_check__move_line_id
 msgid "Stock Move Line"
-msgstr ""
+msgstr "Vrstica premika zaloge"
 
 #. module: mrp_workorder
 #: model:ir.model,name:mrp_workorder.model_stock_rule
@@ -1471,27 +1483,27 @@ msgstr "Pravilo zaloge"
 #. module: mrp_workorder
 #: model:product.template,name:mrp_workorder.product_template_stool
 msgid "Stool"
-msgstr ""
+msgstr "Stol"
 
 #. module: mrp_workorder
 #: model:product.template,name:mrp_workorder.product_template_stool_foot
 msgid "Stool Foot"
-msgstr ""
+msgstr "Noga tabureja"
 
 #. module: mrp_workorder
 #: model:product.template,name:mrp_workorder.product_template_stool_top
 msgid "Stool Top"
-msgstr ""
+msgstr "Zgornji del stola"
 
 #. module: mrp_workorder
 #: model:ir.actions.client,name:mrp_workorder.tablet_client_action
 msgid "Tablet Client Action"
-msgstr ""
+msgstr "Dejanje odjemalca tabličnega računalnika"
 
 #. module: mrp_workorder
 #: model:ir.model.fields,field_description:mrp_workorder.field_mrp_workorder__test_type
 msgid "Technical name"
-msgstr ""
+msgstr "Tehnično ime"
 
 #. module: mrp_workorder
 #: model:ir.model.fields,field_description:mrp_workorder.field_mrp_workorder__test_type_id
@@ -1509,17 +1521,23 @@ msgid ""
 "needed by default,\n"
 "            if it should show the customer."
 msgstr ""
+"Sistem vrst operacij omogoča, da vsaki skladiščni\n"
+"            operaciji dodelite določeno vrsto, ki bo ustrezno spremenila "
+"njene poglede.\n"
+"            Pri vrsti operacije lahko npr. določite, ali je privzeto "
+"potrebno pakiranje,\n"
+"            ali naj bo prikazana stranka."
 
 #. module: mrp_workorder
 #. odoo-python
 #: code:addons/mrp_workorder/models/mrp_workorder.py:0
 msgid "There is no session chief. Please log in."
-msgstr ""
+msgstr "Ni vodje seje. Prosimo, prijavite se."
 
 #. module: mrp_workorder
 #: model_terms:ir.ui.view,arch_db:mrp_workorder.mrp_production_view_search_inherit_planning
 msgid "This Station"
-msgstr ""
+msgstr "Ta postaja"
 
 #. module: mrp_workorder
 #. odoo-python
@@ -1528,6 +1546,8 @@ msgid ""
 "This workcenter isn't expected to have open workorders during this period. "
 "Work hours :"
 msgstr ""
+"Za ta delovni center se v tem obdobju ne pričakuje odprtih delovnih nalogov. "
+"Delovne ure :"
 
 #. module: mrp_workorder
 #. odoo-python
@@ -1552,7 +1572,7 @@ msgstr "Naslov"
 #. odoo-python
 #: code:addons/mrp_workorder/models/quality.py:0
 msgid "Title:"
-msgstr ""
+msgstr "Naslov:"
 
 #. module: mrp_workorder
 #: model_terms:ir.ui.view,arch_db:mrp_workorder.stock_picking_type_view_kanban
@@ -1587,7 +1607,7 @@ msgstr "Tip"
 #. module: mrp_workorder
 #: model:ir.model.fields,field_description:mrp_workorder.field_propose_change__change_type
 msgid "Type of Change"
-msgstr ""
+msgstr "Vrsta spremembe"
 
 #. module: mrp_workorder
 #: model:ir.model.fields,help:mrp_workorder.field_mrp_bom__activity_exception_decoration
@@ -1599,14 +1619,14 @@ msgstr "Vrsta dejavnosti izjeme na zapisu. "
 #: code:addons/mrp_workorder/models/mrp_production.py:0
 msgid ""
 "Unable to load samples when you already have existing manufacturing orders"
-msgstr ""
+msgstr "Vzorcev ni mogoče naložiti, če že imate obstoječa proizvodna naročila"
 
 #. module: mrp_workorder
 #. odoo-javascript
 #: code:addons/mrp_workorder/static/src/mrp_display/dialog/mrp_menu_dialog.xml:0
 #: model_terms:ir.ui.view,arch_db:mrp_workorder.mrp_workorder_view_form_tablet
 msgid "Unblock"
-msgstr ""
+msgstr "Odblokiraj"
 
 #. module: mrp_workorder
 #. odoo-javascript
@@ -1639,7 +1659,7 @@ msgstr "Enot"
 #. module: mrp_workorder
 #: model:ir.actions.server,name:mrp_workorder.production_order_unplan_server_action
 msgid "Unplan orders"
-msgstr ""
+msgstr "Prekliči načrtovanje naročil"
 
 #. module: mrp_workorder
 #: model:ir.model.fields,field_description:mrp_workorder.field_quality_check__component_uom_id
@@ -1649,7 +1669,7 @@ msgstr "EM"
 #. module: mrp_workorder
 #: model:ir.model.fields.selection,name:mrp_workorder.selection__propose_change__change_type__update_step
 msgid "Update Current Step"
-msgstr ""
+msgstr "Posodobi trenutni korak"
 
 #. module: mrp_workorder
 #. odoo-javascript
@@ -1680,6 +1700,12 @@ msgid ""
 "to scrap products, track time,\n"
 "            launch a maintenance request, perform quality tests, etc."
 msgstr ""
+"Uporabite nadzorno ploščo delovnega centra za registracijo operacij "
+"neposredno v proizvodnji.\n"
+"            Tablični računalnik vašim delavcem zagotavlja delovne liste ter "
+"jim omogoča izločanje izdelkov, sledenje času,\n"
+"            sprožitev zahteve za vzdrževanje, izvajanje preverjanj kakovosti "
+"itd."
 
 #. module: mrp_workorder
 #. odoo-javascript
@@ -1746,7 +1772,7 @@ msgstr "Delovni nalog"
 #: model_terms:ir.ui.view,arch_db:mrp_workorder.quality_point_view_form_inherit_mrp
 #: model_terms:ir.ui.view,arch_db:mrp_workorder.quality_point_view_tree
 msgid "Work Order Operation"
-msgstr ""
+msgstr "Operacija delovnega naloga"
 
 #. module: mrp_workorder
 #: model:ir.actions.act_window,name:mrp_workorder.mrp_workorder_action_tablet
@@ -1763,7 +1789,7 @@ msgstr "Načrtovanje delovnih nalogov"
 #. module: mrp_workorder
 #: model_terms:ir.ui.view,arch_db:mrp_workorder.mrp_workcenter_view_kanban_inherit_workorder
 msgid "Work orders"
-msgstr ""
+msgstr "Delovni nalogi"
 
 #. module: mrp_workorder
 #: model_terms:ir.actions.act_window,help:mrp_workorder.mrp_workorder_action_tablet
@@ -1779,27 +1805,27 @@ msgstr ""
 #. module: mrp_workorder
 #: model_terms:ir.ui.view,arch_db:mrp_workorder.stock_picking_type_view_kanban
 msgid "Workcenter Control Panel"
-msgstr ""
+msgstr "Nadzorna plošča delovnega centra"
 
 #. module: mrp_workorder
 #: model:ir.model,name:mrp_workorder.model_mrp_workcenter_productivity
 msgid "Workcenter Productivity Log"
-msgstr ""
+msgstr "Dnevnik produktivnosti delovnega centra"
 
 #. module: mrp_workorder
 #: model:ir.model.fields,field_description:mrp_workorder.field_quality_check__working_state
 msgid "Workcenter Status"
-msgstr ""
+msgstr "Stanje delovnega centra"
 
 #. module: mrp_workorder
 #: model:ir.model.fields,field_description:mrp_workorder.field_mrp_workorder__employee_ids
 msgid "Working employees"
-msgstr ""
+msgstr "Zaposleni, ki delajo"
 
 #. module: mrp_workorder
 #: model:ir.model.fields,field_description:mrp_workorder.field_propose_change__workorder_id
 msgid "Workorder"
-msgstr ""
+msgstr "Delovni nalog"
 
 #. module: mrp_workorder
 #. odoo-javascript
@@ -1823,19 +1849,19 @@ msgstr "Stran poročila"
 #. odoo-javascript
 #: code:addons/mrp_workorder/static/src/mrp_display/hooks/employee_hooks.js:0
 msgid "Wrong password!"
-msgstr ""
+msgstr "Napačno geslo!"
 
 #. module: mrp_workorder
 #. odoo-python
 #: code:addons/mrp_workorder/models/mrp_workorder.py:0
 msgid "You are not allow to work on some of these work orders."
-msgstr ""
+msgstr "Nimate dovoljenja za delo na nekaterih od teh delovnih nalogov."
 
 #. module: mrp_workorder
 #. odoo-python
 #: code:addons/mrp_workorder/models/mrp_workorder.py:0
 msgid "You are not allowed to work on the workorder"
-msgstr ""
+msgstr "Ni vam dovoljeno delati na delovnem nalogu"
 
 #. module: mrp_workorder
 #. odoo-python
@@ -1844,18 +1870,20 @@ msgid ""
 "You cannot update the quantity to do of an ongoing manufacturing order for "
 "which quality checks have been performed."
 msgstr ""
+"Količine za izdelavo pri proizvodnem nalogu v teku, za katerega so bili "
+"izvedeni pregledi kakovosti, ne morete posodobiti."
 
 #. module: mrp_workorder
 #. odoo-python
 #: code:addons/mrp_workorder/models/quality.py:0
 msgid "You did not set a lot/serial number for the final product"
-msgstr ""
+msgstr "Za končni izdelek niste nastavili številke lota/serijske številke"
 
 #. module: mrp_workorder
 #. odoo-python
 #: code:addons/mrp_workorder/models/mrp_workorder.py:0
 msgid "You must be logged in to process some of these work orders."
-msgstr ""
+msgstr "Za obdelavo nekaterih od teh delovnih nalogov morate biti prijavljeni."
 
 #. module: mrp_workorder
 #. odoo-python
@@ -1864,6 +1892,8 @@ msgid ""
 "You need to complete Quality Checks using the Shop Floor before marking Work "
 "Order as Done."
 msgstr ""
+"Preden delovni nalog označite kot opravljen, morate z uporabo Delavnice "
+"dokončati preverjanja kakovosti."
 
 #. module: mrp_workorder
 #. odoo-python
@@ -1873,6 +1903,9 @@ msgid ""
 "'Productive'. Create one from the Manufacturing app, menu: Configuration / "
 "Productivity Losses."
 msgstr ""
+"Določiti morate vsaj eno izgubo produktivnosti v kategoriji 'Produktivno'. "
+"Ustvarite jo v aplikaciji Proizvodnja, meni: Konfiguracija / Izgube "
+"produktivnosti."
 
 #. module: mrp_workorder
 #. odoo-python
@@ -1881,18 +1914,20 @@ msgid ""
 "You need to link this user to an employee of this company to process the "
 "work order"
 msgstr ""
+"Za obdelavo delovnega naloga morate tega uporabnika povezati z zaposlenim v "
+"tem podjetju"
 
 #. module: mrp_workorder
 #. odoo-python
 #: code:addons/mrp_workorder/models/mrp_workorder.py:0
 msgid "You need to log in to process this work order."
-msgstr ""
+msgstr "Za obdelavo tega delovnega naloga se morate prijaviti."
 
 #. module: mrp_workorder
 #. odoo-python
 #: code:addons/mrp_workorder/models/mrp_workorder.py:0
 msgid "You still need to do the quality checks!"
-msgstr ""
+msgstr "Še vedno morate opraviti preverjanja kakovosti!"
 
 #. module: mrp_workorder
 #. odoo-javascript
@@ -1918,19 +1953,19 @@ msgstr "Zaposleni, ki je zabeležil ta delovni čas."
 #. module: mrp_workorder
 #: model:ir.model.fields,field_description:mrp_workorder.field_mrp_workcenter_productivity__employee_cost
 msgid "employee_cost"
-msgstr ""
+msgstr "Strošek zaposlenega"
 
 #. module: mrp_workorder
 #: model:ir.model.fields,field_description:mrp_workorder.field_mrp_workcenter__employee_ids
 #: model:ir.model.fields,field_description:mrp_workorder.field_mrp_workorder__allowed_employees
 msgid "employees with access"
-msgstr ""
+msgstr "Zaposleni z dostopom"
 
 #. module: mrp_workorder
 #: model:ir.model.fields,help:mrp_workorder.field_mrp_workcenter__employee_ids
 #: model:ir.model.fields,help:mrp_workorder.field_mrp_workorder__allowed_employees
 msgid "if left empty, all employees can log in to the workcenter"
-msgstr ""
+msgstr "Če pustite prazno, se lahko v delovni center prijavijo vsi zaposleni"
 
 #. module: mrp_workorder
 #: model_terms:ir.ui.view,arch_db:mrp_workorder.mrp_workorder_view_form_tablet
@@ -1940,25 +1975,25 @@ msgstr "meni"
 #. module: mrp_workorder
 #: model_terms:ir.ui.view,arch_db:mrp_workorder.mrp_workcenter_form_view_inherit
 msgid "per employee"
-msgstr ""
+msgstr "na zaposlenega"
 
 #. module: mrp_workorder
 #. odoo-javascript
 #: code:addons/mrp_workorder/static/src/mrp_display/mrp_display_record.xml:0
 msgid "s"
-msgstr ""
+msgstr "s"
 
 #. module: mrp_workorder
 #: model:product.template,description_sale:mrp_workorder.product_template_stool_foot
 msgid "wooden stool foot"
-msgstr ""
+msgstr "lesena noga stolčka"
 
 #. module: mrp_workorder
 #: model:product.template,description_sale:mrp_workorder.product_template_stool_top
 msgid "wooden stool top"
-msgstr ""
+msgstr "leseni sedež stolčka"
 
 #. module: mrp_workorder
 #: model:ir.model.fields,field_description:mrp_workorder.field_mrp_production__employee_ids
 msgid "working employees"
-msgstr ""
+msgstr "Zaposleni, ki delajo"

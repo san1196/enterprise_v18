@@ -173,7 +173,7 @@ export class PaymentWorldline extends PaymentIngenico {
             // Result of a cancel request
             if (data.Error) {
                 // Cancel failed, wait for transaction response
-                this.cancel_resolve(false);
+                this.cancel_resolve?.(false);
                 line.set_payment_status("waitingCard");
                 this.env.services.dialog.add(AlertDialog, {
                     title: _t("Transaction could not be cancelled"),
@@ -181,7 +181,7 @@ export class PaymentWorldline extends PaymentIngenico {
                 });
             } else {
                 this.get_terminal().removeListener();
-                this.cancel_resolve(true);
+                this.cancel_resolve?.(true);
                 resolve(false);
             }
         } else if (data.Disconnected) {

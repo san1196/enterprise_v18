@@ -8,7 +8,7 @@ import {
     queryOne,
     scroll,
 } from "@odoo/hoot-dom";
-import { animationFrame, mockDate, runAllTimers } from "@odoo/hoot-mock";
+import { animationFrame, Deferred, mockDate, runAllTimers } from "@odoo/hoot-mock";
 import {
     contains,
     defineModels,
@@ -977,6 +977,45 @@ describe("grid_view_desktop", () => {
         expect.verifySteps(["grid_update_cell"]);
     });
 
+    test("edited value is displayed before the update of the grid cell is done", async () => {
+        const def = new Deferred();
+        onRpc("grid_update_cell", async () => {
+            expect.step("grid_update_cell");
+            await def;
+            return false;
+        });
+        await mountView({
+            type: "grid",
+            resModel: "analytic.line",
+            arch: `<grid editable="1">
+                <field name="project_id" type="row"/>
+                <field name="task_id" type="row"/>
+                <field name="date" type="col">
+                    <range name="week" string="Week" span="week" step="day"/>
+                    <range name="month" string="Month" span="month" step="day"/>
+                </field>
+                <field name="unit_amount" type="measure" widget="float_time"/>
+            </grid>`,
+        });
+
+        const cell = queryFirst(".o_grid_row .o_grid_cell_readonly");
+        expect(cell).toHaveText("0:00");
+        await hover(cell);
+        await runAllTimers();
+        await contains(".o_grid_cell").click();
+        await animationFrame();
+        await contains(".o_grid_cell input").edit("2");
+        await animationFrame();
+        expect.verifySteps(["grid_update_cell"]);
+        expect(cell).toHaveText("2:00", {
+            message: "The new value should be displayed without waiting for the server",
+        });
+
+        def.resolve();
+        await animationFrame();
+        expect(cell).toHaveText("2:00");
+    });
+
     test("hide row total", async () => {
         await mountView({
             type: "grid",
@@ -1846,13 +1885,18 @@ describe("grid_view_desktop", () => {
             </grid>`,
         });
 
-        await hover(".o_grid_row .o_grid_cell_readonly");
+        const cell = queryFirst(".o_grid_row .o_grid_cell_readonly");
+        await hover(cell);
         await runAllTimers();
         await contains(".o_grid_cell").click();
         await animationFrame();
         expect(".o_grid_cell input").toHaveCount(1);
         await contains(".o_grid_cell input").edit("2");
         expect.verifySteps(["grid_update_cell", "notification_danger"]);
+        await animationFrame();
+        expect(cell).toHaveText("0:00", {
+            message: "The edited value should be rolled back as the update was not done",
+        });
     });
 
     test("today should be focused", async () => {
@@ -2085,6 +2129,26 @@ describe("grid_view_desktop", () => {
         await contains(`.o_scale_button_year`).click();
         expect(".scale_button_selection").toHaveText("Year");
         expect.verifySteps(["scale_year"]);
+    });
+
+    test("Selection field label is displayed instead of its key when clicking on cell magnifier", async () => {
+        Line._views["grid"] = `<grid>
+            <field name="selection_field" type="row"/>
+            <field name="task_id" type="col"/>
+            <field name="unit_amount" type="measure" widget="float_time"/>
+        </grid>`;
+        await mountWithCleanup(WebClient);
+        await getService("action").doAction({
+            res_model: "analytic.line",
+            type: "ir.actions.act_window",
+            views: [[false, "grid"]],
+        });
+
+        await hover(".o_grid_row .o_grid_cell_readonly:eq(3)");
+        await contains(".o_grid_cell button.o_grid_search_btn").click();
+        expect(queryAllTexts(".o_control_panel_breadcrumbs .o_last_breadcrumb_item")).toEqual([
+            "GHI (BS task)",
+        ]);
     });
 });
 describe.tags("mobile");

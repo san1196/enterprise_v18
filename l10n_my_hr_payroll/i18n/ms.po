@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-12-29 19:03+0000\n"
+"POT-Creation-Date: 2026-10-24 18:05+0000\n"
 "PO-Revision-Date: 2025-11-03 16:06+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -382,6 +382,11 @@ msgstr ""
 #: model:hr.salary.rule,name:l10n_my_hr_payroll.l10n_my_rule_socso_employee
 #: model:hr.salary.rule.category,name:l10n_my_hr_payroll.hr_payroll_socso_employee
 msgid "SOCSO Employee Share"
+msgstr ""
+
+#. module: l10n_my_hr_payroll
+#: model:hr.salary.rule.category,name:l10n_my_hr_payroll.hr_payroll_socso_employee_info
+msgid "SOCSO Employee Share Information"
 msgstr ""
 
 #. module: l10n_my_hr_payroll

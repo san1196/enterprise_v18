@@ -21,10 +21,10 @@ class AccountMoveLine(models.Model):
             create_column(self.env.cr, 'account_move_line', 'no_followup', 'boolean')
         return super()._auto_init()
 
-    @api.depends('move_id.move_type')
+    @api.depends('journal_id.type')
     def _compute_no_followup(self):
         for aml in self:
-            aml.no_followup = aml.move_id.is_entry() and not aml.move_id.origin_payment_id
+            aml.no_followup = aml.journal_id.type == 'general'
 
     def _inverse_no_followup(self):
         # If one line of an invoice gets excluded from or included in the follow up report, we want all

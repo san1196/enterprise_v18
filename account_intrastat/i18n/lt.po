@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-10 18:48+0000\n"
+"POT-Creation-Date: 2026-11-27 18:45+0000\n"
 "PO-Revision-Date: 2026-02-14 09:04+0000\n"
 "Last-Translator: Vialaurea <ramune@vialaurea.com>\n"
 "Language-Team: Lithuanian <https://translate.odoo.com/projects/odoo-18/"
@@ -301,6 +301,12 @@ msgstr "Sandorio pobūdžio kodas"
 
 #. module: account_intrastat
 #. odoo-python
+#: code:addons/account_intrastat/models/product.py:0
+msgid "Invalid Intrastat Code"
+msgstr ""
+
+#. module: account_intrastat
+#. odoo-python
 #: code:addons/account_intrastat/models/account_intrastat_report.py:0
 msgid "Invalid commodity intrastat code products."
 msgstr "Netinkami produktų KN kodai"
@@ -353,6 +359,14 @@ msgstr "Trūksta produkto"
 #: model:res.country,name:account_intrastat.xi
 msgid "Northern Ireland"
 msgstr "Šiaurės Airija"
+
+#. module: account_intrastat
+#. odoo-python
+#: code:addons/account_intrastat/models/product.py:0
+msgid ""
+"Note that the selected commodity code is invalid based on its start or "
+"expiry date. You can still select it."
+msgstr ""
 
 #. module: account_intrastat
 #. odoo-javascript
@@ -426,6 +440,18 @@ msgstr "Kai kuriose eilutėse nenurodyta"
 #. module: account_intrastat
 #. odoo-javascript
 #: code:addons/account_intrastat/static/src/components/intrastat_report/warnings.xml:0
+msgid "Some moves have undefined"
+msgstr ""
+
+#. module: account_intrastat
+#. odoo-javascript
+#: code:addons/account_intrastat/static/src/components/intrastat_report/warnings.xml:0
+msgid "Some products have missing"
+msgstr ""
+
+#. module: account_intrastat
+#. odoo-javascript
+#: code:addons/account_intrastat/static/src/components/intrastat_report/warnings.xml:0
 msgid "Some products have undefined"
 msgstr "Kai kuriems produktams nenurodyti"
 
@@ -485,6 +511,14 @@ msgstr "Datų intervalas turi apimti visą mėnesį arba visą ketvirtį."
 msgid "The number of supplementary units per product quantity."
 msgstr ""
 "Deklaracijai naudojamas matav.vienetų skaičius atitinkantis produkto vienetą."
+
+#. module: account_intrastat
+#. odoo-python
+#: code:addons/account_intrastat/models/product.py:0
+msgid ""
+"The product template has no products/variants. At least one variant is "
+"required to set the Intrastat values."
+msgstr ""
 
 #. module: account_intrastat
 #. odoo-javascript
@@ -554,6 +588,12 @@ msgstr ""
 #: code:addons/account_intrastat/static/src/components/intrastat_report/warnings.xml:0
 msgid "commodity codes"
 msgstr "KN kodai"
+
+#. module: account_intrastat
+#. odoo-javascript
+#: code:addons/account_intrastat/static/src/components/intrastat_report/warnings.xml:0
+msgid "countries of origin"
+msgstr ""
 
 #. module: account_intrastat
 #: model:ir.model.fields.selection,name:account_intrastat.selection__account_intrastat_code__supplementary_unit__ct/l
@@ -682,6 +722,12 @@ msgid "pa"
 msgstr ""
 
 #. module: account_intrastat
+#. odoo-javascript
+#: code:addons/account_intrastat/static/src/components/intrastat_report/warnings.xml:0
+msgid "partners without VAT"
+msgstr ""
+
+#. module: account_intrastat
 #: model_terms:ir.ui.view,arch_db:account_intrastat.product_product_tree_view_account_intrastat_supplementary_unit
 msgid "product"
 msgstr "produktas"
@@ -715,6 +761,12 @@ msgstr ""
 #: code:addons/account_intrastat/static/src/components/intrastat_report/warnings.xml:0
 msgid "transaction codes"
 msgstr "sandorio pobūdžio kodai"
+
+#. module: account_intrastat
+#. odoo-javascript
+#: code:addons/account_intrastat/static/src/components/intrastat_report/warnings.xml:0
+msgid "transport mode"
+msgstr ""
 
 #. module: account_intrastat
 #. odoo-javascript

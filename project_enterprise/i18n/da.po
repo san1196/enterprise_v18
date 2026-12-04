@@ -8,13 +8,14 @@
 # Martin Trigaux, 2024
 # Sanne Kristensen <sanne@vkdata.dk>, 2024
 # Weblate <noreply-mt-weblate@weblate.org>, 2026.
+# "Kira Petersen François (peti)" <peti@odoo.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-12-29 18:48+0000\n"
-"PO-Revision-Date: 2026-03-13 23:32+0000\n"
-"Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
+"PO-Revision-Date: 2026-06-23 13:57+0000\n"
+"Last-Translator: \"Kira Petersen François (peti)\" <peti@odoo.com>\n"
 "Language-Team: Danish <https://translate.odoo.com/projects/odoo-18/"
 "project_enterprise/da/>\n"
 "Language: da\n"
@@ -22,13 +23,13 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.16.2\n"
+"X-Generator: Weblate 2026.6.1\n"
 
 #. module: project_enterprise
 #. odoo-python
 #: code:addons/project_enterprise/models/project_task.py:0
 msgid "%(partner)s has %(amount)s tasks at the same time."
-msgstr ""
+msgstr "%(partner)s har %(amount)s opgaver på samme tid."
 
 #. module: project_enterprise
 #: model_terms:ir.ui.view,arch_db:project_enterprise.project_task_view_form
@@ -36,8 +37,8 @@ msgid ""
 "<i class=\"fa fa-exclamation-circle me-2\" role=\"img\" title=\"Dependency "
 "warning\"/>"
 msgstr ""
-"<i class=\"fa fa-exclamation-circle me-2\" role=\"img\" title=\"Dependency "
-"warning\"/>"
+"<i class=\"fa fa-exclamation-circle me-2\" role=\"img\" title=\"Advarsel om "
+"afhængigheder\"/>"
 
 #. module: project_enterprise
 #: model_terms:ir.ui.view,arch_db:project_enterprise.project_sharing_project_task_view_kanban_inherited
@@ -60,7 +61,8 @@ msgstr "<i class=\"fa fa-long-arrow-right\" title=\"Arrow\"/>"
 msgid ""
 "<i class=\"fa fa-random me-2\" role=\"img\" title=\"Planning overlap\"/>"
 msgstr ""
-"<i class=\"fa fa-random me-2\" role=\"img\" title=\"Planning overlap\"/>"
+"<i class=\"fa fa-random me-2\" role=\"img\" title=\"Overlap i "
+"planlægningen\"/>"
 
 #. module: project_enterprise
 #: model_terms:ir.ui.view,arch_db:project_enterprise.project_task_view_gantt
@@ -98,7 +100,7 @@ msgstr ""
 #. module: project_enterprise
 #: model_terms:ir.ui.view,arch_db:project_enterprise.portal_my_task
 msgid "<strong>Planned Date:</strong>"
-msgstr ""
+msgstr "<strong>Planlagt dato:</strong>"
 
 #. module: project_enterprise
 #: model_terms:ir.ui.view,arch_db:project_enterprise.project_project_view_gantt
@@ -126,12 +128,12 @@ msgstr "Ansvarlige"
 #. odoo-javascript
 #: code:addons/project_enterprise/static/src/views/view_dialogs/select_auto_plan_create_dialog.xml:0
 msgid "Auto Plan"
-msgstr ""
+msgstr "Automatisk planlægning"
 
 #. module: project_enterprise
 #: model_terms:ir.ui.view,arch_db:project_enterprise.project_task_view_form
 msgid "Check it out <i class=\"oi oi-chevron-right ms-2\"/>"
-msgstr ""
+msgstr "Tjek det ud <i class=\"oi oi-chevron-right ms-2\"/>"
 
 #. module: project_enterprise
 #: model:ir.model.fields,field_description:project_enterprise.field_project_task__partner_id
@@ -163,6 +165,8 @@ msgid ""
 "One parameter is missing to use this method. You should give a start and end "
 "dates."
 msgstr ""
+"Der mangler en parameter for at kunne bruge denne metode. Du skal angive en "
+"start- og en slutdato."
 
 #. module: project_enterprise
 #. odoo-python
@@ -191,7 +195,7 @@ msgstr "Planlagt dato"
 #. module: project_enterprise
 #: model:ir.model.fields,field_description:project_enterprise.field_project_task__planned_date_start
 msgid "Planned Date Start"
-msgstr ""
+msgstr "Planlagt startdato"
 
 #. module: project_enterprise
 #: model_terms:ir.ui.view,arch_db:project_enterprise.project_project_view_gantt
@@ -216,13 +220,13 @@ msgstr "Projekt"
 #. odoo-javascript
 #: code:addons/project_enterprise/static/src/views/task_gantt/milestones_popover.xml:0
 msgid "Project due"
-msgstr ""
+msgstr "Projektfrist"
 
 #. module: project_enterprise
 #. odoo-javascript
 #: code:addons/project_enterprise/static/src/views/task_gantt/milestones_popover.xml:0
 msgid "Project start"
-msgstr ""
+msgstr "Projektstart"
 
 #. module: project_enterprise
 #: model_terms:ir.ui.view,arch_db:project_enterprise.project_task_view_form_in_gantt
@@ -233,7 +237,7 @@ msgstr "Gem"
 #. odoo-python
 #: code:addons/project_enterprise/models/project_task.py:0
 msgid "Some tasks were planned after their initial deadline."
-msgstr ""
+msgstr "Nogle opgaver blev planlagt efter deres oprindelige deadline."
 
 #. module: project_enterprise
 #. odoo-python
@@ -243,6 +247,10 @@ msgid ""
 "limited availability of the assignees. The planned dates for these tasks may "
 "not align with their allocated hours."
 msgstr ""
+"Nogle opgaver blev planlagt samtidig, hvilket har medført en konflikt på "
+"grund af de tildelte personers begrænsede tilgængelighed. De planlagte "
+"tidspunkter for disse opgaver stemmer muligvis ikke overens med de timer, "
+"der er afsat til dem."
 
 #. module: project_enterprise
 #. odoo-python
@@ -251,6 +259,8 @@ msgid ""
 "Some tasks weren't planned because the closest available starting date was "
 "too far ahead in the future"
 msgstr ""
+"Nogle opgaver blev ikke planlagt, fordi den nærmeste mulige startdato lå for "
+"langt ude i fremtiden"
 
 #. module: project_enterprise
 #: model:ir.model.fields,field_description:project_enterprise.field_project_task__planned_date_begin
@@ -266,35 +276,35 @@ msgstr "Opgave"
 #. module: project_enterprise
 #: model:ir.model,name:project_enterprise.model_project_task_recurrence
 msgid "Task Recurrence"
-msgstr "Opgave Gentagelse"
+msgstr "Opgavegentagelse"
 
 #. module: project_enterprise
 #: model:ir.model,name:project_enterprise.model_report_project_task_user
 msgid "Tasks Analysis"
-msgstr "Opgave analyse"
+msgstr "Opgaveanalyse"
 
 #. module: project_enterprise
 #: model_terms:ir.ui.view,arch_db:project_enterprise.project_task_view_search_conflict_task_project_enterprise
 msgid "Tasks Scheduled"
-msgstr ""
+msgstr "Planlagte opgaver"
 
 #. module: project_enterprise
 #. odoo-javascript
 #: code:addons/project_enterprise/static/src/views/task_gantt/task_gantt_renderer.js:0
 msgid "Tasks have been successfully scheduled for the upcoming periods."
-msgstr ""
+msgstr "Opgaverne for de kommende perioder er planlagt uden problemer."
 
 #. module: project_enterprise
 #. odoo-python
 #: code:addons/project_enterprise/models/project_task.py:0
 #: model_terms:ir.ui.view,arch_db:project_enterprise.project_task_view_search_conflict_task_project_enterprise
 msgid "Tasks in Conflict"
-msgstr "Opgaver der konflikter"
+msgstr "Opgaver i konflikt"
 
 #. module: project_enterprise
 #: model:ir.model.constraint,message:project_enterprise.constraint_project_task_planned_dates_check
 msgid "The planned start date must be before the planned end date."
-msgstr ""
+msgstr "Den planlagte startdato skal ligge før den planlagte slutdato."
 
 #. module: project_enterprise
 #. odoo-python
@@ -303,12 +313,14 @@ msgid ""
 "The tasks could not be rescheduled due to the assignees' lack of "
 "availability at this time."
 msgstr ""
+"Opgaverne kunne ikke udskydes, da de udpegede personer ikke var tilgængelige "
+"på det tidspunkt."
 
 #. module: project_enterprise
 #. odoo-python
 #: code:addons/project_enterprise/models/project_task.py:0
 msgid "This Progress Bar is not implemented."
-msgstr ""
+msgstr "Denne statuslinje er ikke implementeret."
 
 #. module: project_enterprise
 #. odoo-python
@@ -317,6 +329,8 @@ msgid ""
 "This task cannot be planned before the following tasks on which it depends: %"
 "(task_list)s"
 msgstr ""
+"Denne opgave kan ikke planlægges før de opgaver, som den afhænger af: %"
+"(task_list)s"
 
 #. module: project_enterprise
 #. odoo-python
@@ -325,11 +339,13 @@ msgid ""
 "This user isn't expected to have any tasks assigned during this period "
 "because they don't have any running contract."
 msgstr ""
+"Denne bruger vil sandsynligvis ikke få tildelt opgaver i denne periode, da "
+"vedkommende ikke har en aktiv kontrakt."
 
 #. module: project_enterprise
 #: model_terms:ir.ui.view,arch_db:project_enterprise.res_config_settings_view_form
 msgid "Timesheets"
-msgstr "Timesedler"
+msgstr "Tidsregistreringer"
 
 #. module: project_enterprise
 #. odoo-javascript
@@ -341,7 +357,7 @@ msgstr "Ikke tildelt"
 #: model_terms:ir.ui.view,arch_db:project_enterprise.project_task_view_form_in_gantt
 #: model_terms:ir.ui.view,arch_db:project_enterprise.project_task_view_gantt
 msgid "Unschedule"
-msgstr "Ikke planlagt"
+msgstr "Annullér planlægning"
 
 #. module: project_enterprise
 #: model:ir.model,name:project_enterprise.model_res_users
@@ -352,7 +368,7 @@ msgstr "Bruger"
 #. odoo-javascript
 #: code:addons/project_enterprise/static/src/views/project_task_map/project_task_map_renderer.xml:0
 msgid "View customer locations for your tasks"
-msgstr ""
+msgstr "Vis kundernes placeringer for dine opgaver"
 
 #. module: project_enterprise
 #. odoo-javascript
@@ -370,4 +386,4 @@ msgstr "👤 Ikke tildelt"
 #. odoo-javascript
 #: code:addons/project_enterprise/static/src/views/task_gantt/task_gantt_model.js:0
 msgid "🔒 Private"
-msgstr ""
+msgstr "🔒 Privat"

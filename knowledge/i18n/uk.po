@@ -11,7 +11,7 @@ msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-12-29 18:45+0000\n"
-"PO-Revision-Date: 2026-03-06 09:48+0000\n"
+"PO-Revision-Date: 2026-05-15 16:24+0000\n"
 "Last-Translator: Alina Lisnenko <alina.lisnenko@erp.co.ua>\n"
 "Language-Team: Ukrainian <https://translate.odoo.com/projects/odoo-18/"
 "knowledge/uk/>\n"
@@ -23,7 +23,7 @@ msgstr ""
 "? 0 : n % 1 == 0 && n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > "
 "14) ? 1 : n % 1 == 0 && (n % 10 ==0 || (n % 10 >=5 && n % 10 <=9) || (n % "
 "100 >=11 && n % 100 <=14 )) ? 2: 3);\n"
-"X-Generator: Weblate 5.16.1\n"
+"X-Generator: Weblate 5.17\n"
 
 #. module: knowledge
 #. odoo-javascript
@@ -766,6 +766,10 @@ msgid ""
 "                                <i invisible=\"is_user_favorite\" class=\"fa "
 "fa-star-o\" title=\"Add to favorites\"/>"
 msgstr ""
+"<i invisible=\"not is_user_favorite\" class=\"fa fa-star\" title=\"Remove "
+"from favorites\"/>\n"
+"                                <i invisible=\"is_user_favorite\" class=\"fa "
+"fa-star-o\" title=\"Add to favorites\"/>"
 
 #. module: knowledge
 #: model_terms:knowledge.article,template_body:knowledge.knowledge_article_template_account_management
@@ -1384,6 +1388,24 @@ msgid ""
 "        \"<span style=\"font-weight: bolder;\">?</span>\".\n"
 "    </span>"
 msgstr ""
+"<span style=\"font-size: 14px;\">\n"
+"        Хочете рухатися\n"
+"        <span style=\"font-style: italic;\">навіть</span>\n"
+"        швидше? ⚡️\n"
+"    </span>\n"
+"    <br/>\n"
+"    <span style=\"font-size: 14px;\">\n"
+"        Отримайте доступ до\n"
+"        <span style=\"font-weight: bolder;\">\n"
+"            <font class=\"text-o-color-2\">Статей</font>\n"
+"        </span>\n"
+"        відкривши\n"
+"        <span style=\"font-weight: bolder;\">\n"
+"            <font class=\"text-o-color-2\">Панель команд</font>\n"
+"        </span>\n"
+"        (Ctrl+k/⌘+k) потім перегляньте статті, почавши свій запит із\n"
+"        \"<span style=\"font-weight: bolder;\">?</span>\".\n"
+"    </span>"
 
 #. module: knowledge
 #: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_user_onboarding
@@ -1483,6 +1505,8 @@ msgstr ""
 msgid ""
 "<span style=\"font-size: 14px;\">Press Ctrl+Z/⌘+Z to undo any change</span>"
 msgstr ""
+"<span style=\"font-size: 14px;\">Натисніть Ctrl+Z/⌘+Z щоб відмінити будь-яку "
+"зміну</span>"
 
 #. module: knowledge
 #: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_user_onboarding
@@ -1690,6 +1714,8 @@ msgid ""
 "<span style=\"font-weight: bolder;\"><font class=\"text-o-color-1\">X</"
 "font></span>"
 msgstr ""
+"<span style=\"font-weight: bolder;\"><font class=\"text-o-color-1\">X</font>"
+"</span>"
 
 #. module: knowledge
 #: model_terms:knowledge.article,template_body:knowledge.knowledge_article_template_company_newsletter
@@ -2181,13 +2207,13 @@ msgstr "Іконка типу дії"
 #. odoo-javascript
 #: code:addons/knowledge/static/src/components/topbar/topbar.xml:0
 msgid "Add Cover"
-msgstr ""
+msgstr "Додати обкладинку"
 
 #. module: knowledge
 #. odoo-javascript
 #: code:addons/knowledge/static/src/components/topbar/topbar.xml:0
 msgid "Add Icon"
-msgstr ""
+msgstr "Додати іконку"
 
 #. module: knowledge
 #. odoo-javascript
@@ -2217,7 +2243,7 @@ msgstr "Додайте секцію буфера обміну"
 #. odoo-javascript
 #: code:addons/knowledge/static/src/editor/plugins/comments_plugin/comments_plugin.js:0
 msgid "Add a comment to an image"
-msgstr ""
+msgstr "Додати коментар до зображення"
 
 #. module: knowledge
 #. odoo-javascript
@@ -2229,7 +2255,7 @@ msgstr "Додайте коментар до вибору"
 #. odoo-javascript
 #: code:addons/knowledge/static/src/comments/comments_popover/comments_popover.xml:0
 msgid "Add a comment..."
-msgstr ""
+msgstr "Додати коментар..."
 
 #. module: knowledge
 #. odoo-javascript
@@ -2391,7 +2417,7 @@ msgstr "Вік: 42"
 #. odoo-javascript
 #: code:addons/knowledge/static/src/comments/comments_panel/comments_panel.xml:0
 msgid "All Discussions"
-msgstr ""
+msgstr "Усі дискусії"
 
 #. module: knowledge
 #: model_terms:knowledge.article,template_body:knowledge.knowledge_article_template_product_catalog
@@ -2440,7 +2466,7 @@ msgstr ""
 #. module: knowledge
 #: model:ir.model.fields,field_description:knowledge.field_knowledge_article_thread__article_anchor_text
 msgid "Anchor Text"
-msgstr ""
+msgstr "Ярлик тексту"
 
 #. module: knowledge
 #: model:knowledge.article,template_description:knowledge.knowledge_article_template_hr_faq
@@ -2490,6 +2516,8 @@ msgid ""
 "Are you sure you want to move \"%(icon)s%(title)s\" to the Shared section? "
 "It will be shared with all listed members."
 msgstr ""
+"Ви впевнені, що хочете перемістити \"%(icon)s%(title)s\" до спільного "
+"розділу? Це будуть бачити усі члени зі списку."
 
 #. module: knowledge
 #. odoo-javascript
@@ -2650,6 +2678,9 @@ msgid ""
 "displayed in the menu.\n"
 "                They can be used to handle lists (Buildings, Tasks, ...)."
 msgstr ""
+"Елементи статті – це статті, які існують у своїх батьківських об’єктах, але "
+"не відображаються в меню.\n"
+"Їх можна використовувати для роботи зі списками (Блоки, Завдання тощо)."
 
 #. module: knowledge
 #. odoo-javascript
@@ -3303,7 +3334,7 @@ msgstr ""
 #: model_terms:ir.actions.act_window,help:knowledge.knowledge_article_item_action
 #: model_terms:ir.actions.act_window,help:knowledge.knowledge_article_item_action_stages
 msgid "Create an Article Item"
-msgstr ""
+msgstr "Створіть елемент статті"
 
 #. module: knowledge
 #: model_terms:ir.actions.act_window,help:knowledge.knowledge_article_action
@@ -3457,6 +3488,8 @@ msgid ""
 "Did you know that access rights can be defined per user on any Knowledge "
 "Article?"
 msgstr ""
+"Чи знаєте ви, що права доступу можна визначити для кожного користувача в "
+"будь-якій статті бази знань?"
 
 #. module: knowledge
 #. odoo-javascript
@@ -3895,7 +3928,7 @@ msgstr "Головна"
 #. odoo-javascript
 #: code:addons/knowledge/static/src/components/item_calendar_props_dialog/item_calendar_props_dialog.xml:0
 msgid "Hours Display"
-msgstr ""
+msgstr "Відображення годин"
 
 #. module: knowledge
 #: model:knowledge.article,template_name:knowledge.knowledge_article_template_product_catalog_house_cielo
@@ -4177,7 +4210,7 @@ msgstr "Вставити перегляд списку елементів ста
 #. odoo-javascript
 #: code:addons/knowledge/static/src/editor/plugins/article_plugin/article_plugin.js:0
 msgid "Insert an Article shortcut"
-msgstr ""
+msgstr "Вставити швидкий доступ статті"
 
 #. module: knowledge
 #. odoo-javascript
@@ -4556,7 +4589,7 @@ msgstr "Список елементів статей"
 #. odoo-javascript
 #: code:addons/knowledge/static/src/comments/comments_panel/comments_panel.xml:0
 msgid "Load More Discussions"
-msgstr ""
+msgstr "Завантажити більше обговорення"
 
 #. module: knowledge
 #. odoo-javascript
@@ -4631,7 +4664,7 @@ msgstr "Позначте коментарі як закриті"
 #. odoo-javascript
 #: code:addons/knowledge/static/src/mail/message/message_actions.js:0
 msgid "Mark the discussion as resolved"
-msgstr ""
+msgstr "Позначити обговорення як вирішене"
 
 #. module: knowledge
 #: model:knowledge.article.template.category,name:knowledge.knowledge_article_template_category_marketing
@@ -4708,13 +4741,14 @@ msgstr "Помилка доставлення повідомлення"
 #. odoo-javascript
 #: code:addons/knowledge/static/src/mail/message/message_model_patch.js:0
 msgid "Message Link Copied!"
-msgstr ""
+msgstr "Посилання повідомлення скопійоване!"
 
 #. module: knowledge
 #. odoo-javascript
 #: code:addons/knowledge/static/src/mail/message/message_model_patch.js:0
 msgid "Message Link Copy Failed (Permission denied?)!"
 msgstr ""
+"Не вдалося скопіювати посилання на повідомлення (відмовлено в доступі?)!"
 
 #. module: knowledge
 #: model:ir.model.fields,field_description:knowledge.field_knowledge_article__message_ids
@@ -4795,7 +4829,7 @@ msgstr "Перемістити у приватні"
 #. odoo-javascript
 #: code:addons/knowledge/static/src/components/sidebar/sidebar.js:0
 msgid "Move to Shared"
-msgstr ""
+msgstr "Перемістити до спільного доступу"
 
 #. module: knowledge
 #. odoo-javascript
@@ -4959,7 +4993,7 @@ msgstr "Не знайдено статті."
 #. odoo-javascript
 #: code:addons/knowledge/static/src/editor/embedded_components/core/article_index/readonly_article_index.xml:0
 msgid "No article to display"
-msgstr ""
+msgstr "Немає статей для відображення"
 
 #. module: knowledge
 #: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_view_form
@@ -5084,7 +5118,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/knowledge/static/src/webclient/commands/knowledge_providers.js:0
 msgid "Oops, there's nothing here. Try another search."
-msgstr ""
+msgstr "Ой, тут нічого немає. Спробуйте інший пошук."
 
 #. module: knowledge
 #. odoo-javascript
@@ -5098,7 +5132,7 @@ msgstr "Відкрито"
 #. odoo-javascript
 #: code:addons/knowledge/static/src/comments/comments_panel/comments_panel.xml:0
 msgid "Open Discussions"
-msgstr ""
+msgstr "Відкрити обговорення"
 
 #. module: knowledge
 #. odoo-javascript
@@ -5439,7 +5473,7 @@ msgstr "Оцінювання"
 #. odoo-javascript
 #: code:addons/knowledge/static/src/mail/message/message_actions.js:0
 msgid "Re-open the discussion"
-msgstr ""
+msgstr "Перевідкрити обговорення"
 
 #. module: knowledge
 #. odoo-python
@@ -5483,7 +5517,7 @@ msgstr "Вилучити"
 #. odoo-javascript
 #: code:addons/knowledge/static/src/components/topbar/topbar.xml:0
 msgid "Remove Cover"
-msgstr ""
+msgstr "Вилучити обкладинку"
 
 #. module: knowledge
 #. odoo-javascript
@@ -5551,7 +5585,7 @@ msgstr "Обкладинка репозиції"
 #. odoo-javascript
 #: code:addons/knowledge/static/src/comments/comments_panel/comments_panel.xml:0
 msgid "Resolved Discussions"
-msgstr ""
+msgstr "Вирішені обговорення"
 
 #. module: knowledge
 #: model:ir.model.fields,field_description:knowledge.field_knowledge_article__activity_user_id
@@ -5699,12 +5733,12 @@ msgstr "Пошук статті..."
 #. odoo-javascript
 #: code:addons/knowledge/static/src/webclient/commands/knowledge_providers.js:0
 msgid "Search hidden Articles..."
-msgstr ""
+msgstr "Пошук прихованих статей..."
 
 #. module: knowledge
 #: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_view_search
 msgid "Search results"
-msgstr ""
+msgstr "Пошук результатів"
 
 #. module: knowledge
 #. odoo-javascript
@@ -5805,7 +5839,7 @@ msgstr "Показувати менше"
 #. odoo-javascript
 #: code:addons/knowledge/static/src/comments/comment/comment.xml:0
 msgid "Show More"
-msgstr ""
+msgstr "Показати більше"
 
 #. module: knowledge
 #. odoo-javascript
@@ -5817,12 +5851,12 @@ msgstr "Переглянути властивості"
 #. odoo-javascript
 #: code:addons/knowledge/static/src/components/item_calendar_props_dialog/item_calendar_props_dialog.xml:0
 msgid "Show Weekends?"
-msgstr ""
+msgstr "Показати тижні?"
 
 #. module: knowledge
 #: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_view_search
 msgid "Show all records whose next activity date is past"
-msgstr ""
+msgstr "Показати всі записи, дата наступної дії яких минула"
 
 #. module: knowledge
 #. odoo-javascript
@@ -6033,6 +6067,8 @@ msgid ""
 "Start working together on any Knowledge Article by sharing your article with "
 "others."
 msgstr ""
+"Почніть спільну роботу над будь-якою статтею бази знань, поділившись нею з "
+"іншими."
 
 #. module: knowledge
 #: model:ir.model.fields,help:knowledge.field_knowledge_article__activity_state
@@ -6194,7 +6230,7 @@ msgstr "Статті '%s' потрібен принаймні один учас�
 msgid ""
 "The article you are trying to open has either been removed or is "
 "inaccessible."
-msgstr ""
+msgstr "Статтю, яку ви намагаєтеся відкрити, або видалено, або вона недоступна."
 
 #. module: knowledge
 #. odoo-python
@@ -6217,6 +6253,8 @@ msgid ""
 "The original highlighted anchor text, giving initial context if that text is "
 "modified or removed afterwards."
 msgstr ""
+"Оригінальний виділений текст прив’язки, що надає початковий контекст, якщо "
+"цей текст буде змінено або видалено згодом."
 
 #. module: knowledge
 #: model_terms:knowledge.article,template_body:knowledge.knowledge_article_template_company_newsletter
@@ -6350,19 +6388,21 @@ msgstr "Каталог Tiny House"
 #: model:digest.tip,name:knowledge.digest_tip_knowledge_0
 #: model_terms:digest.tip,tip_description:knowledge.digest_tip_knowledge_0
 msgid "Tip: A Knowledge well kept"
-msgstr ""
+msgstr "Порада: Добре збережена база знань"
 
 #. module: knowledge
 #: model:digest.tip,name:knowledge.digest_tip_knowledge_2
 #: model_terms:digest.tip,tip_description:knowledge.digest_tip_knowledge_2
 msgid "Tip: Be on the same page"
-msgstr ""
+msgstr "Порада: Залищайтесь на тій же сторінці"
 
 #. module: knowledge
 #: model:digest.tip,name:knowledge.digest_tip_knowledge_1
 #: model_terms:digest.tip,tip_description:knowledge.digest_tip_knowledge_1
 msgid "Tip: Use Clipboards to easily inject repetitive content"
 msgstr ""
+"Порада: Використовуйте буфер обміну для легкого вставлення повторюваного "
+"контенту"
 
 #. module: knowledge
 #: model_terms:knowledge.article,template_body:knowledge.knowledge_article_template_sales_playbook
@@ -6493,7 +6533,7 @@ msgstr "Використовувати як прикріплення"
 #. module: knowledge
 #: model_terms:digest.tip,tip_description:knowledge.digest_tip_knowledge_1
 msgid "Use the /clipboard command on a Knowledge Article and get going."
-msgstr ""
+msgstr "Використайте команду /clipboard у статті бази знань і почніть."
 
 #. module: knowledge
 #: model_terms:knowledge.article,template_body:knowledge.knowledge_article_template_brand_assets
@@ -6516,6 +6556,8 @@ msgid ""
 "Used to categorize articles in UI, depending on their main permission "
 "definitions."
 msgstr ""
+"Використовується для категоризації статей в інтерфейсі користувача залежно "
+"від їхніх основних визначень дозволів."
 
 #. module: knowledge
 #: model:ir.model,name:knowledge.model_res_users
@@ -6787,7 +6829,7 @@ msgstr "Вам не дозволено створювати новий шабл�
 #. odoo-javascript
 #: code:addons/knowledge/static/src/editor/embedded_components/backend/view/readonly_embedded_view.js:0
 msgid "You are not allowed to delete a favorite filter in this article."
-msgstr ""
+msgstr "Ви не можете видалити улюблений фільтр у цій статті."
 
 #. module: knowledge
 #. odoo-python
@@ -6811,13 +6853,13 @@ msgstr "Вам не дозволено переміщати '%(article_name)s' �
 #. odoo-python
 #: code:addons/knowledge/models/knowledge_article.py:0
 msgid "You are not allowed to move '%(article_name)s'."
-msgstr ""
+msgstr "Вам не дозволено переміщати '%(article_name)s'."
 
 #. module: knowledge
 #. odoo-javascript
 #: code:addons/knowledge/static/src/editor/embedded_components/backend/view/readonly_embedded_view.js:0
 msgid "You are not allowed to save a favorite filter in this article."
-msgstr ""
+msgstr "У цій статті не дозволено зберігати улюблений фільтр."
 
 #. module: knowledge
 #. odoo-python
@@ -6896,7 +6938,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/knowledge/static/src/components/hierarchy/hierarchy.xml:0
 msgid "You do not have access to this article"
-msgstr ""
+msgstr "У вас немає доступу до цієї статті"
 
 #. module: knowledge
 #. odoo-javascript
@@ -6960,7 +7002,7 @@ msgstr ""
 #: code:addons/knowledge/models/knowledge_article.py:0
 #: code:addons/knowledge/static/src/components/sidebar/sidebar.js:0
 msgid "You need at least 2 members for the Article to be shared."
-msgstr ""
+msgstr "Щоб поширити статтю, потрібно щонайменше 2 учасники."
 
 #. module: knowledge
 #. odoo-python
@@ -7204,17 +7246,17 @@ msgstr "🎯 Цільова аудиторія"
 #. module: knowledge
 #: model_terms:knowledge.article,template_body:knowledge.knowledge_article_template_product_catalog
 msgid "🏘️ House Model - Incanto"
-msgstr ""
+msgstr "🏘️ House Model - Incanto"
 
 #. module: knowledge
 #: model_terms:knowledge.article,template_body:knowledge.knowledge_article_template_product_catalog
 msgid "🏠 House Model - Cielo"
-msgstr ""
+msgstr "🏠 House Model - Cielo"
 
 #. module: knowledge
 #: model_terms:knowledge.article,template_body:knowledge.knowledge_article_template_product_catalog
 msgid "🏢 House Model - Serenità"
-msgstr ""
+msgstr "🏢 House Model - Serenità"
 
 #. module: knowledge
 #: model_terms:knowledge.article,template_body:knowledge.knowledge_article_template_marketing_campaign_brief
@@ -7266,7 +7308,7 @@ msgstr "🚀 Ціль"
 #. module: knowledge
 #: model_terms:knowledge.article,template_body:knowledge.knowledge_article_template_product_catalog
 msgid "🛕 House Model - Dolcezza"
-msgstr ""
+msgstr "🛕 House Model - Dolcezza"
 
 #. module: knowledge
 #: model_terms:knowledge.article,template_body:knowledge.knowledge_article_template_software_specification

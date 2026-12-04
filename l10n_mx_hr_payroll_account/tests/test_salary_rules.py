@@ -144,9 +144,18 @@ class TestPayslipValidation(TestPayslipValidationCommon):
 
     def test_christmas_bonus_4(self):
         self.contract.date_start = date(2024, 6, 18)
+        period_provisions = []
+        for month in range(6, 13):
+            date_from = date(2024, month, 1)
+            monthly_payslip = self._generate_payslip(date_from, date_from + relativedelta(months=1, days=-1))
+            monthly_payslip.action_payslip_done()
+            period_provisions.append(monthly_payslip._get_line_values(['PERIOD_PROVISIONS_CHRISTMAS_BONUS'], compute_sum=True)['PERIOD_PROVISIONS_CHRISTMAS_BONUS']['sum']['total'])
+        self.assertEqual(period_provisions[0], 887.98)
+
         payslip = self._generate_payslip(date(2024, 1, 1), date(2024, 12, 31), self.env.ref('l10n_mx_hr_payroll.hr_payroll_structure_mx_christmas_bonus').id)
         payslip_results = {'BASIC': 13456.28, 'EXEMPT': 1628.55, 'GROSS': 11827.73, 'ISR': -3548.32, 'NET': 9907.96}
         self._validate_payslip(payslip, payslip_results)
+        self.assertAlmostEqual(sum(period_provisions), payslip_results['BASIC'])
 
     def test_weekly_schedule_pay_no_code(self):
         structure = self.env['hr.payroll.structure'].create({

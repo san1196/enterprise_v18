@@ -345,6 +345,56 @@ class TestAccountAssetReevaluation(TestAccountAssetCommon):
             self._get_depreciation_move_values(date='2022-12-31', depreciation_value=3000, remaining_value=0, depreciated_value=60000, state='draft'),
         ])
 
+    def test_linear_reevaluation_double_decrease_same_date(self):
+        """ Test that a second decrease on the same date starts from the value left by the first one """
+        asset = self.create_asset(value=1000000, periodicity="monthly", periods=10, method="linear", acquisition_date="2022-06-01", prorata_computation_type="constant_periods")
+        asset.validate()
+
+        for value_residual in (700000, 650000):
+            self.env.invalidate_all()
+            self.env['asset.modify'].create({
+                'asset_id': asset.id,
+                'name': 'Test reason',
+                'date': fields.Date.to_date("2022-06-30"),
+                'value_residual': value_residual,
+            }).modify()
+
+        self.assertEqual(asset.value_residual, 650000)
+        self.assertRecordValues(asset.depreciation_move_ids.sorted(lambda mv: (mv.date, mv.id))[:4], [
+            self._get_depreciation_move_values(date='2022-06-30', depreciation_value=100000, remaining_value=900000, depreciated_value=100000, state='posted'),
+            # decrease moves
+            self._get_depreciation_move_values(date='2022-06-30', depreciation_value=200000, remaining_value=700000, depreciated_value=300000, state='posted'),
+            self._get_depreciation_move_values(date='2022-06-30', depreciation_value=50000, remaining_value=650000, depreciated_value=350000, state='posted'),
+            self._get_depreciation_move_values(date='2022-07-31', depreciation_value=72222.22, remaining_value=577777.78, depreciated_value=422222.22, state='draft'),
+        ])
+
+    def test_linear_reevaluation_reversed_decrease_same_date(self):
+        """ Test that a decrease reversed on its own date is not taken into account by a new decrease on that date """
+        asset = self.create_asset(value=1000000, periodicity="monthly", periods=10, method="linear", acquisition_date="2022-06-01", prorata_computation_type="constant_periods")
+        asset.validate()
+
+        self.env['asset.modify'].create({
+            'asset_id': asset.id,
+            'name': 'Test reason',
+            'date': fields.Date.to_date("2022-06-30"),
+            'value_residual': 700000,
+        }).modify()
+        decrease_move = asset.depreciation_move_ids.filtered('asset_value_change')
+        self.env['account.move.reversal'].with_context(active_model="account.move", active_ids=decrease_move.ids).create({
+            'journal_id': decrease_move.journal_id.id,
+            'date': fields.Date.to_date("2022-06-30"),
+        }).reverse_moves()
+
+        self.env.invalidate_all()
+        self.env['asset.modify'].create({
+            'asset_id': asset.id,
+            'name': 'Test reason',
+            'date': fields.Date.to_date("2022-06-30"),
+            'value_residual': 650000,
+        }).modify()
+
+        self.assertEqual(asset.value_residual, 650000)
+
     def test_linear_reevaluation_double_increase(self):
         asset = self.create_asset(value=60000, periodicity="monthly", periods=12, method="linear", acquisition_date="2022-01-01", prorata_computation_type="constant_periods")
         asset.validate()

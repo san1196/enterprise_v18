@@ -238,9 +238,11 @@ class TestCaseDocuments(TransactionCaseDocuments):
         Makes sure that documents are unlinked when their attachment is unlinked.
         """
         document = self.env['documents.document'].create({'datas': GIF, 'folder_id': self.folder_b.id})
+        alias = document.alias_id
         self.assertTrue(document.exists(), 'the document should exist')
         document.attachment_id.unlink()
         self.assertFalse(document.exists(), 'the document should not exist')
+        self.assertFalse(alias.exists(), 'the document alias should be deleted')
 
     def test_is_favorited(self):
         user = new_test_user(self.env, "test user", groups='documents.group_documents_user')
@@ -472,8 +474,8 @@ class TestCaseDocuments(TransactionCaseDocuments):
         self.env['documents.document'].action_folder_embed_action(self.folder_a.id, server_action.id)
         doc.invalidate_recordset(['available_embedded_actions_ids'])
         embedded_action = doc.available_embedded_actions_ids
-        self.assertEqual(embedded_action.name, server_action.name)
-        self.assertEqual(embedded_action.with_context(lang='fr_FR').name, "Blablabla")
+        self.assertEqual(embedded_action.display_name, server_action.display_name)
+        self.assertEqual(embedded_action.with_context(lang='fr_FR').display_name, "Blablabla")
 
     def test_embedding_actions_permission(self):
         """Test that embedding actions enforces permissions but allows sudo bypass."""

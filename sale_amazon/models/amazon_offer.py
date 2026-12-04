@@ -6,8 +6,8 @@ import logging
 from odoo import api, fields, models
 from odoo.tools import split_every
 
+from odoo.addons.sale_amazon import const
 from odoo.addons.sale_amazon import utils as amazon_utils
-
 
 _logger = logging.getLogger(__name__)
 
@@ -140,7 +140,7 @@ class AmazonOffer(models.Model):
                     path_parameter=account_id.seller_key,
                     payload={
                         'marketplaceIds': marketplace_id.api_ref,
-                        'includedData': 'attributes,productTypes',
+                        "includedData": "fulfillmentAvailability,productTypes",
                         'identifiersType': 'SKU',
                         'identifiers': ','.join(offer.sku.replace(',', '') for offer in offers),
                         'pageSize': len(offers),
@@ -154,15 +154,20 @@ class AmazonOffer(models.Model):
 
             # Parse product data
             offer_by_sku = offers.grouped('sku')
-            feed_data_by_offer.update(
-                {offer: {'productType': False, 'is_fbm': False} for offer in offers}
-            )  # Default to FBA to not fetch the info everytime when the offer isn't found by Amazon
+            # Default to FBA to not fetch the info everytime when the offer isn't found by Amazon.
+            # Default to PRODUCT in case the fulfillment channel is manually updated afterward.
+            feed_data_by_offer.update({
+                offer: {"productType": "PRODUCT", "is_fbm": False} for offer in offers
+            })
             for item in response['items']:
                 feed_data_by_offer[offer_by_sku[item['sku']]] = {
                     'productType':
                         item['productTypes'] and item['productTypes'][0]['productType']
                         or 'PRODUCT',
-                    'is_fbm': 'merchant_shipping_group' in item['attributes'],
+                    "is_fbm": any(
+                        fulfillment["fulfillmentChannelCode"] == "DEFAULT"
+                        for fulfillment in item.get("fulfillmentAvailability", [])
+                    ),
                 }
 
         # Save data to reduce api calls
@@ -191,16 +196,34 @@ class AmazonOffer(models.Model):
         """
 
         feed_data_by_offer = self._get_feed_data()
-        # Filter offers missing feed data and synchronize FBM offers only
-        self = self.filtered(lambda o: o in feed_data_by_offer and feed_data_by_offer[o]['is_fbm'])
+        offers_to_update = (
+            self
+            # Filter offers missing feed data and synchronize FBM offers only
+            .filtered(lambda o: o in feed_data_by_offer and feed_data_by_offer[o]["is_fbm"])
+            # Filter out offers still processing
+            .filtered(lambda o: o.amazon_sync_status != "processing")
+            # Retry failed attempts first
+            .sorted(lambda o: o.amazon_sync_status != "error")
+        )
 
         # Inventory feed can only apply to one marketplace
-        for marketplace_id, offers in self.grouped('marketplace_id').items():
-            offers._send_inventory_feed(
-                account,
-                {o: feed_data_by_offer[o] for o in offers},
-                marketplace_id,
-            )
+        for marketplace_id, offers in offers_to_update.grouped("marketplace_id").items():
+            for offer_batch in split_every(
+                const.JSON_LISTINGS_FEED_SIZE_LIMIT,
+                offers.ids,
+                lambda ids: self.browse(ids).with_prefetch(offers_to_update.ids),
+            ):
+                try:
+                    offer_batch._send_inventory_feed(
+                        account, {o: feed_data_by_offer[o] for o in offer_batch}, marketplace_id
+                    )
+                except amazon_utils.AmazonRateLimitError:
+                    _logger.info(
+                        "Rate limit reached while sending inventory availability notification for"
+                        " Amazon account with id %s.",
+                        account.id,
+                    )
+                    return
 
     def _send_inventory_feed(self, account, feed_data_by_offer, marketplace_id):
         """Send the inventory feed for the given marketplace.
@@ -218,33 +241,26 @@ class AmazonOffer(models.Model):
             feed_info['messageId'] = i
         messages = self._build_feed_messages(feed_data_by_offer)
         json_feed = amazon_utils.build_json_feed(account, messages)
-        try:
-            feed_ref = amazon_utils.submit_feed(
-                account,
-                json_feed,
-                'JSON_LISTINGS_FEED',
-                feed_content_type='application/json; charset=UTF-8',
-                marketplace_api_refs=[marketplace_id.api_ref],
-            )
-        except amazon_utils.AmazonRateLimitError:
-            _logger.info(
-                "Rate limit reached while sending inventory availability notification for Amazon"
-                " account with id %s.", account.id
-            )
-        else:
-            _logger.info(
-                "Sent inventory availability notification (feed_ref %s) to Amazon for account ID"
-                " %s. SKUs: %s.",
-                feed_ref,
-                account.id,
-                ', '.join(self.mapped('sku')),
-            )
-            self.amazon_sync_status = 'processing'
-            # Save feed reference to later sync any error that might have occurred
-            for feed_info in feed_data_by_offer.values():
-                feed_info['amazon_feed_ref'] = feed_ref
-            # Save message IDs
-            self._save_feed_data(feed_data_by_offer)
+        feed_ref = amazon_utils.submit_feed(
+            account,
+            json_feed,
+            "JSON_LISTINGS_FEED",
+            feed_content_type="application/json; charset=UTF-8",
+            marketplace_api_refs=[marketplace_id.api_ref],
+        )
+        _logger.info(
+            "Sent inventory availability notification (feed_ref %s) to Amazon for account ID"
+            " %s. SKUs: %s.",
+            feed_ref,
+            account.id,
+            ", ".join(self.mapped("sku")),
+        )
+        self.amazon_sync_status = "processing"
+        # Save feed reference to later sync any error that might have occurred
+        for feed_info in feed_data_by_offer.values():
+            feed_info["amazon_feed_ref"] = feed_ref
+        # Save message IDs
+        self._save_feed_data(feed_data_by_offer)
 
     def _build_feed_messages(self, feed_data_by_offer):
         """Constructs the inventory feed messages.
@@ -257,15 +273,22 @@ class AmazonOffer(models.Model):
             {
                 'messageId': feed_data['messageId'],
                 'sku': offer.sku,
-                'operationType': 'PARTIAL_UPDATE',
+                "operationType": "PATCH",
                 'productType': feed_data['productType'],
-                'attributes': {
-                    'fulfillment_availability': [{
-                        'fulfillment_channel_code': 'DEFAULT',
-                        'quantity':
-                            (qty := int(offer._get_available_product_qty())) > 0 and qty or 0,
-                    }]
-                }
+                "patches": [
+                    {
+                        # Merge so as to not override fulfillment configurations
+                        # (lead_time_to_ship_max_days, restock_date)
+                        "op": "merge",
+                        "path": "/attributes/fulfillment_availability",
+                        "value": [
+                            {
+                                "fulfillment_channel_code": "DEFAULT",
+                                "quantity": max(int(offer._get_available_product_qty()), 0),
+                            }
+                        ],
+                    }
+                ],
             }
             for offer, feed_data in feed_data_by_offer.items()
         ]

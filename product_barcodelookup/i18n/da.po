@@ -5,14 +5,15 @@
 # Translators:
 # Martin Trigaux, 2024
 #
-# Weblate <noreply-mt-weblate@weblate.org>, 2025.
+# Weblate <noreply-mt-weblate@weblate.org>, 2025, 2026.
+# "Kira Petersen François (peti)" <peti@odoo.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-12-29 18:48+0000\n"
-"PO-Revision-Date: 2025-11-08 16:53+0000\n"
-"Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
+"PO-Revision-Date: 2026-06-23 13:11+0000\n"
+"Last-Translator: \"Kira Petersen François (peti)\" <peti@odoo.com>\n"
 "Language-Team: Danish <https://translate.odoo.com/projects/odoo-18/"
 "product_barcodelookup/da/>\n"
 "Language: da\n"
@@ -20,37 +21,38 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.12.2\n"
+"X-Generator: Weblate 2026.6.1\n"
 
 #. module: product_barcodelookup
 #: model_terms:ir.ui.view,arch_db:product_barcodelookup.res_config_settings_view_form
 msgid "API Key:"
-msgstr ""
+msgstr "API-nøgle:"
 
 #. module: product_barcodelookup
 #: model:ir.model.fields,field_description:product_barcodelookup.field_res_config_settings__barcodelookup_api_key
 msgid "API key"
-msgstr ""
+msgstr "API-nøgle"
 
 #. module: product_barcodelookup
 #: model_terms:ir.ui.view,arch_db:product_barcodelookup.res_config_settings_view_form
 msgid "Barcode Database"
-msgstr ""
+msgstr "Stregkodedatabase"
 
 #. module: product_barcodelookup
 #: model:ir.model.fields,help:product_barcodelookup.field_res_config_settings__barcodelookup_api_key
 msgid "Barcode Lookup API Key for create product from barcode."
 msgstr ""
+"API-nøgle til stregkodesøgning ved oprettelse af produkter ud fra stregkoder."
 
 #. module: product_barcodelookup
 #: model:ir.model,name:product_barcodelookup.model_res_config_settings
 msgid "Config Settings"
-msgstr "Konfigurer opsætning"
+msgstr "Konfigurationsindstillinger"
 
 #. module: product_barcodelookup
 #: model_terms:ir.ui.view,arch_db:product_barcodelookup.res_config_settings_view_form
 msgid "Create products by scanning using"
-msgstr ""
+msgstr "Opret produkter ved at scanne med"
 
 #. module: product_barcodelookup
 #: model:ir.model,name:product_barcodelookup.model_product_template
@@ -60,22 +62,22 @@ msgstr "Produkt"
 #. module: product_barcodelookup
 #: model:ir.model,name:product_barcodelookup.model_product_product
 msgid "Product Variant"
-msgstr "Varevariant"
+msgstr "Produktvariant"
 
 #. module: product_barcodelookup
 #: model:product.attribute,name:product_barcodelookup.product_attribute_lookup_8
 msgid "age group"
-msgstr ""
+msgstr "aldersgruppe"
 
 #. module: product_barcodelookup
 #: model_terms:ir.ui.view,arch_db:product_barcodelookup.res_config_settings_view_form
 msgid "barcodelookup.com"
-msgstr ""
+msgstr "barcodelookup.com"
 
 #. module: product_barcodelookup
 #: model:product.attribute,name:product_barcodelookup.product_attribute_lookup_6
 msgid "brand"
-msgstr ""
+msgstr "brand"
 
 #. module: product_barcodelookup
 #: model:product.attribute,name:product_barcodelookup.product_attribute_lookup_1
@@ -85,12 +87,12 @@ msgstr "farve"
 #. module: product_barcodelookup
 #: model_terms:ir.ui.view,arch_db:product_barcodelookup.res_config_settings_view_form
 msgid "e.g. d7vctmiv2rwgenebha8bxq7irooudn"
-msgstr ""
+msgstr "f.eks. d7vctmiv2rwgenebha8bxq7irooudn"
 
 #. module: product_barcodelookup
 #: model:product.attribute,name:product_barcodelookup.product_attribute_lookup_2
 msgid "gender"
-msgstr ""
+msgstr "køn"
 
 #. module: product_barcodelookup
 #: model:product.attribute,name:product_barcodelookup.product_attribute_lookup_5
@@ -100,14 +102,14 @@ msgstr "fabrikant"
 #. module: product_barcodelookup
 #: model:product.attribute,name:product_barcodelookup.product_attribute_lookup_3
 msgid "material"
-msgstr ""
+msgstr "materiale"
 
 #. module: product_barcodelookup
 #: model:product.attribute,name:product_barcodelookup.product_attribute_lookup_4
 msgid "pattern"
-msgstr ""
+msgstr "mønster"
 
 #. module: product_barcodelookup
 #: model:product.attribute,name:product_barcodelookup.product_attribute_lookup_7
 msgid "size"
-msgstr ""
+msgstr "størrelse"

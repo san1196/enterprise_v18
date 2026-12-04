@@ -6,13 +6,13 @@
 # Wil Odoo, 2024
 # Fernanda Alvarez, 2025
 # Patricia Gutiérrez Capetillo <pagc@odoo.com>, 2025
-# "Fernanda Alvarez (mfar)" <mfar@odoo.com>, 2025.
+# "Fernanda Alvarez (mfar)" <mfar@odoo.com>, 2025, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-04-10 18:47+0000\n"
-"PO-Revision-Date: 2025-12-03 17:26+0000\n"
+"PO-Revision-Date: 2026-10-19 16:21+0000\n"
 "Last-Translator: \"Fernanda Alvarez (mfar)\" <mfar@odoo.com>\n"
 "Language-Team: Spanish (Latin America) <https://translate.odoo.com/projects/"
 "odoo-18/sale_renting/es_419/>\n"
@@ -22,7 +22,7 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n != 0 && n % 1000000 == "
 "0) ? 1 : 2);\n"
-"X-Generator: Weblate 5.14.3\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: sale_renting
 #. odoo-python
@@ -77,7 +77,7 @@ msgstr "123 Calle principal"
 #. module: sale_renting
 #: model:sale.temporal.recurrence,name:sale_renting.recurrence_2_weeks
 msgid "2 Weeks"
-msgstr "2 semanas "
+msgstr "2 semanas"
 
 #. module: sale_renting
 #: model:sale.temporal.recurrence,name:sale_renting.recurrence_3_hours
@@ -204,7 +204,7 @@ msgstr "Permitir el alquiler de este producto."
 #. module: sale_renting
 #: model_terms:ir.ui.view,arch_db:sale_renting.res_config_settings_view_form
 msgid "Apply after"
-msgstr "Aplicar después"
+msgstr "Aplicar después de"
 
 #. module: sale_renting
 #: model_terms:ir.ui.view,arch_db:sale_renting.res_config_settings_view_form
@@ -588,7 +588,7 @@ msgstr "Hora"
 #. module: sale_renting
 #: model:sale.temporal.recurrence,name:sale_renting.recurrence_hourly
 msgid "Hourly"
-msgstr "Por horas "
+msgstr "Por hora"
 
 #. module: sale_renting
 #: model:ir.model.fields.selection,name:sale_renting.selection__sale_temporal_recurrence__unit__hour
@@ -722,7 +722,7 @@ msgstr "Mensual"
 #. module: sale_renting
 #: model:ir.model.fields.selection,name:sale_renting.selection__sale_temporal_recurrence__unit__month
 msgid "Months"
-msgstr "Mes"
+msgstr "Meses"
 
 #. module: sale_renting
 #: model_terms:ir.ui.view,arch_db:sale_renting.rental_order_view_search
@@ -920,7 +920,7 @@ msgstr "Precios"
 #. module: sale_renting
 #: model:ir.model,name:sale_renting.model_product_pricing
 msgid "Pricing rule of rental products"
-msgstr "Regla de fijación de precios para productos de alquiler"
+msgstr "Regla de precios de los productos de alquiler"
 
 #. module: sale_renting
 #: model:product.template,name:sale_renting.rental_product_3_product_template
@@ -1304,8 +1304,8 @@ msgid ""
 "Select Variants of the Product for which this rule applies.Leave empty if "
 "this rule applies for any variant of this template."
 msgstr ""
-"Seleccione las Variantes del Producto para las que aplica esta regla. Déjelo "
-"en blanco si esta regla aplica para cualquier variante de esta plantilla. "
+"Selecciona las variantes del producto a las que se aplica esta regla. Déjalo "
+"vacío si esta regla se aplica a cualquier variante de esta plantilla."
 
 #. module: sale_renting
 #: model:ir.model.fields,help:sale_renting.field_product_pricing__product_template_id

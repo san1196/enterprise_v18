@@ -75,6 +75,13 @@ export class GanttEditorSidebar extends Component {
         ].filter((e) => allowedScales.includes(e.value));
     }
 
+    get defaultRangesChoices() {
+        return Object.values(this.modelParams.ranges).map((range) => ({
+            value: range.id,
+            label: range.description,
+        }));
+    }
+
     get displayModeChoices() {
         return [
             { label: _t("Dense"), value: "dense" },

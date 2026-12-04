@@ -775,6 +775,13 @@ class TestBarcodeBatchClientAction(TestBarcodeClientAction):
                 'product_id': self.productlot1.id,
                 'product_uom_qty': 4,
                 'picking_id': receipt1.id,
+            }, {
+                'name': 'receipt1 product3 move',
+                'location_id': self.supplier_location.id,
+                'location_dest_id': self.stock_location.id,
+                'product_id': self.product3.id,
+                'product_uom_qty': 4.4,
+                'picking_id': receipt1.id,
             }, {  # receipt2 moves.
                 'name': 'receipt2 productlot1 move',
                 'location_id': self.supplier_location.id,
@@ -790,6 +797,13 @@ class TestBarcodeBatchClientAction(TestBarcodeClientAction):
                 'product_id': self.product1.id,
                 'product_uom_qty': 2,
                 'product_uom': self.product1.uom_id.id,
+                'picking_id': receipt2.id,
+            }, {
+                'name': 'receipt2 product3 move',
+                'location_id': self.supplier_location.id,
+                'location_dest_id': self.stock_location.id,
+                'product_id': self.product3.id,
+                'product_uom_qty': 48.8,
                 'picking_id': receipt2.id,
             }, {
                 'name': 'receipt2 product2 move',
@@ -1095,3 +1109,50 @@ class TestBarcodeBatchClientAction(TestBarcodeClientAction):
         url = self._get_batch_client_action_url(batch.id)
         self.start_tour(url, 'test_barcode_batch_GS1_scan_barcode_with_new_serial', login='admin', timeout=180)
         self.assertEqual(picking_delivery_serial_1.lot_id.name, 'BATCHSN1')
+
+    def test_change_dest_location_multi_pickings(self):
+        """Asserts that we can change the destination location of a move in a batch,
+        even if it is not the first move.
+        """
+        self.env['stock.quant']._update_available_quantity(self.product1, self.stock_location, 1)
+        self.env['stock.quant']._update_available_quantity(self.product2, self.stock_location, 1)
+
+        self.picking_type_internal.write({
+            'restrict_scan_product': True,
+            'restrict_scan_dest_location': 'mandatory',
+        })
+        internal_pickings = self.env['stock.picking'].create([
+            {
+                'location_id': self.stock_location.id,
+                'location_dest_id': dest.id,
+                'picking_type_id': self.picking_type_internal.id,
+            } for dest in [self.shelf1, self.shelf2]
+        ])
+        self.env['stock.move'].create([
+            {
+                'name': 'Test move',
+                'product_id': product.id,
+                'product_uom': self.uom_unit.id,
+                'product_uom_qty': 1,
+                'picking_id': picking.id,
+            } for picking, product in zip(internal_pickings, [self.product1, self.product2])
+        ])
+        internal_pickings.action_confirm()
+        internal_pickings.action_assign()
+        batch_internal = self.env['stock.picking.batch'].create({
+            'picking_ids': internal_pickings.ids
+        })
+        batch_internal.action_confirm()
+
+        url = self._get_batch_client_action_url(batch_internal.id)
+        child_locations = self.env['stock.location'].create([
+            {
+                'name': f'Child {i + 1}',
+                'location_id': shelf.id,
+                'barcode': f'child{i + 1}',
+            } for i, shelf in enumerate([self.shelf1, self.shelf2])
+        ])
+        self.start_tour(url, 'test_change_dest_location_multi_pickings', login='admin', timeout=180)
+        self.assertRecordValues(internal_pickings.move_line_ids, [
+            {'location_dest_id': child_locations[0].id}, {'location_dest_id': child_locations[1].id}
+        ])

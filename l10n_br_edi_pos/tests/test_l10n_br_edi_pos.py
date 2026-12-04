@@ -344,8 +344,9 @@ class TestL10nBREDIPOS(TestL10nBREDIPOSCommon, TestPointOfSaleCommon):
                 "amount_return": 0.0,
             },
         )
-
-        payload = order._l10n_br_get_calculate_payload()
+        with freeze_time('2025-03-15'):
+            payload = order._l10n_br_get_calculate_payload()
+        self.assertEqual(payload['header']['invoiceAccessKey'][2:6], '2503')  # Year and month
         expected_dict = {
             'paymentInfo': {
                 'paymentMode': [

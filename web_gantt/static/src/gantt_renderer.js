@@ -1493,7 +1493,7 @@ export class GanttRenderer extends Component {
 
     getSubColumnFromDate(date, onLeft = true) {
         const { interval, cellPart, cellTime, time } = this.model.metaData.scale;
-        const column = date.startOf(interval);
+        const column = localStartOf(date, interval);
         let delta;
         if (onLeft) {
             delta = 0;
@@ -2584,7 +2584,7 @@ export class GanttRenderer extends Component {
                         ? []
                         : [
                               {
-                                  name: "Undo",
+                                  name: _t("Undo"),
                                   icon: "fa-undo",
                                   onClick: async () => {
                                       const ids = Object.keys(result["old_vals_per_pill_id"]).map(

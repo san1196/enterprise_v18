@@ -24,7 +24,7 @@ class ResourceResource(models.Model):
                                 'resource_resource_id', 'planning_role_id', 'Roles',
                                 compute='_compute_role_ids', store=True, readonly=False)
     default_role_id = fields.Many2one('planning.role', string="Default Role",
-        compute='_compute_default_role_id', groups='hr.group_hr_user', store=True, readonly=False,
+        compute='_compute_default_role_id', store=True, readonly=False,
         help="Role that will be selected by default when creating a shift for this resource.\n"
              "This role will also have precedence over the other roles of the resource when planning shifts.")
 
@@ -70,9 +70,8 @@ class ResourceResource(models.Model):
         if not self.env.context.get('show_job_title'):
             return super()._compute_display_name()
         for resource in self:
-            resource_default_role_id = resource.sudo().default_role_id
-            if resource.resource_type == 'material' and resource_default_role_id:
-                resource.display_name = _("%(resource_name)s (%(role)s)", resource_name=resource.name, role=resource_default_role_id.name)
+            if resource.resource_type == 'material' and resource.default_role_id:
+                resource.display_name = _("%(resource_name)s (%(role)s)", resource_name=resource.name, role=resource.default_role_id.name)
             else:
                 resource.display_name = resource.employee_id.display_name if resource.employee_id else resource.name
 
@@ -81,7 +80,6 @@ class ResourceResource(models.Model):
         departure_date = datetime.combine(fields.Date.context_today(self) + timedelta(days=1), time.min)
         planning_slots = self.env['planning.slot'].sudo().search([
             ('resource_id', 'in', self.ids),
-            ('resource_type', '=', 'material'),
             ('end_datetime', '>=', departure_date),
         ])
         planning_slots._manage_archived_resources(departure_date)
@@ -93,8 +91,6 @@ class ResourceResource(models.Model):
             super()._onchange_company_id()
 
     def get_avatar_card_data(self, fields):
-        if self.env.user.has_group('hr.group_hr_user'):
-            fields.append('default_role_id')
         result = super().get_avatar_card_data(fields)
         roles_ids = result[0].get('role_ids')
         if roles_ids:

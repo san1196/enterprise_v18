@@ -29,7 +29,15 @@ class GeneralLedgerCustomHandler(models.AbstractModel):
             txt_result = ""
             if data:
                 output = io.StringIO()
-                writer = csv.DictWriter(output, delimiter="|", skipinitialspace=True, lineterminator='|\n', fieldnames=data[0].keys())
+                fieldnames = list(data[0].keys()) + ['']
+                writer = csv.DictWriter(
+                    output,
+                    delimiter="|",
+                    skipinitialspace=True,
+                    lineterminator='\n',
+                    fieldnames=fieldnames,
+                    restval='',
+                )
                 writer.writerows(data)
                 txt_result = output.getvalue()
             filename = "LE%s%s%02d%02d%s011111.txt" % (
@@ -133,7 +141,7 @@ class GeneralLedgerCustomHandler(models.AbstractModel):
         query = SQL("""
             SELECT
                 %(date)s AS report_date,
-                account_move.name AS move_name,
+                COALESCE(account_move.name, '') AS move_name,
                 account_move.id AS move_number,
                 %(account_code_sql)s AS account_code,
                 l10n_latam_identification_type.l10n_pe_vat_code AS id_type_code,
@@ -428,7 +436,7 @@ class GeneralLedgerCustomHandler(models.AbstractModel):
         query = SQL("""
             SELECT DISTINCT
                 %(date)s AS report_date,
-                account_move.name AS move_name,
+                COALESCE(account_move.name, '') AS move_name,
                 account_move.id AS move_number,
                 %(account_code_sql)s AS account_code,
                 l10n_latam_identification_type.l10n_pe_vat_code AS id_type_code,
@@ -472,7 +480,7 @@ class GeneralLedgerCustomHandler(models.AbstractModel):
             query = SQL("""
                 SELECT DISTINCT
                     %(date)s AS report_date,
-                    account_move.name AS move_name,
+                    COALESCE(account_move.name, '') AS move_name,
                     account_move.id AS move_number,
                     l10n_latam_identification_type.l10n_pe_vat_code AS id_type_code,
                     res_partner.vat AS partner_vat,
@@ -523,7 +531,7 @@ class GeneralLedgerCustomHandler(models.AbstractModel):
         query = SQL("""
             SELECT DISTINCT
                 %(date)s AS report_date,
-                account_move.name AS move_name,
+                COALESCE(account_move.name, '') AS move_name,
                 account_move.id AS move_number,
                 l10n_latam_identification_type.l10n_pe_vat_code AS id_type_code,
                 res_partner.vat AS partner_vat,

@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-10 18:52+0000\n"
-"PO-Revision-Date: 2026-04-11 18:34+0000\n"
+"POT-Creation-Date: 2026-10-24 17:49+0000\n"
+"PO-Revision-Date: 2026-10-27 17:33+0000\n"
 "Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Arabic <https://translate.odoo.com/projects/odoo-18/"
 "social_twitter/ar/>\n"
@@ -21,7 +21,7 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
 "&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
-"X-Generator: Weblate 5.16.2\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: social_twitter
 #. odoo-python
@@ -66,7 +66,7 @@ msgstr "<i class=\"fa fa-retweet me-1\" title=\"إعادة نشر منشور \"/
 #. module: social_twitter
 #: model_terms:ir.ui.view,arch_db:social_twitter.twitter_preview
 msgid "@x ·"
-msgstr ""
+msgstr "@x ·"
 
 #. module: social_twitter
 #. odoo-python
@@ -253,16 +253,6 @@ msgid "Likes"
 msgstr "الإعجابات"
 
 #. module: social_twitter
-#. odoo-python
-#: code:addons/social_twitter/models/social_stream.py:0
-msgid ""
-"Looks like you've made too many requests. Please wait a few minutes before "
-"giving it another try."
-msgstr ""
-"يبدو أنك قمت بإنشاء الكثير من الطلبات. يرجى الانتظار لبضع دقائق قبل المحاولة "
-"مجدداً. "
-
-#. module: social_twitter
 #: model:ir.model.fields,field_description:social_twitter.field_social_media__media_type
 msgid "Media Type"
 msgstr "نوع الوسائط الاجتماعية "
@@ -349,6 +339,12 @@ msgid "Replies from posts older than 7 days must be accessed on Twitter.com"
 msgstr "يجب الوصول إلى الردود الأقدم من 7 أيام عن طريق Twitter.com "
 
 #. module: social_twitter
+#. odoo-javascript
+#: code:addons/social_twitter/static/src/xml/social_twitter_templates.xml:0
+msgid "Reply"
+msgstr "الرد"
+
+#. module: social_twitter
 #: model_terms:ir.ui.view,arch_db:social_twitter.social_stream_post_view_kanban
 msgid "Repost"
 msgstr "إعادة نشر"
@@ -420,16 +416,6 @@ msgstr "منشور الوسائط الاجتماعية "
 #: model:ir.model,name:social_twitter.model_social_twitter_account
 msgid "Social X Account"
 msgstr "حساب X الاجتماعي "
-
-#. module: social_twitter
-#. odoo-python
-#: code:addons/social_twitter/models/social_stream.py:0
-msgid ""
-"The keyword you've typed in does not look valid. Please try again with other "
-"words."
-msgstr ""
-"الكلمة المفتاحية التي كتبتها لا تبدو صالحة. يرجى المحاولة مجدداً باستخدام "
-"كلمات أخرى. "
 
 #. module: social_twitter
 #. odoo-python
@@ -682,6 +668,22 @@ msgstr "معرّف منشور X "
 
 #. module: social_twitter
 #. odoo-python
+#: code:addons/social_twitter/models/social_stream.py:0
+msgid ""
+"X: Looks like you've made too many requests. Please wait a few minutes "
+"before giving it another try."
+msgstr ""
+
+#. module: social_twitter
+#. odoo-python
+#: code:addons/social_twitter/models/social_stream.py:0
+msgid ""
+"X: The keyword you've typed in does not look valid. Please try again with "
+"other words."
+msgstr ""
+
+#. module: social_twitter
+#. odoo-python
 #: code:addons/social_twitter/models/social_stream_post.py:0
 msgid "You are not authenticated"
 msgstr "أنت لست مصادقاً "
@@ -704,6 +706,14 @@ msgstr ""
 "المحاولة مجدداً. "
 
 #. module: social_twitter
+#. odoo-javascript
+#: code:addons/social_twitter/static/src/xml/social_twitter_templates.xml:0
+msgid ""
+"You cannot reply from an external service because this post doesn't mention "
+"or quote your account."
+msgstr ""
+
+#. module: social_twitter
 #. odoo-python
 #: code:addons/social_twitter/models/social_media.py:0
 msgid "You don't have an active subscription. Please buy one here: %s"
@@ -721,3 +731,17 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:social_twitter.social_stream_view_form
 msgid "e.g. #odoo"
 msgstr "مثال: #odoo "
+
+#~ msgid ""
+#~ "Looks like you've made too many requests. Please wait a few minutes "
+#~ "before giving it another try."
+#~ msgstr ""
+#~ "يبدو أنك قمت بإنشاء الكثير من الطلبات. يرجى الانتظار لبضع دقائق قبل "
+#~ "المحاولة مجدداً. "
+
+#~ msgid ""
+#~ "The keyword you've typed in does not look valid. Please try again with "
+#~ "other words."
+#~ msgstr ""
+#~ "الكلمة المفتاحية التي كتبتها لا تبدو صالحة. يرجى المحاولة مجدداً باستخدام "
+#~ "كلمات أخرى. "

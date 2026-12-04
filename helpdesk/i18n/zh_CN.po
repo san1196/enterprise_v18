@@ -14,8 +14,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-10 18:47+0000\n"
-"PO-Revision-Date: 2026-04-11 18:34+0000\n"
+"POT-Creation-Date: 2026-10-24 17:45+0000\n"
+"PO-Revision-Date: 2026-10-27 14:34+0000\n"
 "Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Chinese (Simplified Han script) <https://translate.odoo.com/"
 "projects/odoo-18/helpdesk/zh_Hans/>\n"
@@ -24,7 +24,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 5.16.2\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: helpdesk
 #: model:ir.model.fields,field_description:helpdesk.field_helpdesk_ticket__answered_customer_message_count
@@ -123,7 +123,7 @@ msgid ""
 "        Dear <t t-out=\"object.sudo().partner_id.name or 'Madam/Sir'\">Madam/"
 "Sir</t>,<br/><br/>\n"
 "        We would like to inform you that we have closed your ticket "
-"(reference <t t-out=\"object.id or ''\">15</t>). \n"
+"(reference <t t-out=\"object.ticket_ref or ''\">15</t>).\n"
 "        We trust that the services provided have met your expectations and "
 "that you have found a satisfactory resolution to your issue.<br/><br/>\n"
 "        However, if you have any further questions or comments, please do "
@@ -138,23 +138,6 @@ msgid ""
 "    </div>\n"
 "        "
 msgstr ""
-"<div>\n"
-"        <t t-out=\"object.sudo().partner_id.name or 'Madam/Sir'\">女士/先生</"
-"t>您好！<br/><br/>\n"
-"        谨此通知，我们已经关闭您的技术支持请求（参考编号：<t t-"
-"out=\"object.id or ''\">15</t>）。 \n"
-"        相信我们提供的服务已达到您的期望，您的问题已得到满意的解决。<br/><br/"
-">\n"
-"        不过，如果您有任何其他问题或意见，请随时回复此电子邮件，重新打开您的"
-"技术支持请求。\n"
-"        我们的团队随时准备为您提供帮助，我们很乐意帮助您解决任何其他问题。"
-"<br/><br/>\n"
-"        感谢您选择我们的服务，并感谢您在整个过程中的合作。我们非常重视您的业"
-"务，并感谢有机会为您服务。<br/><br/>\n"
-"        谨致问候，<br/><br/>\n"
-"        <t t-out=\"object.team_id.name or 'Helpdesk'\">技术支持</t> 团队.\n"
-"    </div>\n"
-"        "
 
 #. module: helpdesk
 #: model:mail.template,body_html:helpdesk.rating_ticket_request_email_template
@@ -976,8 +959,8 @@ msgstr "附件数量"
 
 #. module: helpdesk
 #: model:res.groups,name:helpdesk.group_auto_assignment
-msgid "Auto Assigment"
-msgstr "自动分配"
+msgid "Auto Assignment"
+msgstr "自动指派"
 
 #. module: helpdesk
 #: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_team_view_form
@@ -3370,7 +3353,7 @@ msgstr "模板"
 #. odoo-python
 #: code:addons/helpdesk/models/helpdesk_ticket.py:0
 msgid "The customer cannot belong to a different company than the ticket."
-msgstr ""
+msgstr "客户所属公司与工单所属公司不能不同。"
 
 #. module: helpdesk
 #: model:ir.model.fields,help:helpdesk.field_helpdesk_team__alias_model_id
@@ -3510,8 +3493,10 @@ msgstr "工单已关闭"
 
 #. module: helpdesk
 #: model:mail.template,subject:helpdesk.solved_ticket_request_email_template
-msgid "Ticket Closed - Reference {{ object.id if object.id else 15 }}"
-msgstr "技术支持请求已关闭 - 参考编号 {{ object.id if object.id else 15 }}"
+msgid ""
+"Ticket Closed - Reference {{ object.ticket_ref if object.ticket_ref else "
+"15 }}"
+msgstr "工单已关闭 - 参考 {{ object.ticket_ref if object.ticket_ref else 15 }}"
 
 #. module: helpdesk
 #: model:ir.model.fields,field_description:helpdesk.field_helpdesk_sla__ticket_count
@@ -3950,7 +3935,7 @@ msgstr "你不能有负数目标"
 msgid ""
 "You cannot update the company of this partner because it would lead to "
 "inconsistency with some of its tickets."
-msgstr ""
+msgstr "您无法更新此合作伙伴的公司，因为这会导致其部分工单不一致。"
 
 #. module: helpdesk
 #: model_terms:ir.actions.act_window,help:helpdesk.helpdesk_ticket_action_sla
@@ -4048,3 +4033,50 @@ msgstr "{{ object.name }}"
 #: model_terms:ir.ui.view,arch_db:helpdesk.team_rating_data
 msgid "{{rating.res_name if t['is_helpdesk_user'] else ''}}"
 msgstr "{{rating.res_name if t['is_helpdesk_user'] else ''}}"
+
+#~ msgid "Auto Assigment"
+#~ msgstr "自动分配"
+
+#~ msgid ""
+#~ "<div>\n"
+#~ "        Dear <t t-out=\"object.sudo().partner_id.name or 'Madam/"
+#~ "Sir'\">Madam/Sir</t>,<br/><br/>\n"
+#~ "        We would like to inform you that we have closed your ticket "
+#~ "(reference <t t-out=\"object.id or ''\">15</t>). \n"
+#~ "        We trust that the services provided have met your expectations "
+#~ "and that you have found a satisfactory resolution to your issue.<br/><br/"
+#~ ">\n"
+#~ "        However, if you have any further questions or comments, please do "
+#~ "not hesitate to reply to this email to re-open your ticket. \n"
+#~ "        Our team is always here to help you and we will be happy to "
+#~ "assist you with any further concerns you may have.<br/><br/>\n"
+#~ "        Thank you for choosing our services and for your cooperation "
+#~ "throughout this process. We truly value your business and appreciate the "
+#~ "opportunity to serve you.<br/><br/>\n"
+#~ "        Kind regards,<br/><br/>\n"
+#~ "        <t t-out=\"object.team_id.name or 'Helpdesk'\">Helpdesk</t> "
+#~ "Team.\n"
+#~ "    </div>\n"
+#~ "        "
+#~ msgstr ""
+#~ "<div>\n"
+#~ "        <t t-out=\"object.sudo().partner_id.name or 'Madam/Sir'\">女士/先"
+#~ "生</t>您好！<br/><br/>\n"
+#~ "        谨此通知，我们已经关闭您的技术支持请求（参考编号：<t t-"
+#~ "out=\"object.id or ''\">15</t>）。 \n"
+#~ "        相信我们提供的服务已达到您的期望，您的问题已得到满意的解决。<br/"
+#~ "><br/>\n"
+#~ "        不过，如果您有任何其他问题或意见，请随时回复此电子邮件，重新打开您"
+#~ "的技术支持请求。\n"
+#~ "        我们的团队随时准备为您提供帮助，我们很乐意帮助您解决任何其他问题。"
+#~ "<br/><br/>\n"
+#~ "        感谢您选择我们的服务，并感谢您在整个过程中的合作。我们非常重视您的"
+#~ "业务，并感谢有机会为您服务。<br/><br/>\n"
+#~ "        谨致问候，<br/><br/>\n"
+#~ "        <t t-out=\"object.team_id.name or 'Helpdesk'\">技术支持</t> 团"
+#~ "队.\n"
+#~ "    </div>\n"
+#~ "        "
+
+#~ msgid "Ticket Closed - Reference {{ object.id if object.id else 15 }}"
+#~ msgstr "技术支持请求已关闭 - 参考编号 {{ object.id if object.id else 15 }}"

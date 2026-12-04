@@ -8,7 +8,7 @@ from unittest import skipIf
 
 from odoo import fields
 from odoo.addons.account_reports.tests.common import TestAccountReportsCommon
-from odoo.exceptions import UserError
+from odoo.exceptions import RedirectWarning, UserError
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
 
@@ -131,6 +131,98 @@ class TestNlTaxReportSBR(TestAccountReportsCommon):
         ''')
         self.assertXmlTreeEqual(generated_xbrl, expected_xbrl)
 
+    def test_xbrl_identifier(self):
+        report = self.env.ref('l10n_nl.tax_report')
+        date_from = fields.Date.from_string('2026-02-01')
+        date_to = fields.Date.from_string('2026-02-28')
+
+        representative = self.env['res.partner'].create({
+            'company_type': 'company',
+            'name': 'Fidu NL',
+            'country_id': self.env.ref('base.nl').id,
+            'vat': 'NL123456782B90',
+        })
+        self.env.company.account_representative_id = representative
+
+        omzetbelasting_module = self.env['ir.module.module']._get('l10n_nl_reports_sbr_ob_nummer')
+        if omzetbelasting_module.state == 'installed':
+            # Ensure the identifier comes from the selected VAT source, not from the override field.
+            self.env.company.l10n_nl_reports_sbr_ob_nummer = False
+
+        def _get_msg_identifier(options):
+            wizard = self.env['l10n_nl_reports_sbr.tax.report.wizard'] \
+                .with_context(default_date_from=date_from, default_date_to=date_to, options=options) \
+                .create({})
+            wizard.action_download_xbrl_file()
+            generated_xbrl = self.get_xml_tree_from_string(self.env['l10n_nl.tax.report.handler'].export_tax_report_to_xbrl(options).get('file_content'))
+            identifier = generated_xbrl.xpath("//*[local-name()='context' and @id='Msg']/*[local-name()='entity']/*[local-name()='identifier']/text()")
+            return identifier[0] if identifier else ''
+
+        # Case 1: company VAT.
+        self.env.company.vat = 'NL123456782B90'
+        options = self._generate_options(report, date_from, date_to)
+        self.assertEqual(_get_msg_identifier(options), '123456782B90')
+
+        # Case 2: fiscal unit VAT.
+        company_2 = self.company_data_2['company']
+        company_2.currency_id = self.env.company.currency_id
+        tax_unit = self.env['account.tax.unit'].create({
+            'name': 'NL Tax Unit',
+            'country_id': self.env.ref('base.nl').id,
+            'vat': 'NL123456782B91',
+            'company_ids': [(6, 0, (self.env.company + company_2).ids)],
+            'main_company_id': self.env.company.id,
+        })
+        options = self._generate_options(report, date_from, date_to)
+        options['tax_unit'] = tax_unit.id
+        self.assertEqual(_get_msg_identifier(options), '123456782B91')
+
+        # Case 2b: Tax Unit VAT must take precedence over the company's ob_nummer.
+        if omzetbelasting_module.state == 'installed':
+            self.env.company.l10n_nl_reports_sbr_ob_nummer = '987654321B12'
+            options = self._generate_options(report, date_from, date_to)
+            options['tax_unit'] = tax_unit.id
+            self.assertEqual(_get_msg_identifier(options), '123456782B91')
+            self.env.company.l10n_nl_reports_sbr_ob_nummer = False
+
+        # Case 3: no VAT should block export.
+        self.env.company.vat = False
+        options = self._generate_options(report, date_from, date_to)
+        options['tax_unit'] = 'company_only'
+        with self.assertRaises(RedirectWarning):
+            _get_msg_identifier(options)
+
+    def test_xbrl_export_keeps_taxonomy(self):
+        """ Ddownloading still keeps the taxonomy of the period, so the
+        user can still generate reports for previous years. """
+        report = self.env.ref('l10n_nl.tax_report')
+        for date_from, date_to, expected_nt in [
+            ('2024-04-01', '2024-06-30', 'nt18'),
+            ('2025-04-01', '2025-06-30', 'nt19'),
+            ('2026-04-01', '2026-06-30', 'nt20'),
+        ]:
+            options = self._generate_options(report, fields.Date.from_string(date_from), fields.Date.from_string(date_to))
+            generated_xbrl = self.get_xml_tree_from_string(
+                self.env['l10n_nl.tax.report.handler'].export_tax_report_to_xbrl(options)['file_content']
+            )
+            href = generated_xbrl.xpath("//*[local-name()='schemaRef']/@*[local-name()='href']")[0]
+            self.assertIn(expected_nt, href, "Printing a %s period must keep its own taxonomy (%s)" % (date_to[:4], expected_nt))
+
+    @freeze_time('2026-10-15')
+    def test_send_expired_period_tax_return(self):
+        """ Once the taxonomy of a period has expired (eg. 1th September 2026 for 2025 period), the
+        tax return can no longer be (the 2025 one is 2026-09-01) sent. """
+        report = self.env.ref('l10n_nl.tax_report')
+        date_from = fields.Date.from_string('2025-04-01')
+        date_to = fields.Date.from_string('2025-06-30')
+        options = self._generate_options(report, date_from, date_to)
+        wizard = self.env['l10n_nl_reports_sbr.tax.report.wizard']\
+            .with_context(default_date_from=date_from, default_date_to=date_to, options=options)\
+            .create({'is_test': True})
+
+        with self.assertRaises(UserError):
+            wizard.send_xbrl()
+
 @tagged('external_l10n', 'post_install', '-at_install', '-standard', 'external')
 class TestNlSBR(TransactionCase):
     def test_root_certificate_url(self):
@@ -172,8 +264,8 @@ class TestNlSBRFlow(TestAccountReportsCommon):
         self.assertTrue(certificate.private_key_id)
         self.env.company.l10n_nl_reports_sbr_cert_id = certificate
 
-        date_from = fields.Date.from_string('2019-01-01')
-        date_to = fields.Date.from_string('2019-12-31')
+        date_from = fields.Date.from_string('2026-01-01')
+        date_to = fields.Date.from_string('2026-12-31')
         report = self.env.ref('l10n_nl.tax_report')
         options = self._generate_options(report, date_from, date_to)
 

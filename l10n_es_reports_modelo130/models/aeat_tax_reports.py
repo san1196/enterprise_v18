@@ -1,5 +1,7 @@
 # Part of Odoo. See LICENSE file for full copyright and licensing details.
 
+import math
+
 from odoo import models
 
 
@@ -24,24 +26,20 @@ class SpanishMod130TaxReportCustomHandler(models.AbstractModel):
 
     def export_boe(self, options):
         period, year = self._get_mod_period_and_year(options)
+        if not period or not period.endswith('T'):
+            m = int(period) if period else 1
+            period = '%01dT' % math.ceil(m / 3)
+
         # Legal requirement for the export of boe file for modelo 130
         boe_modelo_id = 'T13001000'
 
-        rslt = f"<{boe_modelo_id}>".encode()
+        rslt = self._generate_111_115_common_header(options, period, year, 130)
         report = self.env['account.report'].browse(options['report_id'])
         report_lines = report._get_lines(options)
         casilla_lines_map = self._retrieve_casilla_lines(report_lines)
 
         # Wizard with manually-entered data
         boe_wizard = self._retrieve_boe_manual_wizard(options, 130)
-
-        rslt += self._l10n_es_boe_format_string(' ' * 1)
-        rslt += self._l10n_es_boe_format_string(f'{boe_wizard.declaration_type}')
-        rslt += self._l10n_es_boe_format_string(boe_wizard.taxpayer_id or 'n/a', length=9)
-        rslt += self._l10n_es_boe_format_string(boe_wizard.taxpayer_last_name or 'n/a', length=60)
-        rslt += self._l10n_es_boe_format_string(boe_wizard.taxpayer_first_name or 'n/a', length=20)
-        rslt += self._l10n_es_boe_format_string(year, length=4)
-        rslt += self._l10n_es_boe_format_string(period, length=2)
 
         # Content of the report
         for casilla in casilla_lines_map.values():
@@ -55,6 +53,7 @@ class SpanishMod130TaxReportCustomHandler(models.AbstractModel):
         rslt += self._l10n_es_boe_format_string(' ' * 13)
 
         rslt += self._l10n_es_boe_format_string(f'</{boe_modelo_id}>')
+        rslt += self._l10n_es_boe_format_string(f"<T1300{year}{period}0000>")
 
         return {
             'file_name': report.get_default_report_filename(options, 'txt'),

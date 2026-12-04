@@ -280,6 +280,7 @@ class TestSubscriptionCommon(TestSaleCommon):
             {'name': 'The Wire',
              'company_id': cls.company.id,
              'state': 'test',
+             'is_published': True,
              'redirect_form_view_id': cls.env['ir.ui.view'].search([('type', '=', 'qweb')], limit=1).id})
         cls.payment_method_id = cls.env.ref('payment.payment_method_unknown').id
         cls.payment_token = cls.env['payment.token'].create(

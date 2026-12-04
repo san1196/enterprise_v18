@@ -50,7 +50,7 @@ class HrPayslip(models.Model):
         string='Reference', copy=False)
     employee_id = fields.Many2one(
         'hr.employee', string='Employee', required=True,
-        domain="['|', ('company_id', '=', False), ('company_id', '=', company_id), '|', ('active', '=', True), ('active', '=', False)]")
+        domain="['|', ('company_id', '=', False), ('company_id', 'child_of', company_id), '|', ('active', '=', True), ('active', '=', False)]")
     image_128 = fields.Image(related='employee_id.image_128')
     image_1920 = fields.Image(related='employee_id.image_1920')
     avatar_128 = fields.Image(related='employee_id.avatar_128')
@@ -180,6 +180,8 @@ class HrPayslip(models.Model):
     @api.depends('contract_id', 'struct_id')
     def _compute_date_from(self):
         for payslip in self:
+            if payslip.date_from:
+                continue
             if self.env.context.get('default_date_from'):
                 payslip.date_from = self.env.context.get('default_date_from')
             else:
@@ -402,7 +404,31 @@ class HrPayslip(models.Model):
         amount = sum(sl.total for sl in slip_lines) if not all(attachments.other_input_type_id.mapped("is_quantity")) else sum(sl.quantity for sl in slip_lines)
         attachments.record_payment(sign * abs(amount))
 
+    def _get_attachment_payment_amount(self, attachments, deduction_code):
+        self.ensure_one()
+        slip_lines = self.line_ids.filtered(lambda r: r.code == deduction_code)
+        return abs(sum(slip_lines.mapped('quantity' if all(attachments.other_input_type_id.mapped('is_quantity')) else 'total')))
+
+    def _cancel_attachment_payment(self, attachments, deduction_code, paid_slips):
+        self.ensure_one()
+        other_slips = attachments.payslip_ids.filtered(lambda p: p.state == 'paid') - paid_slips
+        all_attachments = attachments | other_slips.salary_attachment_ids.filtered(lambda a: a.other_input_type_id.code == deduction_code)
+        # The other paid payslips still deduct their lines and the paid refunds take theirs back, so the part of the paid amounts they cover stays.
+        other_amount = sum((-1 if other.credit_note else 1) * other._get_attachment_payment_amount(attachments, deduction_code) for other in other_slips)
+        paid_amount = sum(all_attachments.mapped('paid_amount'))
+        attachments._cancel_payment(min(self._get_attachment_payment_amount(attachments, deduction_code), paid_amount - other_amount))
+
     def write(self, vals):
+        if 'state' in vals and vals['state'] != 'paid':
+            paid_slips = self.filtered(lambda r: r.state == 'paid')
+            # A refund is a copy of the payslip it refunds, so it is newer than that payslip and older than a correction made after it.
+            last_refund_ids = {row[:-1]: row[-1] for row in self._read_group(
+                [('credit_note', '=', True), ('state', '!=', 'cancel'), ('employee_id', 'in', paid_slips.employee_id.ids)],
+                ['employee_id', 'date_from:day', 'date_to:day', 'contract_id', 'struct_id'], ['id:max'])}
+            # Only a payslip newer than every refund of its period gives back, because what a refund took back is not stored.
+            for slip in paid_slips.filtered(lambda r: last_refund_ids.get((r.employee_id, r.date_from, r.date_to, r.contract_id, r.struct_id), 0) < r.id):
+                for deduction_code, attachments in slip.salary_attachment_ids.grouped(lambda x: x.other_input_type_id.code).items():
+                    slip._cancel_attachment_payment(attachments, deduction_code, paid_slips)
         res = super().write(vals)
 
         if 'state' in vals and vals['state'] == 'paid':
@@ -410,9 +436,9 @@ class HrPayslip(models.Model):
             # NOTE: Since we combine multiple attachments on one input line, it's not possible to compute
             #  how much per attachment needs to be taken record_payment will consume monthly payments (child_support) before other attachments
             for slip in self.filtered(lambda r: r.salary_attachment_ids):
-                for deduction_codes, attachments in slip.salary_attachment_ids.grouped(lambda x: x.other_input_type_id.code).items():
+                for deduction_code, attachments in slip.salary_attachment_ids.grouped(lambda x: x.other_input_type_id.code).items():
                     # Use the amount from the computed value in the payslip lines not the input
-                    salary_lines = slip.line_ids.filtered(lambda r: r.code in deduction_codes)
+                    salary_lines = slip.line_ids.filtered(lambda r: r.code == deduction_code)
                     if not attachments or not salary_lines:
                         continue
                     slip._record_attachment_payment(attachments, salary_lines)
@@ -1072,7 +1098,7 @@ class HrPayslip(models.Model):
         week_start = self.env["res.lang"]._get_data(code=lang).week_start
         schedule = self.contract_id.schedule_pay or self.contract_id.structure_type_id.default_schedule_pay
         if schedule == 'monthly':
-            period_name = self._format_date_cached(cache, start_date, "MMMM Y")
+            period_name = self._format_date_cached(cache, start_date, "MMMM y")
         elif schedule == 'quarterly':
             current_year_quarter = math.ceil(start_date.month / 3)
             period_name = _("Quarter %(quarter)s of %(year)s", quarter=current_year_quarter, year=start_date.year)
@@ -1093,8 +1119,8 @@ class HrPayslip(models.Model):
             period_name = _("Weeks %(week)s and %(week1)s of %(year)s",
                 week=first_week, week1=first_week + 1, year=start_date.year)
         elif schedule == 'bi-monthly':
-            start_date_string = self._format_date_cached(cache, start_date, "MMMM Y")
-            end_date_string = self._format_date_cached(cache, end_date, "MMMM Y")
+            start_date_string = self._format_date_cached(cache, start_date, "MMMM y")
+            end_date_string = self._format_date_cached(cache, end_date, "MMMM y")
             period_name = _("%(start_date_string)s and %(end_date_string)s", start_date_string=start_date_string, end_date_string=end_date_string)
         return period_name
 
@@ -1166,11 +1192,12 @@ class HrPayslip(models.Model):
     def _compute_worked_days_line_ids(self):
         if not self or self.env.context.get('salary_simulation'):
             return
+        # Reset worked days before filtering valid slips to clear lines on structures without worked days
+        self.update({'worked_days_line_ids': [(5, 0, 0)]})
+
         valid_slips = self.filtered(lambda p: p.employee_id and p.date_from and p.date_to and p.contract_id and p.struct_id and p.struct_id.use_worked_day_lines)
         if not valid_slips:
             return
-        # Make sure to reset invalid payslip's worked days line
-        self.update({'worked_days_line_ids': [(5, 0, 0)]})
         # Ensure work entries are generated for all contracts
         generate_from = min(p.date_from for p in valid_slips) + relativedelta(days=-1)
         generate_to = max(p.date_to for p in valid_slips) + relativedelta(days=1)

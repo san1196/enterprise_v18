@@ -192,25 +192,11 @@ class PosUrbanPiperController(http.Controller):
                 _logger.warning("UrbanPiper: Charge product not found for %r", charge_title)
                 pos_config_sudo.log_xml("UrbanPiper: - %s" % (data), 'urbanpiper_charge_product_not_found')
                 continue
-            line_tax = request.env["account.tax"]
             domain = request.env['account.tax']._check_company_domain(pos_config_sudo.company_id)
-            total_tax = charge_product.sudo().taxes_id.filtered_domain(domain)
+            line_tax = charge_product.sudo().taxes_id.filtered_domain(domain)
             price_unit = charge.get('value')
-            if charge.get("taxes", []):
-                tax_ids = []
-                charge_value = charge.get("value")
-                for tax_payload in charge.get("taxes", []):
-                    if not tax_payload.get("value"):
-                        continue
-                    tax_rate = int((100 * tax_payload["value"]) / charge_value)
-                    tax_domain = self._get_tax_domain(pos_config_sudo, tax_rate)
-                    tax_record = request.env["account.tax"].sudo().search(tax_domain, limit=1)
-                    if tax_record:
-                        tax_ids.append(tax_record.id)
-                line_tax = request.env["account.tax"].browse(tax_ids)
-            elif total_tax:
-                price_unit = self._prepare_price_unit_from_baseline(total_tax, price_unit, charge_product, pos_config_sudo)
-                line_tax = total_tax
+            if line_tax:
+                price_unit = self._prepare_price_unit_from_baseline(line_tax, price_unit, charge_product, pos_config_sudo)
             tax_ids_after_fiscal_position = pos_config_sudo.urbanpiper_fiscal_position_id.map_tax(line_tax)
             taxes = tax_ids_after_fiscal_position.compute_all(price_unit, pos_config_sudo.company_id.currency_id, 1, product=charge_product)
             lines.append(Command.create({
@@ -340,17 +326,23 @@ class PosUrbanPiperController(http.Controller):
         main_product = self._product_template_to_product_variant(int(line_data['merchant_id'].split('-')[0]), variant_value_lst)
         price_unit = float(line_data['price'] + price_extra)
         tax_ids = main_product.taxes_id.filtered_domain(request.env['account.tax']._check_company_domain(pos_config_sudo.company_id))
+        tax_types = tax_ids.flatten_taxes_hierarchy().mapped('price_include')
+        line_qty = int(line_data['quantity'])
+        if len(set(tax_types)) > 1:
+            _logger.warning("UrbanPiper: Multiple tax types found for product %s. Using the first one.", main_product.name)
         if line_data.get('taxes'):
-            line_taxes = self._get_tax_value(line_data.get('taxes'), pos_config_sudo)
+            if tax_types and len(set(tax_types)) >= 1 and tax_types[0]:
+                price_unit = float(line_data['total_with_tax'] / line_qty + price_extra)
+            line_taxes = tax_ids
         elif tax_ids:
             price_unit = self._prepare_price_unit_from_baseline(tax_ids, price_unit, main_product, pos_config_sudo)
             line_taxes = tax_ids
         tax_ids_after_fiscal_position = pos_config_sudo.urbanpiper_fiscal_position_id.map_tax(line_taxes)
-        taxes = tax_ids_after_fiscal_position.compute_all(price_unit, pos_config_sudo.company_id.currency_id, int(line_data['quantity']), product=main_product)
+        taxes = tax_ids_after_fiscal_position.compute_all(price_unit, pos_config_sudo.company_id.currency_id, line_qty, product=main_product)
         lines = Command.create({
             'product_id': main_product.id,
             'full_product_name': line_data['title'],
-            'qty': int(line_data['quantity']),
+            'qty': line_qty,
             'attribute_value_ids': attribute_value_ids,
             'price_extra': price_extra,
             'price_unit': price_unit,
@@ -388,8 +380,11 @@ class PosUrbanPiperController(http.Controller):
             pos_config_sudo = request.env['pos.config'].sudo().search([
                 ('urbanpiper_store_identifier', '=', data['store_id'])
             ])
-            if current_order_id.state == 'draft' and current_order_id.delivery_status in ('food_ready', 'dispatched', 'completed'):
-                pos_config_sudo._make_order_payment(current_order_id)
+            if current_order_id.state == 'draft':
+                if current_order_id.delivery_status in ('food_ready', 'dispatched', 'completed'):
+                    pos_config_sudo._make_order_payment(current_order_id)
+                elif current_order_id.delivery_status == 'cancelled':
+                    current_order_id.with_context(active_ids=current_order_id.ids).action_pos_order_cancel()
             pos_config_sudo._send_delivery_order_count(current_order_id.id)
 
     def _rider_status_update(self, data):

@@ -1,18 +1,20 @@
 # Translation of Odoo Server.
 # This file contains the translation of the following modules:
-# 	* website_event_track_social
+# * website_event_track_social
 #
 # Translators:
 # Wil Odoo, 2025
 #
+# "Marta (wacm)" <wacm@odoo.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-12-29 18:50+0000\n"
-"PO-Revision-Date: 2024-09-25 09:44+0000\n"
-"Last-Translator: Wil Odoo, 2025\n"
-"Language-Team: Polish (https://app.transifex.com/odoo/teams/41243/pl/)\n"
+"PO-Revision-Date: 2026-05-27 15:25+0000\n"
+"Last-Translator: \"Marta (wacm)\" <wacm@odoo.com>\n"
+"Language-Team: Polish <https://translate.odoo.com/projects/odoo-18/"
+"website_event_track_social/pl/>\n"
 "Language: pl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -20,11 +22,12 @@ msgstr ""
 "Plural-Forms: nplurals=4; plural=(n==1 ? 0 : (n%10>=2 && n%10<=4) && "
 "(n%100<12 || n%100>14) ? 1 : n!=1 && (n%10>=0 && n%10<=1) || (n%10>=5 && "
 "n%10<=9) || (n%100>=12 && n%100<=14) ? 2 : 3);\n"
+"X-Generator: Weblate 5.17\n"
 
 #. module: website_event_track_social
 #: model_terms:ir.ui.view,arch_db:website_event_track_social.event_track_view_form
 msgid "<span invisible=\"not push_reminder\">minutes before start</span>"
-msgstr ""
+msgstr "<span invisible=\"not push_reminder\">minut przed rozpoczęciem</span>"
 
 #. module: website_event_track_social
 #: model:ir.model.fields,help:website_event_track_social.field_event_track__push_reminder
@@ -38,7 +41,7 @@ msgstr ""
 #. module: website_event_track_social
 #: model_terms:ir.ui.view,arch_db:website_event_track_social.event_track_view_form
 msgid "Edit Push Reminder"
-msgstr "Edytuj Powiadomienie typu Push"
+msgstr "Edytuj powiadomienie typu push"
 
 #. module: website_event_track_social
 #: model:ir.model.fields,field_description:website_event_track_social.field_event_track__firebase_enable_push_notifications
@@ -48,7 +51,7 @@ msgstr "Włącz powiadomienia Web Push"
 #. module: website_event_track_social
 #: model:ir.model,name:website_event_track_social.model_event_track
 msgid "Event Track"
-msgstr "Wystąpienie Wydarzenia"
+msgstr "Wystąpienie wydarzenia"
 
 #. module: website_event_track_social
 #: model:ir.model.fields,help:website_event_track_social.field_event_track__push_reminder_delay
@@ -60,18 +63,18 @@ msgstr "Ile minut przed rozpoczęciem rozmowy chcesz wysłać przypomnienie?"
 #. module: website_event_track_social
 #: model:ir.model.fields,field_description:website_event_track_social.field_social_post__event_track_id
 msgid "Linked Event Track"
-msgstr "Przypięta Ścieżka wydażenia"
+msgstr "Przypięta ścieżka wydarzenia"
 
 #. module: website_event_track_social
 #: model:ir.model.fields,field_description:website_event_track_social.field_website_visitor__event_track_push_enabled_ids
 msgid "Push Enabled Tracks"
-msgstr ""
+msgstr "Ścieżki z włączoną funkcją push"
 
 #. module: website_event_track_social
 #: model:ir.model.fields,field_description:website_event_track_social.field_event_track__push_reminder
 #: model_terms:ir.ui.view,arch_db:website_event_track_social.event_track_view_form
 msgid "Push Reminder"
-msgstr "Powiadomienie Typu Push"
+msgstr "Powiadomienie push"
 
 #. module: website_event_track_social
 #: model:ir.model.fields,field_description:website_event_track_social.field_event_track__push_reminder_delay
@@ -81,7 +84,7 @@ msgstr "Opóźnienie przypomnienia"
 #. module: website_event_track_social
 #: model:ir.model.fields,field_description:website_event_track_social.field_event_track__push_reminder_posts
 msgid "Push Reminders"
-msgstr "Powiadomienia Typu Push"
+msgstr "Powiadomienia push"
 
 #. module: website_event_track_social
 #: model:ir.model,name:website_event_track_social.model_social_post
@@ -108,6 +111,7 @@ msgstr ""
 #: code:addons/website_event_track_social/models/website_visitor.py:0
 msgid "Unsupported 'Not In' operation on track push enabled tracks"
 msgstr ""
+"Nieobsługiwana operacja „Not In” na ścieżkach z włączoną funkcją track push"
 
 #. module: website_event_track_social
 #: model:ir.model,name:website_event_track_social.model_website_visitor

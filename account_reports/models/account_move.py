@@ -57,15 +57,16 @@ class AccountMove(models.Model):
 
     def button_draft(self):
         # Overridden in order to delete the carryover values when resetting the tax closing to draft
-        super().button_draft()
+        res = super().button_draft()
         for closing_move in self.filtered(lambda m: m.tax_closing_report_id):
             report = closing_move.tax_closing_report_id
             options = closing_move._get_tax_closing_report_options(closing_move.company_id, closing_move.fiscal_position_id, report, closing_move.date)
             closing_months_delay = closing_move.company_id._get_tax_periodicity_months_delay(report)
 
             carryover_values = self.env['account.report.external.value'].search([
-                ('carryover_origin_report_line_id', 'in', report.line_ids.ids),
+                ('carryover_origin_report_line_id', 'in', (report.with_context(active_test=False).section_report_ids + report).line_ids.ids),
                 ('date', '=', options['date']['date_to']),
+                *self.env['account.report.external.value']._check_company_domain(report.get_report_company_ids(options)),
             ])
 
             carryover_impacted_period_end = fields.Date.from_string(options['date']['date_to']) + relativedelta(months=closing_months_delay)
@@ -82,6 +83,7 @@ class AccountMove(models.Model):
                 raise UserError(_("You cannot reset this closing entry to draft, as another closing entry has been posted at a later date."))
 
             carryover_values.unlink()
+        return res
 
     def _has_subsequent_posted_closing_moves(self):
         self.ensure_one()
@@ -159,8 +161,15 @@ class AccountMove(models.Model):
                 # to be posted and provide a link to these moves.
                 raise TaxClosingNonPostedDependingMovesError(depending_action)
 
-            # Generate the carryover values.
-            report.with_context(allowed_company_ids=company_ids)._generate_carryover_external_values(options)
+            # Generate the carryover values. For composite reports, the carryover is generated on each section, with its own options.
+            report_with_companies = report.with_context(allowed_company_ids=company_ids)
+            sections = report_with_companies.browse([section['id'] for section in options.get('sections', [])])
+            for carryover_report in sections + report_with_companies:
+                if carryover_report == report_with_companies:
+                    carryover_options = options
+                else:
+                    carryover_options = report_with_companies.get_options({**options, 'selected_section_id': carryover_report.id})
+                carryover_report._generate_carryover_external_values(carryover_options)
 
             # Post the message with the attachments (PDF of the report, and possibly an additional export file)
             attachments = self._get_vat_report_attachments(report, options)
@@ -287,11 +296,11 @@ class AccountMove(models.Model):
                 options['tax_unit'] = candidate_tax_unit.id
                 company_ids = candidate_tax_unit.company_ids.ids
             else:
-                same_vat_branches = self.env.company._get_branches_with_same_vat()
+                same_vat_branches = company._get_branches_with_same_vat()
                 # Consider the one with the least number of parents (highest in hierarchy) as the active company, coming first
                 company_ids = same_vat_branches.sorted(lambda x: len(x.parent_ids)).ids
         else:
-            company_ids = self.env.company.ids
+            company_ids = company.ids
 
         return report.with_context(allowed_company_ids=company_ids).get_options(previous_options=options)
 

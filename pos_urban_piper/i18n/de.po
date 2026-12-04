@@ -6,13 +6,14 @@
 # Chris Egal <sodaswed@web.de>, 2024
 # Wil Odoo, 2025
 # Larissa Manderfeld, 2025
-# "Larissa Manderfeld (lman)" <lman@odoo.com>, 2025.
+# "Larissa Manderfeld (lman)" <lman@odoo.com>, 2025, 2026.
+# Weblate <noreply-mt-weblate@weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-12-29 18:48+0000\n"
-"PO-Revision-Date: 2025-11-25 09:48+0000\n"
+"POT-Creation-Date: 2026-11-13 17:50+0000\n"
+"PO-Revision-Date: 2026-11-05 13:23+0000\n"
 "Last-Translator: \"Larissa Manderfeld (lman)\" <lman@odoo.com>\n"
 "Language-Team: German <https://translate.odoo.com/projects/odoo-18/"
 "pos_urban_piper/de/>\n"
@@ -21,7 +22,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.12.2\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: pos_urban_piper
 #. odoo-javascript
@@ -94,6 +95,12 @@ msgstr "Zurück"
 #: model:ir.model.fields.selection,name:pos_urban_piper.selection__pos_order__delivery_status__cancelled
 msgid "Cancelled"
 msgstr "Abgebrochen"
+
+#. module: pos_urban_piper
+#. odoo-python
+#: code:addons/pos_urban_piper/models/pos_urban_piper_request.py:0
+msgid "Cannot reach the server. Please try again later."
+msgstr "Der Server ist nicht erreichbar. Bitte versuchen Sie es später erneut."
 
 #. module: pos_urban_piper
 #. odoo-javascript
@@ -342,6 +349,12 @@ msgstr "Beim Aktualisieren des Status ist ein Fehler aufgetreten."
 #: code:addons/pos_urban_piper/static/src/point_of_sale_overrirde/override/store/pos_store.js:0
 msgid "Error to send in preparation display."
 msgstr "Fehler beim Senden ans Zubereitungsdisplay."
+
+#. module: pos_urban_piper
+#. odoo-python
+#: code:addons/pos_urban_piper/models/pos_urban_piper_request.py:0
+msgid "Failed to parse server response."
+msgstr "Die Serverantwort konnte nicht analysiert werden."
 
 #. module: pos_urban_piper
 #: model_terms:ir.ui.view,arch_db:pos_urban_piper.res_config_settings_view_form_pos_urban_piper
@@ -965,7 +978,7 @@ msgstr "Die für Aufträge von UrbanPiper verwendete Preisliste."
 #. module: pos_urban_piper
 #: model:ir.model.fields,help:pos_urban_piper.field_res_config_settings__urbanpiper_username
 msgid "The username for the UrbanPiper account."
-msgstr "Der Benutzernmae für das Urban-Piper-Konto."
+msgstr "Der Benutzername für das Urban-Piper-Konto."
 
 #. module: pos_urban_piper
 #. odoo-javascript
@@ -1124,9 +1137,25 @@ msgstr "Guthaben in Geldbörse"
 
 #. module: pos_urban_piper
 #. odoo-python
+#: code:addons/pos_urban_piper/models/pos_payment_method.py:0
+msgid ""
+"You cannot archive this payment method because it is linked to a delivery "
+"provider that is configured in a POS."
+msgstr ""
+
+#. module: pos_urban_piper
+#. odoo-python
 #: code:addons/pos_urban_piper/models/ir_config_parameter.py:0
 msgid "You cannot change the pos_urban_piper.uuid."
 msgstr "Sie können die pos_urban_piper.uuid nicht ändern."
+
+#. module: pos_urban_piper
+#. odoo-python
+#: code:addons/pos_urban_piper/models/pos_payment_method.py:0
+msgid ""
+"You cannot delete this payment method because it is linked to a delivery "
+"provider that is configured in a POS."
+msgstr ""
 
 #. module: pos_urban_piper
 #. odoo-python

@@ -539,6 +539,7 @@ class TestStudioIrModelHardcoded(TransactionCase):
             "sale_subscription",
             "sales_team",
             "sign",
+            "sms",
             "stock",
             "survey",
             "uom",

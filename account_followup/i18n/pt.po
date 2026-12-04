@@ -10,13 +10,13 @@
 # Maitê Dietze, 2025
 # Wil Odoo, 2025
 # Daniel Reis, 2025
-# Weblate <noreply-mt-weblate@weblate.org>, 2025.
+# Weblate <noreply-mt-weblate@weblate.org>, 2025, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-10 18:48+0000\n"
-"PO-Revision-Date: 2025-11-17 14:06+0000\n"
+"POT-Creation-Date: 2026-11-06 17:49+0000\n"
+"PO-Revision-Date: 2026-11-07 10:33+0000\n"
 "Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Portuguese <https://translate.odoo.com/projects/odoo-18/"
 "account_followup/pt/>\n"
@@ -26,7 +26,7 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : ((n != 0 && n % "
 "1000000 == 0) ? 1 : 2);\n"
-"X-Generator: Weblate 5.12.2\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: account_followup
 #. odoo-python
@@ -160,6 +160,41 @@ msgid ""
 "                </div>\n"
 "            "
 msgstr ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"                    <p>\n"
+"                        <t t-if=\"object.id != "
+"object.commercial_partner_id.id\">Olá <t t-out=\"object.name or ''\"/> (<t t-"
+"out=\"object.commercial_partner_id.name or ''\"/>),</t>\n"
+"                        <t t-else=\"\">Olá <t t-out=\"object.name or ''\"/>:"
+"</t>\n"
+"                        <br/>\n"
+"                        Apesar de vários lembretes, a sua conta continua por "
+"regularizar.\n"
+"                        Se não efetuar o pagamento nos próximos 8 dias, "
+"tomaremos medidas legais sem aviso prévio para recuperar a dívida.\n"
+"                        Confiamos que esta medida não será necessária. Os "
+"detalhes dos pagamentos pendentes estão disponíveis abaixo.\n"
+"                        Se tiver alguma dúvida sobre este assunto, não "
+"hesite em contactar o nosso departamento de contabilidade.\n"
+"                        <br/>\n"
+"                        Com os melhores cumprimentos,\n"
+"                        <br/>\n"
+"                        <t t-if=\"not "
+"is_html_empty(object._get_followup_responsible().signature)\">\n"
+"                            <br/>\n"
+"                            <t t-"
+"out=\"object._get_followup_responsible().signature\"/>\n"
+"                        </t>\n"
+"                        <t t-else=\"\">\n"
+"                            <br/>\n"
+"                            --\n"
+"                            <br/>\n"
+"                            <t t-"
+"out=\"object._get_followup_responsible().name\"/>\n"
+"                        </t>\n"
+"                    </p>\n"
+"                </div>\n"
+"           "
 
 #. module: account_followup
 #: model:mail.template,body_html:account_followup.demo_followup_email_template_2
@@ -632,6 +667,11 @@ msgid "Is Editor"
 msgstr "É Editor"
 
 #. module: account_followup
+#: model:ir.model,name:account_followup.model_account_move
+msgid "Journal Entry"
+msgstr "Lançamento de Diário"
+
+#. module: account_followup
 #: model:ir.model,name:account_followup.model_account_move_line
 msgid "Journal Item"
 msgstr "Item no Diário"
@@ -714,6 +754,9 @@ msgid ""
 "                Sending a reminder will set this date depending on the "
 "levels configuration, and you can change it manually."
 msgstr ""
+"Não será tomada qualquer ação de seguimento antes dessa data.\n"
+"O envio de um lembrete definirá esta data com base no nível de configuração "
+"e pode modificá-la manualmente."
 
 #. module: account_followup
 #: model:ir.model.fields,field_description:account_followup.field_account_followup_followup_line__activity_note

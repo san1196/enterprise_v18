@@ -80,7 +80,7 @@ export class PaymentSix extends PaymentWorldline {
         return terminal_proxy.action({
             messageType: "Balance",
             posId: self.pos.session.id,
-            userId: self.pos.session.user_id.id,
+            userId: self.pos.user.id || 2,
         });
     }
 }

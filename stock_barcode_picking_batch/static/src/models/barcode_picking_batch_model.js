@@ -1,6 +1,7 @@
 /** @odoo-module **/
 
 import BarcodePickingModel from '@stock_barcode/models/barcode_picking_model';
+import { formatFloat } from "@web/core/utils/numbers";
 import { _t } from "@web/core/l10n/translation";
 import { user } from '@web/core/user';
 
@@ -159,6 +160,10 @@ export default class BarcodePickingBatchModel extends BarcodePickingModel {
         return this.picking.use_create_lots;
     }
 
+    get canScrap() {
+        return Boolean(this.record.picking_ids.length) && super.canScrap;
+    }
+
     displayLineQtyDemand(line) {
         if (this.config.group_lines_by_product && this.getQtyDemand(line) && line.batchParentLine) {
             return true;
@@ -175,6 +180,7 @@ export default class BarcodePickingBatchModel extends BarcodePickingModel {
         if (this.config.group_lines_by_product) {
             // Make a second grouping by product.
             const lines = [...groupedLines];
+            const param = { digits: [false, this.precision], thousandsSep: "", decimalPoint: "." };
             const groupedLinesByKey = {};
             for (let index = lines.length - 1; index >= 0; index--) {
                 const line = lines[index];
@@ -204,7 +210,13 @@ export default class BarcodePickingBatchModel extends BarcodePickingModel {
                     qtyDemand += this.getQtyDemand(subline);
                     qtyDone += this.getQtyDone(subline);
                 }
-                const groupedLine = this._groupBatchSublines(sublines, ids, virtual_ids, qtyDemand, qtyDone);
+                const groupedLine = this._groupBatchSublines(
+                    sublines,
+                    ids,
+                    virtual_ids,
+                    parseFloat(formatFloat(qtyDemand, param)),
+                    parseFloat(formatFloat(qtyDone, param))
+                );
                 lines.push(groupedLine);
             }
             this._groupedLines = this._sortLine(lines);
@@ -235,7 +247,7 @@ export default class BarcodePickingBatchModel extends BarcodePickingModel {
     }
 
     groupKey(line) {
-        return `${line.picking_id.id}_` + super.groupKey(...arguments);
+        return `${line.picking_id.id}_${line.product_id.id}_${line.location_id.id}_${line.location_dest_id.id}`
     }
 
     lineCannotBeGrouped(line) {
@@ -243,6 +255,10 @@ export default class BarcodePickingBatchModel extends BarcodePickingModel {
             return Boolean(line.lines);
         }
         return super.lineCannotBeGrouped(...arguments);
+    }
+
+    mustGroupSameProductLines() {
+        return this.config.group_lines_by_product;
     }
 
     get needPickings() {
@@ -352,7 +368,8 @@ export default class BarcodePickingBatchModel extends BarcodePickingModel {
     }
 
     _defaultDestLocation() {
-        return this.picking && this.cache.getRecord('stock.location', this.picking.location_dest_id);
+        const picking = this.selectedLine?.picking_id || this.picking;
+        return picking && this.cache.getRecord('stock.location', picking.location_dest_id);
     }
 
     _findLine(barcodeData) {

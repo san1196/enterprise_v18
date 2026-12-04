@@ -11,7 +11,7 @@ msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-02-20 18:53+0000\n"
-"PO-Revision-Date: 2026-02-21 18:32+0000\n"
+"PO-Revision-Date: 2026-05-17 05:59+0000\n"
 "Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Slovak <https://translate.odoo.com/projects/odoo-18/"
 "sale_timesheet_enterprise/sk/>\n"
@@ -19,33 +19,33 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=4; plural=(n % 1 == 0 && n == 1 ? 0 : n % 1 == 0 && n "
-">= 2 && n <= 4 ? 1 : n % 1 != 0 ? 2: 3);\n"
-"X-Generator: Weblate 5.14.3\n"
+"Plural-Forms: nplurals=4; plural=(n % 1 == 0 && n == 1 ? 0 : n % 1 == 0 && "
+"n >= 2 && n <= 4 ? 1 : n % 1 != 0 ? 2: 3);\n"
+"X-Generator: Weblate 5.17\n"
 
 #. module: sale_timesheet_enterprise
 #. odoo-javascript
 #: code:addons/sale_timesheet_enterprise/static/src/views/timesheet_leaderboard_dialog/timesheet_leaderboard_dialog.js:0
 msgid "%(billableTime)s / %(billable_time_target)s (%(billingRate)s%)"
-msgstr ""
+msgstr "%(billableTime)s / %(billable_time_target)s (%(billingRate)s%)"
 
 #. module: sale_timesheet_enterprise
 #. odoo-javascript
 #: code:addons/sale_timesheet_enterprise/static/src/components/timesheet_leaderboard/timesheet_leaderboard.js:0
 msgid "%(currentBillableTimeText)s / %(currentTargetTotalTimeText)s "
-msgstr ""
+msgstr "%(currentBillableTimeText)s / %(currentTargetTotalTimeText)s "
 
 #. module: sale_timesheet_enterprise
 #. odoo-javascript
 #: code:addons/sale_timesheet_enterprise/static/src/views/pivot/timesheet_analysis_pivot_model.js:0
 msgid "%(employee_name)s (%(target)sh / month)"
-msgstr ""
+msgstr "%(employee_name)s (%(target)sh / mesiac)"
 
 #. module: sale_timesheet_enterprise
 #. odoo-javascript
 #: code:addons/sale_timesheet_enterprise/static/src/components/timesheet_leaderboard/timesheet_leaderboard.js:0
 msgid "%(percentage)s%"
-msgstr ""
+msgstr "%(percentage)s%"
 
 #. module: sale_timesheet_enterprise
 #. odoo-javascript
@@ -75,7 +75,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/sale_timesheet_enterprise/static/src/components/timesheet_leaderboard/timesheet_leaderboard.js:0
 msgid "(%(percentage)s%)"
-msgstr ""
+msgstr "(%(percentage)s%)"
 
 #. module: sale_timesheet_enterprise
 #: model_terms:ir.ui.view,arch_db:sale_timesheet_enterprise.sale_timesheet_enterprise_advance_payment_inv_timesheet_view_form
@@ -87,6 +87,12 @@ msgid ""
 "these timers.\n"
 "                        </span>"
 msgstr ""
+"<span>\n"
+"                            Niektorí zamestnanci majú v súčasnosti aktívne "
+"časomiery v pracovných výkazov, ktoré sa snažíte fakturovať.\n"
+"                            Vytvorenie faktúry automaticky zastaví tieto "
+"časomiery.\n"
+"                       </span>"
 
 #. module: sale_timesheet_enterprise
 #: model:ir.model.fields.selection,name:sale_timesheet_enterprise.selection__res_config_settings__invoiced_timesheet__all
@@ -107,25 +113,25 @@ msgstr "Avatar"
 #. module: sale_timesheet_enterprise
 #: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_res_config_settings__timesheet_show_rates
 msgid "Billing Rate Indicators"
-msgstr ""
+msgstr "Ukazovatele miery fakturácie"
 
 #. module: sale_timesheet_enterprise
 #. odoo-javascript
 #: code:addons/sale_timesheet_enterprise/static/src/views/timesheet_leaderboard_dialog/timesheet_leaderboard_dialog.js:0
 #: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_res_config_settings__timesheet_show_leaderboard
 msgid "Billing Rate Leaderboard"
-msgstr ""
+msgstr "Rebríček miery fakturácie"
 
 #. module: sale_timesheet_enterprise
 #: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_hr_employee__billable_time_target
 msgid "Billing Time Target"
-msgstr ""
+msgstr "Cieľový čas fakturácie"
 
 #. module: sale_timesheet_enterprise
 #. odoo-javascript
 #: code:addons/sale_timesheet_enterprise/static/src/components/timesheet_leaderboard/timesheet_leaderboard.xml:0
 msgid "Billing:"
-msgstr ""
+msgstr "Fakturácia:"
 
 #. module: sale_timesheet_enterprise
 #: model_terms:ir.ui.view,arch_db:sale_timesheet_enterprise.res_config_settings_view_form
@@ -133,6 +139,8 @@ msgid ""
 "Boost productivity and competitiveness by displaying a leaderboard based on "
 "the billing rates."
 msgstr ""
+"Zvýšte produktivitu a konkurencieschopnosť zobrazením rebríčka založeného na "
+"miere fakturácie."
 
 #. module: sale_timesheet_enterprise
 #. odoo-javascript
@@ -178,6 +186,9 @@ msgid ""
 "order line and the %(uom)s spent (%(worked_hours)s) on all related projects "
 "and tasks"
 msgstr ""
+"Rozdiel medzi prideleným časom ( %(uom)s ) (%(allocated_hours)s) v riadku "
+"predajnej objednávky a vynaloženým časom ( %(uom)s ) (%(worked_hours)s) na "
+"všetkých súvisiacich projektoch a úlohách"
 
 #. module: sale_timesheet_enterprise
 #: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_hr_timesheet_tip__display_name
@@ -250,7 +261,7 @@ msgstr "Naposledy upravované"
 #: code:addons/sale_timesheet_enterprise/models/res_company.py:0
 #: model:hr.timesheet.tip,name:sale_timesheet_enterprise.timesheet_tip_4
 msgid "Make it a habit to record timesheets every day."
-msgstr ""
+msgstr "Zvyknite si zaznamenávať pracovné výkazy každý deň ."
 
 #. module: sale_timesheet_enterprise
 #: model_terms:ir.ui.view,arch_db:sale_timesheet_enterprise.timesheet_view_grid_by_invoice_type
@@ -261,11 +272,12 @@ msgstr "Mesiac"
 #: model_terms:ir.actions.act_window,help:sale_timesheet_enterprise.hr_timesheet_tip_action
 msgid "Motivate employees to fill timesheets with these tips."
 msgstr ""
+"Motivujte zamestnancov, aby vyplňovali pracovné výkazy pomocou týchto tipov."
 
 #. module: sale_timesheet_enterprise
 #: model_terms:ir.actions.act_window,help:sale_timesheet_enterprise.hr_timesheet_tip_action
 msgid "No tips found. Let's create one!"
-msgstr ""
+msgstr "Nenašli sa žiadne tipy. Vytvorme jeden!"
 
 #. module: sale_timesheet_enterprise
 #: model_terms:ir.ui.view,arch_db:sale_timesheet_enterprise.project_sharing_inherit_project_task_view_form
@@ -283,12 +295,14 @@ msgstr "Projekt"
 #: code:addons/sale_timesheet_enterprise/static/src/components/timesheet_leaderboard/timesheet_leaderboard.xml:0
 msgid "Record timesheets to determine your billing rate!"
 msgstr ""
+"Zaznamenávajte pracovné výkazy, aby ste mohli určiť svoju fakturačnú sadzbu!"
 
 #. module: sale_timesheet_enterprise
 #. odoo-javascript
 #: code:addons/sale_timesheet_enterprise/static/src/components/timesheet_leaderboard/timesheet_leaderboard.xml:0
 msgid "Record timesheets to earn your rank!"
 msgstr ""
+"Zaznamenávajte si pracovné výkazy, aby ste si zaslúžili svoje hodnotenie!"
 
 #. module: sale_timesheet_enterprise
 #: model:ir.model,name:sale_timesheet_enterprise.model_sale_advance_payment_inv
@@ -306,6 +320,8 @@ msgid ""
 "Set a billable time target for your employees. If their current rate falls "
 "below their target, it will be highlighted in red."
 msgstr ""
+"Nastavte cieľový čas fakturovateľnej práce pre svojich zamestnancov. Ak ich "
+"aktuálna miera klesne pod cieľovú hodnotu, bude zvýraznená červenou farbou."
 
 #. module: sale_timesheet_enterprise
 #: model_terms:ir.ui.view,arch_db:sale_timesheet_enterprise.res_config_settings_view_form
@@ -316,23 +332,23 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/sale_timesheet_enterprise/static/src/views/timesheet_leaderboard_dialog/timesheet_leaderboard_dialog.xml:0
 msgid "Show less"
-msgstr ""
+msgstr "Zobraziť menej"
 
 #. module: sale_timesheet_enterprise
 #. odoo-javascript
 #: code:addons/sale_timesheet_enterprise/static/src/views/timesheet_leaderboard_dialog/timesheet_leaderboard_dialog.xml:0
 msgid "Show more"
-msgstr ""
+msgstr "Zobraziť viac"
 
 #. module: sale_timesheet_enterprise
 #: model:ir.model.fields,help:sale_timesheet_enterprise.field_res_config_settings__timesheet_show_rates
 msgid "Show the billing indicators on My Timesheets view"
-msgstr ""
+msgstr "Zobraziť fakturačné indikátory v zobrazení Moje pracovné výkazy"
 
 #. module: sale_timesheet_enterprise
 #: model:ir.model.fields,help:sale_timesheet_enterprise.field_res_config_settings__timesheet_show_leaderboard
 msgid "Show the leaderboard on My Timesheets view"
-msgstr ""
+msgstr "Zobraziť rebríček v zobrazení Moje pracovné výkazy"
 
 #. module: sale_timesheet_enterprise
 #: model:ir.model,name:sale_timesheet_enterprise.model_project_task
@@ -342,13 +358,14 @@ msgstr "Požiadavka"
 #. module: sale_timesheet_enterprise
 #: model:ir.model.constraint,message:sale_timesheet_enterprise.constraint_hr_employee_check_billable_time_target
 msgid "The billable time target cannot be negative."
-msgstr ""
+msgstr "Cieľový čas na fakturáciu nemôže byť záporný."
 
 #. module: sale_timesheet_enterprise
 #. odoo-python
 #: code:addons/sale_timesheet_enterprise/models/project_task.py:0
 msgid "This Sale Order Item doesn't have a target value of planned hours."
 msgstr ""
+"Táto položka predajnej objednávky nemá cieľovú hodnotu plánovaných hodín."
 
 #. module: sale_timesheet_enterprise
 #. odoo-javascript
@@ -372,7 +389,7 @@ msgstr "Strávený čas"
 #. module: sale_timesheet_enterprise
 #: model_terms:ir.ui.view,arch_db:sale_timesheet_enterprise.project_sharing_inherit_project_task_view_tree
 msgid "Time Spent on Sub-tasks"
-msgstr ""
+msgstr "Vykázaný čas na podúlohách"
 
 #. module: sale_timesheet_enterprise
 #: model:ir.model.fields,help:sale_timesheet_enterprise.field_project_task__portal_subtask_effective_hours
@@ -394,7 +411,7 @@ msgstr "Čas strávený touto úlohou vrátane jej čiastkových úloh."
 #. module: sale_timesheet_enterprise
 #: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_hr_employee__show_billable_time_target
 msgid "Timesheet Show Rates"
-msgstr ""
+msgstr "Zobraziť ciel miery fakturácie"
 
 #. module: sale_timesheet_enterprise
 #: model_terms:ir.ui.view,arch_db:sale_timesheet_enterprise.timesheet_view_grid_by_invoice_type
@@ -409,7 +426,7 @@ msgstr "Faktúrovanie pacovných výkazov"
 #. module: sale_timesheet_enterprise
 #: model:ir.model,name:sale_timesheet_enterprise.model_hr_timesheet_tip
 msgid "Timesheets Leaderboard Tip"
-msgstr ""
+msgstr "Tipy k rebríčku pracovných výkazov"
 
 #. module: sale_timesheet_enterprise
 #: model:hr.timesheet.tip,name:sale_timesheet_enterprise.timesheet_tip_1
@@ -417,22 +434,24 @@ msgid ""
 "Timesheets are the lifeblood of our company; they have a direct impact on "
 "revenues."
 msgstr ""
+"Pracovné výkazy sú životnou silou našej spoločnosti; majú priamy vplyv na "
+"tržby."
 
 #. module: sale_timesheet_enterprise
 #: model_terms:ir.ui.view,arch_db:sale_timesheet_enterprise.res_config_settings_view_form
 msgid "Timesheets taken into account when invoicing your time"
-msgstr ""
+msgstr "Pracovné výkazy, ktoré sa zohľadní pri fakturácii vášho času"
 
 #. module: sale_timesheet_enterprise
 #: model:ir.model.fields,field_description:sale_timesheet_enterprise.field_hr_timesheet_tip__name
 msgid "Tip Name"
-msgstr ""
+msgstr "Názov tipu"
 
 #. module: sale_timesheet_enterprise
 #. odoo-javascript
 #: code:addons/sale_timesheet_enterprise/static/src/views/timesheet_leaderboard_dialog/timesheet_leaderboard_dialog.xml:0
 msgid "Tip of the day"
-msgstr ""
+msgstr "Tip dňa"
 
 #. module: sale_timesheet_enterprise
 #: model:ir.actions.act_window,name:sale_timesheet_enterprise.hr_timesheet_tip_action
@@ -446,12 +465,12 @@ msgstr "Tipy"
 #. odoo-javascript
 #: code:addons/sale_timesheet_enterprise/static/src/views/timesheet_leaderboard_dialog/timesheet_leaderboard_dialog.js:0
 msgid "Total Time Leaderboard"
-msgstr ""
+msgstr "Rebríček celkového času"
 
 #. module: sale_timesheet_enterprise
 #: model_terms:ir.ui.view,arch_db:sale_timesheet_enterprise.project_sharing_inherit_project_task_view_tree
 msgid "Total Time Spent"
-msgstr ""
+msgstr "Celkový vykázaný čas"
 
 #. module: sale_timesheet_enterprise
 #: model:ir.model.fields,help:sale_timesheet_enterprise.field_project_task__portal_remaining_hours
@@ -477,7 +496,7 @@ msgstr ""
 #. module: sale_timesheet_enterprise
 #: model:ir.model.fields.selection,name:sale_timesheet_enterprise.selection__res_config_settings__invoiced_timesheet__approved
 msgid "Validated timesheets only"
-msgstr ""
+msgstr "Iba schválené pracovné výkazy"
 
 #. module: sale_timesheet_enterprise
 #: model_terms:ir.ui.view,arch_db:sale_timesheet_enterprise.timesheet_view_grid_by_invoice_type
@@ -493,11 +512,16 @@ msgid ""
 "When you choose the 'validated timesheets only' option, only the validated "
 "timesheets will be invoiced and appear in your customers' portal."
 msgstr ""
+"S voľbou „všetky zaznamenané pracovné výkazy“ budú všetky pracovné výkazy "
+"fakturované bez rozdielu, aj keď neboli schválení. Navyše budú všetky "
+"pracovné výkazy dostupné v portáli vašich zákazníkov. \n"
+"Ak zvolíte voľbu „len schválené pracovné výkazy“, budú fakturované a "
+"zobrazia sa v portáli vašich zákazníkov len overené pracovné výkazy."
 
 #. module: sale_timesheet_enterprise
 #: model_terms:ir.ui.view,arch_db:sale_timesheet_enterprise.hr_timesheet_tip_view_tree
 msgid "e.g. Make it a habit to record timesheets every day."
-msgstr ""
+msgstr "napr. Zvyknite si zaznamenávať pracovné výkazy každý deň."
 
 #. module: sale_timesheet_enterprise
 #. odoo-javascript
@@ -508,4 +532,4 @@ msgstr ""
 #. module: sale_timesheet_enterprise
 #: model_terms:ir.ui.view,arch_db:sale_timesheet_enterprise.view_employee_form
 msgid "per month"
-msgstr ""
+msgstr "za mesiac"

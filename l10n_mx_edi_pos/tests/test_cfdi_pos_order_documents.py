@@ -3,6 +3,7 @@ from .common import TestMxEdiPosCommon
 from odoo.tests import tagged
 
 from freezegun import freeze_time
+from lxml import etree
 
 
 @tagged('post_install_l10n', 'post_install', '-at_install')
@@ -132,3 +133,51 @@ class TestCFDIPosOrderDocuments(TestMxEdiPosCommon):
             'l10n_mx_edi_cfdi_sat_state': 'cancelled',
             'l10n_mx_edi_cfdi_state': 'global_cancel',
         }])
+
+    def test_global_invoice_many_orders_different_tax_rates_total_reconciles(self):
+        """ In certain cases when a lot of invoices are generated with different tax rates and amounts, the total would not match the sum of the other values """
+        # Randomly generated set of prices, known to trigger the rounding error on this ticket.
+        prices = [55.5, 129.48, 191.59, 46.13, 261.47, 168.55, 73.68, 187.01, 280.04, 0.01,
+                  254.85, 27.74, 90.48, 139.95, 201.0, 107.15, 196.31, 110.23, 90.26, 96.85]
+        taxes = self.env['account.tax'].search([
+            ('company_id', '=', self.env.company.id),
+            ('type_tax_use', '=', 'sale'),
+            ('active', '=', True),
+        ])
+
+        default_cash_pm = self.config.payment_method_ids.filtered(lambda pm: pm.is_cash_count and not pm.split_transactions)[:1]
+        default_cash_pm.l10n_mx_edi_payment_method_id = self.payment_method_efectivo
+
+        orders = self.env['pos.order']
+        with self.mx_external_setup(self.frozen_today), self.with_pos_session() as _session:
+            for i, price in enumerate(prices):
+                self.product.write({
+                    'lst_price': price,
+                    'taxes_id': [taxes[i % len(taxes)].id],
+                })
+                orders += self._create_order({'pos_order_lines_ui_args': [(self.product, 1)]})
+
+            with self.with_mocked_pac_sign_success():
+                orders._l10n_mx_edi_cfdi_global_invoice_try_send()
+
+        document = orders.l10n_mx_edi_document_ids.filtered(lambda x: x.state == 'ginvoice_sent')
+        self.assertTrue(document, "the global invoice must be signed, not failed")
+
+        cfdi_node = etree.fromstring(document.attachment_id.raw)
+        impuestos_node = cfdi_node.find('{http://www.sat.gob.mx/cfd/4}Impuestos')
+        implocal_node = cfdi_node.find(
+            '{http://www.sat.gob.mx/cfd/4}Complemento/{http://www.sat.gob.mx/implocal}ImpuestosLocales')
+
+        def get_amount(node, attribute):
+            value = node.get(attribute) if node is not None else None
+            return float(value) if value is not None else 0.0
+
+        expected_total = (
+            get_amount(cfdi_node, 'SubTotal')
+            - get_amount(cfdi_node, 'Descuento')
+            + get_amount(impuestos_node, 'TotalImpuestosTrasladados')
+            - get_amount(impuestos_node, 'TotalImpuestosRetenidos')
+            + get_amount(implocal_node, 'TotaldeTraslados')
+            - get_amount(implocal_node, 'TotaldeRetenciones')
+        )
+        self.assertEqual(round(get_amount(cfdi_node, 'Total'), 2), round(expected_total, 2))

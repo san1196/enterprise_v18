@@ -95,7 +95,7 @@ class sale_order(models.Model):
         price = so_line.price_unit or 0.0
         quantity = so_line.product_id and so_line.product_uom._compute_quantity(so_line.product_uom_qty, so_line.product_id.uom_po_id) or so_line.product_uom_qty
         price = so_line.product_id and so_line.product_uom._compute_price(price, so_line.product_id.uom_po_id) or price
-        return {
+        vals = {
             'name': so_line.name,
             'product_qty': quantity,
             'product_id': so_line.product_id and so_line.product_id.id or False,
@@ -106,3 +106,14 @@ class sale_order(models.Model):
             'date_planned': so_line.order_id.commitment_date or so_line.order_id.expected_date or date_order,
             'display_type': so_line.display_type,
         }
+        analytic = self.env['account.move.line']._inter_company_get_analytic_distribution(
+            so_line.analytic_distribution,
+            so_line.distribution_analytic_account_ids,
+            so_line.product_id.id,
+            so_line.product_id.categ_id.id,
+            so_line.order_id.company_id.partner_id,
+            company,
+        )
+        if analytic:
+            vals['analytic_distribution'] = analytic
+        return vals

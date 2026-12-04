@@ -10,7 +10,9 @@ class Cover(models.Model):
     _description = "Knowledge Cover"
 
     attachment_id = fields.Many2one("ir.attachment", string="Cover attachment", required=True, ondelete="cascade")
-    article_ids = fields.One2many("knowledge.article", "cover_image_id", string="Articles using cover")
+    article_ids = fields.One2many(
+        "knowledge.article", "cover_image_id", string="Articles using cover",
+        context={'active_test': False})
     attachment_url = fields.Char("Cover URL", compute="_compute_attachment_url", store=True)
 
     @api.depends('attachment_id')
@@ -37,6 +39,14 @@ class Cover(models.Model):
             cover.attachment_id.write({'res_model': 'knowledge.cover', 'res_id': cover.id, })
 
         return covers
+
+    def write(self, vals):
+        res = super().write(vals)
+
+        for cover in self:
+            cover.attachment_id.generate_access_token()
+
+        return res
 
     @api.autovacuum
     def _gc_unused_covers(self):

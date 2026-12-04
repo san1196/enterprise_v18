@@ -1472,6 +1472,29 @@ class TestReportEditorUIUnit(HttpCase):
         self.assertTrue(added_field.get("t-field").startswith("company."))
         self.assertEqual(added_field.text, "studio company id")
 
+    def test_edit_layout_article_only_company(self):
+        external_layout = self.env["ir.ui.view"]._get("web.external_layout_standard")
+        with self.with_user("admin"):
+            self.env.user.company_id.external_report_layout_id = external_layout
+        self.main_view_document.arch = '''
+            <t t-name="web_studio.test_report_document">
+                <t t-call="web.external_layout">
+                    <div><p t-field="doc.name" /></div>
+                    <p class="test-body"><br/></p>
+                </t>
+            </t>
+        '''
+
+        self.start_tour(self.tour_url, "web_studio.test_edit_layout_article_only_company", login="admin")
+        combined = external_layout._get_combined_arch()
+        added_field = combined.xpath("//span[hasclass('studio-added')]")[0]
+        added_field = added_field[0]
+        self.assertTrue(added_field.get("t-field").startswith("company."))
+        combined = self.main_view_document._get_combined_arch()
+        added_field = combined.xpath("//p[hasclass('test-body')]/span")[0]
+        self.assertTrue(added_field.get("t-field").startswith("doc."))
+        self.assertEqual(added_field.text, "studio body field")
+
     def test_xml_resource_with_empty_arch_view(self):
         self.authenticate('admin', 'admin')
         inherit = self.env["ir.ui.view"].create({

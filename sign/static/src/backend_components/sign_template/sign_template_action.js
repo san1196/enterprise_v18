@@ -66,7 +66,7 @@ export class SignTemplate extends Component {
                 title: _t("Warning"),
                 type: "warning",
             });
-            return;
+            return this.goBackToKanban();
         }
         this.signTemplate = template[0];
         this.hasSignRequests = this.signTemplate.has_sign_requests;

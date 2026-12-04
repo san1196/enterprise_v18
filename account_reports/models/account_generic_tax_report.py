@@ -865,7 +865,7 @@ class GenericTaxReportCustomHandler(models.AbstractModel):
                 tax_id = row['tax_id']
                 if row['group_tax_id']:
                     tax_type_tax_use = row['group_tax_type_tax_use']
-                    if not group_of_taxes_info[row['group_tax_id']]['to_expand']:
+                    if row['group_tax_id'] not in group_of_taxes_info or not group_of_taxes_info[row['group_tax_id']]['to_expand']:
                         tax_id = row['group_tax_id']
                 else:
                     tax_type_tax_use = row['group_tax_type_tax_use'] or row['tax_type_tax_use']
@@ -1149,7 +1149,7 @@ class GenericTaxReportCustomHandler(models.AbstractModel):
             is_inconsistent = currency.compare_amounts(computed_tax_amount, tax_value)
 
             if is_inconsistent:
-                error = abs(abs(tax_value) - abs(computed_tax_amount)) / float(net_value or 1)
+                error = abs((abs(tax_value) - abs(computed_tax_amount)) / float(net_value or 1))
 
                 # Error is bigger than 0.1%. We can not ignore it.
                 if error > 0.001:

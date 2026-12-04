@@ -1029,6 +1029,54 @@ class EstonianTaxReportTest(AccountSalesReportCommon):
         )
 
     @freeze_time('2025-12-04')
+    def test_kmd_inf_part_a_threshold_mixed_invoice(self):
+        """ The threshold is computed on the invoice total excluding VAT (KMS § 27 (1^2)): once an invoice contains a
+        supply taxed at a reportable rate, its 0% and exempt lines count towards the threshold as well. Invoices
+        containing only 0% or exempt supply do not count.
+        """
+        # Partner 1: 500 at 22% + 700 at 0% on the same invoice -> 1200 counts, the invoice is reported
+        self.create_invoice(
+            move_type='out_invoice',
+            partner_id=self.partner_ee_1.id,
+            invoice_date='2025-11-04',
+            invoice_line_ids=[
+                {'name': 'PT1', 'price_unit': 500, 'tax_ids': self.vat_out_22_g.ids},
+                {'name': 'PT2', 'price_unit': 700, 'tax_ids': self.vat_out_0_g.ids},
+            ],
+        )
+        # Partner 2: 900 at 22% + an exempt only invoice of 500 -> only 900 counts, nothing is reported
+        self.create_invoice(
+            move_type='out_invoice',
+            partner_id=self.partner_ee_2.id,
+            invoice_date='2025-11-04',
+            invoice_line_ids=[{'name': 'PT1', 'price_unit': 900, 'tax_ids': self.vat_out_22_g.ids}],
+        )
+        self.create_invoice(
+            move_type='out_invoice',
+            partner_id=self.partner_ee_2.id,
+            invoice_date='2025-11-04',
+            invoice_line_ids=[{'name': 'PT2', 'price_unit': 500, 'tax_ids': self.vat_out_exempt.ids}],
+        )
+
+        options_kmd_inf_a = self.kmd_inf_a_report.get_options({})
+
+        self.assertLinesValues(
+            self.kmd_inf_a_report._get_lines(options_kmd_inf_a),
+            #    Name                                     Buyer
+            [    0,                                       2],
+            [
+                ('Part A - Invoices Issued',              ''),
+                ('INV/2025/00001',                        ''),
+                ('VAT 22%',                               'Partner EE 1'),
+            ],
+            options_kmd_inf_a,
+            currency_map={
+                5: {'currency': self.env.company.currency_id},
+                7: {'currency': self.env.company.currency_id},
+            },
+        )
+
+    @freeze_time('2025-12-04')
     def test_kmd_inf_part_b_threshold_logic(self):
         """ Partners should only appear if the total amount of bills or refunds for the taxation period is at least EUR 1,000 (excluding VAT). """
 

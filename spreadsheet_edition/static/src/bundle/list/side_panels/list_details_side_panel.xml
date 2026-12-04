@@ -46,7 +46,7 @@
         </t>
         <Section t-else="1">
             <ValidationMessages messages="[invalidListModel]" msgType="'error'"/>
-            <button class="mx o-button o-button-primary mt-2 m-1" t-on-click="delete">Delete List</button>
+            <button class="mx o-button o-button-primary mt-2 m-1" t-on-click="deleteList">Delete List</button>
         </Section>
     </div>
 </templates>

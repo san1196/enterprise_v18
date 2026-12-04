@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-10 19:07+0000\n"
-"PO-Revision-Date: 2026-04-10 19:07+0000\n"
+"POT-Creation-Date: 2026-10-24 18:03+0000\n"
+"PO-Revision-Date: 2026-10-24 18:03+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -346,6 +346,14 @@ msgid "No CVR number associated with your company."
 msgstr ""
 
 #. module: l10n_dk_reports
+#. odoo-python
+#: code:addons/l10n_dk_reports/models/account_general_ledger.py:0
+msgid ""
+"No accounts found for the selected period. The SAF-T 2.0 export requires at "
+"least one account."
+msgstr ""
+
+#. module: l10n_dk_reports
 #: model:account.report.line,name:l10n_dk_reports.account_report_pl_pla_opl
 msgid "Operating profit/loss"
 msgstr ""
@@ -635,6 +643,12 @@ msgid "SAF-T"
 msgstr ""
 
 #. module: l10n_dk_reports
+#. odoo-python
+#: code:addons/l10n_dk_reports/models/account_general_ledger.py:0
+msgid "SAF-T 2.0"
+msgstr ""
+
+#. module: l10n_dk_reports
 #: model:account.report.line,name:l10n_dk_reports.account_report_pl_pla_gpl_ee_oee_sc
 msgid "Sales costs"
 msgstr ""
@@ -685,6 +699,11 @@ msgid "Staff costs"
 msgstr ""
 
 #. module: l10n_dk_reports
+#: model_terms:ir.ui.view,arch_db:l10n_dk_reports.saft_2_0_template
+msgid "Standardkontoplanen"
+msgstr ""
+
+#. module: l10n_dk_reports
 #: model:account.report.line,name:l10n_dk_reports.account_report_bs_a_fa_tfa
 msgid "Tangible fixed assets"
 msgstr ""
@@ -726,6 +745,7 @@ msgid "Trade receivables"
 msgstr ""
 
 #. module: l10n_dk_reports
+#: model_terms:ir.ui.view,arch_db:l10n_dk_reports.saft_2_0_template
 #: model_terms:ir.ui.view,arch_db:l10n_dk_reports.saft_template
 msgid "VAT"
 msgstr ""

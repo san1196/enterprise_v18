@@ -25,13 +25,20 @@ export class TaskGanttModel extends GanttModel {
         }).getHighlightIds;
     }
 
-    getDialogContext() {
+    getDialogContext(params = {}) {
         const context = super.getDialogContext(...arguments);
         this._replaceSpecialMany2manyKeys(context);
         if ("user_ids" in context && !context.user_ids) {
             delete context.user_ids;
         }
-        return context;
+        const { start, stop } = params;
+        const coversWholeDays = Boolean(
+            start && stop && start.equals(start.startOf("day")) && stop.equals(stop.startOf("day"))
+        );
+        return {
+            ...context,
+            use_working_schedule: this.metaData.scale.interval !== "hour" || coversWholeDays,
+        };
     }
 
     toggleHighlightPlannedFilter(ids) {
@@ -118,7 +125,10 @@ export class TaskGanttModel extends GanttModel {
         if (!this.orm.isSample && !this.env.isSmall) {
             const prom = this.orm
                 .call("project.task", "get_all_deadlines", [globalStart, globalStop], {
-                    context: this.searchParams.context,
+                    context: {
+                        ...this.searchParams.context,
+                        gantt_task_domain: this.searchParams.domain,
+                    },
                 })
                 .then(({ milestone_id, project_id }) => {
                     milestones = milestone_id.map((m) => ({

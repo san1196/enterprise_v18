@@ -144,7 +144,7 @@
                     </div>
                     <div class="col-3 ps-0 no-radius-left" groups="uom.group_uom">
                         <field name="product_uom_id" options="{'no_open': True}"
-                               readonly="not product_id"
+                               readonly="not product_id or state != 'draft'"
                                placeholder="Unit of Measure"/>
                     </div>
                 </div>

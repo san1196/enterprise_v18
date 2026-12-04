@@ -2,3 +2,4 @@
 
 from . import common
 from . import test_monthly_declaration
+from . import test_lu_payroll_indexation

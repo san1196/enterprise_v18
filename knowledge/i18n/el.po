@@ -11,13 +11,13 @@
 # Martin Trigaux, 2025
 # Anastasia Mimou, 2025
 # Iasonas Polydoros <j.polydoros@dileanity.com>, 2025
-# Weblate <noreply-mt-weblate@weblate.org>, 2025.
+# Weblate <noreply-mt-weblate@weblate.org>, 2025, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-12-29 18:45+0000\n"
-"PO-Revision-Date: 2025-12-18 18:38+0000\n"
+"PO-Revision-Date: 2026-10-18 17:33+0000\n"
 "Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Greek <https://translate.odoo.com/projects/odoo-18/knowledge/"
 "el/>\n"
@@ -26,7 +26,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.14.3\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: knowledge
 #. odoo-javascript
@@ -2003,7 +2003,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_member_view_search
 #: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_stage_view_search
 msgid "Article"
-msgstr ""
+msgstr "Άρθρο"
 
 #. module: knowledge
 #. odoo-python
@@ -2096,7 +2096,7 @@ msgstr ""
 #: model:ir.actions.server,name:knowledge.ir_actions_server_knowledge_home_page
 #: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_view_search
 msgid "Articles"
-msgstr ""
+msgstr "Άρθρα"
 
 #. module: knowledge
 #. odoo-python
@@ -2242,7 +2242,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/knowledge/static/src/components/sidebar/sidebar.xml:0
 msgid "Browse Templates"
-msgstr ""
+msgstr "Περιήγηση στα Πρότυπα"
 
 #. module: knowledge
 #: model_terms:knowledge.article,template_body:knowledge.knowledge_article_template_release_note
@@ -2299,12 +2299,12 @@ msgstr ""
 #. module: knowledge
 #: model:ir.model.fields,field_description:knowledge.field_knowledge_article__user_can_write
 msgid "Can Edit"
-msgstr ""
+msgstr "Δυνατότητα Επεξεργασίας"
 
 #. module: knowledge
 #: model:ir.model.fields,field_description:knowledge.field_knowledge_article__user_can_read
 msgid "Can Read"
-msgstr ""
+msgstr "Δυνατότητα Ανάγνωσης"
 
 #. module: knowledge
 #: model:ir.model.fields.selection,name:knowledge.selection__knowledge_article__inherited_permission__write
@@ -2312,24 +2312,24 @@ msgstr ""
 #: model:ir.model.fields.selection,name:knowledge.selection__knowledge_article_member__permission__write
 #: model:ir.model.fields.selection,name:knowledge.selection__knowledge_invite__permission__write
 msgid "Can edit"
-msgstr ""
+msgstr "Δυνατότητα Επεξεργασίας"
 
 #. module: knowledge
 #: model:ir.model.fields,field_description:knowledge.field_knowledge_article__is_article_visible_by_everyone
 msgid "Can everyone see the Article?"
-msgstr ""
+msgstr "Μπορεί οποιοσδήποτε να δει το Άρθρο?"
 
 #. module: knowledge
 #. odoo-python
 #: code:addons/knowledge/models/knowledge_article_member.py:0
 msgid "Can not update the article or partner of a member."
-msgstr ""
+msgstr "Δεν είναι δυνατή η ενημέρωση του άρθρου ή της επαφής ενός μέλους."
 
 #. module: knowledge
 #. odoo-python
 #: code:addons/knowledge/models/knowledge_article_favorite.py:0
 msgid "Can not update the article or user of a favorite."
-msgstr ""
+msgstr "Δεν είναι δυνατή η ενημέρωση του άρθρου ή του χρήστη ενός αγαπημένου."
 
 #. module: knowledge
 #: model:ir.model.fields.selection,name:knowledge.selection__knowledge_article__inherited_permission__read
@@ -2337,17 +2337,17 @@ msgstr ""
 #: model:ir.model.fields.selection,name:knowledge.selection__knowledge_article_member__permission__read
 #: model:ir.model.fields.selection,name:knowledge.selection__knowledge_invite__permission__read
 msgid "Can read"
-msgstr ""
+msgstr "Δυνατότητα Ανάγνωσης"
 
 #. module: knowledge
 #: model:ir.model.fields,field_description:knowledge.field_knowledge_article__user_has_access_parent_path
 msgid "Can the user join?"
-msgstr ""
+msgstr "Μπορεί ο χρήστης να συμμετάσχει;"
 
 #. module: knowledge
 #: model:ir.model.fields,field_description:knowledge.field_knowledge_article__is_article_visible
 msgid "Can the user see the article?"
-msgstr ""
+msgstr "Μπορεί ο χρήστης να δει το άρθρο;"
 
 #. module: knowledge
 #. odoo-javascript
@@ -2438,31 +2438,31 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/knowledge/static/src/components/knowledge_cover/knowledge_cover.xml:0
 msgid "Change cover"
-msgstr ""
+msgstr "Αλλαγή Εξώφυλλου"
 
 #. module: knowledge
 #: model:ir.model.fields,field_description:knowledge.field_knowledge_article__child_ids
 msgid "Child Articles and Items"
-msgstr ""
+msgstr "Θυγατρικά Άρθρα και Στοιχεία"
 
 #. module: knowledge
 #. odoo-javascript
 #: code:addons/knowledge/static/src/components/knowledge_cover/knowledge_cover_dialog.xml:0
 msgid "Choose a nice cover"
-msgstr ""
+msgstr "Επιλέξτε ένα όμορφο εξώφυλλο"
 
 #. module: knowledge
 #. odoo-javascript
 #: code:addons/knowledge/static/src/components/article_selection_dialog/article_selection_dialog.js:0
 #: code:addons/knowledge/static/src/components/move_article_dialog/move_article_dialog.js:0
 msgid "Choose an Article..."
-msgstr ""
+msgstr "Επιλέξτε ένα Άρθρο…"
 
 #. module: knowledge
 #. odoo-javascript
 #: code:addons/knowledge/static/src/components/knowledge_cover/knowledge_cover.xml:0
 msgid "Click and hold to reposition"
-msgstr ""
+msgstr "Κάντε κλικ και κρατήστε πατημένο για επανατοποθέτηση"
 
 #. module: knowledge
 #. odoo-javascript
@@ -2472,7 +2472,7 @@ msgstr ""
 #: model_terms:knowledge.article,template_body:knowledge.knowledge_article_template_brand_assets
 #: model_terms:knowledge.article,template_body:knowledge.knowledge_article_template_sales_playbook
 msgid "Clipboard"
-msgstr ""
+msgstr "Πρόχειρο"
 
 #. module: knowledge
 #. odoo-javascript
@@ -2491,37 +2491,37 @@ msgstr "Σχόλιο"
 #. module: knowledge
 #: model_terms:knowledge.article,template_body:knowledge.knowledge_article_template_sales_playbook
 msgid "Company Abbreviations"
-msgstr ""
+msgstr "Συντομογραφίες Εταιρειών"
 
 #. module: knowledge
 #: model_terms:knowledge.article,template_body:knowledge.knowledge_article_template_account_management
 msgid "Company Details"
-msgstr ""
+msgstr "Στοιχεία Εταιρείας"
 
 #. module: knowledge
 #: model_terms:knowledge.article,template_body:knowledge.knowledge_article_template_account_management
 msgid "Company Location:"
-msgstr ""
+msgstr "Τοποθεσία Εταιρείας:"
 
 #. module: knowledge
 #: model_terms:knowledge.article,template_body:knowledge.knowledge_article_template_account_management
 msgid "Company Name:"
-msgstr ""
+msgstr "Επωνυμία Εταιρείας"
 
 #. module: knowledge
 #: model:knowledge.article,template_name:knowledge.knowledge_article_template_company_newsletter
 msgid "Company Newsletter"
-msgstr ""
+msgstr "Εταιρικό Ενημερωτικό Δελτίο"
 
 #. module: knowledge
 #: model:knowledge.article.template.category,name:knowledge.knowledge_article_template_category_company_organization
 msgid "Company Organization"
-msgstr ""
+msgstr "Οργάνωση Εταιρείας"
 
 #. module: knowledge
 #: model_terms:knowledge.article,template_body:knowledge.knowledge_article_template_account_management
 msgid "Company Structure:"
-msgstr ""
+msgstr "Δομή Εταιρείας:"
 
 #. module: knowledge
 #: model_terms:knowledge.article,template_body:knowledge.knowledge_article_template_sales_playbook
@@ -2529,11 +2529,14 @@ msgid ""
 "Compiled below are tips &amp; tricks collected among our veterans to help "
 "newcomers get started. We hope it will help you sign deals."
 msgstr ""
+"Παρακάτω συγκεντρώνονται συμβουλές και χρήσιμες πρακτικές από τους πιο "
+"έμπειρους συνεργάτες μας, για να βοηθήσουν τους νεότερους να κάνουν τα πρώτα "
+"τους βήματα. Ελπίζουμε να σας βοηθήσουν να κλείσετε συμφωνίες."
 
 #. module: knowledge
 #: model_terms:knowledge.article,template_body:knowledge.knowledge_article_template_sales_playbook
 msgid "Complicated buying process"
-msgstr ""
+msgstr "Σύνθετη Διαδικασία Αγοράς"
 
 #. module: knowledge
 #: model:ir.ui.menu,name:knowledge.knowledge_menu_configuration
@@ -2572,19 +2575,19 @@ msgstr ""
 #. module: knowledge
 #: model_terms:knowledge.article,template_body:knowledge.knowledge_article_template_account_management
 msgid "Contract Due Date:"
-msgstr ""
+msgstr "Ημερομηνία Λήξης Σύμβασης:"
 
 #. module: knowledge
 #. odoo-javascript
 #: code:addons/knowledge/static/src/components/topbar/topbar.xml:0
 msgid "Convert into Article"
-msgstr ""
+msgstr "Μετατροπή σε Άρθρο"
 
 #. module: knowledge
 #. odoo-javascript
 #: code:addons/knowledge/static/src/components/topbar/topbar.xml:0
 msgid "Convert into Article Item"
-msgstr ""
+msgstr "Μετατροπή σε Στοιχείο Άρθρου"
 
 #. module: knowledge
 #. odoo-javascript
@@ -2633,7 +2636,7 @@ msgstr ""
 #. module: knowledge
 #: model:ir.model.fields,field_description:knowledge.field_knowledge_cover__attachment_id
 msgid "Cover attachment"
-msgstr ""
+msgstr "Συνημμένο Εξώφυλλου"
 
 #. module: knowledge
 #: model:ir.model.fields,field_description:knowledge.field_knowledge_article__cover_image_url
@@ -2662,7 +2665,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/knowledge/static/src/components/topbar/topbar.xml:0
 msgid "Create a Copy"
-msgstr ""
+msgstr "Δημιουργία Αντιγράφου"
 
 #. module: knowledge
 #. odoo-javascript
@@ -2687,7 +2690,7 @@ msgstr ""
 #: model_terms:ir.actions.act_window,help:knowledge.knowledge_article_item_action
 #: model_terms:ir.actions.act_window,help:knowledge.knowledge_article_item_action_stages
 msgid "Create an Article Item"
-msgstr ""
+msgstr "Δημιουργία Στοιχείου Άρθρου"
 
 #. module: knowledge
 #: model_terms:ir.actions.act_window,help:knowledge.knowledge_article_action
@@ -3121,7 +3124,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/knowledge/static/src/components/wysiwyg_article_helper/wysiwyg_article_helper.xml:0
 msgid "Generate an Article with AI"
-msgstr ""
+msgstr "Δημιουργήστε ένα άρθρο με Τεχνητή Νοημοσύνη"
 
 #. module: knowledge
 #: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_favorite_view_search
@@ -3763,7 +3766,7 @@ msgstr "Γνωσιακή Βάση"
 #. module: knowledge
 #: model:ir.model,name:knowledge.model_knowledge_article
 msgid "Knowledge Article"
-msgstr ""
+msgstr "Άρθρο Γνωσιακής Βάσης"
 
 #. module: knowledge
 #: model:ir.model,name:knowledge.model_knowledge_cover
@@ -3907,13 +3910,13 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/knowledge/static/src/components/wysiwyg_article_helper/wysiwyg_article_helper.xml:0
 msgid "Load a Template"
-msgstr ""
+msgstr "Φόρτωση Προτύπου"
 
 #. module: knowledge
 #. odoo-javascript
 #: code:addons/knowledge/static/src/components/topbar/topbar.xml:0
 msgid "Lock Content"
-msgstr ""
+msgstr "Κλείδωμα Περιεχομένου"
 
 #. module: knowledge
 #: model:ir.model.fields,field_description:knowledge.field_knowledge_article__is_locked
@@ -4441,7 +4444,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/knowledge/static/src/components/sidebar/sidebar.xml:0
 msgid "Open the Trash"
-msgstr ""
+msgstr "Προβολή Διαγραμμένων"
 
 #. module: knowledge
 #: model_terms:knowledge.article,template_body:knowledge.knowledge_article_template_meeting_example_branding
@@ -5707,7 +5710,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_view_hierarchy
 #: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_view_kanban_items
 msgid "Untitled"
-msgstr ""
+msgstr "Χωρίς τίτλο"
 
 #. module: knowledge
 #. odoo-javascript

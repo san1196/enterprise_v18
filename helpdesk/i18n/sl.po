@@ -9,13 +9,14 @@
 # Žiga Trček <ziga.trcek@implex.si>, 2025, 2026.
 # Jan Zorko <jan.zorko@implex.si>, 2025, 2026.
 # Tadej Vengust <tadej.vengust@implex.si>, 2026.
+# Weblate <noreply-mt-weblate@weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-10 18:47+0000\n"
-"PO-Revision-Date: 2026-03-03 16:48+0000\n"
-"Last-Translator: Jan Zorko <jan.zorko@implex.si>\n"
+"POT-Creation-Date: 2026-10-24 17:45+0000\n"
+"PO-Revision-Date: 2026-10-27 14:36+0000\n"
+"Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Slovenian <https://translate.odoo.com/projects/odoo-18/"
 "helpdesk/sl/>\n"
 "Language: sl\n"
@@ -24,7 +25,7 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=4; plural=n%100==1 ? 0 : n%100==2 ? 1 : n%100==3 || "
 "n%100==4 ? 2 : 3;\n"
-"X-Generator: Weblate 5.16.1\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: helpdesk
 #: model:ir.model.fields,field_description:helpdesk.field_helpdesk_ticket__answered_customer_message_count
@@ -127,7 +128,7 @@ msgid ""
 "        Dear <t t-out=\"object.sudo().partner_id.name or 'Madam/Sir'\">Madam/"
 "Sir</t>,<br/><br/>\n"
 "        We would like to inform you that we have closed your ticket "
-"(reference <t t-out=\"object.id or ''\">15</t>). \n"
+"(reference <t t-out=\"object.ticket_ref or ''\">15</t>).\n"
 "        We trust that the services provided have met your expectations and "
 "that you have found a satisfactory resolution to your issue.<br/><br/>\n"
 "        However, if you have any further questions or comments, please do "
@@ -143,22 +144,22 @@ msgid ""
 "        "
 msgstr ""
 "<div>\n"
-"        Spoštovani/a<t t-out=\"object.sudo().partner_id.name or 'Madam/"
-"Sir'\">Gospa/Gospod</t>,<br/><br/>\n"
-"        Obveščamo vas, da smo vašo zahtevo (referenca <t t-out=\"object.id "
-"or ''\">15</t>)zaključili. \n"
-"        Verjamemo, da so opravljene storitve izpolnile vaša pričakovanja in "
-"da ste našli zadovoljivo rešitev za svojo težavo.<br/><br/>\n"
-"        Če pa imate še kakšna vprašanja ali komentarje, prosimo, da "
-"odgovorite na to e-poštno sporočilo, da ponovno odprete svojo zahtevo. \n"
-"        Naša ekipa vam je vedno na voljo in z veseljem vam bomo pomagali pri "
-"vseh nadaljnjih pomislekih. <br/><br/>\n"
-"        Hvala, ker ste izbrali naše storitve in za vaše sodelovanje v tem "
-"postopku. Resnično cenimo vaše poslovanje in se vam zahvaljujemo za "
-"priložnost, da vam lahko pomagamo.<br/><br/>\n"
+"        Spoštovani <t t-out=\"object.sudo().partner_id.name or 'Madam/"
+"Sir'\">Spoštovani</t>,<br/><br/>\n"
+"        Obveščamo vas, da smo zaprli vaš zahtevek (referenca <t t-"
+"out=\"object.ticket_ref or ''\">15</t>).\n"
+"        Zaupamo, da so bile storitve, ki smo jih ponudili, v skladu z vašimi "
+"pričakovanji in da ste našli zadovoljivo rešitev vaše težave.<br/><br/>\n"
+"        Če imate še kakršnakoli vprašanja ali pripombe, ne oklevajte "
+"odgovoriti na to e-pošto, da ponovno odprete svoj zahtevek. \n"
+"        Naša ekipa je vam vedno na voljo in z veseljem vam bomo pomagali pri "
+"morebitnih nadaljnjih vprašanjih ali pomislekih.<br/><br/>\n"
+"        Hvala, ker ste izbrali naše storitve in za vaše sodelovanje v "
+"celotnem postopku. Zelo cenimo vaše poslovanje in cenimo priložnost, da vam "
+"lahko služimo.<br/><br/>\n"
 "        Lep pozdrav,<br/><br/>\n"
-"        <t t-out=\"object.team_id.name or 'Helpdesk'\">Ekipa za pomoč "
-"uporabnikom</t>.\n"
+"        <t t-out=\"object.team_id.name or 'Helpdesk'\">Služba za pomoč</t> "
+"Ekipa.\n"
 "    </div>\n"
 "        "
 
@@ -821,7 +822,7 @@ msgstr ""
 #. module: helpdesk
 #: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_ticket_view_form
 msgid "Add details about this ticket..."
-msgstr "Dodaj podrobnosti o tej vozovnici ..."
+msgstr "Dodaj podrobnosti o tem zahtevku..."
 
 #. module: helpdesk
 #. odoo-javascript
@@ -1005,7 +1006,7 @@ msgstr "Število prilog"
 
 #. module: helpdesk
 #: model:res.groups,name:helpdesk.group_auto_assignment
-msgid "Auto Assigment"
+msgid "Auto Assignment"
 msgstr "Samodejna dodelitev"
 
 #. module: helpdesk
@@ -3455,6 +3456,7 @@ msgstr "Predloge"
 #: code:addons/helpdesk/models/helpdesk_ticket.py:0
 msgid "The customer cannot belong to a different company than the ticket."
 msgstr ""
+"Stranka ne sme pripadati podjetju, ki je drugačno od podjetja zahtevka."
 
 #. module: helpdesk
 #: model:ir.model.fields,help:helpdesk.field_helpdesk_team__alias_model_id
@@ -3603,8 +3605,11 @@ msgstr "Zahtevek zaprt"
 
 #. module: helpdesk
 #: model:mail.template,subject:helpdesk.solved_ticket_request_email_template
-msgid "Ticket Closed - Reference {{ object.id if object.id else 15 }}"
-msgstr "Zahteva zaprta - Referenca {{ object.id if object.id else 15 }}"
+msgid ""
+"Ticket Closed - Reference {{ object.ticket_ref if object.ticket_ref else "
+"15 }}"
+msgstr ""
+"Zahtevek zaprt - Sklic {{ object.ticket_ref if object.ticket_ref else 15 }}"
 
 #. module: helpdesk
 #: model:ir.model.fields,field_description:helpdesk.field_helpdesk_sla__ticket_count
@@ -4025,7 +4030,7 @@ msgstr ""
 #. module: helpdesk
 #: model:ir.model.fields,field_description:helpdesk.field_helpdesk_team__use_twitter
 msgid "X"
-msgstr ""
+msgstr "X"
 
 #. module: helpdesk
 #: model_terms:ir.ui.view,arch_db:helpdesk.view_helpdesk_stage_delete_wizard
@@ -4059,6 +4064,8 @@ msgid ""
 "You cannot update the company of this partner because it would lead to "
 "inconsistency with some of its tickets."
 msgstr ""
+"Podjetja tega partnerja ne morete spremeniti, ker bi to povzročilo "
+"neskladnost z nekaterimi njegovimi zahtevki."
 
 #. module: helpdesk
 #: model_terms:ir.actions.act_window,help:helpdesk.helpdesk_ticket_action_sla
@@ -4156,3 +4163,51 @@ msgstr "{{ object.name }}"
 #: model_terms:ir.ui.view,arch_db:helpdesk.team_rating_data
 msgid "{{rating.res_name if t['is_helpdesk_user'] else ''}}"
 msgstr "{{rating.res_name if t['is_helpdesk_user'] else ''}}"
+
+#~ msgid "Auto Assigment"
+#~ msgstr "Samodejna dodelitev"
+
+#~ msgid ""
+#~ "<div>\n"
+#~ "        Dear <t t-out=\"object.sudo().partner_id.name or 'Madam/"
+#~ "Sir'\">Madam/Sir</t>,<br/><br/>\n"
+#~ "        We would like to inform you that we have closed your ticket "
+#~ "(reference <t t-out=\"object.id or ''\">15</t>). \n"
+#~ "        We trust that the services provided have met your expectations "
+#~ "and that you have found a satisfactory resolution to your issue.<br/><br/"
+#~ ">\n"
+#~ "        However, if you have any further questions or comments, please do "
+#~ "not hesitate to reply to this email to re-open your ticket. \n"
+#~ "        Our team is always here to help you and we will be happy to "
+#~ "assist you with any further concerns you may have.<br/><br/>\n"
+#~ "        Thank you for choosing our services and for your cooperation "
+#~ "throughout this process. We truly value your business and appreciate the "
+#~ "opportunity to serve you.<br/><br/>\n"
+#~ "        Kind regards,<br/><br/>\n"
+#~ "        <t t-out=\"object.team_id.name or 'Helpdesk'\">Helpdesk</t> "
+#~ "Team.\n"
+#~ "    </div>\n"
+#~ "        "
+#~ msgstr ""
+#~ "<div>\n"
+#~ "        Spoštovani/a<t t-out=\"object.sudo().partner_id.name or 'Madam/"
+#~ "Sir'\">Gospa/Gospod</t>,<br/><br/>\n"
+#~ "        Obveščamo vas, da smo vašo zahtevo (referenca <t t-"
+#~ "out=\"object.id or ''\">15</t>)zaključili. \n"
+#~ "        Verjamemo, da so opravljene storitve izpolnile vaša pričakovanja "
+#~ "in da ste našli zadovoljivo rešitev za svojo težavo.<br/><br/>\n"
+#~ "        Če pa imate še kakšna vprašanja ali komentarje, prosimo, da "
+#~ "odgovorite na to e-poštno sporočilo, da ponovno odprete svojo zahtevo. \n"
+#~ "        Naša ekipa vam je vedno na voljo in z veseljem vam bomo pomagali "
+#~ "pri vseh nadaljnjih pomislekih. <br/><br/>\n"
+#~ "        Hvala, ker ste izbrali naše storitve in za vaše sodelovanje v tem "
+#~ "postopku. Resnično cenimo vaše poslovanje in se vam zahvaljujemo za "
+#~ "priložnost, da vam lahko pomagamo.<br/><br/>\n"
+#~ "        Lep pozdrav,<br/><br/>\n"
+#~ "        <t t-out=\"object.team_id.name or 'Helpdesk'\">Ekipa za pomoč "
+#~ "uporabnikom</t>.\n"
+#~ "    </div>\n"
+#~ "        "
+
+#~ msgid "Ticket Closed - Reference {{ object.id if object.id else 15 }}"
+#~ msgstr "Zahteva zaprta - Referenca {{ object.id if object.id else 15 }}"

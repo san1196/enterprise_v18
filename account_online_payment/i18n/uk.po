@@ -5,13 +5,14 @@
 # Translators:
 # Alina Lisnenko <alina.lisnenko@erp.co.ua>, 2025, 2026.
 # Wil Odoo, 2025
+# Weblate <noreply-mt-weblate@weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-13 18:46+0000\n"
-"PO-Revision-Date: 2026-03-30 06:13+0000\n"
-"Last-Translator: Alina Lisnenko <alina.lisnenko@erp.co.ua>\n"
+"POT-Creation-Date: 2026-10-24 17:46+0000\n"
+"PO-Revision-Date: 2026-10-27 14:33+0000\n"
+"Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Ukrainian <https://translate.odoo.com/projects/odoo-18/"
 "account_online_payment/uk/>\n"
 "Language: uk\n"
@@ -22,7 +23,7 @@ msgstr ""
 "? 0 : n % 1 == 0 && n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > "
 "14) ? 1 : n % 1 == 0 && (n % 10 ==0 || (n % 10 >=5 && n % 10 <=9) || (n % "
 "100 >=11 && n % 100 <=14 )) ? 2: 3);\n"
-"X-Generator: Weblate 5.16.2\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: account_online_payment
 #. odoo-python
@@ -140,6 +141,18 @@ msgstr "Підписати платіж"
 
 #. module: account_online_payment
 #. odoo-python
+#: code:addons/account_online_payment/models/account_online_account.py:0
+msgid ""
+"The maximum amount for payments with your bank is %(amount)s.\n"
+"If you want to send your payment(s) through Odoo, please split your batch or "
+"create separate smaller payments."
+msgstr ""
+"Максимальна сума платежів у вашому банку становить %(amount)s.\n"
+"Якщо ви хочете надіслати платіж через Odoo, розділіть груповий платіж або "
+"створіть окремі менші платежі."
+
+#. module: account_online_payment
+#. odoo-python
 #: code:addons/account_online_payment/models/account_batch_payment.py:0
 msgid "This journal needs to be connected to a bank to check its status."
 msgstr "Цей журнал потрібно підключити до банку, щоб перевірити його статус."
@@ -171,3 +184,19 @@ msgstr "XML"
 #: code:addons/account_online_payment/models/account_payment.py:0
 msgid "You cannot modify a payment that has already been sent to the bank."
 msgstr "Ви не можете змінити платіж, який уже надіслано до банку."
+
+#. module: account_online_payment
+#. odoo-python
+#: code:addons/account_online_payment/models/account_online_account.py:0
+msgid ""
+"Your bank allows a maximum of %(limit)s payments per batch.\n"
+"If you want to send your payments through Odoo, please split your batch."
+msgstr ""
+"Ваш банк дозволяє максимум %(limit)s платежів в груповому платежі.\n"
+"Якщо ви хочете надсилати свої платежі через Odoo, будь ласка, розділіть "
+"груповий платіж."
+
+#. module: account_online_payment
+#: model:ir.model,name:account_online_payment.model_account_online_account
+msgid "representation of an online bank account"
+msgstr "представлення інформації про онлайн-банківський рахунок"

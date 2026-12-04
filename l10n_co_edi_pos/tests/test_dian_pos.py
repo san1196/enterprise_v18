@@ -1,3 +1,4 @@
+import json
 from unittest.mock import patch
 import requests
 
@@ -60,6 +61,22 @@ class TestDianPos(TestL10nCoEdiPosCommon):
         # checks on the invoice
         self.assertTrue(order.l10n_co_edi_pos_attachment_id)
         self.assertEqual(order.l10n_co_edi_pos_dian_state, 'invoice_accepted')
+
+    def test_receipt_data_multiple_obligation_types(self):
+        """ The company partner having several fiscal obligations must not crash the receipt computation. """
+        obligation_types = self.env.ref('l10n_co_edi.obligation_type_1') \
+            + self.env.ref('l10n_co_edi.obligation_type_12') \
+            + self.env.ref('l10n_co_edi.obligation_type_14')
+        self.config.company_id.partner_id.l10n_co_edi_obligation_type_ids = obligation_types
+
+        order = self._send_test_set_async()
+        self._mock_get_status_zip_pos_order(order=order, response_file='GetStatusZip_warnings.xml')
+
+        receipt_data = json.loads(order.l10n_co_edi_pos_receipt_data)
+        self.assertEqual(
+            set(receipt_data['before_footer']['obligation_type_description'].split(', ')),
+            set(obligation_types.mapped('description')),
+        )
 
     def test_get_status_zip_habilitation(self):
         """ SendTestSetAsync then GetStatusZip which inform that they passed the habitation process. """
@@ -257,3 +274,27 @@ class TestDianPos(TestL10nCoEdiPosCommon):
                 'message': Markup("<p>Invoice is being processed by the DIAN.</p>"),
             }])
             self.assertEqual(move.l10n_co_dian_state, 'invoice_pending')
+
+    def test_session_report(self):
+        self.config.company_id.write({
+            'l10n_co_dian_test_environment': True,
+            'l10n_co_dian_certification_process': True,
+        })
+        self.config.l10n_co_edi_pos_serial_number = "Test CO SN"
+
+        with (
+            self._pos_session(),
+            self._mock_get_status(),
+            self._disable_get_acquirer_call(),
+            patch(f'{self.utils_path}._build_and_send_request', return_value=self._mocked_response('SendTestSetAsync.xml', 200)),
+        ):
+            order = self._create_order({
+                **self.default_pos_order_ui_data,
+                'is_invoiced': True,
+                'customer': self.partner_co,
+            })
+        report = self.env['report.point_of_sale.report_saledetails'].get_sale_details(
+            config_ids=order.session_id.config_id.ids,
+            session_ids=order.session_id.ids
+        )
+        self.assertIn("Test CO SN", report['l10n_co_edi_pos_serial_number'])

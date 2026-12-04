@@ -7,7 +7,7 @@ import pytz
 
 from odoo import api, fields, models, _
 
-from odoo.exceptions import UserError
+from odoo.exceptions import AccessError, UserError
 from odoo.tools import convert
 from odoo.tools.misc import format_date
 
@@ -111,7 +111,7 @@ class HrAppraisal(models.Model):
                     or appraisal.state != 'new':
                 continue
             for ongoing_appraisal in ongoing_appraisals:
-                if ongoing_appraisals.manager_ids == appraisal.manager_ids._origin\
+                if ongoing_appraisal.manager_ids == appraisal.manager_ids._origin\
                     and ongoing_appraisal.employee_id == appraisal.employee_id\
                         and ongoing_appraisal.id != appraisal.id:
                     appraisal.duplicate_appraisal_id = ongoing_appraisal.id
@@ -333,19 +333,31 @@ class HrAppraisal(models.Model):
     def action_cancel(self):
         self.state = 'cancel'
 
+    def _is_appraisal_officer(self):
+        return self.env.su or self.env.user.has_group('hr_appraisal.group_hr_appraisal_user')
+
+    def _check_employee_hierarchy(self, employees):
+        # Regular employees can only appraise themselves and their subordinates
+        if not self._is_appraisal_officer() and (employees - self.env.user.get_employee_autocomplete_ids()):
+            raise AccessError(_("You are not allowed to create an appraisal for this employee."))
+
     @api.model_create_multi
     def create(self, vals_list):
         appraisals = super().create(vals_list)
+        is_officer = self._is_appraisal_officer()
+        self._check_employee_hierarchy(appraisals.employee_id)
         appraisals_to_send = self.env['hr.appraisal']
         current_date = datetime.date.today()
+        user_employees = self.env.user.employee_ids
         for appraisal, vals in zip(appraisals, vals_list):
             if vals.get('state') and vals['state'] == 'pending':
                 appraisals_to_send |= appraisal
             if vals.get('state') and vals['state'] == 'new':
-                appraisal.employee_id.sudo().write({
-                    'last_appraisal_id': appraisal.id,
-                    'last_appraisal_date': current_date,
-                })
+                if is_officer or appraisal.employee_id not in user_employees:
+                    appraisal.employee_id.sudo().write({
+                        'last_appraisal_id': appraisal.id,
+                        'last_appraisal_date': current_date,
+                    })
         appraisals_to_send.send_appraisal()
         appraisals.subscribe_employees()
         return appraisals
@@ -407,6 +419,8 @@ class HrAppraisal(models.Model):
     def write(self, vals):
         if 'manager_feedback_published' in vals and not all(a.can_see_manager_publish for a in self):
             raise UserError(_('The "Manager Feedback Published" cannot be changed by an employee.'))
+        if vals.get('employee_id'):
+            self._check_employee_hierarchy(self.env['hr.employee'].browse(vals['employee_id']))
 
         force_published = self.env['hr.appraisal']
         if vals.get('employee_feedback_published'):
@@ -431,12 +445,13 @@ class HrAppraisal(models.Model):
                 vals['manager_feedback_published'] = True
                 self._appraisal_plan_post()
                 body = _("The appraisal's status has been set to Done by %s", self.env.user.name)
-                self.message_notify(
-                    body=body,
-                    subject=_("Your Appraisal has been completed"),
-                    partner_ids=appraisal.message_partner_ids.ids,
-                )
-                self.message_post(body=body)
+                for appraisal in self:
+                    appraisal.message_notify(
+                        body=body,
+                        subject=_("Your Appraisal has been completed"),
+                        partner_ids=appraisal.message_partner_ids.ids,
+                    )
+                    appraisal.message_post(body=body)
         elif vals.get('state') == 'cancel':
             self.meeting_ids.unlink()
             self.activity_unlink(['mail.mail_activity_data_meeting', 'mail.mail_activity_data_todo'])
@@ -491,11 +506,11 @@ class HrAppraisal(models.Model):
             managers = appraisal.manager_ids
             last_appraisal_months = employee.last_appraisal_date and (
                 today.year - employee.last_appraisal_date.year)*12 + (today.month - employee.last_appraisal_date.month)
+            months = (appraisal.date_close.year - employee.create_date.year) * \
+                12 + (appraisal.date_close.month - employee.create_date.month)
             if employee.user_id:
                 # an appraisal has been just created
                 if employee.appraisal_count == 1:
-                    months = (appraisal.date_close.year - employee.create_date.year) * \
-                        12 + (appraisal.date_close.month - employee.create_date.month)
                     note = _("You arrived %s months ago. Your appraisal is created and you can fill it here.", months)
                 else:
                     note = _("Your last appraisal was %s months ago. Your appraisal is created and you can fill it here.", last_appraisal_months)
@@ -503,19 +518,19 @@ class HrAppraisal(models.Model):
                     'mail.mail_activity_data_todo', today,
                     summary=_('Appraisal to fill'),
                     note=note, user_id=employee.user_id.id)
-                for manager in managers.filtered('user_id'):
-                    if employee.appraisal_count == 1:
-                        note = _(
-                            "The employee %(employee)s arrived %(months)s months ago. The appraisal is created and you can fill it here.",
-                            employee=employee._get_html_link(), months=months)
-                    else:
-                        note = _(
-                            "The last appraisal of %(employee)s was %(months)s months ago. The appraisal is created and you can fill it here.",
-                            employee=appraisal.employee_id._get_html_link(), months=last_appraisal_months)
-                    appraisal.with_context(mail_activity_quick_update=True).activity_schedule(
-                        'mail.mail_activity_data_todo', today,
-                        summary=_('Appraisal for %s to fill', employee.name),
-                        note=note, user_id=manager.user_id.id)
+            for manager in managers.filtered('user_id'):
+                if employee.appraisal_count == 1:
+                    note = _(
+                        "The employee %(employee)s arrived %(months)s months ago. The appraisal is created and you can fill it here.",
+                        employee=employee._get_html_link(), months=months)
+                else:
+                    note = _(
+                        "The last appraisal of %(employee)s was %(months)s months ago. The appraisal is created and you can fill it here.",
+                        employee=appraisal.employee_id._get_html_link(), months=last_appraisal_months)
+                appraisal.with_context(mail_activity_quick_update=True).activity_schedule(
+                    'mail.mail_activity_data_todo', today,
+                    summary=_('Appraisal for %s to fill', employee.name),
+                    note=note, user_id=manager.user_id.id)
 
     def _sync_meeting_attendees(self, manager_ids):
         for appraisal in self.filtered('meeting_ids'):

@@ -48,6 +48,13 @@
             <field name="study_school" position="after">
                 <field name="l10n_be_scale_seniority" invisible="company_country_code != 'BE'"/>
             </field>
+            <xpath expr="//field[@name='certificate' and hasclass('o_hr_certificate_base')]" position="attributes">
+                <attribute name="invisible" add="company_country_code == 'BE'" separator="or"/>
+            </xpath>
+            <xpath expr="//field[@name='certificate' and hasclass('o_hr_certificate_base')]" position="after">
+                <field name="certificate" widget="filterable_selection" invisible="company_country_code != 'BE'"
+                    options="{'whitelisted_values': ['graduate', 'bachelor', 'master', 'doctor', 'other', 'civil_engineer']}"/>
+            </xpath>
             <group name="application_group" position="before">
                 <group name="fiscal_voluntarism" string="Fiscal Voluntarism" invisible="company_country_code != 'BE'">
                     <label for="fiscal_voluntary_rate"/>

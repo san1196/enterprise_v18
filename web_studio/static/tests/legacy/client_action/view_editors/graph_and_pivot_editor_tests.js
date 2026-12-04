@@ -534,33 +534,131 @@ QUnit.module(
             }
         );
 
-        QUnit.test("pivot measure fields domain", async function (assert) {
-            serverData.models["ir.model.fields"] = {
-                fields: {},
-                records: [],
+        QUnit.test("groupby fields with date interval in graph editor", async function (assert) {
+            assert.expect(10);
+
+            let editViewCount = 0;
+
+            serverData.models.stage = {
+                fields: {
+                    name: { string: "name", type: "char", groupable: true },
+                    char_field: { string: "char_field", type: "char", groupable: true },
+                    date: { string: "date", type: "date", groupable: true },
+                },
+                records: [
+                    { id: 1, name: "stage1", char_field: "char1", date: "2023-01-01" },
+                    { id: 2, name: "stage2", char_field: "char2", date: "2023-02-01" },
+                ],
             };
+
+            const arch = `<graph string="Stage Graph">
+                <field name="date" interval="month"/>
+                <field name="char_field"/>
+            </graph>`;
+
             await createViewEditor({
+                type: "graph",
+                resModel: "stage",
                 serverData,
-                type: "pivot",
-                resModel: "coucou",
-                arch: `<pivot/>`,
+                arch,
                 mockRPC(route, args) {
-                    if (args.method === "name_search") {
-                        assert.step("name_search");
-                        assert.strictEqual(args.model, "ir.model.fields");
-                        assert.deepEqual(args.kwargs.args, [
-                            "&",
-                            "&",
-                            ["model", "=", "coucou"],
-                            ["name", "in", ["__count"]],
-                            "!",
-                            ["id", "in", []],
-                        ]);
+                    if (route === "/web_studio/edit_view") {
+                        editViewCount++;
+                        assert.step("edit_view");
+                        if (editViewCount === 1) {
+                            assert.strictEqual(args.operations[0].target.old_field_names, "date");
+                            assert.strictEqual(args.operations[0].target.field_names[0], "name");
+                            const newArch = `<graph string="Stage Graph">
+                                <field name="name"/>
+                                <field name="char_field"/>
+                            </graph>`;
+                            return createMockViewResult(serverData, "graph", newArch, "stage");
+                        } else if (editViewCount === 2) {
+                            assert.strictEqual(args.operations[1].target.old_field_names, "char_field");
+                            assert.strictEqual(args.operations[1].target.field_names[0], "date");
+                            const newArch = `<graph string="Stage Graph">
+                                <field name="name"/>
+                                <field name="date" interval="month"/>
+                            </graph>`;
+                            return createMockViewResult(serverData, "graph", newArch, "stage");
+                        }
                     }
                 },
             });
-            await click(target, ".o_field_many2many_tags input");
-            assert.verifySteps(["name_search"]);
+
+            assert.strictEqual(
+                target.querySelector(
+                    ".o_web_studio_sidebar [name='first_groupby'] .o_select_menu"
+                ).textContent,
+                "date",
+                "the first groupby should initially be date"
+            );
+            assert.strictEqual(
+                target.querySelector(
+                    ".o_web_studio_sidebar [name='second_groupby'] .o_select_menu"
+                ).textContent,
+                "char_field",
+                "the second groupby should initially be char_field"
+            );
+
+            // Change first dimension to name
+            await editAnySelect(
+                target,
+                ".o_web_studio_sidebar [name='first_groupby'] .o_select_menu",
+                "name"
+            );
+            assert.verifySteps(["edit_view"]);
+
+            // Change second dimension to date
+            await editAnySelect(
+                target,
+                ".o_web_studio_sidebar [name='second_groupby'] .o_select_menu",
+                "date"
+            );
+            assert.verifySteps(["edit_view"]);
+        });
+
+        QUnit.test("graph sorting selection in graph editor", async function (assert) {
+            assert.expect(3);
+
+            serverData.models.stage = {
+                fields: {
+                    name: { string: "name", type: "char", groupable: true },
+                    char_field: { string: "char_field", type: "char", groupable: true },
+                },
+                records: [],
+            };
+
+            const arch = `<graph string="Stage Graph">
+                <field name="name"/>
+                <field name="char_field"/>
+            </graph>`;
+
+            await createViewEditor({
+                type: "graph",
+                resModel: "stage",
+                serverData,
+                arch,
+                mockRPC(route, args) {
+                    if (route === "/web_studio/edit_view") {
+                        assert.step("edit_view");
+                        assert.strictEqual(args.operations[0].new_attrs.order, "ASC");
+                        const newArch = `<graph string="Stage Graph" order="ASC">
+                            <field name="name"/>
+                            <field name="char_field"/>
+                        </graph>`;
+                        return createMockViewResult(serverData, "graph", newArch, "stage");
+                    }
+                },
+            });
+
+            await editAnySelect(
+                target,
+                ".o_web_studio_sidebar [name='order'] .o_select_menu",
+                "Ascending"
+            );
+
+            assert.verifySteps(["edit_view"]);
         });
     }
 );

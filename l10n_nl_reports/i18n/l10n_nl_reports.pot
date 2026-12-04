@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-02-20 19:04+0000\n"
-"PO-Revision-Date: 2026-02-20 19:04+0000\n"
+"POT-Creation-Date: 2026-11-20 18:06+0000\n"
+"PO-Revision-Date: 2026-11-20 18:06+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -108,14 +108,17 @@ msgid "Cost"
 msgstr ""
 
 #. module: l10n_nl_reports
-#: model:account.report.line,name:l10n_nl_reports.account_financial_report_pnl_sale
-#: model:account.report.line,name:l10n_nl_reports.account_financial_report_pnl_tags_sale
-msgid "Cost of goods sold"
+#: model:account.report.line,name:l10n_nl_reports.account_financial_report_pnl_tags_cogs
+msgid "Cost of Goods Sold"
 msgstr ""
 
 #. module: l10n_nl_reports
 #: model:account.report.line,name:l10n_nl_reports.account_financial_report_pnl_cogs
-#: model:account.report.line,name:l10n_nl_reports.account_financial_report_pnl_tags_cogs
+msgid "Cost of goods sold"
+msgstr ""
+
+#. module: l10n_nl_reports
+#: model:account.report.line,name:l10n_nl_reports.account_financial_report_pnl_sale
 msgid "Cost of sales"
 msgstr ""
 
@@ -401,6 +404,11 @@ msgstr ""
 #: model:account.report.line,name:l10n_nl_reports.account_financial_report_bs_revaluation_res
 #: model:account.report.line,name:l10n_nl_reports.account_financial_report_bs_tags_revaluation_res
 msgid "Revaluation reserve"
+msgstr ""
+
+#. module: l10n_nl_reports
+#: model:account.report.line,name:l10n_nl_reports.account_financial_report_pnl_tags_sale
+msgid "Selling Expenses"
 msgstr ""
 
 #. module: l10n_nl_reports

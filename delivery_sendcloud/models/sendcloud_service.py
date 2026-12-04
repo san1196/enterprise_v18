@@ -119,7 +119,7 @@ class SendCloud:
         }
         res = self._send_request('parcels', 'post', data, params=parameters)
         res_parcels = res.get('parcels')
-        if not res_parcels:
+        if not res_parcels or res.get('failed_parcels'):
             error_message = res['failed_parcels'][0].get('errors', False)
             raise UserError(_("Something went wrong, parcel not returned from Sendcloud:\n %s'.", error_message))
         return res_parcels
@@ -271,11 +271,12 @@ class SendCloud:
     def _send_request(self, endpoint, method='get', data=None, params=None, route=BASE_URL):
 
         url = url_join(route, endpoint)
-        self.logger(f'{url}\n{method}\n{data}\n{params}', f'sendcloud request {endpoint}')
+        headers = {'Sendcloud-Partner-Id': '280b92c9-afae-4b9f-a66e-957bf5eb2f95'}
+        self.logger(f'{url}\n{headers}\n{method}\n{data}\n{params}', f'sendcloud request {endpoint}')
         if method not in ['get', 'post']:
             raise Exception(f'Unhandled request method {method}')
         try:
-            res = self.session.request(method=method, url=url, json=data, params=params, timeout=60)
+            res = self.session.request(method=method, url=url, headers=headers, json=data, params=params, timeout=60)
             self.logger(f'{res.status_code} {res.text}', f'sendcloud response {endpoint}')
             res = res.json()
         except Exception as err:
@@ -319,7 +320,7 @@ class SendCloud:
         return list(parcel_items.values())
 
     def _get_house_number(self, address):
-        house_number = re.search(r"(\d+(?:[-\/]?\d+)* ?[a-zA-Z]?\d*)(?![a-zA-Z])", address)
+        house_number = re.search(r"(\d+(?:[-\/.]?\d+)* ?[a-zA-Z]?\d*)(?![a-zA-Z])", address)
         if house_number:
             return house_number.group()
         return ' '
@@ -361,6 +362,9 @@ class SendCloud:
 
     def _prepare_parcel(self, picking, sender_id, is_return):
         # Pre-checks
+        if picking._should_generate_commercial_invoice():
+            if prod_missing_hs := [line.product_id.name for line in picking.move_line_ids if not line.product_id.hs_code]:
+                raise UserError(_("Missing HS code for product %s.", ", ".join(prod_missing_hs)))
         carrier_id = picking.carrier_id
         delivery_packages = carrier_id._get_packages_from_picking(picking, carrier_id.sendcloud_default_package_type_id) # If nothing to return -> Error
         if any(not pkg.weight for pkg in delivery_packages):
@@ -412,11 +416,9 @@ class SendCloud:
 
         total_value = 0.0
         if picking.sale_id:
-            total_value = sum(line.price_reduce_taxinc * line.product_uom_qty for line in
-                picking.sale_id.order_line.filtered(
-                    lambda l: l.product_id.type == 'consu' and not l.display_type
-                )
-            )
+            total_value = sum(line.price_total for line in picking.sale_id.order_line.filtered(
+                lambda line: line.product_id.type == 'consu' and not line.display_type
+            ))
         else:
             total_value = sum([line.product_id.lst_price * line.product_qty for line in picking.move_ids])
         total_value = float_repr(total_value, 2)
@@ -578,12 +580,13 @@ class SendCloud:
         apply_rules = carrier_id.sendcloud_shipping_rules
         sendcloud_product_id = carrier_id.sendcloud_return_id if is_return else carrier_id.sendcloud_shipping_id
 
+        shipping_cost = 0.0
         if picking.sale_id:
             currency_name = picking.sale_id.currency_id.name
-            shipping_cost = sum(sol.price_total for sol in picking.sale_id.order_line if sol.is_delivery)
+            if len(picking.sale_id.picking_ids.filtered(lambda p: p.state == 'done')) <= 1:  # Picking state is updated before the call to send the parcel
+                shipping_cost = sum(sol.price_total for sol in picking.sale_id.order_line if sol.is_delivery)
         else:
             currency_name = picking.company_id.currency_id.name
-            shipping_cost = sum(ml.sale_price for ml in picking.move_line_ids)
 
         parcel_common = {
             'name': (to_partner_id.name or to_partner_id.parent_id.name or '')[:75],

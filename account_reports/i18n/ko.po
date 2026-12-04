@@ -8,14 +8,14 @@
 # Wil Odoo, 2025
 # Sarah Park, 2025
 #
-# "Kwanghee Park (kwpa)" <kwpa@odoo.com>, 2025.
+# "Kwanghee Park (kwpa)" <kwpa@odoo.com>, 2025, 2026.
 # Weblate <noreply-mt-weblate@weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-20 18:46+0000\n"
-"PO-Revision-Date: 2026-03-21 18:31+0000\n"
+"POT-Creation-Date: 2026-05-29 17:48+0000\n"
+"PO-Revision-Date: 2026-04-18 18:31+0000\n"
 "Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Korean <https://translate.odoo.com/projects/odoo-18/"
 "account_reports/ko/>\n"
@@ -626,15 +626,33 @@ msgid "Analytic"
 msgstr "분석"
 
 #. module: account_reports
+#: model:ir.model.fields,field_description:account_reports.field_account_analytic_line__analytic_coverage
+#: model:ir.model.fields,field_description:account_reports.field_account_move_line__analytic_coverage
+msgid "Analytic Coverage"
+msgstr ""
+
+#. module: account_reports
 #: model:ir.model.fields,field_description:account_reports.field_account_report__filter_analytic_groupby
 msgid "Analytic Group By"
 msgstr "분석 그룹 기준"
+
+#. module: account_reports
+#: model:ir.model,name:account_reports.model_account_analytic_line
+msgid "Analytic Line"
+msgstr "분석 내역"
 
 #. module: account_reports
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/account_report/filters/filter_extra_options.xml:0
 msgid "Analytic Simulations"
 msgstr "분석 시뮬레이션"
+
+#. module: account_reports
+#. odoo-javascript
+#: code:addons/account_reports/static/src/components/account_report/header/header.xml:0
+#: model_terms:ir.ui.view,arch_db:account_reports.pdf_export_main_table_header
+msgid "Analytic coverage"
+msgstr ""
 
 #. module: account_reports
 #. odoo-javascript
@@ -887,7 +905,7 @@ msgstr "account.tax가 아닌 다른 모델에서 세금을 감사할 수 없습
 #. odoo-python
 #: code:addons/account_reports/models/account_report.py:0
 msgid "Cannot generate carryover values for all fiscal positions at once!"
-msgstr "모든 재정 위치 이월값을 한번에 생성할 수 없습니다!"
+msgstr "모든 재정 포지션 이월값을 한번에 생성할 수 없습니다!"
 
 #. module: account_reports
 #. odoo-javascript
@@ -1174,12 +1192,6 @@ msgid ""
 "(unexpanded_formula)s"
 msgstr ""
 "기간%(term)s은 수식 %(unexpanded_formula)s을 평가할 때 확장할 수 없습니다"
-
-#. module: account_reports
-#. odoo-python
-#: code:addons/account_reports/models/account_report.py:0
-msgid "Could not parse account_code formula from token '%s'"
-msgstr "토큰 '%s'에서 account_code 수식 구문을 분석할 수 없습니다."
 
 #. module: account_reports
 #. odoo-javascript
@@ -1625,8 +1637,8 @@ msgid ""
 "Editing a manual report line is not allowed in multivat setup when "
 "displaying data from all fiscal positions."
 msgstr ""
-"전체 재정 위치 데이터를 표시하는 경우, 다중값 설정에서는 수기 보고서 항목을 "
-"수정할 수 없습니다."
+"전체 재정 포지션 데이터를 표시하는 경우, 다중값 설정에서는 수기 보고서 항목"
+"을 수정할 수 없습니다."
 
 #. module: account_reports
 #. odoo-python
@@ -1891,18 +1903,18 @@ msgstr "재정 예산"
 #: model:ir.model,name:account_reports.model_account_fiscal_position
 #: model:ir.model.fields,field_description:account_reports.field_account_report_annotation__fiscal_position_id
 msgid "Fiscal Position"
-msgstr "재정 위치"
+msgstr "재정 포지션"
 
 #. module: account_reports
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/account_report/filters/filter_fiscal_position.xml:0
 msgid "Fiscal Position:"
-msgstr "재정 위치:"
+msgstr "재정 포지션:"
 
 #. module: account_reports
 #: model:ir.model.fields,field_description:account_reports.field_account_tax_unit__fpos_synced
 msgid "Fiscal Positions Synchronised"
-msgstr "재정 위치 동기화"
+msgstr "재정 포지션 동기화"
 
 #. module: account_reports
 #: model_terms:ir.ui.view,arch_db:account_reports.view_tax_unit_form
@@ -1910,7 +1922,8 @@ msgid ""
 "Fiscal Positions should apply to all companies of the tax unit. You may want "
 "to"
 msgstr ""
-"재정 위치는 세무 단위 회사 전체에 적용되어야 합니다. 다음과 같이 진행하세요."
+"재정 포지션은 세무 단위 회사 전체에 적용되어야 합니다. 다음과 같이 진행하세"
+"요."
 
 #. module: account_reports
 #: model:account.report,name:account_reports.followup_report
@@ -2643,8 +2656,8 @@ msgid ""
 "after %(period_start)s. There should be at most one. \n"
 " %(closing_entries)s"
 msgstr ""
-"%(position)s 재정 위치와 관련하여 %(period_start)s 이후의 결산 초안 항목이 여"
-"러 개 있습니다. 최대 하나만 허용됩니다.\n"
+"%(position)s 재정 포지션과 관련하여 %(period_start)s 이후의 결산 초안 항목이 "
+"여러 개 있습니다. 최대 하나만 허용됩니다.\n"
 "%(closing_entries)s"
 
 #. module: account_reports
@@ -3774,7 +3787,7 @@ msgstr "세금 적용됨"
 msgid ""
 "Technical field indicating whether Fiscal Positions exist for all companies "
 "in the unit"
-msgstr "전체 회사 단위의 재정 위치가 있는지 여부를 표시하는 기술 필드입니다."
+msgstr "전체 회사 단위의 재정 포지션이 있는지 여부를 표시하는 기술 필드입니다."
 
 #. module: account_reports
 #: model:ir.model,name:account_reports.model_ir_actions_account_report_download
@@ -3862,7 +3875,7 @@ msgstr ""
 #. module: account_reports
 #: model:ir.model.fields,help:account_reports.field_account_report_annotation__fiscal_position_id
 msgid "The fiscal position used while annotating."
-msgstr "주석을 달 때 사용되는 재정 위치."
+msgstr "주석을 달 때 사용되는 재정 포지션."
 
 #. module: account_reports
 #: model:ir.model.fields,help:account_reports.field_account_report_annotation__line_id
@@ -4548,7 +4561,7 @@ msgstr "명세서"
 #. module: account_reports
 #: model_terms:ir.ui.view,arch_db:account_reports.view_tax_unit_form
 msgid "synchronize fiscal positions"
-msgstr "재정 위치 동기화"
+msgstr "재정 포지션 동기화"
 
 #. module: account_reports
 #. odoo-python
@@ -4633,3 +4646,6 @@ msgstr ""
 #: code:addons/account_reports/static/src/components/multicurrency_revaluation_report/warnings.xml:0
 msgid "⇒ Reset to Odoo’s Rate"
 msgstr "⇒ Odoo 요율로 재설정"
+
+#~ msgid "Could not parse account_code formula from token '%s'"
+#~ msgstr "토큰 '%s'에서 account_code 수식 구문을 분석할 수 없습니다."

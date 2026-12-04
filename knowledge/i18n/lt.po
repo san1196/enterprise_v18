@@ -27,13 +27,13 @@
 # grupoda2 <dmitrijus.ivanovas@gmail.com>, 2024
 # Wil Odoo, 2025
 # Jessica Jakara, 2025
-# Weblate <noreply-mt-weblate@weblate.org>, 2025.
+# Weblate <noreply-mt-weblate@weblate.org>, 2025, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-12-29 18:45+0000\n"
-"PO-Revision-Date: 2025-11-17 14:22+0000\n"
+"PO-Revision-Date: 2026-10-18 17:33+0000\n"
 "Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Lithuanian <https://translate.odoo.com/projects/odoo-18/"
 "knowledge/lt/>\n"
@@ -42,15 +42,15 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=4; plural=(n % 10 == 1 && (n % 100 > 19 || n % 100 < "
-"11) ? 0 : (n % 10 >= 2 && n % 10 <=9) && (n % 100 > 19 || n % 100 < 11) ? "
-"1 : n % 1 != 0 ? 2: 3);\n"
-"X-Generator: Weblate 5.12.2\n"
+"11) ? 0 : (n % 10 >= 2 && n % 10 <=9) && (n % 100 > 19 || n % 100 < 11) ? 1 "
+": n % 1 != 0 ? 2: 3);\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: knowledge
 #. odoo-javascript
 #: code:addons/knowledge/static/src/components/item_calendar_props_dialog/item_calendar_props_dialog.xml:0
 msgid "\" (Selection)"
-msgstr ""
+msgstr "“ (Pasirinkimas)"
 
 #. module: knowledge
 #. odoo-javascript
@@ -382,17 +382,17 @@ msgstr ""
 #. module: knowledge
 #: model_terms:knowledge.article,template_body:knowledge.knowledge_article_template_personal_organizer
 msgid "<font class=\"text-600\">Backlog 1</font>"
-msgstr ""
+msgstr "<font class=\"text-600\">Neišspręsti klausimai 1</font>"
 
 #. module: knowledge
 #: model_terms:knowledge.article,template_body:knowledge.knowledge_article_template_personal_organizer
 msgid "<font class=\"text-600\">Backlog 2</font>"
-msgstr ""
+msgstr "<font class=\"text-600\">Neišspręsti klausimai 2</font>"
 
 #. module: knowledge
 #: model_terms:knowledge.article,template_body:knowledge.knowledge_article_template_personal_organizer
 msgid "<font class=\"text-600\">Backlog 3</font>"
-msgstr ""
+msgstr "<font class=\"text-600\">Neišspręsti klausimai 3</font>"
 
 #. module: knowledge
 #: model_terms:knowledge.article,template_body:knowledge.knowledge_article_template_account_management
@@ -522,17 +522,17 @@ msgstr ""
 #. module: knowledge
 #: model_terms:knowledge.article,template_body:knowledge.knowledge_article_template_account_management
 msgid "<font class=\"text-600\">Name 1</font>"
-msgstr ""
+msgstr "<font class=\"text-600\">Vardas 1</font>"
 
 #. module: knowledge
 #: model_terms:knowledge.article,template_body:knowledge.knowledge_article_template_account_management
 msgid "<font class=\"text-600\">Name 2</font>"
-msgstr ""
+msgstr "<font class=\"text-600\">Pavadinimas 2</font>"
 
 #. module: knowledge
 #: model_terms:knowledge.article,template_body:knowledge.knowledge_article_template_account_management
 msgid "<font class=\"text-600\">Name</font>"
-msgstr ""
+msgstr "<font class=\"text-600\">Vardas</font>"
 
 #. module: knowledge
 #: model_terms:knowledge.article,template_body:knowledge.knowledge_article_template_release_note
@@ -597,7 +597,7 @@ msgstr ""
 #. module: knowledge
 #: model_terms:knowledge.article,template_body:knowledge.knowledge_article_template_account_management
 msgid "<font class=\"text-600\">What is their buyer's journey?</font>"
-msgstr ""
+msgstr "<font class=\"text-600\">Koks yra jų pirkėjo kelionės procesas?</font>"
 
 #. module: knowledge
 #: model_terms:knowledge.article,template_body:knowledge.knowledge_article_template_account_management
@@ -689,6 +689,10 @@ msgid ""
 "                                        5125C\n"
 "                                    </span>"
 msgstr ""
+"<span style=\"color: rgb(255, 255, 255);font-size: 16px;font-style: "
+"normal;font-weight: 400;background-color: rgb(113, 75, 103)\">\n"
+"                                        5125C\n"
+"                                   </span>"
 
 #. module: knowledge
 #: model_terms:knowledge.article,template_body:knowledge.knowledge_article_template_personal_organizer
@@ -1103,6 +1107,8 @@ msgid ""
 "<span style=\"font-size: 14px;\">Need this document somewhere? Come back "
 "here by clicking on the 📗 icon in the chatter.</span>"
 msgstr ""
+"<span style=\"font-size: 14px;\">Reikia šio dokumento? Grįžkite čia, "
+"spustelėdami 📗 piktogramą pokalbių lange.</span>"
 
 #. module: knowledge
 #: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_user_onboarding
@@ -1233,6 +1239,9 @@ msgid ""
 "                    Thanks for reading, see you soon.👋\n"
 "                </span>"
 msgstr ""
+"<span style=\"font-size: 36px;\">Ir tai viskas šiam mėnesiui, draugai!<br>\n"
+"                    Ačiū už skaitymą, iki greito pasimatymo.👋\n"
+"                </span>"
 
 #. module: knowledge
 #: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_user_onboarding
@@ -1709,7 +1718,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/knowledge/static/src/editor/plugins/comments_plugin/comments_plugin.js:0
 msgid "Add a comment to selection"
-msgstr ""
+msgstr "Pridėti komentarą prie pasirinkimo"
 
 #. module: knowledge
 #. odoo-javascript
@@ -1740,7 +1749,7 @@ msgstr ""
 #. module: knowledge
 #: model_terms:ir.ui.view,arch_db:knowledge.knowledge_invite_view_form
 msgid "Add people or email addresses"
-msgstr ""
+msgstr "Pridėti žmones arba el. pašto adresus"
 
 #. module: knowledge
 #. odoo-javascript
@@ -2171,7 +2180,7 @@ msgstr ""
 #. module: knowledge
 #: model_terms:knowledge.article,template_body:knowledge.knowledge_article_template_sales_playbook
 msgid "Background:"
-msgstr ""
+msgstr "Biografijos faktai:"
 
 #. module: knowledge
 #: model_terms:knowledge.article,template_body:knowledge.knowledge_article_template_personal_organizer
@@ -2254,7 +2263,7 @@ msgstr ""
 #. module: knowledge
 #: model_terms:knowledge.article,template_body:knowledge.knowledge_article_template_brand_assets
 msgid "Brand Name Rules"
-msgstr ""
+msgstr "Prekės ženklo pavadinimo taisyklės"
 
 #. module: knowledge
 #. odoo-javascript
@@ -2467,14 +2476,14 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/knowledge/static/src/components/knowledge_cover/knowledge_cover_dialog.xml:0
 msgid "Choose a nice cover"
-msgstr ""
+msgstr "Pasirinkite gražų viršelį"
 
 #. module: knowledge
 #. odoo-javascript
 #: code:addons/knowledge/static/src/components/article_selection_dialog/article_selection_dialog.js:0
 #: code:addons/knowledge/static/src/components/move_article_dialog/move_article_dialog.js:0
 msgid "Choose an Article..."
-msgstr ""
+msgstr "Pasirinkite straipsnį..."
 
 #. module: knowledge
 #. odoo-javascript
@@ -2524,7 +2533,7 @@ msgstr ""
 #. module: knowledge
 #: model_terms:knowledge.article,template_body:knowledge.knowledge_article_template_account_management
 msgid "Company Name:"
-msgstr ""
+msgstr "Įmonės pavadinimas"
 
 #. module: knowledge
 #: model:knowledge.article,template_name:knowledge.knowledge_article_template_company_newsletter
@@ -3233,7 +3242,7 @@ msgstr ""
 #. module: knowledge
 #: model_terms:knowledge.article,template_body:knowledge.knowledge_article_template_sales_playbook
 msgid "Hey ProspectName,"
-msgstr ""
+msgstr "Sveiki, ProspectName,"
 
 #. module: knowledge
 #. odoo-javascript
@@ -3468,6 +3477,8 @@ msgstr ""
 #: model:knowledge.article,template_description:knowledge.knowledge_article_template_release_note
 msgid "Inform users about your latest software updates and improvements."
 msgstr ""
+"Informuokite vartotojus apie naujausius programinės įrangos atnaujinimus ir "
+"patobulinimus."
 
 #. module: knowledge
 #: model:ir.model.fields,field_description:knowledge.field_knowledge_article__inherited_permission
@@ -3767,6 +3778,7 @@ msgid ""
 "Keep your colleagues informed about the company's latest developments and "
 "activities through periodic updates."
 msgstr ""
+"Reguliariai informuokite kolegas apie naujausius įmonės pokyčius ir veiklą."
 
 #. module: knowledge
 #. odoo-javascript
@@ -4097,6 +4109,11 @@ msgid ""
 "                            coming back to Grand-Rosière, where they were "
 "welcomed with a drink and a burger."
 msgstr ""
+"Šių metų 5 arba 11\n"
+"                            kilometrų bėgime dalyvavo daugiau nei 150 „Odoo“ "
+"darbuotojų.<br>Išbėgę iš biuro, jie pasimėgavo puikia kelione po kaimą, kol\n"
+"                            grįžo į Grand-Rosière, kur juos pasitiko "
+"gėrimais ir mėsainiais."
 
 #. module: knowledge
 #. odoo-javascript
@@ -5042,13 +5059,13 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/knowledge/static/src/components/article_template_picker_dialog/article_template_picker_dialog.xml:0
 msgid "Select a Template"
-msgstr ""
+msgstr "Pasirinkite šabloną"
 
 #. module: knowledge
 #. odoo-javascript
 #: code:addons/knowledge/static/src/components/external_embedded_view_favorite_menu/embedded_view_favorite_menu.js:0
 msgid "Select an article"
-msgstr ""
+msgstr "Pasirinkite straipsnį"
 
 #. module: knowledge
 #. odoo-javascript
@@ -5138,7 +5155,7 @@ msgstr ""
 #. module: knowledge
 #: model_terms:ir.ui.view,arch_db:knowledge.knowledge_article_view_search
 msgid "Show all records whose next activity date is past"
-msgstr ""
+msgstr "Rodyti visus įrašus, kurių kitos veiklos data jau praėjo"
 
 #. module: knowledge
 #. odoo-javascript
@@ -5219,7 +5236,7 @@ msgstr ""
 #. module: knowledge
 #: model_terms:knowledge.article,template_body:knowledge.knowledge_article_template_software_specification
 msgid "Source Feedback"
-msgstr ""
+msgstr "Šaltinio atsiliepimai"
 
 #. module: knowledge
 #: model_terms:knowledge.article,template_body:knowledge.knowledge_article_template_marketing_customer_persona_3
@@ -5444,6 +5461,10 @@ msgid ""
 "                If 2 weeks have passed and you are still waiting to be paid, "
 "get in touch with them."
 msgstr ""
+"Apskaitos komanda visus mokėjimus tvarko penktadienio popietę.\n"
+"                <br>\n"
+"                Jei praėjo 2 savaitės, o jūs vis dar laukiate mokėjimo, "
+"susisiekite su jais."
 
 #. module: knowledge
 #. odoo-python
@@ -5537,6 +5558,8 @@ msgid ""
 "The tickets to participate to Odoo Experience 23 are now available and they "
 "are cheaper if you book them now!"
 msgstr ""
+"Bilietai į „Odoo Experience 23“ jau parduodami, o jei užsisakysite juos "
+"dabar, jie bus pigiau!"
 
 #. module: knowledge
 #. odoo-javascript
@@ -5806,7 +5829,7 @@ msgstr ""
 #. module: knowledge
 #: model_terms:knowledge.article,template_body:knowledge.knowledge_article_template_release_note
 msgid "VersionName - ReleaseDate"
-msgstr ""
+msgstr "Versijos pavadinimas – Išleidimo data"
 
 #. module: knowledge
 #. odoo-javascript
@@ -6000,7 +6023,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/knowledge/static/src/components/permission_panel/permission_panel.xml:0
 msgid "You"
-msgstr ""
+msgstr "Jūs"
 
 #. module: knowledge
 #: model:ir.model.constraint,message:knowledge.constraint_knowledge_article_member_unique_article_partner

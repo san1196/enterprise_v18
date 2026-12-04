@@ -30,6 +30,9 @@ class IntrastatReportCustomHandler(models.AbstractModel):
             'file_export_type': 'XML',
         })
 
+    def _get_ignored_partner_vat_prefix(self):
+        return None if self.env.company.account_fiscal_country_id.code == 'FR' else super()._get_ignored_partner_vat_prefix()
+
     def l10n_fr_intrastat_open_export_wizard(self, options):
         if self.env.company.currency_id.display_name != 'EUR':
             raise UserError(_('The currency of the company must be EUR to generate the XML export'))
@@ -180,7 +183,7 @@ class IntrastatReportCustomHandler(models.AbstractModel):
             missing_required_values['region_code'].append(item['grouping_key'])
 
         if not item['transport_code']:
-            missing_required_values['transport_code'].append(item['move_id'])
+            missing_required_values['transport_code'].append(item['grouping_key'])
 
         # default intrastat use QV OR QN for missing partner VAT code but France does not accept this notation
         if item['system'] == '21' and (not item['partner_vat'] or item['partner_vat'].startswith('QV') or item['partner_vat'].startswith('QN')):
@@ -209,6 +212,7 @@ class IntrastatReportCustomHandler(models.AbstractModel):
                     context={**self.env.context, 'create': False, 'delete': False, 'expand': True},
                     views=[(move_lines_view.id, "list"), (False, 'form')],
                     options=options,
+                    domain=[('id', '=', move_lines.ids)],
                 ),
             }
 
@@ -233,6 +237,7 @@ class IntrastatReportCustomHandler(models.AbstractModel):
                     name=_('Invalid transaction intrastat code entries.'),
                     context={**self.env.context, 'create': False, 'delete': False, 'expand': True},
                     views=[(move_lines_view.id, "list"), (False, 'form')],
+                    domain=[('id', '=', move_lines.ids)],
                 ),
             }
 
@@ -258,6 +263,7 @@ class IntrastatReportCustomHandler(models.AbstractModel):
                     name=_('Invalid transaction intrastat code entries.'),
                     context={**self.env.context, 'create': False, 'delete': False, 'expand': True},
                     views=[(move_lines_view.id, "list"), (False, 'form')],
+                    domain=[('id', '=', move_lines.ids)],
                 ),
             }
 
@@ -301,7 +307,7 @@ class IntrastatReportCustomHandler(models.AbstractModel):
 
             # Determine values fields
             if is_weight_required:
-                grouped_items = defaultdict(lambda: {'value': 0, 'weight': 0})
+                grouped_items = defaultdict(lambda: {'value': 0, 'weight': 0, 'supplementary_units': 0})
             else:
                 grouped_items = defaultdict(lambda: {'value': 0})
 
@@ -311,6 +317,7 @@ class IntrastatReportCustomHandler(models.AbstractModel):
                 grouped_items[item_group_key]['value'] += item['value']
                 if is_weight_required:
                     grouped_items[item_group_key]['weight'] += item['weight']
+                    grouped_items[item_group_key]['supplementary_units'] += float(item.get('supplementary_units') or 0)
 
             # Convert the grouped_items dictionary back to a list of dictionaries
             items[regime] = [dict(zip(grouping_key, grouped_item_key)) | grouped_item_values

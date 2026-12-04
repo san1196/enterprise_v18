@@ -6,14 +6,15 @@
 # Wil Odoo, 2024
 # Ilya Rozhkov, 2025
 #
-# "Anastasiia Koroleva (koan)" <koan@odoo.com>, 2025.
+# "Anastasiia Koroleva (koan)" <koan@odoo.com>, 2025, 2026.
+# Weblate <noreply-mt-weblate@weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-13 18:49+0000\n"
-"PO-Revision-Date: 2025-09-10 06:15+0000\n"
-"Last-Translator: \"Anastasiia Koroleva (koan)\" <koan@odoo.com>\n"
+"POT-Creation-Date: 2026-10-24 17:49+0000\n"
+"PO-Revision-Date: 2026-10-27 15:39+0000\n"
+"Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Russian <https://translate.odoo.com/projects/odoo-18/"
 "social_instagram/ru/>\n"
 "Language: ru\n"
@@ -23,7 +24,7 @@ msgstr ""
 "Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || "
 "(n%100>=11 && n%100<=14)? 2 : 3);\n"
-"X-Generator: Weblate 5.12.2\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: social_instagram
 #: model_terms:ir.ui.view,arch_db:social_instagram.instagram_preview
@@ -37,6 +38,9 @@ msgid ""
 "- Check permissions: Your site's robots.txt might be blocking Instagram from "
 "accessing the media folder (make sure /social_instagram is not blocked)."
 msgstr ""
+"- Проверьте права доступа: файл robots.txt вашего сайта может блокировать "
+"доступ Instagram к папке media (убедитесь, что /social_instagram не "
+"заблокирован)."
 
 #. module: social_instagram
 #. odoo-python
@@ -45,6 +49,8 @@ msgid ""
 "- Check your connection: Your server may be offline or temporarily "
 "unreachable."
 msgstr ""
+"- Проверьте подключение: ваш сервер может быть отключен или временно "
+"недоступен."
 
 #. module: social_instagram
 #. odoo-python
@@ -53,6 +59,9 @@ msgid ""
 "- Check your file: Ensure it isn't corrupted and is from 320 to 1440 pixels "
 "wide, 8MB maximum, aspect ratio between 4:5 and 1.91:1."
 msgstr ""
+"- Проверьте файл: убедитесь, что он не поврежден, имеет ширину от 320 до "
+"1440 пикселей, максимальный размер 8 МБ и соотношение сторон от 4:5 до "
+"1.91:1."
 
 #. module: social_instagram
 #: model_terms:ir.ui.view,arch_db:social_instagram.instagram_preview
@@ -114,6 +123,14 @@ msgstr "<span class=\"mt-1 fw-bold\">Моя страница в Instagram</span>
 #: model:ir.model.fields,field_description:social_instagram.field_social_post_template__instagram_access_token
 msgid "Access Token"
 msgstr "Токен доступа"
+
+#. module: social_instagram
+#. odoo-python
+#: code:addons/social_instagram/models/social_live_post.py:0
+msgid "An error occurred while contacting the Instagram API, please try again."
+msgstr ""
+"Произошла ошибка при обращении к API Instagram, пожалуйста, попробуйте еще "
+"раз."
 
 #. module: social_instagram
 #: model_terms:ir.ui.view,arch_db:social_instagram.res_config_settings_view_form
@@ -305,6 +322,16 @@ msgid "Instagram did not provide a valid access token."
 msgstr "Instagram не предоставил действительный маркер доступа."
 
 #. module: social_instagram
+#. odoo-python
+#: code:addons/social_instagram/models/social_live_post.py:0
+msgid ""
+"Instagram took too long to process the request. This can happen with large "
+"images, try posting a smaller one."
+msgstr ""
+"Instagram слишком долго обрабатывал запрос. Такое бывает с тяжелыми "
+"изображениями, попробуйте загрузить файл меньшего размера."
+
+#. module: social_instagram
 #. odoo-javascript
 #: code:addons/social_instagram/static/src/xml/social_instagram_templates.xml:0
 msgid "Likes"
@@ -433,13 +460,13 @@ msgstr ""
 #. odoo-python
 #: code:addons/social_instagram/models/social_live_post.py:0
 msgid "The media container expired."
-msgstr ""
+msgstr "Срок действия медиаконтейнера истек."
 
 #. module: social_instagram
 #. odoo-python
 #: code:addons/social_instagram/models/social_live_post.py:0
 msgid "The media container failed to process."
-msgstr ""
+msgstr "Не удалось обработать медиаконтейнер."
 
 #. module: social_instagram
 #. odoo-python
@@ -518,6 +545,8 @@ msgstr ""
 msgid ""
 "Your media didn't go through. This is usually caused by one of the following:"
 msgstr ""
+"Ваш медиафайл не был загружен. Обычно это происходит по одной из следующих "
+"причин:"
 
 #. module: social_instagram
 #: model_terms:ir.ui.view,arch_db:social_instagram.instagram_preview

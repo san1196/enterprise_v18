@@ -185,6 +185,28 @@ class TestCFDIInvoice(TestMxEdiCommon):
                 payment.move_id._l10n_mx_edi_cfdi_payment_try_send()
             self._assert_invoice_payment_cfdi(payment.move_id, 'test_invoice_taxes_withholding_payment')
 
+    def test_invoice_taxes_withholding_partial_payment(self):
+        """ The 'Totales' node must be computed from the amounts reported in 'ImpuestosP'.
+        The ISR withholding of this partial payment is 1749.4749997 and is reported as ImporteP="1749.475000",
+        so TotalRetencionesISR must be 1749.48 and not 1749.47 (CRP20202). """
+        with self.mx_external_setup(self.frozen_today):
+            invoice = self._create_invoice(
+                invoice_line_ids=[
+                    Command.create({
+                        'product_id': self.product.id,
+                        'price_unit': 35000.0,
+                        'tax_ids': [Command.set((self.tax_16 + self.tax_10_ret_isr + self.tax_10_67_ret).ids)],
+                    }),
+                ],
+            )
+            with self.with_mocked_pac_sign_success():
+                invoice._l10n_mx_edi_cfdi_invoice_try_send()
+
+            payment = self._create_payment(invoice, amount=16678.32)
+            with self.with_mocked_pac_sign_success():
+                payment.move_id._l10n_mx_edi_cfdi_payment_try_send()
+            self._assert_invoice_payment_cfdi(payment.move_id, 'test_invoice_taxes_withholding_partial_payment')
+
     def test_invoice_taxes_ieps(self):
         with self.mx_external_setup(self.frozen_today):
             # Test the invoice CFDI.
@@ -293,6 +315,45 @@ class TestCFDIInvoice(TestMxEdiCommon):
                 payment.move_id._l10n_mx_edi_cfdi_payment_try_send()
             self._assert_invoice_payment_cfdi(payment.move_id, 'test_invoice_taxes_cuota_payment')
 
+    def test_invoice_taxes_cuota_partial_payment(self):
+        """ For Cuota (fixed amount per unit) IEPS taxes, the SAT requires that
+        ImporteDR == round(BaseDR * TasaOCuotaDR) on every TrasladoDR of a
+        payment complement, including for partial payments. Independently
+        prorating base and importe can break this invariant due to rounding;
+        the payment CFDI generation must recompute importe from the prorated
+        base for Cuota taxes. """
+        tax_cuota = self.fixed_tax(
+            name="Cuota 26.2569",
+            amount=26.2569,
+            l10n_mx_factor_type='Cuota',
+            l10n_mx_tax_type='ieps',
+        )
+
+        with self.mx_external_setup(self.frozen_today):
+            invoice = self._create_invoice(
+                invoice_line_ids=[
+                    Command.create({
+                        'product_id': self.product.id,
+                        'quantity': 350.0,
+                        'price_unit': 10.0,
+                        'tax_ids': [Command.set(tax_cuota.ids)],
+                    }),
+                ],
+            )
+            with self.with_mocked_pac_sign_success():
+                invoice._l10n_mx_edi_cfdi_invoice_try_send()
+            self._assert_invoice_cfdi(invoice, 'test_invoice_taxes_cuota_partial_payment_inv')
+
+            # Pay one third: the prorata isn't an exact decimal, so BaseDR keeps 6 decimals
+            # to keep ImporteDR = round(BaseDR * TasaOCuotaDR) accurate.
+            payment = self._create_payment(
+                invoice,
+                amount=invoice.amount_total / 3.0,
+            )
+            with self.with_mocked_pac_sign_success():
+                payment.move_id._l10n_mx_edi_cfdi_payment_try_send()
+            self._assert_invoice_payment_cfdi(payment.move_id, 'test_invoice_taxes_cuota_partial_payment_pay')
+
     def test_invoice_taxes_cuota_with_custom_tax(self):
         account_tax_python = self.env['ir.module.module']._get('account_tax_python')
         if account_tax_python.state != 'installed':
@@ -348,6 +409,23 @@ class TestCFDIInvoice(TestMxEdiCommon):
             with self.with_mocked_pac_sign_success():
                 invoice._l10n_mx_edi_cfdi_invoice_try_send()
             self._assert_invoice_cfdi(invoice, 'test_invoice_addenda')
+
+    def test_invoice_lines_order(self):
+        """ Ensure the CFDI lines follow the order of the invoice lines, not their creation order. """
+        with self.mx_external_setup(self.frozen_today):
+            invoice = self._create_invoice(
+                invoice_line_ids=[
+                    Command.create({'product_id': self.product.id, 'price_unit': price_unit, 'sequence': sequence})
+                    for price_unit, sequence in ((100.0, 3), (200.0, 1), (300.0, 2))
+                ],
+            )
+            with self.with_mocked_pac_sign_success():
+                invoice._l10n_mx_edi_cfdi_invoice_try_send()
+            cfdi = etree.fromstring(invoice.l10n_mx_edi_cfdi_attachment_id.raw)
+            self.assertEqual(
+                [concepto.get('ValorUnitario') for concepto in cfdi.findall('{*}Conceptos/{*}Concepto')],
+                ['200.000000', '300.000000', '100.000000'],
+            )
 
     def test_invoice_negative_lines_dispatch_same_product(self):
         """ Ensure the distribution of negative lines is done on the same product first. """
@@ -710,6 +788,7 @@ class TestCFDIInvoice(TestMxEdiCommon):
             refund = self._create_invoice(
                 l10n_mx_edi_cfdi_to_public=True,
                 move_type='out_refund',
+                invoice_date_due=self.frozen_today,
                 invoice_line_ids=[
                     Command.create({
                         'product_id': self.product.id,
@@ -1651,6 +1730,55 @@ class TestCFDIInvoice(TestMxEdiCommon):
                 invoices._l10n_mx_edi_cfdi_global_invoice_try_send()
             self._assert_global_invoice_cfdi_from_invoices(invoices, 'test_cfdi_rounding_11_ginvoice')
 
+    def test_global_invoice_many_invoices_different_tax_rates_total_reconciles(self):
+        """ In certain cases when a lot of invoices are generated with different tax rates and amounts, the total would not match the sum of the other values """
+        prices = [118.5, 240.27, 133.39, 280.68, 263.66, 29.25, 40.8, 65.1, 289.64, 130.85,
+                  188.0, 90.31, 152.18, 115.77, 105.28, 175.53, 175.28, 271.26, 204.6, 278.68,
+                  256.92, 297.3, 201.39, 48.94, 258.19, 289.39, 271.41, 170.74, 214.15, 63.35]
+        taxes = self.env['account.tax'].search([
+            ('company_id', '=', self.env.company.id),
+            ('type_tax_use', '=', 'sale'),
+            ('active', '=', True),
+        ])
+
+        with self.mx_external_setup(self.frozen_today):
+            invoices = self.env['account.move']
+            for i, price_unit in enumerate(prices):
+                invoices += self._create_invoice(
+                    l10n_mx_edi_cfdi_to_public=True,
+                    invoice_line_ids=[
+                        Command.create({
+                            'product_id': self.product.id,
+                            'price_unit': price_unit,
+                            'tax_ids': [Command.set(taxes[i % len(taxes)].ids)],
+                        }),
+                    ],
+                )
+            with self.with_mocked_pac_sign_success():
+                invoices._l10n_mx_edi_cfdi_global_invoice_try_send()
+
+        document = invoices.l10n_mx_edi_invoice_document_ids.filtered(lambda x: x.state == 'ginvoice_sent')
+        self.assertTrue(document, "the global invoice must be signed, not failed")
+
+        cfdi_node = etree.fromstring(document.attachment_id.raw)
+        impuestos_node = cfdi_node.find('{http://www.sat.gob.mx/cfd/4}Impuestos')
+        implocal_node = cfdi_node.find(
+            '{http://www.sat.gob.mx/cfd/4}Complemento/{http://www.sat.gob.mx/implocal}ImpuestosLocales')
+
+        def get_amount(node, attribute):
+            value = node.get(attribute) if node is not None else None
+            return float(value) if value is not None else 0.0
+
+        expected_total = (
+            get_amount(cfdi_node, 'SubTotal')
+            - get_amount(cfdi_node, 'Descuento')
+            + get_amount(impuestos_node, 'TotalImpuestosTrasladados')
+            - get_amount(impuestos_node, 'TotalImpuestosRetenidos')
+            + get_amount(implocal_node, 'TotaldeTraslados')
+            - get_amount(implocal_node, 'TotaldeRetenciones')
+        )
+        self.assertEqual(round(get_amount(cfdi_node, 'Total'), 2), round(expected_total, 2))
+
     def test_cfdi_rounding_12(self):
         def create_invoice(**kwargs):
             return self._create_invoice(
@@ -1997,6 +2125,224 @@ class TestCFDIInvoice(TestMxEdiCommon):
                 invoices._l10n_mx_edi_cfdi_global_invoice_try_send()
             self._assert_global_invoice_cfdi_from_invoices(invoices, 'test_cfdi_rounding_24_ginvoice')
 
+    def test_cfdi_rounding_25(self):
+        usd = self.setup_other_currency('USD', rates=[(self.frozen_today, 0.058748193493)])
+        with self.mx_external_setup(self.frozen_today):
+            invoice = self._create_invoice(
+                currency_id=usd.id,
+                invoice_line_ids=[
+                    Command.create({
+                        'product_id': self.product.id,
+                        'price_unit': 4500,
+                        'quantity': 1,
+                        'tax_ids': [Command.set(self.tax_16.ids)],
+                    }),
+                ])
+            with self.with_mocked_pac_sign_success():
+                invoice._l10n_mx_edi_cfdi_invoice_try_send()
+            self._assert_invoice_cfdi(invoice, 'test_cfdi_rounding_25_inv')
+
+            payment = self._create_payment(invoice, amount=30000, currency_id=self.comp_curr.id)
+            with self.with_mocked_pac_sign_success():
+                payment.move_id._l10n_mx_edi_cfdi_payment_try_send()
+            self._assert_invoice_payment_cfdi(payment.move_id, 'test_cfdi_rounding_25_pay')
+
+    def test_cfdi_rounding_26(self):
+        today = self.frozen_today
+        usd = self.setup_other_currency('USD', rates=[
+            (today, 1 / 17.4455),
+        ])
+        with self.mx_external_setup(self.frozen_today):
+            invoice = self._create_invoice(
+                currency_id=usd.id,
+                invoice_line_ids=[
+                    Command.create({
+                        'product_id': self.product.id,
+                        'price_unit': 3.488,
+                        'quantity': 1,
+                        'tax_ids': [Command.set(self.tax_16.ids)],
+                    }),
+                ])
+            with self.with_mocked_pac_sign_success():
+                invoice._l10n_mx_edi_cfdi_invoice_try_send()
+            self._assert_invoice_cfdi(invoice, 'test_cfdi_rounding_26_inv')
+
+            payment = self._create_payment(invoice)
+            with self.with_mocked_pac_sign_success():
+                payment.move_id._l10n_mx_edi_cfdi_payment_try_send()
+            self._assert_invoice_payment_cfdi(payment.move_id, 'test_cfdi_rounding_26_pay')
+
+    def test_cfdi_rounding_27(self):
+        with self.mx_external_setup(self.frozen_today):
+            invoice = self._create_invoice(
+                invoice_line_ids=[
+                    Command.create({
+                        'product_id': self.product.id,
+                        'price_unit': price_unit,
+                        'quantity': quantity,
+                        'tax_ids': [Command.set(self.tax_16.ids)],
+                    })
+                    for price_unit, quantity in (
+                        (10.01, 0.5),
+                        (10.0, 1.0),
+                        (30.0, 1.0),
+                        (-1.0, 1.0),
+                    )
+                ],
+            )
+            with self.with_mocked_pac_sign_success():
+                invoice._l10n_mx_edi_cfdi_invoice_try_send()
+            self._assert_invoice_cfdi(invoice, 'test_cfdi_rounding_27_inv')
+
+    def test_cfdi_payment_importe_dr_bounds(self):
+        """ The amounts of the Conceptos are rounded to 6 digits. Summing them in the DoctoRelacionado must keep
+        ImporteDR consistent with BaseDR x TasaOCuotaDR, otherwise the PAC rejects the payment with CRP20261.
+        """
+        def assert_importe_dr_within_sat_bounds(payment):
+            document = payment.move_id.l10n_mx_edi_payment_document_ids.filtered(lambda x: x.state == 'payment_sent')[:1]
+            self.assertTrue(document)
+            nodes = etree.fromstring(document.attachment_id.raw).xpath("//*[local-name()='TrasladoDR']")
+            self.assertTrue(nodes)
+            for node in nodes:
+                # CRP20261 with 6 decimals: |ImporteDR - BaseDR x TasaOCuotaDR| < 0.0000005 x TasaOCuotaDR + 0.000001.
+                # Compared in millionths to be exact.
+                base = round(float(node.get('BaseDR')) * 10**6)
+                tasa = round(float(node.get('TasaOCuotaDR')) * 10**6)
+                importe = round(float(node.get('ImporteDR')) * 10**6)
+                self.assertLess(
+                    2 * abs(importe * 10**6 - base * tasa),
+                    tasa + 2 * 10**6,
+                    f"ImporteDR={node.get('ImporteDR')} is out of the bounds of BaseDR={node.get('BaseDR')}",
+                )
+
+        self.tax_16.price_include_override = 'tax_included'
+        with self.mx_external_setup(self.frozen_today):
+            invoice_full = self._create_invoice(invoice_line_ids=[
+                Command.create({
+                    'product_id': self.product.id,
+                    'price_unit': 14.0,
+                    'tax_ids': [Command.set(self.tax_16.ids)],
+                })
+                for _i in range(2)
+            ])
+            invoice_partial = self._create_invoice(invoice_line_ids=[
+                Command.create({
+                    'product_id': self.product.id,
+                    'price_unit': 131.0,
+                    'tax_ids': [Command.set(self.tax_16.ids)],
+                }),
+            ])
+            with self.with_mocked_pac_sign_success():
+                invoice_full._l10n_mx_edi_cfdi_invoice_try_send()
+                invoice_partial._l10n_mx_edi_cfdi_invoice_try_send()
+
+            # Conceptos: 2 x (Base=12.068966, Importe=1.931034) => 0.16 x 24.137932 = 3.86206912 != 3.862068
+            payment = self._create_payment(invoice_full)
+            with self.with_mocked_pac_sign_success():
+                payment.move_id._l10n_mx_edi_cfdi_payment_try_send()
+            assert_importe_dr_within_sat_bounds(payment)
+
+            # The percentage paid is applied on amounts already rounded to 6 digits.
+            payment = self._create_payment(invoice_partial, amount=118.0)
+            with self.with_mocked_pac_sign_success():
+                payment.move_id._l10n_mx_edi_cfdi_payment_try_send()
+            assert_importe_dr_within_sat_bounds(payment)
+
+    def test_cfdi_rounding_negative_line_on_many_others(self):
+        with self.mx_external_setup(self.frozen_today):
+            invoice = self._create_invoice(
+                invoice_line_ids=[
+                    Command.create({
+                        'product_id': self.product.id,
+                        'price_unit': price_unit,
+                        'tax_ids': [Command.set(self.tax_16.ids)],
+                    })
+                    for price_unit in (
+                        723.77,
+                        769.35,
+                        1510.56,
+                        1378.08,
+                        851.40,
+                        662.69,
+                        1378.08,
+                        1378.08,
+                        77.80,
+                        743.04,
+                        503.28,
+                        421.06,
+                        743.04,
+                        743.04,
+                        63.47,
+                        80.62,
+                        80.62,
+                        80.62,
+                        80.62,
+                        119.29,
+                        11.27,
+                        34.02,
+                        16.60,
+                        19.20,
+                        19.20,
+                        13.54,
+                        15.79,
+                        15.79,
+                        5.37,
+                        5.37,
+                        0.01,
+                        3.23,
+                        32.01,
+                        5.20,
+                        68.54,
+                        97.55,
+                        121.36,
+                        18.67,
+                        32.51,
+                        68.14,
+                        15.33,
+                        26.20,
+                        46.89,
+                        8.06,
+                        8.06,
+                        4.84,
+                        8.06,
+                        13.36,
+                        -0.99,
+                    )
+                ],
+            )
+            with self.with_mocked_pac_sign_success():
+                invoice._l10n_mx_edi_cfdi_invoice_try_send()
+            self._assert_invoice_cfdi(invoice, 'test_cfdi_rounding_negative_line_on_many_others')
+
+    def test_cfdi_cash_rounding(self):
+        """Cash rounding lines (add_invoice_line strategy) must not appear as CFDI
+        concepts. The CFDI SubTotal/Total must reflect the pre-rounding amounts;
+        the rounding difference only belongs in the journal entry."""
+        cash_rounding = self.env['account.cash.rounding'].create({
+            'name': 'Redondeo',
+            'rounding': 1.0,
+            'strategy': 'add_invoice_line',
+            'profit_account_id': self.company_data['default_account_revenue'].copy().id,
+            'loss_account_id': self.company_data['default_account_expense'].copy().id,
+            'rounding_method': 'UP',
+        })
+        with self.mx_external_setup(self.frozen_today):
+            invoice = self._create_invoice(
+                invoice_cash_rounding_id=cash_rounding.id,
+                invoice_line_ids=[
+                    Command.create({
+                        'product_id': self.product.id,
+                        'price_unit': 86.034483,
+                        'tax_ids': [Command.set(self.tax_16.ids)],
+                    }),
+                ],
+            )
+            rounding_lines = invoice.line_ids.filtered(lambda l: l.display_type == 'rounding')
+            self.assertTrue(rounding_lines, "Expected a cash rounding line on the invoice")
+            with self.with_mocked_pac_sign_success():
+                invoice._l10n_mx_edi_cfdi_invoice_try_send()
+            self._assert_invoice_cfdi(invoice, 'test_cfdi_cash_rounding')
+
     def test_partial_payment_1(self):
         date1 = self.frozen_today - relativedelta(days=2)
         date2 = self.frozen_today - relativedelta(days=1)
@@ -2231,6 +2577,67 @@ class TestCFDIInvoice(TestMxEdiCommon):
             self._assert_invoice_payment_cfdi(payment4.move_id, 'test_partial_payment_3_pay4')
             self.assertRecordValues(invoice, [{'amount_residual': 464.0}])
 
+    def test_partial_payment_4(self):
+        """ Test the residual chain of a foreign currency invoice partially reconciled with a credit note,
+        then fully paid in the same foreign currency at another rate. The exchange difference created by the
+        payment reconciliation must not prevent the credit note from being deducted from the residual chain.
+        """
+        date1 = self.frozen_today - relativedelta(days=2)
+        date_rate2 = self.frozen_today - relativedelta(days=1)
+        date2 = self.frozen_today
+        # The new rate is dated strictly before the payment (not the same day) so the exchange
+        # difference is guaranteed to be created regardless of the "rate as of date" lookup semantics.
+        usd = self.setup_other_currency('USD', rates=[(date1, 17.0), (date_rate2, 16.5)])
+
+        with self.mx_external_setup(date1):
+            # USD invoice: 19720 USD = 1160 MXN (1:17)
+            invoice = self._create_invoice(
+                currency_id=usd.id,
+                invoice_line_ids=[
+                    Command.create({
+                        'product_id': self.product.id,
+                        'price_unit': 17000.0,
+                    }),
+                ],
+            )
+            with self.with_mocked_pac_sign_success():
+                invoice._l10n_mx_edi_cfdi_invoice_try_send()
+
+            # Partial USD credit note at the same rate: 1972 USD = 116 MXN (1:17)
+            refund = self._create_invoice(
+                move_type='out_refund',
+                currency_id=usd.id,
+                invoice_line_ids=[
+                    Command.create({
+                        'product_id': self.product.id,
+                        'price_unit': 1700.0,
+                    }),
+                ],
+            )
+            (refund + invoice).line_ids.filtered(lambda line: line.display_type == 'payment_term').reconcile()
+            self.assertRecordValues(invoice + refund, [
+                {'amount_residual': 17748.0},
+                {'amount_residual': 0.0},
+            ])
+
+        with self.mx_external_setup(date2):
+            # Pay the remaining 17748 USD at rate 1:16.5 (dated 'date_rate2', strictly before this
+            # payment). The rate differs from the one used for the invoice/CN (1:17), so reconciling
+            # the payment is guaranteed to create an exchange difference move on the invoice/payment
+            # partial (1075.64 MXN paid - 1044.0 MXN residual).
+            # The credit note should be subtracted from the residual chain:
+            # ImpSaldoAnt="17748.00", ImpPagado="17748.00", ImpSaldoInsoluto="0.00"
+            payment = self._create_payment(
+                invoice,
+                amount=17748.0,
+                currency_id=usd.id,
+                payment_date=date2,
+            )
+            self.assertRecordValues(invoice, [{'amount_residual': 0.0}])
+            with self.with_mocked_pac_sign_success():
+                payment.move_id._l10n_mx_edi_cfdi_payment_try_send()
+            self._assert_invoice_payment_cfdi(payment.move_id, 'test_partial_payment_4_pay1')
+
     def test_full_payment_rate(self):
         date1 = fields.Date.today() - relativedelta(days=1)
         date2 = fields.Date.today()
@@ -2362,6 +2769,120 @@ class TestCFDIInvoice(TestMxEdiCommon):
                 statement_line1.move_id._l10n_mx_edi_cfdi_payment_try_send()
 
             self._assert_invoice_payment_cfdi(statement_line1.move_id, 'test_foreign_curr_statement_and_invoice_modify_exchange_move')
+
+    def test_statement_line_partially_reconciled_multiple_invoices(self):
+        payment_date = self.frozen_today
+
+        with self.mx_external_setup(payment_date):
+            invoice_1 = self._create_invoice(
+                invoice_line_ids=[Command.create({
+                    'product_id': self.product.id,
+                    'price_unit': 100,  # + tax(16%)
+                })],
+                l10n_mx_edi_payment_policy='PPD',
+            )
+            invoice_2 = self._create_invoice(
+                invoice_line_ids=[Command.create({
+                    'product_id': self.product.id,
+                    'price_unit': 100,  # + tax(16%)
+                })],
+                l10n_mx_edi_payment_policy='PPD',
+            )
+
+            with self.with_mocked_pac_sign_success():
+                invoice_1._l10n_mx_edi_cfdi_invoice_try_send()
+                invoice_2._l10n_mx_edi_cfdi_invoice_try_send()
+
+            st_line = self.env['account.bank.statement.line'].create({
+                'journal_id': self.company_data['default_journal_bank'].id,
+                'amount': 232,
+                'date': payment_date,
+                'payment_ref': 'test'
+            })
+
+            # Reconcile bank transaction with invoice_1
+            wizard = self.env['bank.rec.widget'].with_context(default_st_line_id=st_line.id).new({})
+            receivable_lines = invoice_1.line_ids.filtered(lambda l: l.account_id.account_type == 'asset_receivable')
+            wizard._action_add_new_amls(receivable_lines)
+            wizard._action_validate()
+            self.assertRecordValues(st_line, [{'is_reconciled': False, 'l10n_mx_edi_cfdi_state': False}])
+            self.assertRecordValues(invoice_1, [{'payment_state': 'paid', 'l10n_mx_edi_update_payments_needed': False}])
+            self.assertRecordValues(invoice_2, [{'payment_state': 'not_paid', 'l10n_mx_edi_update_payments_needed': False}])
+            with self.with_mocked_pac_sign_success():
+                invoice_1.l10n_mx_edi_cfdi_invoice_try_update_payments()
+            self.assertRecordValues(st_line, [{'l10n_mx_edi_cfdi_state': False}])
+
+            # Reconcile bank transaction with invoice_1 and invoice_2
+            st_line.action_undo_reconciliation()
+            receivable_lines |= invoice_2.line_ids.filtered(lambda l: l.account_id.account_type == 'asset_receivable')
+            wizard = self.env['bank.rec.widget'].with_context(default_st_line_id=st_line.id).new({})
+            wizard._action_add_new_amls(receivable_lines)
+            wizard._action_validate()
+            self.assertRecordValues(st_line, [{'is_reconciled': True, 'l10n_mx_edi_cfdi_state': False}])
+            self.assertRecordValues(invoice_1, [{'payment_state': 'paid', 'l10n_mx_edi_update_payments_needed': True}])
+            self.assertRecordValues(invoice_2, [{'payment_state': 'paid', 'l10n_mx_edi_update_payments_needed': True}])
+            with self.with_mocked_pac_sign_success():
+                invoice_2.l10n_mx_edi_cfdi_invoice_try_update_payments()
+            self.assertRecordValues(st_line, [{'l10n_mx_edi_cfdi_state': 'sent'}])
+
+    def test_payment_partially_reconciled_multiple_invoices(self):
+        payment_date = self.frozen_today
+        in_payment_state = self.env['account.move']._get_invoice_in_payment_state()
+
+        with self.mx_external_setup(payment_date):
+            invoice_1 = self._create_invoice(
+                invoice_line_ids=[Command.create({
+                    'product_id': self.product.id,
+                    'price_unit': 100,  # + tax(16%)
+                })],
+                l10n_mx_edi_payment_policy='PPD',
+            )
+            invoice_2 = self._create_invoice(
+                invoice_line_ids=[Command.create({
+                    'product_id': self.product.id,
+                    'price_unit': 100,  # + tax(16%)
+                })],
+                l10n_mx_edi_payment_policy='PPD',
+            )
+
+            with self.with_mocked_pac_sign_success():
+                invoice_1._l10n_mx_edi_cfdi_invoice_try_send()
+                invoice_2._l10n_mx_edi_cfdi_invoice_try_send()
+
+            payment = self.env['account.payment'].create({
+                'amount': 232.0,
+                'date': payment_date,
+                'payment_type': 'inbound',
+                'partner_type': 'customer',
+                'partner_id': invoice_1.partner_id.id,
+            })
+            payment.action_post()
+            payment.action_draft()
+            _liquidity_lines, counterpart_lines, _writeoff_lines = payment._seek_for_lines()
+            payment.move_id.line_ids = [
+                Command.update(counterpart_lines.id, {'balance': -116.0}),
+                Command.create({'account_id': counterpart_lines.account_id.id, 'balance': -116.0}),
+            ]
+            payment.action_post()
+            _liquidity_lines, counterpart_lines, _writeoff_lines = payment._seek_for_lines()
+
+            # Reconcile payment with invoice_1
+            (counterpart_lines[0] + invoice_1.line_ids.filtered(lambda l: l.display_type == 'payment_term')).reconcile()
+            self.assertRecordValues(payment, [{'is_reconciled': False, 'l10n_mx_edi_cfdi_state': False}])
+            self.assertRecordValues(invoice_1, [{'payment_state': in_payment_state, 'l10n_mx_edi_update_payments_needed': False}])
+            self.assertRecordValues(invoice_2, [{'payment_state': 'not_paid', 'l10n_mx_edi_update_payments_needed': False}])
+            with self.with_mocked_pac_sign_success():
+                invoice_1.l10n_mx_edi_cfdi_invoice_try_update_payments()
+            self.assertRecordValues(payment, [{'l10n_mx_edi_cfdi_state': False}])
+
+            # Reconcile payment with invoice_2
+            (counterpart_lines[1] + invoice_2.line_ids.filtered(lambda l: l.display_type == 'payment_term')).reconcile()
+            self.assertRecordValues(payment, [{'is_reconciled': True, 'l10n_mx_edi_cfdi_state': False}])
+            self.assertRecordValues(invoice_1, [{'payment_state': in_payment_state, 'l10n_mx_edi_update_payments_needed': True}])
+            self.assertRecordValues(invoice_2, [{'payment_state': in_payment_state, 'l10n_mx_edi_update_payments_needed': True}])
+            with self.with_mocked_pac_sign_success():
+                invoice_2.l10n_mx_edi_cfdi_invoice_try_update_payments()
+            self.assertRecordValues(payment, [{'l10n_mx_edi_cfdi_state': 'sent'}])
 
     def test_sw_finkok_CRP20211_usd_statement_in_mxn_journal_rounded_exchange_rate(self):
         """ Test rounding of exchange rate in payment cfdi of a statement line with foreign currency
@@ -2736,3 +3257,153 @@ class TestCFDIInvoice(TestMxEdiCommon):
             report_values = invoice._l10n_mx_edi_get_extra_invoice_report_values()
             self.assertEqual(report_values['payment_method'], 'PPD')
             self.assertEqual(report_values['payment_way'], '99 - Por definir')
+
+    def test_update_payments_rate(self):
+        """ This tests make sure that the document generated after updating payments show the correct payment amount and exchange rate used """
+        date1 = fields.Date.today()
+        usd = self.setup_other_currency('USD', rates=[(date1, 0.05)])
+
+        bank_journal = self.env['account.journal'].create({
+            'name': 'Bank 123456',
+            'code': 'BNK67',
+            'type': 'bank',
+            'bank_acc_number': '123456',
+            'currency_id': usd.id,
+            'l10n_mx_edi_payment_method_id': self.env.ref('l10n_mx_edi.payment_method_transferencia').id,
+        })
+
+        with self.mx_external_setup(date1):
+            invoice = self._create_invoice(
+                date=date1,
+                currency_id=self.env.ref('base.MXN').id,
+                invoice_line_ids=[
+                    Command.create({
+                        'product_id': self.product.id,
+                        'price_unit': 300.00,
+                        'quantity': 1,
+                        'tax_ids': [],
+                    })],
+                l10n_mx_edi_payment_policy='PPD',
+            )
+            with self.with_mocked_pac_sign_success():
+                invoice._l10n_mx_edi_cfdi_invoice_try_send()
+            self.assertEqual(invoice.l10n_mx_edi_cfdi_state, 'sent', f'Error: {invoice.l10n_mx_edi_document_ids.message}')
+
+            st_line = self.env['account.bank.statement.line'].create({
+                'journal_id': bank_journal.id,
+                'amount': 15.00,
+                'foreign_currency_id': usd.id,
+                'date': date1,
+                'payment_ref': 'test'
+            })
+
+            # Reconcile bank transaction with invoice
+            wizard = self.env['bank.rec.widget'].with_context(default_st_line_id=st_line.id).new({})
+            receivable_line = invoice.line_ids.filtered(lambda l: l.account_id.account_type == 'asset_receivable')
+            wizard._action_add_new_amls(receivable_line)
+            wizard._action_validate()
+            with self.with_mocked_pac_sign_success():
+                invoice.l10n_mx_edi_cfdi_invoice_try_update_payments()
+            document = invoice.l10n_mx_edi_document_ids.filtered(lambda d: d.state == 'payment_sent')[0]
+            xml_tree = self.get_xml_tree_from_string(document.attachment_id.raw)
+            pago = xml_tree.xpath("//*[local-name()='Pago']")
+            self.assertEqual(len(pago), 1)
+            self.assertEqual(pago[0].get('Monto'), '15.00')
+            self.assertEqual(pago[0].get('MonedaP'), 'USD')
+            self.assertEqual(pago[0].get('TipoCambioP'), '20.000000')
+
+    def test_cfdi_future_payment(self):
+        """
+        Ensure the l10n_mx_edi_update_payments_needed field is False
+        when having only payments in the future. It means that the 'Update Payments'
+        button will be invisible in the view.
+        """
+        with self.mx_external_setup(self.frozen_today):
+            # Create a PDD invoice
+            invoice = self._create_invoice(
+                invoice_date_due=self.frozen_today + relativedelta(months=1, days=1),
+                invoice_line_ids=[
+                    Command.create({
+                        'product_id': self.product.id,
+                        'quantity': 1.0,
+                    }),
+                ],
+            )
+            with self.with_mocked_pac_sign_success():
+                invoice._l10n_mx_edi_cfdi_invoice_try_send()
+
+            # create a payment in the future
+            self.env['account.payment.register'].with_context(active_model='account.move', active_ids=invoice.ids).create({
+                'amount': invoice.amount_total / 2,
+                'payment_date': self.frozen_today + relativedelta(days=1)
+            })._create_payments()
+
+            self.assertFalse(invoice.l10n_mx_edi_update_payments_needed)
+
+            # create a payment today
+            self.env['account.payment.register'].with_context(active_model='account.move', active_ids=invoice.ids).create({
+                'payment_date': self.frozen_today
+            })._create_payments()
+
+            invoice.invalidate_recordset(['l10n_mx_edi_update_payments_needed'])
+            self.assertTrue(invoice.l10n_mx_edi_update_payments_needed)
+
+    def test_payment_method_from_journal(self):
+        """ Test that a payment created without any explicit payment way, will take the default one
+            from the journal.
+        """
+        bank_journal = self.company_data['default_journal_bank']
+        payment_vals = {
+            'payment_type': 'inbound',
+            'partner_type': 'customer',
+            'partner_id': self.partner_mx.id,
+            'amount': 100.0,
+            'journal_id': bank_journal.id,
+        }
+
+        payment = self.env['account.payment'].create(payment_vals)
+        payment.action_post()
+        self.assertRecordValues(payment, [{
+            'l10n_mx_edi_payment_method_id': self.env.ref('l10n_mx_edi.payment_method_transferencia').id,
+        }])
+
+        bank_journal.l10n_mx_edi_payment_method_id = self.env.ref('l10n_mx_edi.payment_method_tarjeta_de_credito')
+
+        payment = self.env['account.payment'].create(payment_vals)
+        payment.action_post()
+        self.assertRecordValues(payment, [{
+            'l10n_mx_edi_payment_method_id': self.env.ref('l10n_mx_edi.payment_method_tarjeta_de_credito').id,
+        }])
+
+    def test_invoice_cfdi_values_from_commercial_partner(self):
+        """ Test that an invoice to a contact without a usage nor a payment way takes the ones of its
+        commercial partner, while a contact having its own keeps them.
+        """
+        payment_method_cash = self.env.ref('l10n_mx_edi.payment_method_efectivo')
+        payment_method_transfer = self.env.ref('l10n_mx_edi.payment_method_transferencia')
+        self.partner_mx.write({
+            'l10n_mx_edi_usage': 'G01',
+            'l10n_mx_edi_payment_method_id': payment_method_transfer.id,
+        })
+        contacts = self.env['res.partner'].create([
+            {
+                'name': "Invoicing",
+                'type': 'invoice',
+                'parent_id': self.partner_mx.id,
+            },
+            {
+                'name': "Branch",
+                'type': 'invoice',
+                'parent_id': self.partner_mx.id,
+                'l10n_mx_edi_usage': 'S01',
+                'l10n_mx_edi_payment_method_id': payment_method_cash.id,
+            },
+        ])
+        invoices = self.env['account.move'].create([{
+            'move_type': 'out_invoice',
+            'partner_id': contact.id,
+        } for contact in contacts])
+        self.assertRecordValues(invoices, [
+            {'l10n_mx_edi_usage': 'G01', 'l10n_mx_edi_payment_method_id': payment_method_transfer.id},
+            {'l10n_mx_edi_usage': 'S01', 'l10n_mx_edi_payment_method_id': payment_method_cash.id},
+        ])

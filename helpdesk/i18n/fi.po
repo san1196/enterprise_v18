@@ -41,8 +41,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-10 18:47+0000\n"
-"PO-Revision-Date: 2026-03-30 06:13+0000\n"
+"POT-Creation-Date: 2026-10-24 17:45+0000\n"
+"PO-Revision-Date: 2026-11-19 10:49+0000\n"
 "Last-Translator: Saara Hakanen <sahak@odoo.com>\n"
 "Language-Team: Finnish <https://translate.odoo.com/projects/odoo-18/helpdesk/"
 "fi/>\n"
@@ -51,7 +51,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.16.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: helpdesk
 #: model:ir.model.fields,field_description:helpdesk.field_helpdesk_ticket__answered_customer_message_count
@@ -153,7 +153,7 @@ msgid ""
 "        Dear <t t-out=\"object.sudo().partner_id.name or 'Madam/Sir'\">Madam/"
 "Sir</t>,<br/><br/>\n"
 "        We would like to inform you that we have closed your ticket "
-"(reference <t t-out=\"object.id or ''\">15</t>). \n"
+"(reference <t t-out=\"object.ticket_ref or ''\">15</t>).\n"
 "        We trust that the services provided have met your expectations and "
 "that you have found a satisfactory resolution to your issue.<br/><br/>\n"
 "        However, if you have any further questions or comments, please do "
@@ -170,20 +170,20 @@ msgid ""
 msgstr ""
 "<div>\n"
 "        Hyvä <t t-out=\"object.sudo().partner_id.name or 'Madam/"
-"Sir'\">vastaanottaja</t>,<br><br>\n"
-"        Haluamme ilmoittaa teille, että olemme sulkeneet tukipyyntönne "
-"(viite <t t-out=\"object.id or ''\">15</t>). \n"
-"        Luotamme siihen, että tarjotut palvelut ovat vastanneet odotuksianne "
-"ja että olette löytäneet tyydyttävän ratkaisun ongelmaanne.<br><br>\n"
-"        Jos teillä on kuitenkin lisäkysymyksiä tai kommentteja, voitte "
-"vastata tähän sähköpostiin ja avata tukipyyntönne uudelleen. \n"
-"        Tiimimme on aina valmiina auttamaan teitä, ja autamme mielellämme "
-"mahdollisissa muissa kysymyksissä.<br><br>\n"
-"        Kiitos, että valitsit palvelumme ja yhteistyöstäsi tämän prosessin "
-"aikana. Arvostamme todella liiketoimintaasi ja arvostamme tilaisuutta "
-"palvella teitä.<br><br>\n"
-"        Ystävällisin terveisin,<br><br>\n"
-"       <t t-out=\"object.team_id.name or 'Helpdesk'\">Helpdesk-tiimi</t>.\n"
+"Sir'\">vastaanottaja</t>,<br/><br/>\n"
+"        Olemme sulkeneet tukipyyntönne (viite <t t-out=\"object.ticket_ref "
+"or ''\">15</t>). \n"
+"        Luotamme tarjottujen palveluiden vastanneen odotuksianne, ja että "
+"löysitte tyydyttävän ratkaisun ongelmaanne.<br/><br/>\n"
+"        Jos teillä on vielä kysymyksiä tai kommentteja, voitte vastata tähän "
+"sähköpostiin tukipyyntönne uudelleen avaamiseksi.\n"
+"        Tiimimme on aina valmiina auttamaan.<br/><br/>\n"
+"        Kiitos palvelumme valitsemisesta sekä yhteistyöstä tämän prosessin "
+"aikana. Arvostamme niin asiakkuuttasi kuin myös tilaisuutta tukea "
+"toimintaasi.<br/><br/>\n"
+"        Ystävällisin terveisin,<br/><br/>\n"
+"       <t t-out=\"object.team_id.name or 'Helpdesk'\">Asiakaspalvelu-tiimi</"
+"t>.\n"
 "    </div>\n"
 "        "
 
@@ -348,7 +348,6 @@ msgstr ""
 
 #. module: helpdesk
 #: model:mail.template,body_html:helpdesk.new_ticket_request_email_template
-#, fuzzy
 msgid ""
 "<div>\n"
 "    Dear <t t-out=\"object.sudo().partner_id.name or "
@@ -426,70 +425,75 @@ msgid ""
 msgstr ""
 "<div>\n"
 "    Hyvä <t t-out=\"object.sudo().partner_id.name or "
-"object.sudo().partner_name or 'Madam/Sir'\">vastaanottaja</t>,<br><br>\n"
-"    Tukipyyntönne\n"
+"object.sudo().partner_name or 'Madam/Sir'\">rouva/herra</t>,<br/><br/>\n"
+"    Pyyntösi\n"
 "    <t t-if=\"hasattr(object.team_id, 'website_id') and "
 "object.get_portal_url()\">\n"
 "        <a t-attf-href=\"{{ object.team_id.website_id.domain }}/my/ticket/"
 "{{ object.id }}/{{ object.access_token }}\" t-out=\"object.name or "
-"''\">Pöydän jalat ovat epätasapainossa</a>\n"
+"''\">Pöydänjalat ovat epätasapainossa</a>\n"
 "    </t>\n"
-"    on vastaanotettu, ja <t t-out=\"object.team_id.name or ''\">VIP-"
-"tukitiimimme</t> tutkii sitä parhaillaan.<br><br>\n"
-"    Viite tukipyyntöön on <strong><t t-out=\"object.ticket_ref or ''\">15</"
-"t></strong>.<br><br>\n"
+"    on vastaanotettu ja <t t-out=\"object.team_id.name or ''\">VIP-"
+"tukitiimimme</t> käsiteltävänä.<br/><br/>\n"
+"    Tukipyyntösi viite on <strong><t t-out=\"object.ticket_ref or ''\">15</"
+"t></strong>.<br/><br/>\n"
 "\n"
-"    Jos haluat antaa lisätietoja, vastaa tähän sähköpostiin.<br><br>\n"
-"   <t t-if=\"object.team_id.show_knowledge_base\">\n"
-"        Älä epäröi vierailla <a t-attf-"
-"href=\"{{ object.team_id.get_knowledge_base_url() }}\">Ohjekeskuksessamme</"
+"    Voit antaa mahdollisia lisätietoja yksinkertaisesti vastaamalla tähän "
+"sähköpostiin.<br/><br/>\n"
+"    <t t-if=\"object.team_id.show_knowledge_base\">\n"
+"        Ethän epäröi vierailla <a t-attf-"
+"href=\"{{ object.team_id.get_knowledge_base_url() }}\">Tukikeskuksessamme</"
 "a>. Saatat löytää vastauksen kysymykseesi.\n"
-"       <br><br>\n"
-"   </t>\n"
-"   <t t-if=\"object.team_id.allow_portal_ticket_closing\">\n"
-"        Sulje tukipyyntösi, jos et enää tarvitse apuamme. Kiitos "
-"yhteistyöstäsi.<br><br>\n"
-"   </t>\n"
+"        <br/><br/>\n"
+"    </t>\n"
+"    <t t-if=\"object.team_id.allow_portal_ticket_closing\">\n"
+"        Voit sulkea tukipyyntösi, jos et enää tarvitse apuamme. Kiitos "
+"yhteistyöstä.<br/><br/>\n"
+"    </t>\n"
 "\n"
 "    <div style=\"text-align: center; padding: 16px 0px 16px 0px;\">\n"
 "        <t t-if=\"hasattr(object.team_id, 'website_id') and "
 "object.team_id.use_website_helpdesk_form\">\n"
-"            <a style=\"background-color: #875A7B; padding: 8px 16px 8px "
-"16px; text-decoration: none; color: #fff; border-radius: 5px; font-size: "
-"13px;\" t-att-href=\"'%s%s' % (object.team_id.website_id.domain or '', "
-"object.get_portal_url())\" target=\"_blank\">Näytä lippu</a>\n"
+"            <a class=\"btn btn-fill-primary btn-sm\" style=\"background-"
+"color: rgb(113, 75, 103); padding: 3px 8px; text-decoration: none; color: "
+"#fff; border-radius: 3px; font-size: 13px;\" t-att-href=\"'%s%s' % "
+"(object.team_id.website_id.domain or '', object.get_portal_url())\" "
+"target=\"_blank\">Katso tukipyyntö</a>\n"
 "        </t>\n"
 "        <t t-else=\"\">\n"
-"            <a style=\"background-color: #875A7B; padding: 8px 16px 8px "
-"16px; text-decoration: none; color: #fff; border-radius: 5px; font-size:13px;"
-"\" t-att-href=\"object.get_portal_url()\" target=\"_blank\">Näytä lippu</a>\n"
+"            <a class=\"btn btn-fill-primary btn-sm\" style=\"background-"
+"color: rgb(113, 75, 103); padding: 3px 8px; text-decoration: none; color: "
+"#fff; border-radius: 3px; font-size: 13px;\" t-att-"
+"href=\"object.get_portal_url()\" target=\"_blank\">Katso tukipyyntö</a>\n"
 "        </t>\n"
 "        <t t-if=\"hasattr(object.team_id, 'website_id') and "
 "object.team_id.allow_portal_ticket_closing\">\n"
-"            <a style=\"background-color: #875A7B; padding: 8px 16px 8px "
-"16px; text-decoration: none; color: #fff; border-radius: 5px; font-size:13px;"
-"\" t-att-href=\"'%s/my/ticket/close/%s/%s' % "
-"(object.team_id.website_id.domain or '', object.id, object.access_token)\" "
-"target=\"_blank\">Sulje tukipyyntö</a>\n"
+"            <a class=\"btn btn-fill-primary btn-sm\" style=\"background-"
+"color: rgb(113, 75, 103); padding: 3px 8px; text-decoration: none; color: "
+"#fff; border-radius: 3px; font-size: 13px;\" t-att-href=\"'%s/my/ticket/"
+"close/%s/%s' % (object.team_id.website_id.domain or '', object.id, "
+"object.access_token)\" target=\"_blank\">Sulje tukipyyntö</a>\n"
 "        </t>\n"
 "        <t t-elif=\"object.team_id.allow_portal_ticket_closing\">\n"
-"            <a style=\"background-color: #875A7B; padding: 8px 16px 8px "
-"16px; text-decoration: none; color: #fff; border-radius: 5px; font-size:13px;"
-"\" t-att-href=\"'/my/ticket/close/%s/%s' % (object.id, object.access_token)"
-"\" target=\"_blank\">Sulje tukipyyntö</a>\n"
+"            <a class=\"btn btn-fill-primary btn-sm\" style=\"background-"
+"color: rgb(113, 75, 103); padding: 3px 8px; text-decoration: none; color: "
+"#fff; border-radius: 3px; font-size: 13px;\" t-att-href=\"'/my/ticket/close/"
+"%s/%s' % (object.id, object.access_token)\" target=\"_blank\">Sulje "
+"tukipyyntö</a>\n"
 "        </t>\n"
 "        <t t-if=\"object.team_id.use_website_helpdesk_forum or "
 "object.team_id.use_website_helpdesk_knowledge or "
 "object.team_id.use_website_helpdesk_slides\">\n"
-"            <a style=\"background-color: #875A7B; padding: 8px 16px 8px "
-"16px; text-decoration: none; color: #fff; border-radius: 5px; font-size:13px;"
-"\" t-att-href=\"object.team_id.feature_form_url\" target=\"_blank\">Käy Help "
-"Centerissä</a>\n"
-"        </t><br><br>\n"
+"            <a class=\"btn btn-fill-primary btn-sm\" style=\"background-"
+"color: rgb(113, 75, 103); padding: 3px 8px; text-decoration: none; color: "
+"#fff; border-radius: 3px; font-size: 13px;\" t-att-"
+"href=\"object.team_id.feature_form_url\" target=\"_blank\">Vieraile "
+"tukikeskuksessa</a>\n"
+"        </t><br/><br/>\n"
 "    </div>\n"
 "\n"
-"    Ystävällisin terveisin,<br><br>\n"
-"   <t t-out=\"object.team_id.name or 'Helpdesk'\">Helpdesk-tiimi</t> \n"
+"    Parhain terveisin,<br/><br/>\n"
+"    <t t-out=\"object.team_id.name or 'Helpdesk'\">Asiakaspalvelu</t>-tiimi\n"
 "</div>\n"
 "        "
 
@@ -620,8 +624,8 @@ msgid ""
 "updated.\" invisible=\"not is_partner_phone_update\"/>"
 msgstr ""
 "<span class=\"fa fa-exclamation-triangle text-warning oe_edit_only\" "
-"title=\"Tämän muutoksen tallentamalla asiakkaan puhelinnumero päivitetään.\" "
-"invisible=\"not is_partner_phone_update\"/>"
+"title=\"Tämän muutoksen tallentaminen päivittää myös asiakkaan "
+"puhelinnumeron.\" invisible=\"not is_partner_phone_update\"/>"
 
 #. module: helpdesk
 #: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_ticket_view_activity
@@ -871,7 +875,7 @@ msgstr "Alias"
 #. module: helpdesk
 #: model:ir.model.fields,field_description:helpdesk.field_helpdesk_team__alias_contact
 msgid "Alias Contact Security"
-msgstr "Aliaksen kontaktien tietoturva"
+msgstr "Alias-yhteystiedon suojaus"
 
 #. module: helpdesk
 #: model:ir.model.fields,field_description:helpdesk.field_helpdesk_team__alias_domain_id
@@ -1025,8 +1029,8 @@ msgstr "Liitteiden määrä"
 
 #. module: helpdesk
 #: model:res.groups,name:helpdesk.group_auto_assignment
-msgid "Auto Assigment"
-msgstr "Automaattinen vastuuttaminen"
+msgid "Auto Assignment"
+msgstr "Automaattinen tehtävänanto"
 
 #. module: helpdesk
 #: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_team_view_form
@@ -1409,7 +1413,7 @@ msgstr "Luontipäivä"
 #. module: helpdesk
 #: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_sla_view_form
 msgid "Criteria"
-msgstr "Kriteeri"
+msgstr "Kriteerit"
 
 #. module: helpdesk
 #: model_terms:ir.ui.view,arch_db:helpdesk.tickets_followup
@@ -1867,7 +1871,7 @@ msgstr "Ryhmittely"
 #. module: helpdesk
 #: model_terms:ir.ui.view,arch_db:helpdesk.team_rating_progress_data
 msgid "Happy"
-msgstr "Iloinen"
+msgstr "Tyytyväinen"
 
 #. module: helpdesk
 #: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_team_view_kanban
@@ -2341,7 +2345,7 @@ msgstr "Keskisuuri prioriteetti"
 #: model:ir.model.fields.selection,name:helpdesk.selection__helpdesk_ticket__priority__1
 #: model:ir.model.fields.selection,name:helpdesk.selection__helpdesk_ticket_report_analysis__priority__1
 msgid "Medium priority"
-msgstr "Melko tärkeä"
+msgstr "Keskisuuri prioriteetti"
 
 #. module: helpdesk
 #: model:ir.model,name:helpdesk.model_ir_ui_menu
@@ -2453,7 +2457,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/helpdesk/controllers/portal.py:0
 msgid "Newest"
-msgstr "Uusimmat"
+msgstr "Uusin"
 
 #. module: helpdesk
 #: model:ir.model.fields,field_description:helpdesk.field_helpdesk_ticket__activity_calendar_event_id
@@ -2617,7 +2621,7 @@ msgstr "Pidossa"
 #. module: helpdesk
 #: model:ir.model.fields.selection,name:helpdesk.selection__helpdesk_sla_status__status__ongoing
 msgid "Ongoing"
-msgstr "Jatkuva"
+msgstr "Käynnissä"
 
 #. module: helpdesk
 #. odoo-python
@@ -2713,24 +2717,22 @@ msgid ""
 "be modified on each ticket individually by adding or removing the portal "
 "user as follower."
 msgstr ""
-"Henkilöt, joille tämä helpdesk-ryhmä ja sen tukipyynnöt näkyvät.\n"
+"Henkilöt, joille tämä asiakaspalvelutiimi ja sen tukipyynnöt näkyvät.\n"
 "\n"
-"- Kutsutut sisäiset käyttäjät: Sisäiset käyttäjät pääsevät tiimiin ja "
-"seuraamiinsa tukipyyntöihin. Tätä käyttöoikeutta voidaan muuttaa kunkin "
-"tukipyynnön kohdalla erikseen lisäämällä tai poistamalla käyttäjä "
-"seuraajaksi.\n"
-"Käyttäjä, jolla on helpdesk > järjestelmänvalvojan käyttöoikeustaso, voi "
-"silti käyttää tätä tiimiä ja sen tukipyyntöjä, vaikka hän ei nimenomaisesti "
-"kuuluisi seuraajiin.\n"
+"- Kutsutut sisäiset käyttäjät: Sisäiset käyttäjät näkevät tiimin ja "
+"seuraamansa tukipyynnöt. Tätä käyttöoikeutta voi muuttaa erikseen kunkin "
+"tukipyynnön kohdalla lisäämällä tai poistamalla käyttäjä seuraajista.\n"
+"Asiakaspalvelu > ylläpitäjä -käyttöoikeustason omaava käyttäjä näkee tämän "
+"tiimin ja sen tukipyynnöt, vaikka ei kuuluisi seuraajiin.\n"
 "\n"
-"- Kaikki sisäiset käyttäjät: Kaikki sisäiset käyttäjät voivat käyttää tiimiä "
-"ja kaikkia sen tukipyyntöjä erottelematta.\n"
+"- Kaikki sisäiset käyttäjät: Kaikki sisäiset käyttäjät näkevät tiimin ja sen "
+"tukipyynnöt.\n"
 "\n"
 "- Kutsutut portaalikäyttäjät ja kaikki sisäiset käyttäjät: Kaikki sisäiset "
-"käyttäjät voivat käyttää tiimiä ja sen kaikkia tukipyyntöjä erottelematta.\n"
-"Portaalikäyttäjät voivat käyttää vain niitä tukipyyntöjä, joita he "
-"seuraavat. Tätä käyttöoikeutta voidaan muuttaa kunkin tukipyynnön osalta "
-"erikseen lisäämällä tai poistamalla portaalikäyttäjä seuraajaksi."
+"käyttäjät näkevät tiimin ja sen kaikki tukipyynnöt.\n"
+"Portaalikäyttäjät näkevät vain tukipyynnöt, joita seuraavat. Tätä "
+"käyttöoikeutta voi muuttaa erikseen kunkin tukipyynnön osalta lisäämällä tai "
+"poistamalla portaalikäyttäjä seuraajista."
 
 #. module: helpdesk
 #: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_team_view_form
@@ -2870,7 +2872,7 @@ msgstr "Luokitus (1-5)"
 #. module: helpdesk
 #: model:ir.model.fields,field_description:helpdesk.field_helpdesk_ticket__rating_avg_text
 msgid "Rating Avg Text"
-msgstr "Kekismääräisen luokituksen teksti"
+msgstr "Arvostelun keskimääräinen teksti"
 
 #. module: helpdesk
 #: model:ir.model.fields,field_description:helpdesk.field_helpdesk_ticket__rating_last_feedback
@@ -2896,7 +2898,7 @@ msgstr "Arvion tyytyväisyys"
 #. module: helpdesk
 #: model:ir.model.fields,field_description:helpdesk.field_helpdesk_ticket__rating_last_text
 msgid "Rating Text"
-msgstr "Luokitusteksti"
+msgstr "Arvioinnin teksti"
 
 #. module: helpdesk
 #: model:ir.model.fields,field_description:helpdesk.field_helpdesk_ticket__rating_count
@@ -2936,7 +2938,7 @@ msgstr "Saavutettu päivämäärä"
 #: model:ir.model.fields.selection,name:helpdesk.selection__helpdesk_ticket__kanban_state__done
 #: model_terms:ir.ui.view,arch_db:helpdesk.portal_helpdesk_ticket
 msgid "Ready"
-msgstr "Valmis siirrettäväksi"
+msgstr "Valmis"
 
 #. module: helpdesk
 #: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_team_view_form
@@ -3475,7 +3477,7 @@ msgstr "Tiimin vaiheet"
 #. module: helpdesk
 #: model:ir.actions.act_window,name:helpdesk.email_template_action_helpdesk
 msgid "Templates"
-msgstr "Mallit"
+msgstr "Mallipohjat"
 
 #. module: helpdesk
 #. odoo-python
@@ -3635,8 +3637,12 @@ msgstr "Tukipyyntö suljettu"
 
 #. module: helpdesk
 #: model:mail.template,subject:helpdesk.solved_ticket_request_email_template
-msgid "Ticket Closed - Reference {{ object.id if object.id else 15 }}"
-msgstr "Tukipyyntö suljettu - Viite {{ object.id if object.id else 15 }}"
+msgid ""
+"Ticket Closed - Reference {{ object.ticket_ref if object.ticket_ref else "
+"15 }}"
+msgstr ""
+"Tukipyyntö suljettu - Viite {{ object.ticket_ref if object.ticket_ref else "
+"15 }}"
 
 #. module: helpdesk
 #: model:ir.model.fields,field_description:helpdesk.field_helpdesk_sla__ticket_count
@@ -3723,7 +3729,7 @@ msgstr "Tukipyyntö luotu"
 #: model_terms:ir.ui.view,arch_db:helpdesk.portal_my_home_helpdesk_ticket
 #: model_terms:ir.ui.view,arch_db:helpdesk.portal_my_home_menu_helpdesk
 msgid "Tickets"
-msgstr "Liput"
+msgstr "Tukipyynnöt"
 
 #. module: helpdesk
 #. odoo-javascript
@@ -3878,7 +3884,7 @@ msgstr "Vastuuttamaton"
 #: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_ticket_view_search_analysis
 #: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_ticket_view_search_analysis_closed
 msgid "Unassigned Tickets"
-msgstr "Vastuuttamattomat tukipyynnöt"
+msgstr "Kohdentamattomat tukipyynnöt"
 
 #. module: helpdesk
 #: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_tickets_view_search
@@ -4059,7 +4065,7 @@ msgstr ""
 #. module: helpdesk
 #: model:ir.model.fields,field_description:helpdesk.field_helpdesk_team__use_twitter
 msgid "X"
-msgstr ""
+msgstr "X"
 
 #. module: helpdesk
 #: model_terms:ir.ui.view,arch_db:helpdesk.view_helpdesk_stage_delete_wizard
@@ -4192,3 +4198,52 @@ msgstr "{{ object.name }}"
 #: model_terms:ir.ui.view,arch_db:helpdesk.team_rating_data
 msgid "{{rating.res_name if t['is_helpdesk_user'] else ''}}"
 msgstr "{{rating.res_name if t['is_helpdesk_user'] else ''}}"
+
+#~ msgid "Auto Assigment"
+#~ msgstr "Automaattinen vastuuttaminen"
+
+#~ msgid ""
+#~ "<div>\n"
+#~ "        Dear <t t-out=\"object.sudo().partner_id.name or 'Madam/"
+#~ "Sir'\">Madam/Sir</t>,<br/><br/>\n"
+#~ "        We would like to inform you that we have closed your ticket "
+#~ "(reference <t t-out=\"object.id or ''\">15</t>). \n"
+#~ "        We trust that the services provided have met your expectations "
+#~ "and that you have found a satisfactory resolution to your issue.<br/><br/"
+#~ ">\n"
+#~ "        However, if you have any further questions or comments, please do "
+#~ "not hesitate to reply to this email to re-open your ticket. \n"
+#~ "        Our team is always here to help you and we will be happy to "
+#~ "assist you with any further concerns you may have.<br/><br/>\n"
+#~ "        Thank you for choosing our services and for your cooperation "
+#~ "throughout this process. We truly value your business and appreciate the "
+#~ "opportunity to serve you.<br/><br/>\n"
+#~ "        Kind regards,<br/><br/>\n"
+#~ "        <t t-out=\"object.team_id.name or 'Helpdesk'\">Helpdesk</t> "
+#~ "Team.\n"
+#~ "    </div>\n"
+#~ "        "
+#~ msgstr ""
+#~ "<div>\n"
+#~ "        Hyvä <t t-out=\"object.sudo().partner_id.name or 'Madam/"
+#~ "Sir'\">vastaanottaja</t>,<br><br>\n"
+#~ "        Haluamme ilmoittaa teille, että olemme sulkeneet tukipyyntönne "
+#~ "(viite <t t-out=\"object.id or ''\">15</t>). \n"
+#~ "        Luotamme siihen, että tarjotut palvelut ovat vastanneet "
+#~ "odotuksianne ja että olette löytäneet tyydyttävän ratkaisun ongelmaanne."
+#~ "<br><br>\n"
+#~ "        Jos teillä on kuitenkin lisäkysymyksiä tai kommentteja, voitte "
+#~ "vastata tähän sähköpostiin ja avata tukipyyntönne uudelleen. \n"
+#~ "        Tiimimme on aina valmiina auttamaan teitä, ja autamme mielellämme "
+#~ "mahdollisissa muissa kysymyksissä.<br><br>\n"
+#~ "        Kiitos, että valitsit palvelumme ja yhteistyöstäsi tämän "
+#~ "prosessin aikana. Arvostamme todella liiketoimintaasi ja arvostamme "
+#~ "tilaisuutta palvella teitä.<br><br>\n"
+#~ "        Ystävällisin terveisin,<br><br>\n"
+#~ "       <t t-out=\"object.team_id.name or 'Helpdesk'\">Helpdesk-tiimi</"
+#~ "t>.\n"
+#~ "    </div>\n"
+#~ "        "
+
+#~ msgid "Ticket Closed - Reference {{ object.id if object.id else 15 }}"
+#~ msgstr "Tukipyyntö suljettu - Viite {{ object.id if object.id else 15 }}"

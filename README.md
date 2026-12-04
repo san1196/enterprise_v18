@@ -31,4 +31,3 @@ For a standard installation please follow the <a href="https://www.odoo.com/docu
 from the documentation.
 
 Then follow <a href="https://www.odoo.com/documentation/master/developer/howtos.html">the developer tutorials</a>
-# enterprise_v18

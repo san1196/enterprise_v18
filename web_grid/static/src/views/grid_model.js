@@ -72,24 +72,37 @@ export class GridCell {
      * @param {Number} value the value entered by the current user.
      */
     async update(value) {
+        const delta = value - this.value;
+        this._applyDelta(delta);
         return this.model.mutex.exec(async () => {
-            await this._update(value);
+            await this._update(delta);
         });
     }
 
-    async _update(value) {
-        const oldValue = this.value;
-        const result = await this.model.orm.call(
-            this.model.resModel,
-            "grid_update_cell",
-            [this.domain.toList({}), this.model.measureFieldName, value - oldValue],
-            { context: this.context }
-        );
-        if (result) {
-            this.model.actionService.doAction(result);
-            return;
+    /**
+     * @param {Number} delta the value to add to the cell on the server side.
+     */
+    async _update(delta) {
+        let result;
+        try {
+            result = await this.model.orm.call(
+                this.model.resModel,
+                "grid_update_cell",
+                [this.domain.toList({}), this.model.measureFieldName, delta],
+                { context: this.context }
+            );
+        } catch (error) {
+            this._applyDelta(-delta);
+            throw error;
         }
-        this.row.updateCell(this.column, value);
+        if (result) {
+            this._applyDelta(-delta);
+            this.model.actionService.doAction(result);
+        }
+    }
+
+    _applyDelta(delta) {
+        this.row.updateCell(this.column, this.value + delta);
         this.model.notify();
     }
 }
@@ -129,7 +142,8 @@ export class GridRow {
         const labelArray = [];
         for (const rowField of this._dataPoint.rowFields) {
             let title = this.valuePerFieldName[rowField.name];
-            if (this.model.fieldsInfo[rowField.name].type === "many2one") {
+            const fieldInfo = this.model.fieldsInfo[rowField.name];
+            if (fieldInfo.type === "many2one") {
                 if (title) {
                     title = title[1];
                 } else if (labelArray.length) {
@@ -137,6 +151,8 @@ export class GridRow {
                 } else {
                     title = "None";
                 }
+            } else if (fieldInfo.type === "selection") {
+                title = fieldInfo.selection.find(([key]) => key === title)?.[1];
             }
             if (title) {
                 labelArray.push(title);

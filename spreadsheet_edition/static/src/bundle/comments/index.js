@@ -32,7 +32,15 @@ coreTypes.add("ADD_COMMENT_THREAD");
 coreTypes.add("DELETE_COMMENT_THREAD");
 coreTypes.add("EDIT_COMMENT_THREAD");
 
-inverseCommandRegistry.add("ADD_COMMENT_THREAD", identity);
+inverseCommandRegistry.add("ADD_COMMENT_THREAD", (cmd) => [
+    {
+        type: "DELETE_COMMENT_THREAD",
+        threadId: cmd.threadId,
+        sheetId: cmd.sheetId,
+        col: cmd.col,
+        row: cmd.row,
+    },
+]);
 inverseCommandRegistry.add("DELETE_COMMENT_THREAD", identity);
 inverseCommandRegistry.add("EDIT_COMMENT_THREAD", identity);
 

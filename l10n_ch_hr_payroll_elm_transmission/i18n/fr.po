@@ -10,16 +10,16 @@
 # Manon Rondou, 2025
 # Wil Odoo, 2025
 # "Manon Rondou (ronm)" <ronm@odoo.com>, 2025, 2026.
-# Weblate <noreply-mt-weblate@weblate.org>, 2025.
+# Weblate <noreply-mt-weblate@weblate.org>, 2025, 2026.
 # Joël Michaud <joel.michaud@braintec.com>, 2025.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-10 19:07+0000\n"
-"PO-Revision-Date: 2026-04-11 09:32+0000\n"
-"Last-Translator: \"Manon Rondou (ronm)\" <ronm@odoo.com>\n"
-"Language-Team: French <https://translate.odoo.com/projects/odoo-18-l10n/"
+"POT-Creation-Date: 2026-11-13 18:05+0000\n"
+"PO-Revision-Date: 2026-11-14 10:33+0000\n"
+"Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
+"Language-Team: French <https://translate.odoo.com/projects/odoo-18/"
 "l10n_ch_hr_payroll_elm_transmission/fr/>\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
@@ -27,7 +27,7 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : ((n != 0 && n % "
 "1000000 == 0) ? 1 : 2);\n"
-"X-Generator: Weblate 5.16.2\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields,help:l10n_ch_hr_payroll_elm_transmission.field_l10n_ch_salary_certificate_profile__l10n_ch_cs_free_meals
@@ -185,6 +185,40 @@ msgstr ""
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #. odoo-python
+#: code:addons/l10n_ch_hr_payroll_elm_transmission/models/hr_payslip.py:0
+msgid ""
+"%(payslip)s: A manual Third Party Correction (2050) input disables the "
+"automatic third party offsetting: the net compensation (4900) cannot be "
+"solved. Remove either the manual 2050 input or the net compensation wage "
+"types."
+msgstr ""
+"%(payslip)s : une correction manuelle de tiers (2050) désactive la "
+"compensation automatique par un tiers : la compensation nette (4900) ne peut "
+"pas être calculée. Supprimez soit la saisie manuelle 2050, soit les types de "
+"salaire de compensation nette."
+
+#. module: l10n_ch_hr_payroll_elm_transmission
+#. odoo-python
+#: code:addons/l10n_ch_hr_payroll_elm_transmission/models/hr_payslip.py:0
+msgid ""
+"%(payslip)s: The net compensation (4900) could not be bracketed within ±%"
+"(bound).2f."
+msgstr ""
+"%(payslip)s : la compensation nette (4900) n’a pas pu être encadrée dans une "
+"plage de ±%(bound).2f."
+
+#. module: l10n_ch_hr_payroll_elm_transmission
+#. odoo-python
+#: code:addons/l10n_ch_hr_payroll_elm_transmission/models/hr_payslip.py:0
+msgid ""
+"%(payslip)s: The net compensation (4900) did not converge within %(count)s "
+"payslip evaluations."
+msgstr ""
+"%(payslip)s : le calcul de la compensation nette (4900) n’a pas convergé "
+"après %(count)s évaluations de la fiche de salaire."
+
+#. module: l10n_ch_hr_payroll_elm_transmission
+#. odoo-python
 #: code:addons/l10n_ch_hr_payroll_elm_transmission/models/l10n_ch_transmission_mixin.py:0
 msgid "%(record_name)s Missing"
 msgstr ""
@@ -229,17 +263,20 @@ msgstr ""
 "déductions"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
-#: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__hr_salary_rule__l10n_ch_salary_certificate__1
+#. odoo-python
+#: code:addons/l10n_ch_hr_payroll_elm_transmission/models/hr_salary_rule.py:0
 msgid "1. Salary"
 msgstr "1. Salaire"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
-#: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__hr_salary_rule__l10n_ch_salary_certificate__10_1
+#. odoo-python
+#: code:addons/l10n_ch_hr_payroll_elm_transmission/models/hr_salary_rule.py:0
 msgid "10.1 Regular contributions"
 msgstr "10.1 Cotisations ordinaires"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
-#: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__hr_salary_rule__l10n_ch_salary_certificate__10_2
+#. odoo-python
+#: code:addons/l10n_ch_hr_payroll_elm_transmission/models/hr_salary_rule.py:0
 msgid "10.2 Purchasing contribution"
 msgstr "10.2 Cotisations pour le rachat"
 
@@ -249,42 +286,50 @@ msgid "11 - Unknown"
 msgstr "11 - Inconnu"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
-#: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__hr_salary_rule__l10n_ch_salary_certificate__11
+#. odoo-python
+#: code:addons/l10n_ch_hr_payroll_elm_transmission/models/hr_salary_rule.py:0
 msgid "11. Net salary / Pension"
 msgstr "11. Salaire net / Pension"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
-#: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__hr_salary_rule__l10n_ch_salary_certificate__12
+#. odoo-python
+#: code:addons/l10n_ch_hr_payroll_elm_transmission/models/hr_salary_rule.py:0
 msgid "12. Withholding tax deduction"
 msgstr "12. Retenue de l'impôt à la source"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
-#: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__hr_salary_rule__l10n_ch_salary_certificate__13_1_1
+#. odoo-python
+#: code:addons/l10n_ch_hr_payroll_elm_transmission/models/hr_salary_rule.py:0
 msgid "13.1.1. Actual expenses - Trip, room and board"
 msgstr "13.1.1. Dépenses effectives - Voyage, repas, nuitées"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
-#: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__hr_salary_rule__l10n_ch_salary_certificate__13_1_2
+#. odoo-python
+#: code:addons/l10n_ch_hr_payroll_elm_transmission/models/hr_salary_rule.py:0
 msgid "13.1.2. Actual expenses - Others"
 msgstr "13.1.2. Dépenses effectives - Autres"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
-#: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__hr_salary_rule__l10n_ch_salary_certificate__13_2_1
+#. odoo-python
+#: code:addons/l10n_ch_hr_payroll_elm_transmission/models/hr_salary_rule.py:0
 msgid "13.2.1. Overall expenses - Representation"
 msgstr "13.2.1. Indemnité forfaitaire pour frais de représentation"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
-#: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__hr_salary_rule__l10n_ch_salary_certificate__13_2_2
+#. odoo-python
+#: code:addons/l10n_ch_hr_payroll_elm_transmission/models/hr_salary_rule.py:0
 msgid "13.2.2. Overall expenses - Car"
 msgstr "13.2.2. Indemnité forfaitaire pour frais de voiture"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
-#: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__hr_salary_rule__l10n_ch_salary_certificate__13_2_3
+#. odoo-python
+#: code:addons/l10n_ch_hr_payroll_elm_transmission/models/hr_salary_rule.py:0
 msgid "13.2.3. Overall expenses - Other"
 msgstr "13.2.3. Autres indemnités forfaitaires"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
-#: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__hr_salary_rule__l10n_ch_salary_certificate__13_3
+#. odoo-python
+#: code:addons/l10n_ch_hr_payroll_elm_transmission/models/hr_salary_rule.py:0
 msgid "13.3. Contributions to further education"
 msgstr "13.3. Contributions au perfectionnement"
 
@@ -315,7 +360,8 @@ msgid "13th Month Included"
 msgstr "13ème Mois Inclus"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
-#: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__hr_salary_rule__l10n_ch_salary_certificate__14
+#. odoo-python
+#: code:addons/l10n_ch_hr_payroll_elm_transmission/models/hr_salary_rule.py:0
 msgid "14. Further fringe benefits"
 msgstr "14. Autres prestations salariales accessoires"
 
@@ -326,6 +372,12 @@ msgid "14th Month"
 msgstr "14ème mois"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
+#. odoo-python
+#: code:addons/l10n_ch_hr_payroll_elm_transmission/models/hr_salary_rule.py:0
+msgid "15. Remarks"
+msgstr "15. Remarques"
+
+#. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__hr_contract__laa_solution_number__2
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__hr_payslip__laa_solution_number__2
 msgid "2 - Occupational and Non-Occupational Insured, without deductions"
@@ -334,19 +386,22 @@ msgstr ""
 "déductions"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
-#: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__hr_salary_rule__l10n_ch_salary_certificate__2_1
+#. odoo-python
+#: code:addons/l10n_ch_hr_payroll_elm_transmission/models/hr_salary_rule.py:0
 msgid "2.1 Room and board"
 msgstr "2.1 Pension, logement (chambre)"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
-#: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__hr_salary_rule__l10n_ch_salary_certificate__2_2
+#. odoo-python
+#: code:addons/l10n_ch_hr_payroll_elm_transmission/models/hr_salary_rule.py:0
 msgid "2.2 Personal use of the company car"
 msgstr "2.2 Part privée à la voiture de service"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
-#: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__hr_salary_rule__l10n_ch_salary_certificate__2_3
+#. odoo-python
+#: code:addons/l10n_ch_hr_payroll_elm_transmission/models/hr_salary_rule.py:0
 msgid "2.3 Additional salary benefits - Other"
-msgstr ""
+msgstr "2.3 Prestations salariales accessoires - Autres"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__hr_employee__l10n_ch_no_nationality__22
@@ -360,7 +415,8 @@ msgid "3 - Only Occupational Insured"
 msgstr "3 - Uniquement assuré contre les accidents du travail"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
-#: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__hr_salary_rule__l10n_ch_salary_certificate__3
+#. odoo-python
+#: code:addons/l10n_ch_hr_payroll_elm_transmission/models/hr_salary_rule.py:0
 msgid "3. Irregular Benefits"
 msgstr "3. Prestations non périodiques"
 
@@ -392,7 +448,8 @@ msgid "3rd pillar B paid by employer"
 msgstr "3e pilier B payé par l’employeur"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
-#: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__hr_salary_rule__l10n_ch_salary_certificate__4
+#. odoo-python
+#: code:addons/l10n_ch_hr_payroll_elm_transmission/models/hr_salary_rule.py:0
 msgid "4. Capital Benefits"
 msgstr "4.. Prestations en capital"
 
@@ -402,27 +459,32 @@ msgid "5 cents rounding"
 msgstr "Arrondi aux 5 cents"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
-#: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__hr_salary_rule__l10n_ch_salary_certificate__5
+#. odoo-python
+#: code:addons/l10n_ch_hr_payroll_elm_transmission/models/hr_salary_rule.py:0
 msgid "5. Ownership right in accordance with supplement"
 msgstr "5. Droits de participation selon feuille annexe"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
-#: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__hr_salary_rule__l10n_ch_salary_certificate__6
+#. odoo-python
+#: code:addons/l10n_ch_hr_payroll_elm_transmission/models/hr_salary_rule.py:0
 msgid "6. Board of directors’ compensation"
 msgstr "6. Indemnités des membres de l'administration"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
-#: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__hr_salary_rule__l10n_ch_salary_certificate__7
+#. odoo-python
+#: code:addons/l10n_ch_hr_payroll_elm_transmission/models/hr_salary_rule.py:0
 msgid "7. Other benefits"
 msgstr "7. Autres prestations"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
-#: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__hr_salary_rule__l10n_ch_salary_certificate__8
+#. odoo-python
+#: code:addons/l10n_ch_hr_payroll_elm_transmission/models/hr_salary_rule.py:0
 msgid "8. Gross Salary Total / Pension"
 msgstr "8. Salaire brut total / Pension"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
-#: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__hr_salary_rule__l10n_ch_salary_certificate__9
+#. odoo-python
+#: code:addons/l10n_ch_hr_payroll_elm_transmission/models/hr_salary_rule.py:0
 msgid "9. Contributions OASI/DI/IC/UI/NBUV"
 msgstr "9. Cotisations OASI/DI/IC/UI/NBUV"
 
@@ -527,6 +589,10 @@ msgid ""
 "files (.txt format) can be found at https://www.estv.admin.ch/de/"
 "quellensteuertarife-import-in-lohnbuchhaltungssysteme</span>"
 msgstr ""
+"<span invisible=\"import_mode == 'automatic'\" class=\"text-muted\">Les "
+"fichiers d’impôt (.txt format) sont disponibles sur https://"
+"www.estv.admin.ch/de/quellensteuertarife-import-in-lohnbuchhaltungssysteme</"
+"span>"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model_terms:ir.ui.view,arch_db:l10n_ch_hr_payroll_elm_transmission.view_l10n_ch_tax_rate_import_wizard_inherit
@@ -761,6 +827,11 @@ msgid "<strong>Source-Tax Code: </strong>"
 msgstr "<strong>Code de l’impôt à la source :</strong>"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
+#: model_terms:ir.ui.view,arch_db:l10n_ch_hr_payroll_elm_transmission.l10n_ch_elm_report_payslip
+msgid "<strong>Source-Tax Rate: </strong>"
+msgstr "<strong>Taux d’impôt à la source : </strong>"
+
+#. module: l10n_ch_hr_payroll_elm_transmission
 #: model_terms:ir.ui.view,arch_db:l10n_ch_hr_payroll_elm_transmission.report_company_master_data_document
 msgid "<strong>Sub-Number:</strong>"
 msgstr "<strong>Sous-numéro :</strong>"
@@ -783,7 +854,7 @@ msgstr "<strong>Date de sortie :</strong>"
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_accident_group__group_unit__a
 msgid "A"
-msgstr ""
+msgstr "A"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #. odoo-python
@@ -792,6 +863,8 @@ msgid ""
 "A previous payslip in the system is required for after departure payement to "
 "work."
 msgstr ""
+"Une fiche de paie précédente est requise dans le système pour que le "
+"paiement après départ fonctionne."
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model_terms:ir.ui.view,arch_db:l10n_ch_hr_payroll_elm_transmission.l10n_ch_is_report_view_form
@@ -1078,6 +1151,11 @@ msgstr "Accident - Pension"
 #: model:hr.salary.rule,name:l10n_ch_hr_payroll_elm_transmission.l10n_ch_elm_2030
 msgid "Accident - daily allowance"
 msgstr "Accident - Indemnité journalière"
+
+#. module: l10n_ch_hr_payroll_elm_transmission
+#: model:hr.salary.rule,name:l10n_ch_hr_payroll_elm_transmission.l10n_ch_elm_2030_net
+msgid "Accident - daily allowance (Net compensation)"
+msgstr "Accident - indemnité journalière (compensation nette)"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model_terms:ir.ui.view,arch_db:l10n_ch_hr_payroll_elm_transmission.hr_contract_view_form
@@ -1544,7 +1622,7 @@ msgstr "Correction en attente de l’entreprise"
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_accident_group__group_unit__b
 msgid "B"
-msgstr ""
+msgstr "B"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_tax_rate_import_wizard__canton__be
@@ -1741,7 +1819,7 @@ msgstr "Bâle-Ville"
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_accident_group__group_unit__c
 msgid "C"
-msgstr ""
+msgstr "C"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_swissdec_job_result__domain__fak-caf
@@ -1900,11 +1978,6 @@ msgstr "Certificat de salaire"
 #: model_terms:ir.ui.view,arch_db:l10n_ch_hr_payroll_elm_transmission.report_wage_types_document
 msgid "Certificate"
 msgstr "Certificat"
-
-#. module: l10n_ch_hr_payroll_elm_transmission
-#: model:ir.model.fields,field_description:l10n_ch_hr_payroll_elm_transmission.field_hr_employee__certificate
-msgid "Certificate Level"
-msgstr "Niveau du certificat"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields,field_description:l10n_ch_hr_payroll_elm_transmission.field_l10n_ch_salary_certificate_profile__certificate_template_id
@@ -2400,7 +2473,7 @@ msgstr "Confirmé"
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model_terms:ir.ui.view,arch_db:l10n_ch_hr_payroll_elm_transmission.hr_employee_view_swissdec_form
 msgid "Contact Information"
-msgstr ""
+msgstr "Informations du contact"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model_terms:ir.ui.view,arch_db:l10n_ch_hr_payroll_elm_transmission.res_config_settings_view_form
@@ -2706,7 +2779,7 @@ msgstr "Numéro du client :"
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_accident_group__group_unit__d
 msgid "D"
-msgstr ""
+msgstr "D"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__res_company__l10n_ch_transmission_language__de
@@ -2717,6 +2790,11 @@ msgstr "DE - Allemand"
 #: model:hr.salary.rule,name:l10n_ch_hr_payroll_elm_transmission.l10n_ch_elm_2025
 msgid "DI allowance"
 msgstr "Allocation AI"
+
+#. module: l10n_ch_hr_payroll_elm_transmission
+#: model:hr.salary.rule,name:l10n_ch_hr_payroll_elm_transmission.l10n_ch_elm_2025_net
+msgid "DI allowance (Net compensation)"
+msgstr "Indemnité AI (compensation nette)"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:hr.salary.rule,name:l10n_ch_hr_payroll_elm_transmission.l10n_ch_elm_2026
@@ -2766,6 +2844,11 @@ msgstr "Assurance maladie journalière 2 employeur"
 #: model:hr.salary.rule,name:l10n_ch_hr_payroll_elm_transmission.l10n_ch_elm_2035
 msgid "Daily sickness allowance"
 msgstr "Indemnité journalière de maladie"
+
+#. module: l10n_ch_hr_payroll_elm_transmission
+#: model:hr.salary.rule,name:l10n_ch_hr_payroll_elm_transmission.l10n_ch_elm_2035_net
+msgid "Daily sickness allowance (Net compensation)"
+msgstr "Indemnité journalière de maladie (compensation nette)"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:hr.salary.rule,name:l10n_ch_hr_payroll_elm_transmission.l10n_ch_elm_1250
@@ -3170,7 +3253,7 @@ msgstr "Décompte CAF"
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_accident_group__group_unit__e
 msgid "E"
-msgstr ""
+msgstr "E"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #. odoo-python
@@ -3526,7 +3609,7 @@ msgstr "Travail supplémentaire"
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_accident_group__group_unit__f
 msgid "F"
-msgstr ""
+msgstr "F"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields,field_description:l10n_ch_hr_payroll_elm_transmission.field_l10n_ch_salary_certificate_profile__l10n_ch_cs_free_transport
@@ -3801,7 +3884,7 @@ msgstr "Formation continue (certificat de salaire)"
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_accident_group__group_unit__g
 msgid "G"
-msgstr ""
+msgstr "G"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields,field_description:l10n_ch_hr_payroll_elm_transmission.field_l10n_ch_salary_certificate_profile__l10n_ch_cs_free_meals
@@ -3836,42 +3919,42 @@ msgstr "Déduction générale AVS en %"
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:hr.salary.rule,name:l10n_ch_hr_payroll_elm_transmission.l10n_ch_elm_rule_5401
 msgid "General AVS Deduction in % (2)"
-msgstr ""
+msgstr "Déduction AVS générale en % (2)"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:hr.salary.rule,name:l10n_ch_hr_payroll_elm_transmission.l10n_ch_elm_rule_5402
 msgid "General AVS Deduction in % (3)"
-msgstr ""
+msgstr "Déduction AVS générale en % (3)"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:hr.salary.rule,name:l10n_ch_hr_payroll_elm_transmission.l10n_ch_elm_rule_5403
 msgid "General AVS Deduction in % (4)"
-msgstr ""
+msgstr "Déduction AVS générale en % (4)"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:hr.salary.rule,name:l10n_ch_hr_payroll_elm_transmission.l10n_ch_elm_rule_5404
 msgid "General AVS Deduction in % (5)"
-msgstr ""
+msgstr "Déduction AVS générale en % (5)"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:hr.salary.rule,name:l10n_ch_hr_payroll_elm_transmission.l10n_ch_elm_rule_5405
 msgid "General AVS Deduction in % (6)"
-msgstr ""
+msgstr "Déduction AVS générale en % (6)"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:hr.salary.rule,name:l10n_ch_hr_payroll_elm_transmission.l10n_ch_elm_rule_5406
 msgid "General AVS Deduction in % (7)"
-msgstr ""
+msgstr "Déduction AVS générale en % (7)"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:hr.salary.rule,name:l10n_ch_hr_payroll_elm_transmission.l10n_ch_elm_rule_5407
 msgid "General AVS Deduction in % (8)"
-msgstr ""
+msgstr "Déduction AVS générale en % (8)"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:hr.salary.rule,name:l10n_ch_hr_payroll_elm_transmission.l10n_ch_elm_rule_5408
 msgid "General AVS Deduction in % (9)"
-msgstr ""
+msgstr "Déduction AVS générale en % (9)"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:hr.salary.rule,name:l10n_ch_hr_payroll_elm_transmission.l10n_ch_elm_rule_7400
@@ -3882,37 +3965,37 @@ msgstr "Déduction générale AVS en % employeur"
 #: model:hr.salary.rule,name:l10n_ch_hr_payroll_elm_transmission.l10n_ch_elm_rule_7401
 #: model:hr.salary.rule,name:l10n_ch_hr_payroll_elm_transmission.l10n_ch_elm_rule_7402
 msgid "General AVS Deduction in % Employer (2)"
-msgstr ""
+msgstr "Déduction AVS générale en % employeur (2)"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:hr.salary.rule,name:l10n_ch_hr_payroll_elm_transmission.l10n_ch_elm_rule_7403
 msgid "General AVS Deduction in % Employer (4)"
-msgstr ""
+msgstr "Déduction AVS générale en % employeur (4)"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:hr.salary.rule,name:l10n_ch_hr_payroll_elm_transmission.l10n_ch_elm_rule_7404
 msgid "General AVS Deduction in % Employer (5)"
-msgstr ""
+msgstr "Déduction AVS générale en % Employeur (5)"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:hr.salary.rule,name:l10n_ch_hr_payroll_elm_transmission.l10n_ch_elm_rule_7405
 msgid "General AVS Deduction in % Employer (6)"
-msgstr ""
+msgstr "Déduction AVS générale en % Employeur (6)"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:hr.salary.rule,name:l10n_ch_hr_payroll_elm_transmission.l10n_ch_elm_rule_7406
 msgid "General AVS Deduction in % Employer (7)"
-msgstr ""
+msgstr "Déduction AVS générale en % Employeur (7)"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:hr.salary.rule,name:l10n_ch_hr_payroll_elm_transmission.l10n_ch_elm_rule_7407
 msgid "General AVS Deduction in % Employer (8)"
-msgstr ""
+msgstr "Déduction AVS générale en % Employeur (8)"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:hr.salary.rule,name:l10n_ch_hr_payroll_elm_transmission.l10n_ch_elm_rule_7408
 msgid "General AVS Deduction in % Employer (9)"
-msgstr ""
+msgstr "Déduction AVS générale en % Employeur (9)"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model_terms:ir.ui.view,arch_db:l10n_ch_hr_payroll_elm_transmission.swissdec_wage_types_form
@@ -4082,7 +4165,7 @@ msgstr "Unité de groupe"
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_accident_group__group_unit__h
 msgid "H"
-msgstr ""
+msgstr "H"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__hr_employee__l10n_ch_pre_defined_tax_scale__hen
@@ -4234,7 +4317,7 @@ msgstr "Époux du propriétaire"
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__hr_salary_rule__l10n_ch_wage_statement__i
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_accident_group__group_unit__i
 msgid "I"
-msgstr ""
+msgstr "I"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields,field_description:l10n_ch_hr_payroll_elm_transmission.field_hr_employee_is_line_correction__id
@@ -4803,12 +4886,14 @@ msgid ""
 "It is currently not possible to import Tax rates automatically for this "
 "year, please import them manually."
 msgstr ""
+"Il n’est actuellement pas possible d’importer automatiquement les taux "
+"d’impôt pour cette année, veuillez les importer manuellement."
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__hr_salary_rule__l10n_ch_wage_statement__j
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_accident_group__group_unit__j
 msgid "J"
-msgstr ""
+msgstr "J"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_tax_rate_import_wizard__canton__ju
@@ -4901,7 +4986,7 @@ msgstr "Jura"
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__hr_salary_rule__l10n_ch_wage_statement__k
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_accident_group__group_unit__k
 msgid "K"
-msgstr ""
+msgstr "K"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #. odoo-javascript
@@ -4918,7 +5003,7 @@ msgstr "Type de résidence"
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__hr_salary_rule__l10n_ch_wage_statement__l
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_accident_group__group_unit__l
 msgid "L"
-msgstr ""
+msgstr "L"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields,field_description:l10n_ch_hr_payroll_elm_transmission.field_hr_salary_rule__l10n_ch_13th_month_hourly_included
@@ -5655,6 +5740,11 @@ msgid "Loss-of-earnings indemnity (APG)"
 msgstr "Indemnité pour perte de gain (APG)"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
+#: model:hr.salary.rule,name:l10n_ch_hr_payroll_elm_transmission.l10n_ch_elm_2000_net
+msgid "Loss-of-earnings indemnity (APG) (Net compensation)"
+msgstr "Indemnité pour perte de gain (APG) (compensation nette)"
+
+#. module: l10n_ch_hr_payroll_elm_transmission
 #: model:hr.salary.rule,name:l10n_ch_hr_payroll_elm_transmission.l10n_ch_elm_1232
 msgid "Loyalty bonus"
 msgstr "Prime de fidélité"
@@ -5727,7 +5817,7 @@ msgstr "Indemnité forfaitaire de retraite"
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__hr_salary_rule__l10n_ch_wage_statement__m
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_accident_group__group_unit__m
 msgid "M"
-msgstr ""
+msgstr "M"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__hr_employee__l10n_ch_pre_defined_tax_scale__men
@@ -5835,6 +5925,11 @@ msgid "Maternity/Paternity allowance"
 msgstr "Allocation de maternité/paternité"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
+#: model:hr.salary.rule,name:l10n_ch_hr_payroll_elm_transmission.l10n_ch_elm_2040_net
+msgid "Maternity/Paternity allowance (Net compensation)"
+msgstr "Allocation de maternité/paternité (compensation nette)"
+
+#. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__ch_yearly_report__month__5
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_ema_declaration__month__5
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_hr_payslip_montlhy_wizard__month__5
@@ -5911,9 +6006,21 @@ msgid "Military compensation benefit (CCM)"
 msgstr "Caisse de compensation militaire (CCM)"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
+#: model:hr.salary.rule,name:l10n_ch_hr_payroll_elm_transmission.l10n_ch_elm_2005_net
+msgid "Military compensation benefit (CCM) (Net compensation)"
+msgstr ""
+"Allocation pour perte de gain durant le service militaire (CCM) "
+"(compensation nette)"
+
+#. module: l10n_ch_hr_payroll_elm_transmission
 #: model:hr.salary.rule,name:l10n_ch_hr_payroll_elm_transmission.l10n_ch_elm_2020
 msgid "Military insurance compensation"
 msgstr "Indemnisation d'assurance militaire"
+
+#. module: l10n_ch_hr_payroll_elm_transmission
+#: model:hr.salary.rule,name:l10n_ch_hr_payroll_elm_transmission.l10n_ch_elm_2020_net
+msgid "Military insurance compensation (Net compensation)"
+msgstr "Indemnité de l’assurance militaire (compensation nette)"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:hr.salary.rule,name:l10n_ch_hr_payroll_elm_transmission.l10n_ch_elm_2021
@@ -6090,7 +6197,7 @@ msgstr "Mutations"
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_accident_group__group_unit__n
 msgid "N"
-msgstr ""
+msgstr "N"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #. odoo-javascript
@@ -6232,7 +6339,7 @@ msgstr "Nidwald"
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:hr.work.entry.type,name:l10n_ch_hr_payroll_elm_transmission.l10n_ch_swissdec_night_110_wt
 msgid "Night Shift 110%"
-msgstr ""
+msgstr "Travail de nuit 110 %"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:hr.salary.rule,name:l10n_ch_hr_payroll_elm_transmission.l10n_ch_elm_1075
@@ -6472,7 +6579,7 @@ msgstr "Nombre de messages avec des erreurs d'envoi"
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__hr_salary_rule__l10n_ch_yearly_statement__o
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_accident_group__group_unit__o
 msgid "O"
-msgstr ""
+msgstr "O"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.ui.menu,name:l10n_ch_hr_payroll_elm_transmission.menu_l10n_ch_avs_split
@@ -6567,7 +6674,7 @@ msgstr "Assurance-vieillesse et survivants (AVS)"
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:hr.work.entry.type,name:l10n_ch_hr_payroll_elm_transmission.l10n_ch_swissdec_oncall_125_wt
 msgid "On-call duty 125%"
-msgstr ""
+msgstr "Service de garde 125 %"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:hr.salary.rule,name:l10n_ch_hr_payroll_elm_transmission.l10n_ch_elm_1071
@@ -6724,13 +6831,13 @@ msgstr "Heures supplémentaires 125 %"
 #: model:hr.salary.rule,name:l10n_ch_hr_payroll_elm_transmission.l10n_ch_elm_rule_1066
 #: model:hr.work.entry.type,name:l10n_ch_hr_payroll_elm_transmission.l10n_ch_swissdec_overtime_150_wt
 msgid "Overtime 150%"
-msgstr ""
+msgstr "Heures supplémentaires 150 %"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:hr.salary.rule,name:l10n_ch_hr_payroll_elm_transmission.l10n_ch_elm_rule_1068
 #: model:hr.work.entry.type,name:l10n_ch_hr_payroll_elm_transmission.l10n_ch_swissdec_overtime_200_wt
 msgid "Overtime 200%"
-msgstr ""
+msgstr "Heures supplémentaires 200 %"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:hr.salary.rule,name:l10n_ch_hr_payroll_elm_transmission.l10n_ch_elm_rule_1067
@@ -6741,7 +6848,7 @@ msgstr "Heures supplémentaires après le départ"
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__hr_salary_rule__l10n_ch_yearly_statement__p
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_accident_group__group_unit__p
 msgid "P"
-msgstr ""
+msgstr "P"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model_terms:ir.ui.view,arch_db:l10n_ch_hr_payroll_elm_transmission.res_config_settings_view_form
@@ -7146,7 +7253,7 @@ msgstr "Jours fériés"
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__hr_salary_rule__l10n_ch_yearly_statement__q
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_accident_group__group_unit__q
 msgid "Q"
-msgstr ""
+msgstr "Q"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #. odoo-javascript
@@ -7158,7 +7265,7 @@ msgstr "Niveau de qualité :"
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__hr_salary_rule__l10n_ch_yearly_statement__r
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_accident_group__group_unit__r
 msgid "R"
-msgstr ""
+msgstr "R"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model_terms:ir.ui.view,arch_db:l10n_ch_hr_payroll_elm_transmission.l10n_ch_elm_report_payslip
@@ -7219,7 +7326,7 @@ msgstr "Salaire AVS de référence:"
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields,field_description:l10n_ch_hr_payroll_elm_transmission.field_hr_employee__registration_number
 msgid "Registration Number of the Employee"
-msgstr ""
+msgstr "Numéro d'enregistrement de l'employé"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields,field_description:l10n_ch_hr_payroll_elm_transmission.field_hr_payslip_is_log_line__is_correction_id
@@ -7383,7 +7490,7 @@ msgstr "Expectatives sur actions de collaborateur"
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__hr_salary_rule__l10n_ch_yearly_statement__s
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_accident_group__group_unit__s
 msgid "S"
-msgstr ""
+msgstr "S"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__hr_employee__l10n_ch_pre_defined_tax_scale__sfn
@@ -8206,6 +8313,11 @@ msgid "Subsidiary military fund"
 msgstr "Caisse militaire subsidiaire"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
+#: model:hr.salary.rule,name:l10n_ch_hr_payroll_elm_transmission.l10n_ch_elm_2010_net
+msgid "Subsidiary military fund (Net compensation)"
+msgstr "Caisse militaire subsidiaire (compensation nette)"
+
+#. module: l10n_ch_hr_payroll_elm_transmission
 #. odoo-javascript
 #: code:addons/l10n_ch_hr_payroll_elm_transmission/static/src/client_action/interoperability_client.xml:0
 msgid "Subtraction Result"
@@ -8508,7 +8620,7 @@ msgstr "Date/heure système :"
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__hr_salary_rule__l10n_ch_yearly_statement__t
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_accident_group__group_unit__t
 msgid "T"
-msgstr ""
+msgstr "T"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_tax_rate_import_wizard__canton__tg
@@ -9068,7 +9180,7 @@ msgstr "Type"
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_accident_group__group_unit__u
 msgid "U"
-msgstr ""
+msgstr "U"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields,field_description:l10n_ch_hr_payroll_elm_transmission.field_l10n_ch_lpp_insurance__uid_bfs
@@ -9207,7 +9319,7 @@ msgstr "Uri"
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_accident_group__group_unit__v
 msgid "V"
-msgstr ""
+msgstr "V"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_tax_rate_import_wizard__canton__vd
@@ -9337,7 +9449,7 @@ msgstr "Participations improprement dites"
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_accident_group__group_unit__w
 msgid "W"
-msgstr ""
+msgstr "W"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model_terms:ir.ui.view,arch_db:l10n_ch_hr_payroll_elm_transmission.report_company_master_data_document
@@ -9422,13 +9534,13 @@ msgstr "Convention salariale hors convention collective"
 #. odoo-python
 #: code:addons/l10n_ch_hr_payroll_elm_transmission/models/l10n_ch_declaration_yearly_retrospective.py:0
 msgid "Wage_statement_%(year)s_%(name)s_%(timestamp)s"
-msgstr ""
+msgstr "Wage_statement_%(year)s_%(name)s_%(timestamp)s"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #. odoo-python
 #: code:addons/l10n_ch_hr_payroll_elm_transmission/models/l10n_ch_declaration_salary_certificates.py:0
 msgid "Wage_statement_correction_%(year)s_%(name)s_%(timestamp)s"
-msgstr ""
+msgstr "Wage_statement_correction_%(year)s_%(name)s_%(timestamp)s"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model_terms:ir.ui.view,arch_db:l10n_ch_hr_payroll_elm_transmission.hr_contract_view_form
@@ -9586,7 +9698,6 @@ msgstr ""
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields,help:l10n_ch_hr_payroll_elm_transmission.field_hr_salary_rule__l10n_ch_ijm_included
-#: model:ir.model.fields,help:l10n_ch_hr_payroll_elm_transmission.field_hr_salary_rule__l10n_ch_source_tax_included
 msgid ""
 "Whether the amount is included in the basis to compute the daily sick pay "
 "deduction"
@@ -9602,6 +9713,13 @@ msgid ""
 msgstr ""
 "Si le montant est inclus dans la base de calcul de la déduction pour "
 "retraite/chômage"
+
+#. module: l10n_ch_hr_payroll_elm_transmission
+#: model:ir.model.fields,help:l10n_ch_hr_payroll_elm_transmission.field_hr_salary_rule__l10n_ch_source_tax_included
+msgid ""
+"Whether the amount is included in the basis to compute the source tax (IS) "
+"deduction"
+msgstr ""
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__hr_employee__l10n_ch_relationship_ceo__ownerwife
@@ -9734,13 +9852,13 @@ msgstr "Lieu de travail"
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_accident_group__group_unit__x
 msgid "X"
-msgstr ""
+msgstr "X"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__hr_salary_rule__l10n_ch_wage_statement__y
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_accident_group__group_unit__y
 msgid "Y"
-msgstr ""
+msgstr "Y"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields,field_description:l10n_ch_hr_payroll_elm_transmission.field_ch_yearly_report__year
@@ -9877,7 +9995,7 @@ msgstr "Votre demande est en cours de traitement par l’institution"
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_accident_group__group_unit__z
 msgid "Z"
-msgstr ""
+msgstr "Z"
 
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model:ir.model.fields.selection,name:l10n_ch_hr_payroll_elm_transmission.selection__l10n_ch_tax_rate_import_wizard__canton__zg
@@ -10008,7 +10126,10 @@ msgstr "rue..."
 #. module: l10n_ch_hr_payroll_elm_transmission
 #: model_terms:ir.ui.view,arch_db:l10n_ch_hr_payroll_elm_transmission.view_l10n_ch_avs_splits_form
 msgid "µ"
-msgstr ""
+msgstr "µ"
+
+#~ msgid "Certificate Level"
+#~ msgstr "Niveau du certificat"
 
 #~ msgid "50 %"
 #~ msgstr "50 %"

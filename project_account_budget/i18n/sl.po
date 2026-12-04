@@ -1,45 +1,48 @@
 # Translation of Odoo Server.
 # This file contains the translation of the following modules:
-# 	* project_account_budget
+# * project_account_budget
 #
 # Translators:
 # Wil Odoo, 2024
 # Aleš Pipan, 2025
 #
+# Weblate <noreply-mt-weblate@weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-03-06 18:50+0000\n"
-"PO-Revision-Date: 2024-09-25 09:44+0000\n"
-"Last-Translator: Aleš Pipan, 2025\n"
-"Language-Team: Slovenian (https://app.transifex.com/odoo/teams/41243/sl/)\n"
+"PO-Revision-Date: 2026-10-11 17:37+0000\n"
+"Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
+"Language-Team: Slovenian <https://translate.odoo.com/projects/odoo-18/"
+"project_account_budget/sl/>\n"
 "Language: sl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=4; plural=(n%100==1 ? 0 : n%100==2 ? 1 : n%100==3 || "
-"n%100==4 ? 2 : 3);\n"
+"Plural-Forms: nplurals=4; plural=n%100==1 ? 0 : n%100==2 ? 1 : n%100==3 || "
+"n%100==4 ? 2 : 3;\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: project_account_budget
 #: model_terms:ir.ui.view,arch_db:project_account_budget.project_update_default_description
 msgid ") of the"
-msgstr ""
+msgstr ") od"
 
 #. module: project_account_budget
 #: model_terms:ir.ui.view,arch_db:project_account_budget.project_update_default_description
 msgid ") of the budget is remaining."
-msgstr ""
+msgstr ") proračuna še preostaja."
 
 #. module: project_account_budget
 #: model_terms:ir.ui.view,arch_db:project_account_budget.project_update_default_description
 msgid ") of the profit is still expected."
-msgstr ""
+msgstr ") dobička se še vedno pričakuje."
 
 #. module: project_account_budget
 #: model_terms:ir.ui.view,arch_db:project_account_budget.project_update_default_description
 msgid "<u>Budget</u>"
-msgstr ""
+msgstr "<u>Proračun</u>"
 
 #. module: project_account_budget
 #: model_terms:ir.ui.view,arch_db:project_account_budget.project_update_default_description
@@ -50,7 +53,7 @@ msgstr "Konti"
 #. odoo-javascript
 #: code:addons/project_account_budget/static/src/components/project_right_side_panel/project_right_side_panel.xml:0
 msgid "Add Budget"
-msgstr ""
+msgstr "Dodaj proračun"
 
 #. module: project_account_budget
 #. odoo-javascript
@@ -95,24 +98,24 @@ msgstr "Proračuni"
 #. odoo-javascript
 #: code:addons/project_account_budget/static/src/components/project_right_side_panel/project_right_side_panel.xml:0
 msgid "Compare expected and actual revenues and costs."
-msgstr ""
+msgstr "Primerjajte pričakovane in dejanske prihodke ter stroške."
 
 #. module: project_account_budget
 #. odoo-javascript
 #: code:addons/project_account_budget/static/src/components/project_right_side_panel/project_right_side_panel.js:0
 msgid "New Budget"
-msgstr ""
+msgstr "Nov proračun"
 
 #. module: project_account_budget
 #: model_terms:ir.ui.view,arch_db:project_account_budget.project_update_default_description
 msgid "No Accounts"
-msgstr ""
+msgstr "Brez kontov"
 
 #. module: project_account_budget
 #. odoo-javascript
 #: code:addons/project_account_budget/static/src/components/project_right_side_panel/project_right_side_panel.xml:0
 msgid "No Budget"
-msgstr ""
+msgstr "Ni proračuna"
 
 #. module: project_account_budget
 #: model:ir.model,name:project_account_budget.model_project_project
@@ -148,9 +151,9 @@ msgstr "Skupaj"
 #. module: project_account_budget
 #: model_terms:ir.ui.view,arch_db:project_account_budget.project_update_default_description
 msgid "budget has been spent."
-msgstr ""
+msgstr "proračun je bil porabljen."
 
 #. module: project_account_budget
 #: model_terms:ir.ui.view,arch_db:project_account_budget.project_update_default_description
 msgid "projected profit has been realized."
-msgstr ""
+msgstr "predvideni dobiček je bil realiziran."

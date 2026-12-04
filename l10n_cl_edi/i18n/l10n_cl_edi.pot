@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-10 19:05+0000\n"
-"PO-Revision-Date: 2026-04-10 19:05+0000\n"
+"POT-Creation-Date: 2026-10-24 18:01+0000\n"
+"PO-Revision-Date: 2026-10-24 18:01+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -244,12 +244,6 @@ msgstr ""
 #. module: l10n_cl_edi
 #: model_terms:ir.ui.view,arch_db:l10n_cl_edi.informations
 msgid "<span>Reference Doc Type</span>"
-msgstr ""
-
-#. module: l10n_cl_edi
-#. odoo-python
-#: code:addons/l10n_cl_edi/models/account_move.py:0
-msgid "<strong>WARNING: Simulating %s in Demo Mode</strong>"
 msgstr ""
 
 #. module: l10n_cl_edi
@@ -812,6 +806,11 @@ msgid "DTE Has been Successfully Received"
 msgstr ""
 
 #. module: l10n_cl_edi
+#: model:ir.model.fields.selection,name:l10n_cl_edi.selection__account_move__l10n_cl_claim__pag
+msgid "DTE Paid with Cash"
+msgstr ""
+
+#. module: l10n_cl_edi
 #: model:mail.template,name:l10n_cl_edi.email_template_receipt_ack
 msgid "DTE Receipt Acknowledgment"
 msgstr ""
@@ -881,7 +880,7 @@ msgstr ""
 #. module: l10n_cl_edi
 #. odoo-python
 #: code:addons/l10n_cl_edi/models/fetchmail_server.py:0
-msgid "DTE reception status established as <b>%s</b> by incoming email"
+msgid "DTE reception status established as %s by incoming email"
 msgstr ""
 
 #. module: l10n_cl_edi
@@ -911,13 +910,14 @@ msgstr ""
 #. module: l10n_cl_edi
 #. odoo-python
 #: code:addons/l10n_cl_edi/models/account_move.py:0
-msgid "Document %s failed with the following response:"
+msgid ""
+"Document %(document)s was accepted with the following response: %(response)s"
 msgstr ""
 
 #. module: l10n_cl_edi
 #. odoo-python
 #: code:addons/l10n_cl_edi/models/account_move.py:0
-msgid "Document %s was accepted with the following response:"
+msgid "Document %s failed with the following response:"
 msgstr ""
 
 #. module: l10n_cl_edi
@@ -971,6 +971,12 @@ msgstr ""
 #. module: l10n_cl_edi
 #: model_terms:ir.ui.view,arch_db:l10n_cl_edi.res_config_settings_view_cl_form
 msgid "Email Box Electronic Invoicing"
+msgstr ""
+
+#. module: l10n_cl_edi
+#. odoo-python
+#: code:addons/l10n_cl_edi/models/l10n_cl_edi_util.py:0
+msgid "Empty response when checking DTE status."
 msgstr ""
 
 #. module: l10n_cl_edi
@@ -1088,16 +1094,7 @@ msgstr ""
 #. module: l10n_cl_edi
 #. odoo-python
 #: code:addons/l10n_cl_edi/models/fetchmail_server.py:0
-msgid ""
-"Incoming SII DTE result:<br/> <li><b>ESTADO</b>: "
-"%(status)s</li><li><b>REVISIONDTE/ESTADO</b>: "
-"%(error_status)s</li><li><b>REVISIONDTE/DETALLE</b>: %(details)s</li>"
-msgstr ""
-
-#. module: l10n_cl_edi
-#. odoo-python
-#: code:addons/l10n_cl_edi/models/fetchmail_server.py:0
-msgid "Incoming SII DTE result:<br/><li><b>ESTADO</b>: %s</li>"
+msgid "Incoming SII DTE result: %s"
 msgstr ""
 
 #. module: l10n_cl_edi
@@ -1289,6 +1286,17 @@ msgstr ""
 #. module: l10n_cl_edi
 #: model:ir.model.fields.selection,name:l10n_cl_edi.selection__res_company__l10n_cl_sii_regional_office__ur_melipilla
 msgid "Melipilla"
+msgstr ""
+
+#. module: l10n_cl_edi
+#: model:ir.model.fields.selection,name:l10n_cl_edi.selection__account_move__l10n_cl_claim__eri
+msgid "Merchandise and Service Receipt Acknowledge Printed in Previous Month"
+msgstr ""
+
+#. module: l10n_cl_edi
+#: model:ir.model.fields.selection,name:l10n_cl_edi.selection__account_move__l10n_cl_claim__erg
+msgid ""
+"Merchandise and Service Receipt Acknowledge in Delivery Guide Previous Month"
 msgstr ""
 
 #. module: l10n_cl_edi
@@ -1557,6 +1565,11 @@ msgstr ""
 #. module: l10n_cl_edi
 #: model:ir.model.fields.selection,name:l10n_cl_edi.selection__account_move__l10n_cl_claim__nca
 msgid "Reception of Cancellation that References Document"
+msgstr ""
+
+#. module: l10n_cl_edi
+#: model:ir.model.fields.selection,name:l10n_cl_edi.selection__account_move__l10n_cl_claim__enc
+msgid "Reception of Credit note different to Cancellation"
 msgstr ""
 
 #. module: l10n_cl_edi
@@ -1953,6 +1966,22 @@ msgid "The document type with code %(code)s cannot be %(status)s"
 msgstr ""
 
 #. module: l10n_cl_edi
+#. odoo-python
+#: code:addons/l10n_cl_edi/models/account_move.py:0
+msgid ""
+"The maximum amount of Activities Names is 4. Please go to your company and "
+"select only 4 or less options."
+msgstr ""
+
+#. module: l10n_cl_edi
+#. odoo-python
+#: code:addons/l10n_cl_edi/models/res_company.py:0
+msgid ""
+"The maximum amount of Activities Names is 4. Please select only 4 or less "
+"options."
+msgstr ""
+
+#. module: l10n_cl_edi
 #: model_terms:ir.ui.view,arch_db:l10n_cl_edi.res_config_settings_view_cl_form
 msgid "The parameters to configure the signature certificate."
 msgstr ""
@@ -1987,7 +2016,7 @@ msgid ""
 "    Claimed: the DTE was claimed by us for vendor bills, by our customers for customer invoices.\n"
 "    Accepted: the DTE was accepted by us for vendor bills, by our customers for customer invoices.\n"
 "    Reception 19983: means that the merchandise or services reception has been created and sent.\n"
-"    Accepted and RG 19983: means that both the content of the document has been accepted and the merchandise or \n"
+"    Accepted and RG 19983: means that both the content of the document has been accepted and the merchandise or\n"
 "services reception has been received as well.\n"
 "    "
 msgstr ""
@@ -2320,6 +2349,12 @@ msgstr ""
 #. module: l10n_cl_edi
 #. odoo-python
 #: code:addons/l10n_cl_edi/models/account_move.py:0
+msgid "WARNING: Simulating %s in Demo Mode"
+msgstr ""
+
+#. module: l10n_cl_edi
+#. odoo-python
+#: code:addons/l10n_cl_edi/models/account_move.py:0
 msgid "Warning:"
 msgstr ""
 
@@ -2328,6 +2363,11 @@ msgstr ""
 #: code:addons/l10n_cl_edi/models/account_move.py:0
 #: code:addons/l10n_cl_edi/wizard/account_move_debit.py:0
 msgid "Where it says: %(original_text)s should say: %(corrected_text)s"
+msgstr ""
+
+#. module: l10n_cl_edi
+#: model:ir.model.fields.selection,name:l10n_cl_edi.selection__account_move__l10n_cl_claim__ced
+msgid "Yielded DTE"
 msgstr ""
 
 #. module: l10n_cl_edi

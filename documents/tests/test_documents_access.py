@@ -466,6 +466,7 @@ class TestDocumentsAccess(TransactionCaseDocuments):
 
         self.folder_a.action_update_access_rights(partners={self.internal_user.partner_id.id: ('edit', False)})
         self.folder_b.action_update_access_rights(partners={self.internal_user.partner_id.id: ('view', False)})
+        self.document_gif.action_update_access_rights(partners={self.internal_user.partner_id.id: ('edit', False)})
         with self.assertRaises(AccessError):
             self.document_gif.with_user(self.internal_user).folder_id = self.folder_a
 
@@ -672,6 +673,18 @@ class TestDocumentsAccess(TransactionCaseDocuments):
         self.folder_a_a.action_update_access_rights(access_internal='edit')
         self.folder_a.with_user(self.internal_user).unlink()
         self.assertFalse(self.folder_a_a.exists())
+
+    @mute_logger('odoo.addons.base.models.ir_rule')
+    def test_archiving_as_portal(self):
+        """Check that (un)archiving is not allowed to portal users."""
+        self.folder_a.action_update_access_rights(partners={self.portal_user.partner_id: ("edit", False)})
+        with self.assertRaises(UserError):
+            self.folder_a.with_user(self.portal_user).action_archive()
+        self.folder_a.action_archive()
+        self.assertFalse(self.folder_a.active)
+        with self.assertRaises(UserError):
+            self.folder_a.with_user(self.portal_user).action_unarchive()
+        self.folder_a.with_user(self.portal_user).sudo().action_unarchive()
 
     @mute_logger('odoo.addons.base.models.ir_rule')
     def test_archiving_with_children(self):
@@ -1012,6 +1025,39 @@ class TestDocumentsAccess(TransactionCaseDocuments):
         self.assertFalse(copied_document.folder_id)
         self.assertEqual(copied_document.owner_id, self.internal_user)
 
+        # Cannot copy in the drive of someone else
+        with self.assertRaises(AccessError):
+            documents.with_user(self.internal_user).copy({'owner_id': self.doc_user.id})
+
+        # Cannot read an attachment through the copy
+        secret_document = self.env['documents.document'].create({
+            'name': 'secret.txt',
+            'raw': b'secret',
+            'owner_id': self.doc_user.id,
+            'access_internal': 'none',
+            'access_via_link': 'none',
+        })
+        self.assertEqual(secret_document.with_user(self.internal_user).user_permission, 'none')
+        secret_attachment_id = secret_document.attachment_id.id
+        self.env.invalidate_all()
+        with self.assertRaises(AccessError):
+            self.document_txt.with_user(self.internal_user).copy({'attachment_id': secret_attachment_id})
+
+        # Cannot copy in a folder without edit permission
+        private_folder = self.env['documents.document'].create({
+            'type': 'folder',
+            'name': 'Private Folder',
+            'owner_id': self.doc_user.id,
+            'access_internal': 'none',
+            'access_via_link': 'none',
+        })
+        self.assertEqual(private_folder.with_user(self.internal_user).user_permission, 'none')
+        my_folder = self.env['documents.document'].with_user(self.internal_user).create({'type': 'folder', 'name': 'My Folder'})
+        with self.assertRaises(AccessError):
+            my_folder.copy({'folder_id': private_folder.id})
+        with self.assertRaises(AccessError):
+            self.document_txt.with_user(self.internal_user).copy({'folder_id': private_folder.id})
+
         self.folder_b.action_update_access_rights(partners={self.internal_user.partner_id: ('edit', False)})
         self.document_gif.action_update_access_rights(partners={self.internal_user.partner_id: (False, False)})
         self.document_gif.access_internal = 'none'
@@ -1022,6 +1068,8 @@ class TestDocumentsAccess(TransactionCaseDocuments):
         self.document_gif.action_update_access_rights(partners={self.internal_user.partner_id: ('view', False)})
         # Copying folders is also possible
         (documents | self.folder_b).with_user(self.internal_user).copy()
+        with self.assertRaises(AccessError, msg='Only Documents Managers can set aliases'):
+            self.folder_b.with_user(self.internal_user).copy({'alias_name': 'copy_alias'})
 
         gif_copy, txt_copy = documents.with_user(self.internal_user).copy()
         self.assertEqual((gif_copy | txt_copy).owner_id, self.internal_user)
@@ -1093,10 +1141,15 @@ class TestDocumentsAccess(TransactionCaseDocuments):
         self.assertFalse(copied_folder.folder_id)
         self.assertEqual(copied_folder.owner_id, self.internal_user)
 
+        # Check that portal cannot copy, even in a folder they can edit
+        self.folder_b.action_update_access_rights(partners={self.portal_user.partner_id: ('edit', False)})
+        with self.assertRaises(AccessError):
+            self.document_gif.with_user(self.portal_user).copy()
+
         # Check that portal can not copy in his drive (no drive)
         self.folder_b.action_update_access_rights(access_via_link = 'edit', partners={self.portal_user.partner_id: ('edit', False)})
         with self.assertRaises(ValidationError):
-            self.folder_b.with_user(self.portal_user).copy()
+            self.folder_b.with_user(self.portal_user).sudo().copy()
 
     @mute_logger('odoo.addons.base.models.ir_rule')
     def test_deleting_in_non_edit_folder(self):
@@ -1113,11 +1166,11 @@ class TestDocumentsAccess(TransactionCaseDocuments):
             'access_ids': [Command.create({'partner_id': self.doc_user.partner_id.id, 'role': 'edit'})],
         })
         # User creates two documents in that folder
-        user_doc_1, user_doc_2 = user_docs = self.env['documents.document'].with_user(self.doc_user).create([{
+        user_doc_1, user_doc_2, user_doc_3 = user_docs = self.env['documents.document'].with_user(self.doc_user).create([{
             'folder_id': folder.id,
             'name': f'User doc #{idx}',
             'type': 'binary',
-        } for idx in range(2)])
+        } for idx in range(3)])
         self.assertEqual(user_docs.owner_id, self.doc_user)
         # Manager removes user's role on the folder
         folder.with_user(self.document_manager).action_update_access_rights(
@@ -1138,6 +1191,8 @@ class TestDocumentsAccess(TransactionCaseDocuments):
         self.assertEqual(user_doc_2.with_user(self.doc_user).user_permission, 'edit')
         with self.assertRaises(UserError, msg="Editor without edit permission on folder shouldn't be able to archive"):
             user_doc_2.with_user(self.doc_user).action_archive()
+        with self.assertRaises(AccessError, msg="Editor without edit permission on folder shouldn't be able to archive"):
+            user_doc_2.with_user(self.doc_user).active = False
         with self.assertRaises(UserError, msg="Editor without edit permission on folder shouldn't be able to delete"):
             user_doc_2.with_user(self.doc_user).unlink()
 
@@ -1148,6 +1203,12 @@ class TestDocumentsAccess(TransactionCaseDocuments):
         user_doc_2.folder_id.sudo().access_internal = 'view'
         with self.assertRaises(UserError, msg="Editor with view permission on folder shouldn't be able to delete"):
             user_doc_2.with_user(self.doc_user).unlink()
+
+        user_doc_3.with_user(self.document_manager).owner_id = self.document_manager
+        user_doc_3.with_user(self.document_manager).action_update_access_rights(
+            partners={self.doc_user.partner_id: ('view', None)},
+        )
+        self.assertFalse((user_doc_2 | user_doc_3)._filtered_access('unlink'))
 
     def test_updating_owner(self):
         self.assertEqual(self.folder_a_a.owner_id, self.doc_user)

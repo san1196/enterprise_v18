@@ -89,6 +89,15 @@
                     Default Scale
                 </Property>
                 <Property
+                    name="'default_range'"
+                    type="'selection'"
+                    value="modelParams.defaultRange"
+                    childProps="{ choices: defaultRangesChoices }"
+                    onChange.bind="onViewAttributeChanged"
+                >
+                    Default Range
+                </Property>
+                <Property
                     name="'color'"
                     type="'selection'"
                     value="modelParams.colorField"

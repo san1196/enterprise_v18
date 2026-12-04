@@ -6,13 +6,13 @@
 # Martin Trigaux, 2018
 # Boško Stojaković <bluesoft83@gmail.com>, 2018
 # Bole <bole@dajmi5.com>, 2018
-# Weblate <noreply-mt-weblate@weblate.org>, 2025.
+# Weblate <noreply-mt-weblate@weblate.org>, 2025, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server saas~11.5+e\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-12-29 18:45+0000\n"
-"PO-Revision-Date: 2025-12-31 11:56+0000\n"
+"PO-Revision-Date: 2026-04-17 16:21+0000\n"
 "Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Bosnian <https://translate.odoo.com/projects/odoo-18/voip/bs/>"
 "\n"
@@ -22,7 +22,7 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
-"X-Generator: Weblate 5.14.3\n"
+"X-Generator: Weblate 5.16.2\n"
 
 #. module: voip
 #. odoo-javascript
@@ -164,7 +164,7 @@ msgstr ""
 #: model:ir.model.fields.selection,name:voip.selection__res_users__how_to_call_on_mobile__ask
 #: model:ir.model.fields.selection,name:voip.selection__res_users_settings__how_to_call_on_mobile__ask
 msgid "Ask"
-msgstr ""
+msgstr "Pitaj"
 
 #. module: voip
 #. odoo-javascript
@@ -367,7 +367,7 @@ msgstr "Kupac"
 #. module: voip
 #: model:ir.model.fields.selection,name:voip.selection__voip_provider__mode__demo
 msgid "Demo"
-msgstr ""
+msgstr "Demo"
 
 #. module: voip
 #: model:ir.model.fields.selection,name:voip.selection__res_users__how_to_call_on_mobile__phone
@@ -590,7 +590,7 @@ msgstr "Mobilni:"
 #. odoo-javascript
 #: code:addons/voip/static/src/softphone/correspondence_details.js:0
 msgid "Mute"
-msgstr ""
+msgstr "Utišaj"
 
 #. module: voip
 #: model:ir.model.fields,field_description:voip.field_voip_provider__name
@@ -629,12 +629,12 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/voip/static/src/softphone/correspondence_details.xml:0
 msgid "On Hold"
-msgstr ""
+msgstr "Na čekanju"
 
 #. module: voip
 #: model:ir.model.fields.selection,name:voip.selection__voip_call__state__ongoing
 msgid "Ongoing"
-msgstr ""
+msgstr "U tijeku"
 
 #. module: voip
 #. odoo-javascript
@@ -672,7 +672,7 @@ msgstr "Telefon"
 #. module: voip
 #: model:ir.model.fields,field_description:voip.field_voip_call__phone_number
 msgid "Phone Number"
-msgstr ""
+msgstr "Broj telefona"
 
 #. module: voip
 #. odoo-javascript
@@ -709,7 +709,7 @@ msgstr "Proizvodnja"
 #. odoo-javascript
 #: code:addons/voip/static/src/softphone/softphone.js:0
 msgid "Recent"
-msgstr ""
+msgstr "Nedavno"
 
 #. module: voip
 #. odoo-javascript
@@ -760,7 +760,7 @@ msgstr "Odgovoran"
 #. odoo-javascript
 #: code:addons/voip/static/src/softphone/correspondence_details.js:0
 msgid "Resume"
-msgstr ""
+msgstr "CV"
 
 #. module: voip
 #. odoo-javascript
@@ -777,7 +777,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/voip/static/src/softphone/correspondence_details.xml:0
 msgid "Schedule Activity"
-msgstr ""
+msgstr "Zakaži aktivnost"
 
 #. module: voip
 #. odoo-javascript
@@ -937,7 +937,7 @@ msgstr "Prenos"
 #. odoo-javascript
 #: code:addons/voip/static/src/softphone/transfer_popover.xml:0
 msgid "Transfer to"
-msgstr ""
+msgstr "Transfer na"
 
 #. module: voip
 #. odoo-javascript
@@ -949,7 +949,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/voip/static/src/softphone/correspondence_details.js:0
 msgid "Unmute"
-msgstr ""
+msgstr "Uključi zvuk"
 
 #. module: voip
 #: model:ir.model,name:voip.model_res_users
@@ -959,7 +959,7 @@ msgstr "Korisnik"
 #. module: voip
 #: model:ir.model,name:voip.model_res_users_settings
 msgid "User Settings"
-msgstr ""
+msgstr "Korisničke postavke"
 
 #. module: voip
 #. odoo-javascript

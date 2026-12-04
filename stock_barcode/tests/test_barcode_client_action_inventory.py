@@ -31,6 +31,7 @@ class TestInventoryAdjustmentBarcodeClientAction(TestBarcodeClientAction):
         - Add a product with the form view.
         - Validate
         """
+        self.clean_access_rights()
         self.start_tour("/odoo/barcode", 'test_inventory_adjustment', login='admin', timeout=180)
 
         inventory_moves = self.env['stock.move'].search([('product_id', 'in', [self.product1.id, self.product2.id]),
@@ -305,6 +306,7 @@ class TestInventoryAdjustmentBarcodeClientAction(TestBarcodeClientAction):
 
     def test_inventory_image_visible_for_quant(self):
         """ Ensure the product's image is visible in the Barcode quant form view."""
+        self.clean_access_rights()
         # Load an image and use it for a product.
         img_url = 'stock_barcode/static/img/barcode.png'
         img_content = base64.b64encode(file_open(img_url, "rb").read())
@@ -515,8 +517,8 @@ class TestInventoryAdjustmentBarcodeClientAction(TestBarcodeClientAction):
         # Enables multilocations and tracking.
         grp_multi_loc = self.env.ref('stock.group_stock_multi_locations')
         grp_lot = self.env.ref('stock.group_production_lot')
-        self.env.user.write({'groups_id': [(4, grp_multi_loc.id, 0)]})
-        self.env.user.write({'groups_id': [(4, grp_lot.id, 0)]})
+        grp_uom = self.env.ref('uom.group_uom')
+        self.env.user.write({'groups_id': [Command.link(grp_multi_loc.id), Command.link(grp_lot.id), Command.link(grp_uom.id)]})
         Quant = self.env['stock.quant']
 
         # Creates some lots and serial numbers.
@@ -531,6 +533,8 @@ class TestInventoryAdjustmentBarcodeClientAction(TestBarcodeClientAction):
             Quant._update_available_quantity(self.productserial1, self.stock_location, 1, lot_id=sn)
         Quant._update_available_quantity(self.productlot1, self.stock_location, 3, lot_id=lots[0])
         Quant._update_available_quantity(self.productlot1, self.stock_location, 4, lot_id=lots[1])
+        self.product1.uom_id = self.uom_dozen
+        self.uom_dozen.action_archive()
         Quant._update_available_quantity(self.product1, self.stock_location, 5)
 
         # Mark added quants as to count.
@@ -547,7 +551,7 @@ class TestInventoryAdjustmentBarcodeClientAction(TestBarcodeClientAction):
         grp_show_quantity_count = self.env.ref('stock_barcode.group_barcode_show_quantity_count')
         group_user = self.env.ref('base.group_user')
         group_user.write({'implied_ids': [(3, grp_show_quantity_count.id)]})
-        self.env.user.write({'groups_id': [(3, grp_show_quantity_count.id)]})
+        self.env.user.write({'groups_id': [Command.unlink(grp_show_quantity_count.id), Command.unlink(grp_uom.id)]})
         self.start_tour("/odoo/barcode", 'test_inventory_setting_show_quantity_to_count_off', login='admin', timeout=180)
 
     def test_inventory_using_buttons(self):

@@ -50,7 +50,7 @@ patch(PosStore.prototype, {
                 isBasicPrint: basic,
                 isEarlyPrint: printBillActionTriggered,
             });
-        } else if (!order.nb_print) {
+        } else if (!order.it_fiscal_receipt_number) {
             try {
                 printResult = order.to_invoice
                     ? await this.fiscalPrinter.printFiscalInvoice({ order })
@@ -64,7 +64,7 @@ patch(PosStore.prototype, {
 
             if (printResult.success) {
                 Object.assign(updateData, {
-                    it_fiscal_receipt_number: printResult.addInfo.fiscalReceiptNumber,
+                    it_fiscal_receipt_number: `${printResult.addInfo.fiscalReceiptNumber}|${printResult.addInfo.serialNumber}`,
                     it_fiscal_receipt_date: printResult.addInfo.fiscalReceiptDate,
                     it_z_rep_number: printResult.addInfo.zRepNumber,
                 });

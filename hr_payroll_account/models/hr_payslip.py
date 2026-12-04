@@ -53,17 +53,19 @@ class HrPayslip(models.Model):
         # Map all payslips by structure journal and pay slips month.
         # Case 1: Batch all the payslips together -> {'journal_id': {'month': slips}}
         # Case 2: Generate account move separately -> [{'journal_id': {'month': slip}}]
-        if self.company_id.batch_payroll_move_lines:
-            all_slip_mapped_data = defaultdict(lambda: defaultdict(lambda: self.env['hr.payslip']))
-            for slip in payslips_to_post:
-                all_slip_mapped_data[slip.struct_id.journal_id.id][slip.date or fields.Date.end_of(slip.date_to, 'month')] |= slip
-            all_slip_mapped_data = [all_slip_mapped_data]
-        else:
-            all_slip_mapped_data = [{
-                slip.struct_id.journal_id.id: {
-                    slip.date or fields.Date.end_of(slip.date_to, 'month'): slip
-                }
-            } for slip in payslips_to_post]
+        all_slip_mapped_data = []
+        for company, company_payslips in payslips_to_post.grouped('company_id').items():
+            if company.batch_payroll_move_lines:
+                slip_mapped_data = defaultdict(lambda: defaultdict(lambda: self.env['hr.payslip']))
+                for slip in company_payslips:
+                    slip_mapped_data[slip.struct_id.journal_id.id][slip.date or fields.Date.end_of(slip.date_to, 'month')] |= slip
+                all_slip_mapped_data.append(slip_mapped_data)
+            else:
+                all_slip_mapped_data += [{
+                    slip.struct_id.journal_id.id: {
+                        slip.date or fields.Date.end_of(slip.date_to, 'month'): slip
+                    }
+                } for slip in company_payslips]
 
         account_move_vals = []
         slips_date_tuples = []

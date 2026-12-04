@@ -396,6 +396,7 @@ export class DocumentsControlPanel extends ControlPanel {
 
     get canDuplicateSelection() {
         return (
+            this.documentService.userIsInternal &&
             this.currentFolderId !== "TRASH" &&
             this.documentService.isEditable(
                 this.env.searchModel.getFolderById(this.currentFolderId)
@@ -509,8 +510,10 @@ export class DocumentsControlPanel extends ControlPanel {
     }
 
     get pathBreadcrumbs() {
-        // users come from another app
-        if (this.env.model.config.context.active_model) {
+        if (
+            this.env.model.config.context.active_model || // Users come from another app
+            this.env.model.config.context.documents_show_default_breadcrumb // Users come from many2one
+        ) {
             return [
                 ...this.env.config.breadcrumbs.slice(0, -1),
                 {

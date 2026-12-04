@@ -8,7 +8,7 @@ from zeep.exceptions import Fault
 
 from odoo import _, fields, models
 from odoo.addons.l10n_nl_reports_sbr.wizard.l10n_nl_reports_sbr_tax_report_wizard import (
-    _create_soap_client,
+    _create_soap_client_logius,
 )
 
 
@@ -38,10 +38,18 @@ class L10nNlSBRStatusService(models.Model):
                 key_pem = base64.b64decode(cert_sudo.private_key_id.pem_key)
                 ongoing_processes_responses = {}
                 wsdl = 'https://' + ('preprod-' if process.is_test else '') + 'dgp2.procesinfrastructuur.nl/wus/2.0/statusinformatieservice/1.2?wsdl'
+                service_address = 'https://' + ('wus.preproductie.digipoort.' if process.is_test else 'wus.digipoort.') + 'logius.nl/wus/2.0/statusinformatieservice/1.2'
 
                 try:
-                    delivery_client = _create_soap_client(wsdl, f, cer_pem, key_pem)
-                    ongoing_processes_responses[process] = delivery_client.service.getStatussenProces(
+                    _delivery_client, delivery_service = _create_soap_client_logius(
+                        wsdl,
+                        f,
+                        cer_pem,
+                        key_pem,
+                        serv_root_cert,
+                        service_address,
+                    )
+                    ongoing_processes_responses[process] = delivery_service.getStatussenProces(
                         kenmerk=process.kenmerk,
                         autorisatieAdres='http://geenausp.nl',
                     )
@@ -58,7 +66,8 @@ class L10nNlSBRStatusService(models.Model):
                                 'id': process.kenmerk,
                                 'error': error_description,
                             }
-                        process.closing_entry_id.with_context(no_new_invoice=True).message_post(subject=subject, body=body, author_id=self.env.ref('base.partner_root').id, subtype_id=self.env.ref('mail.mt_comment').id)
+                        if process.closing_entry_id:
+                            process.closing_entry_id.with_context(no_new_invoice=True).message_post(subject=subject, body=body, author_id=self.env.ref('base.partner_root').id, subtype_id=self.env.ref('mail.mt_comment').id)
                 except ConnectionError:
                     # In case the server or the connection is not accessible at the moment,
                     # we'll just skip this process and trigger a new cron for later
@@ -79,10 +88,12 @@ class L10nNlSBRStatusService(models.Model):
                                 'error': status.statusomschrijving,
                                 'detailed_error': status.statusFoutcode.foutbeschrijving,
                             }
-                        process.closing_entry_id.with_context(no_new_invoice=True).message_post(subject=subject, body=body, author_id=self.env.ref('base.partner_root').id, subtype_id=self.env.ref('mail.mt_comment').id)
+                        if process.closing_entry_id:
+                            process.closing_entry_id.with_context(no_new_invoice=True).message_post(subject=subject, body=body, author_id=self.env.ref('base.partner_root').id, subtype_id=self.env.ref('mail.mt_comment').id)
+
                     break
                 if status.statuscode == '500':
-                    # See "Statussenflow - Aanleverproces Belastingdienst": https://aansluiten.procesinfrastructuur.nl/site/binaries/content/assets/documentatie/statussen-en-foutcodes/illustraties/statussenflow-sbr-bd-aanleveren-wus12.png
+                    # See "Statussenflow - Aanleverproces Belastingdienst": https://www.logius.nl/domeinen/publieke-diensten/digipoort
                     process.is_done = True
                     ongoing_processes -= process
                     if not process.is_test:
@@ -93,7 +104,8 @@ class L10nNlSBRStatusService(models.Model):
                                 'report_name': process.report_name,
                                 'id': process.kenmerk,
                             }
-                        process.closing_entry_id.with_context(no_new_invoice=True).message_post(subject=subject, body=body, author_id=self.env.ref('base.partner_root').id, subtype_id=self.env.ref('mail.mt_comment').id)
+                        if process.closing_entry_id:
+                            process.closing_entry_id.with_context(no_new_invoice=True).message_post(subject=subject, body=body, author_id=self.env.ref('base.partner_root').id, subtype_id=self.env.ref('mail.mt_comment').id)
                     break
 
         if ongoing_processes:

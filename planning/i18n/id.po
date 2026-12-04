@@ -7,13 +7,14 @@
 # Abe Manyo, 2025
 #
 # Weblate <noreply-mt-weblate@weblate.org>, 2026.
+# "Nurul Aini Akrima Sabila (nuaas)" <nuaas@odoo.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-10 18:47+0000\n"
-"PO-Revision-Date: 2026-01-17 09:10+0000\n"
-"Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
+"POT-Creation-Date: 2026-06-12 17:46+0000\n"
+"PO-Revision-Date: 2026-11-17 11:45+0000\n"
+"Last-Translator: \"Nurul Aini Akrima Sabila (nuaas)\" <nuaas@odoo.com>\n"
 "Language-Team: Indonesian <https://translate.odoo.com/projects/odoo-18/"
 "planning/id/>\n"
 "Language: id\n"
@@ -21,7 +22,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 5.14.3\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: planning
 #. odoo-python
@@ -1340,7 +1341,7 @@ msgstr "Peran Default"
 #. module: planning
 #: model_terms:ir.ui.view,arch_db:planning.resource_resource_search_view_inherit
 msgid "Default Roles"
-msgstr "Peran-Peran Default"
+msgstr "Peran Default"
 
 #. module: planning
 #: model_terms:ir.ui.view,arch_db:planning.employee_no_email_list_wizard
@@ -1586,12 +1587,12 @@ msgstr "Pertama Anda harus menentukan tanggal undangan."
 #. module: planning
 #: model_terms:ir.ui.view,arch_db:planning.view_employee_filter_inherit_hr
 msgid "Fixed Hours"
-msgstr "Jam-Jam Tetap"
+msgstr "Jam Tetap"
 
 #. module: planning
 #: model_terms:ir.ui.view,arch_db:planning.view_employee_filter_inherit_hr
 msgid "Flexible Hours"
-msgstr "Jam-Jam Fleksibel"
+msgstr "Jam Fleksibel"
 
 #. module: planning
 #: model:ir.model.fields.selection,name:planning.selection__planning_slot__allocation_type__forecast
@@ -1720,7 +1721,7 @@ msgstr "Masukkan Shift Kosong"
 #. module: planning
 #: model:ir.model.fields,field_description:planning.field_planning_planning__include_unassigned
 msgid "Includes Open Shifts"
-msgstr "Masukkan Shift-Shift Kosong"
+msgstr "Masukkan Shift Kosong"
 
 #. module: planning
 #: model_terms:ir.actions.act_window,help:planning.planning_action_roles
@@ -2028,7 +2029,7 @@ msgstr "Shift Kosong"
 #: model_terms:ir.ui.view,arch_db:planning.planning_view_search_base
 #: model_terms:ir.ui.view,arch_db:planning.slot_report
 msgid "Open Shifts"
-msgstr "Shift-Shift Kosong"
+msgstr "Shift Kosong"
 
 #. module: planning
 #: model_terms:ir.ui.view,arch_db:planning.open_slots_list_template
@@ -2245,7 +2246,7 @@ msgstr "Proyektor"
 #: model:ir.model.fields,field_description:planning.field_planning_slot__slot_properties
 #: model_terms:ir.ui.view,arch_db:planning.planning_view_search
 msgid "Properties"
-msgstr "Properti-Properti"
+msgstr "Properti"
 
 #. module: planning
 #. odoo-javascript
@@ -2302,7 +2303,7 @@ msgstr "Recurrency"
 #. module: planning
 #: model_terms:ir.ui.view,arch_db:planning.res_config_settings_view_form
 msgid "Recurring Shifts"
-msgstr "Shift-Shift Rutin"
+msgstr "Shift Rutin"
 
 #. module: planning
 #. odoo-javascript
@@ -2378,7 +2379,7 @@ msgstr "Permintaan untuk Penggantian"
 #: model_terms:ir.ui.view,arch_db:planning.planning_view_form
 #: model_terms:ir.ui.view,arch_db:planning.planning_view_form_in_gantt
 msgid "Reset to Draft"
-msgstr "Reset ke Rancangan"
+msgstr "Reset ke Draft"
 
 #. module: planning
 #: model:ir.model.fields,field_description:planning.field_planning_analysis_report__resource_id
@@ -2453,7 +2454,7 @@ msgstr "Peran:"
 #: model_terms:ir.ui.view,arch_db:planning.resource_resource_search_view_inherit
 #: model_terms:ir.ui.view,arch_db:planning.view_employee_filter_inherit_hr
 msgid "Roles"
-msgstr "Peran-Peran"
+msgstr "Peran"
 
 #. module: planning
 #: model:ir.model.fields,help:planning.field_hr_employee__planning_role_ids
@@ -2621,7 +2622,7 @@ msgstr "List Templat Shift"
 #: model:ir.model.fields,field_description:planning.field_planning_slot__template_id
 #: model:ir.ui.menu,name:planning.planning_menu_settings_shift_template
 msgid "Shift Templates"
-msgstr "Templat-Templat Shift"
+msgstr "Template Shift"
 
 #. module: planning
 #. odoo-javascript
@@ -2816,8 +2817,9 @@ msgstr "Jam mulai tidak boleh negatif."
 #. odoo-python
 #: code:addons/planning/models/planning_template.py:0
 msgid ""
-"The start hour cannot be before the end hour for a one-day shift template."
-msgstr "Jam mulai tidak boleh sebelum jam akhir untuk templat satu-hari."
+"The start hour cannot be after the end hour for a one-day shift template."
+msgstr ""
+"Jam mulai tidak boleh setelah jam selesai untuk template shift satu hari."
 
 #. module: planning
 #. odoo-python
@@ -2972,7 +2974,7 @@ msgstr "Sampai dengan tanggal mana planning akan diulang"
 #: model:ir.model.fields,field_description:planning.field_planning_slot__user_id
 #: model:res.groups,name:planning.group_planning_user
 msgid "User"
-msgstr "Pengguna"
+msgstr "User"
 
 #. module: planning
 #. odoo-python
@@ -3011,7 +3013,7 @@ msgstr "Lokasi Kerja"
 #. module: planning
 #: model_terms:ir.ui.view,arch_db:planning.planning_slot_template_view_form
 msgid "Working Days"
-msgstr "Hari-Hari Kerja"
+msgstr "Hari Kerja"
 
 #. module: planning
 #. odoo-javascript
@@ -3220,6 +3222,10 @@ msgstr "kepada"
 #: model:mail.template,subject:planning.email_template_slot_single
 msgid "{{ ctx.get('mail_subject', '') }} {{ ctx.get('start_datetime' , '') }}"
 msgstr "{{ ctx.get('mail_subject', '') }} {{ ctx.get('start_datetime' , '') }}"
+
+#~ msgid ""
+#~ "The start hour cannot be before the end hour for a one-day shift template."
+#~ msgstr "Jam mulai tidak boleh sebelum jam akhir untuk templat satu-hari."
 
 #~ msgid "04:00"
 #~ msgstr "04:00"

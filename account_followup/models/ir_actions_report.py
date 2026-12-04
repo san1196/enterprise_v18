@@ -31,8 +31,7 @@ class IrActionsReport(models.Model):
             if options.get('attachment_ids'):
                 attachments = self.env['ir.attachment'].browse(options.get('attachment_ids'))
             else:
-                invoices = partner._get_invoices_to_print(options)
-                attachments = invoices.invoice_pdf_report_id  # existence guaranteed by _get_invoices_to_print
+                attachments = partner._get_attachments_to_print(options)
 
             writer = OdooPdfFileWriter()
 

@@ -10,13 +10,14 @@
 # Martin Trigaux, 2024
 # Lasse L, 2024
 # Weblate <noreply-mt-weblate@weblate.org>, 2026.
+# Hanna Kharraziha <hakha@odoo.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-12-29 18:46+0000\n"
-"PO-Revision-Date: 2026-04-01 21:18+0000\n"
-"Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
+"PO-Revision-Date: 2026-11-06 12:39+0000\n"
+"Last-Translator: Hanna Kharraziha <hakha@odoo.com>\n"
 "Language-Team: Swedish <https://translate.odoo.com/projects/odoo-18/"
 "account_disallowed_expenses_fleet/sv/>\n"
 "Language: sv\n"
@@ -24,13 +25,13 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.16.2\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: account_disallowed_expenses_fleet
 #. odoo-python
 #: code:addons/account_disallowed_expenses_fleet/report/account_disallowed_expenses_report.py:0
 msgid "Accounts missing a disallowed expense category"
-msgstr ""
+msgstr "Konton saknar en kategori för otillåtna utgifter"
 
 #. module: account_disallowed_expenses_fleet
 #: model:ir.model.fields,field_description:account_disallowed_expenses_fleet.field_fleet_disallowed_expenses_rate__company_id
@@ -50,23 +51,23 @@ msgstr "Skapad den"
 #. module: account_disallowed_expenses_fleet
 #: model:ir.model,name:account_disallowed_expenses_fleet.model_account_deferred_report_handler
 msgid "Deferred Expense Report Custom Handler"
-msgstr "Anpassad hantering av förutbetalda utgiftsrapporter"
+msgstr "Anpassad hantering av rapporter om förutbetalda utgifter"
 
 #. module: account_disallowed_expenses_fleet
 #: model:ir.model,name:account_disallowed_expenses_fleet.model_account_disallowed_expenses_category
 msgid "Disallowed Expenses Category"
-msgstr ""
+msgstr "Kategori för otillåtna utgifter"
 
 #. module: account_disallowed_expenses_fleet
 #: model:ir.model,name:account_disallowed_expenses_fleet.model_account_disallowed_expenses_fleet_report_handler
 msgid "Disallowed Expenses Fleet Custom Handler"
-msgstr ""
+msgstr "Anpassad hantering för fordonsrelaterade otillåtna utgifter"
 
 #. module: account_disallowed_expenses_fleet
 #: model:ir.model.fields,field_description:account_disallowed_expenses_fleet.field_fleet_vehicle__rate_ids
 #: model_terms:ir.ui.view,arch_db:account_disallowed_expenses_fleet.fleet_vehicle_view_form
 msgid "Disallowed Expenses Rate"
-msgstr ""
+msgstr "Satser för otillåtna utgifter"
 
 #. module: account_disallowed_expenses_fleet
 #: model:ir.model.fields,field_description:account_disallowed_expenses_fleet.field_fleet_disallowed_expenses_rate__display_name
@@ -84,13 +85,13 @@ msgstr "ID"
 msgid ""
 "It looks like Journal Items concerning vehicles are missing. Please check if"
 msgstr ""
-"Det verkar som att några affärshändelser kopplade till fordon saknas. "
+"Det verkar som att några fordonsrelaterade verifikationsrader saknas. "
 "Vänligen kontrollera om"
 
 #. module: account_disallowed_expenses_fleet
 #: model:ir.model,name:account_disallowed_expenses_fleet.model_account_move_line
 msgid "Journal Item"
-msgstr "Journalpost"
+msgstr "Verifikationsrad"
 
 #. module: account_disallowed_expenses_fleet
 #: model:ir.model.fields,field_description:account_disallowed_expenses_fleet.field_fleet_disallowed_expenses_rate__write_uid
@@ -105,12 +106,12 @@ msgstr "Senast uppdaterad den"
 #. module: account_disallowed_expenses_fleet
 #: model:ir.model,name:account_disallowed_expenses_fleet.model_bank_rec_widget_line
 msgid "Line of the bank reconciliation widget"
-msgstr "Rad i bankavstämningsmodulen"
+msgstr "Rad i widgeten för bankavstämningar"
 
 #. module: account_disallowed_expenses_fleet
 #: model:ir.model.fields,field_description:account_disallowed_expenses_fleet.field_account_disallowed_expenses_category__car_category
 msgid "Make Vehicle Required"
-msgstr ""
+msgstr "Gör fordon obligatoriskt"
 
 #. module: account_disallowed_expenses_fleet
 #: model:ir.model.fields,field_description:account_disallowed_expenses_fleet.field_fleet_disallowed_expenses_rate__date_from
@@ -120,7 +121,7 @@ msgstr "Startdatum"
 #. module: account_disallowed_expenses_fleet
 #: model:ir.model.fields,help:account_disallowed_expenses_fleet.field_account_disallowed_expenses_category__car_category
 msgid "The vehicle becomes mandatory while booking any account move."
-msgstr "Fordonet blir obligatoriskt när du bokar en kontorörelse."
+msgstr "Fordonet blir obligatoriskt när man skapar en överföring."
 
 #. module: account_disallowed_expenses_fleet
 #: model:ir.model,name:account_disallowed_expenses_fleet.model_fleet_vehicle
@@ -131,7 +132,7 @@ msgstr "Fordon"
 #. module: account_disallowed_expenses_fleet
 #: model:ir.model,name:account_disallowed_expenses_fleet.model_fleet_disallowed_expenses_rate
 msgid "Vehicle Disallowed Expenses Rate"
-msgstr "Sats för tillåtna fordonsutgifter"
+msgstr "Sats för fordonsrelaterade otillåtna utgifter"
 
 #. module: account_disallowed_expenses_fleet
 #. odoo-javascript
@@ -143,7 +144,7 @@ msgstr "Fordonsdelning"
 #. odoo-javascript
 #: code:addons/account_disallowed_expenses_fleet/static/src/components/disallowed_expenses_report/warnings.xml:0
 msgid "need a Disallowed Expense Category."
-msgstr ""
+msgstr "kräver en kategori av otillåtna utgifter."
 
 #. module: account_disallowed_expenses_fleet
 #. odoo-javascript

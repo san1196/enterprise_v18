@@ -212,7 +212,7 @@ class BankRecWidget(models.Model):
     def _compute_journal_currency_id(self):
         for wizard in self:
             wizard.journal_currency_id = wizard.st_line_id.journal_id.currency_id \
-                                         or wizard.st_line_id.journal_id.company_id.currency_id
+                                         or wizard.st_line_id.journal_id.sudo().company_id.currency_id
 
     def _format_transaction_details(self):
         """ Format the 'transaction_details' field of the statement line to be more readable for the end user.
@@ -882,7 +882,7 @@ class BankRecWidget(models.Model):
         if line.flag != 'new_aml':
             return []
         account, exchange_diff_balance = self._lines_get_account_balance_exchange_diff(line.currency_id, line.balance, line.amount_currency)
-        if line.currency_id.is_zero(exchange_diff_balance):
+        if self.company_currency_id.is_zero(exchange_diff_balance):
             return []
         return [{
             'flag': 'exchange_diff',

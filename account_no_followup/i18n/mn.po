@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-12-29 18:46+0000\n"
-"PO-Revision-Date: 2026-03-30 06:18+0000\n"
+"PO-Revision-Date: 2026-11-03 16:39+0000\n"
 "Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Mongolian <https://translate.odoo.com/projects/odoo-18/"
 "account_no_followup/mn/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.16.2\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: account_no_followup
 #: model:ir.model,name:account_no_followup.model_res_partner
@@ -27,7 +27,7 @@ msgstr "Харилцах хаяг"
 #. module: account_no_followup
 #: model:ir.model,name:account_no_followup.model_account_customer_statement_report_handler
 msgid "Customer Statement Custom Handler"
-msgstr ""
+msgstr "Захиалагчийн хуулгын тайлан боловсруулагч"
 
 #. module: account_no_followup
 #: model:ir.model.fields,help:account_no_followup.field_account_bank_statement_line__no_followup
@@ -43,7 +43,7 @@ msgstr ""
 #. module: account_no_followup
 #: model:ir.model,name:account_no_followup.model_account_followup_report_handler
 msgid "Follow-Up Report Custom Handler"
-msgstr ""
+msgstr "Төлбөрийн хяналтын тайлан боловсруулагч"
 
 #. module: account_no_followup
 #: model:ir.model,name:account_no_followup.model_account_move
@@ -67,7 +67,7 @@ msgstr ""
 #. module: account_no_followup
 #: model:ir.model,name:account_no_followup.model_account_partner_ledger_report_handler
 msgid "Partner Ledger Custom Handler"
-msgstr ""
+msgstr "Харилцагчийн тайлан боловсруулагч"
 
 #. module: account_no_followup
 #: model:ir.model.fields,field_description:account_no_followup.field_res_partner__total_overdue_followup

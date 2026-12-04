@@ -82,7 +82,7 @@ class AccountMove(models.Model):
     Claimed: the DTE was claimed by us for vendor bills, by our customers for customer invoices.
     Accepted: the DTE was accepted by us for vendor bills, by our customers for customer invoices.
     Reception 19983: means that the merchandise or services reception has been created and sent.
-    Accepted and RG 19983: means that both the content of the document has been accepted and the merchandise or 
+    Accepted and RG 19983: means that both the content of the document has been accepted and the merchandise or
 services reception has been received as well.
     """)
     l10n_cl_claim = fields.Selection([
@@ -92,10 +92,15 @@ services reception has been received as well.
         ('RFP', 'Claim for Partial Lack of Merchandise'),
         ('RFT', 'Claim for Total Lack of Merchandise'),
         ('NCA', 'Reception of Cancellation that References Document'),
+        ('ENC', 'Reception of Credit note different to Cancellation'),
+        ('PAG', 'DTE Paid with Cash'),
+        ('ERG', 'Merchandise and Service Receipt Acknowledge in Delivery Guide Previous Month'),
+        ('ERI', 'Merchandise and Service Receipt Acknowledge Printed in Previous Month'),
+        ('CED', 'Yielded DTE'),
     ], string='Claim', copy=False, help='The reason why the DTE was accepted or claimed by the customer')
     l10n_cl_claim_description = fields.Char(string='Claim Detail', readonly=True, copy=False)
-    l10n_cl_sii_send_file = fields.Many2one('ir.attachment', string='SII Send file', copy=False, groups='base.group_system')
-    l10n_cl_dte_file = fields.Many2one('ir.attachment', string='DTE file', copy=False, groups='base.group_system')
+    l10n_cl_sii_send_file = fields.Many2one('ir.attachment', string='SII Send file', copy=False, groups='base.group_system', index='btree_not_null')
+    l10n_cl_dte_file = fields.Many2one('ir.attachment', string='DTE file', copy=False, groups='base.group_system', index='btree_not_null')
     l10n_cl_sii_send_ident = fields.Text(string='SII Send Identification(Track ID)', copy=False, tracking=True)
     l10n_cl_journal_point_of_sale_type = fields.Selection(related='journal_id.l10n_cl_point_of_sale_type')
     l10n_cl_reference_ids = fields.One2many('l10n_cl.account.invoice.reference', 'move_id', string='Reference Records')
@@ -563,8 +568,11 @@ services reception has been received as well.
         }
 
         if self.company_id.l10n_cl_dte_service_provider == 'SIIDEMO':
-            self.message_post(body=_(
-                '<strong>WARNING: Simulating %s in Demo Mode</strong>') % action_response[status_type].description)
+            self.message_post(
+                body=Markup("<strong>%s</strong>") % _(
+                "WARNING: Simulating %s in Demo Mode",
+                action_response[status_type].description)
+            )
             self.l10n_cl_dte_acceptation_status = 'accepted_goods' if \
                 self.l10n_cl_dte_acceptation_status in accepted_statuses and status_type in accepted_statuses \
                 else status_type
@@ -596,9 +604,14 @@ services reception has been received as well.
                 self.l10n_cl_dte_acceptation_status in accepted_statuses and status_type in accepted_statuses \
                 else status_type
             self._l10n_cl_send_dte_reception_status(status_type)
-            msg = _('Document %s was accepted with the following response:') % (
-                action_response[status_type].description) + '<br/><strong>%s: %s.</strong>' % (
-                cod_response, description_response)
+            msg = _(
+                "Document %(document)s was accepted with the following response: %(response)s",
+                document=action_response[status_type].description,
+                response=Markup('<br/><strong>%s: %s.</strong>') % (
+                    cod_response,
+                    description_response,
+                ),
+            )
             if self.company_id.l10n_cl_dte_service_provider == 'SIIDEMO':
                 msg += _(' -- Response simulated in Demo Mode')
         else:
@@ -678,6 +691,8 @@ services reception has been received as well.
     def _l10n_cl_create_partner_dte(self):
         dte_signed, file_name = self._l10n_cl_create_dte_envelope(
             '55555555-5' if self.partner_id.l10n_cl_sii_taxpayer_type == '4' else self.partner_id.vat)
+        if not dte_signed:
+            return False
         dte_partner_attachment = self.env['ir.attachment'].create({
             'name': file_name,
             'res_model': self._name,
@@ -691,6 +706,8 @@ services reception has been received as well.
         return dte_partner_attachment
 
     def _l10n_cl_create_dte_envelope(self, receiver_rut='60803000-K'):
+        if not self.sudo().l10n_cl_dte_file:
+            return False, False
         file_name = 'F{}T{}.xml'.format(self.l10n_latam_document_number, self.l10n_latam_document_type_id.code)
         digital_signature_sudo = self.company_id.sudo()._get_digital_signature(user_id=self.env.user.id)
         template = self.l10n_latam_document_type_id._is_doc_type_voucher() and self.env.ref(
@@ -721,6 +738,8 @@ services reception has been received as well.
     def _l10n_cl_send_dte_to_partner(self):
         # We need a DTE with the partner vat as RutReceptor to be sent to the partner
         dte_partner_attachment = self._l10n_cl_create_partner_dte()
+        if not dte_partner_attachment:
+            return
         self.env.ref('l10n_cl_edi.l10n_cl_edi_email_template_invoice').send_mail(
             self.id, force_send=True, email_values={'attachment_ids': [dte_partner_attachment.id]})
         self.l10n_cl_dte_partner_status = 'sent'
@@ -757,6 +776,9 @@ services reception has been received as well.
             raise UserError(_(
                 'There are no activity codes configured in your company. This is mandatory for electronic '
                 'invoicing. Please go to your company and set the correct activity codes (www.sii.cl - Mi SII)'))
+        if len(self.company_id.l10n_cl_company_activity_ids) > 4:
+            raise UserError(self.env._(
+                'The maximum amount of Activities Names is 4. Please go to your company and select only 4 or less options.'))
         if not self.company_id.l10n_cl_sii_regional_office:
             raise UserError(_(
                 'There is no SII Regional Office configured in your company. This is mandatory for electronic '
@@ -911,7 +933,8 @@ services reception has been received as well.
         return {
             'ted': Markup(re.sub(r'\n\s*$', '', ted, flags=re.MULTILINE)),
             'barcode': etree.tostring(etree.fromstring(re.sub(
-                r'<TmstFirma>.*</TmstFirma>', '', ted), parser=etree.XMLParser(remove_blank_text=True)))
+                r'<TmstFirma>.*</TmstFirma>', '', ted),
+                parser=etree.XMLParser(remove_blank_text=True, resolve_entities=False)), encoding='unicode')
         }
 
     def _l10n_cl_get_reverse_doc_type(self):
@@ -969,7 +992,7 @@ services reception has been received as well.
         barcode_file = BytesIO()
         if pdf417gen is None:
             return False
-        bc = pdf417gen.encode(barcode_data, security_level=5, columns=13)
+        bc = pdf417gen.encode(barcode_data.encode('ISO-8859-1', 'replace'), security_level=5, columns=13)
         image = pdf417gen.render_image(bc, padding=15, scale=1)
         image.save(barcode_file, 'PNG')
         data = barcode_file.getvalue()
@@ -990,8 +1013,10 @@ services reception has been received as well.
         self_skip._l10n_cl_ask_claim_status()
 
     def cron_send_dte_to_sii(self):
-        for record in self.search([('l10n_cl_dte_status', '=', 'not_sent')]):
+        records = self.search([('l10n_cl_dte_status', '=', 'not_sent')])
+        for index, record in enumerate(records, start=1):
             record.with_context(cron_skip_connection_errs=True).l10n_cl_send_dte_to_sii()
+            self.env['ir.cron']._notify_progress(done=index, remaining=len(records) - index)
             self.env.cr.commit()
 
     def _get_edi_decoder(self, file_data, new=True):

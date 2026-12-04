@@ -1022,6 +1022,9 @@ class TestAccountFollowupReports(TestAccountReportsCommon, TestAccountFollowupCo
     def _prepare_invoices_and_attachments(self):
         invoice_1 = self.init_invoice("out_invoice", amounts=[1000], post=True)
         invoice_2 = self.init_invoice("out_invoice", amounts=[2000], post=True)
+        invoice_3 = self.init_invoice("out_invoice", amounts=[3000], post=True)
+        invoice_4 = self.init_invoice("out_invoice", amounts=[4000], post=True)
+        invoice_5 = self.init_invoice("out_invoice", amounts=[5000], post=True)
 
         attachment_1 = self.env['ir.attachment'].create({
             'name': 'att_1.pdf',
@@ -1041,20 +1044,52 @@ class TestAccountFollowupReports(TestAccountReportsCommon, TestAccountFollowupCo
             'type': 'binary',
         }])
 
-        return invoice_1 + invoice_2, attachment_1 + attachment_2
+        # Attachement 3.1 should be ignored because Send & Print invoices take precedence
+        attachment_3_1 = self.env['ir.attachment'].create({
+            'name': 'att_3_1.pdf',
+            'res_id': invoice_3.id,
+            'res_model': 'account.move',
+            'datas': 'test',
+            'type': 'binary',
+        })
+        invoice_3._message_set_main_attachment_id(attachment_3_1)
+        attachment_3_2 = self.env['ir.attachment'].create([{
+            'name': 'att_3_2.pdf',
+            'res_id': invoice_3.id,
+            'res_model': 'account.move',
+            'res_field': 'invoice_pdf_report_file',  # simulates send & print
+            'datas': 'test',
+            'type': 'binary',
+        }])
+
+        # No attachement for invoice_4
+
+        # Attachement 5 should be ignored because it is not from Send & Print and not set as the main attachment
+        self.env['ir.attachment'].create({
+            'name': 'att_5.pdf',
+            'res_id': invoice_5.id,
+            'res_model': 'account.move',
+            'datas': 'test',
+            'type': 'binary',
+        })
+
+        return (
+            invoice_1 + invoice_2 + invoice_3 + invoice_4 + invoice_5,
+            attachment_3_2 + attachment_2 + attachment_1,
+        )
 
     def test_manual_followup_invoice_attachments_pdf_report_file(self):
-        invoices, attachments = self._prepare_invoices_and_attachments()
+        invoices, attachments_not_ignored = self._prepare_invoices_and_attachments()
         wizard = self.env['account_followup.manual_reminder'].with_context(
             active_model='res.partner',
             active_ids=invoices[1].partner_id.ids,
         ).create({})
 
         self.assertEqual(invoices[1].partner_id.unreconciled_aml_ids.move_id, invoices)
-        self.assertEqual(wizard.attachment_ids, attachments[1], "The manually uploaded PDF should not be attached to the follow-up.")
+        self.assertEqual(wizard.attachment_ids, attachments_not_ignored, "The manually uploaded PDF should only be attached to the follow-up if there is no Send & Print Invoice.")
 
     def test_auto_followup_invoice_attachments_pdf_report_file(self):
-        invoices, attachments = self._prepare_invoices_and_attachments()
+        invoices, attachments_not_ignored = self._prepare_invoices_and_attachments()
         self.env['account_followup.followup.line'].create({
             'company_id': self.env.company.id,
             'name': 'First Reminder',
@@ -1065,7 +1100,10 @@ class TestAccountFollowupReports(TestAccountReportsCommon, TestAccountFollowupCo
             self.partner_a.action_manually_process_automatic_followups()
 
         sent_attachments = self.env['mail.message'].search([('partner_ids', '=', invoices.partner_id.id)]).attachment_ids
-        self.assertEqual(sent_attachments.mapped('name'), [f'{self.partner_a.name} - fake_partner_ledger.pdf', attachments[1].name])
+        self.assertEqual(
+            sent_attachments.mapped('name'),
+            [f'{self.partner_a.name} - fake_partner_ledger.pdf', *attachments_not_ignored.mapped('name')],
+        )
 
     def test_followup_report_with_entries(self):
         """

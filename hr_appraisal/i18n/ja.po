@@ -8,12 +8,13 @@
 # Junko Augias, 2025
 #
 # "Junko Augias (juau)" <juau@odoo.com>, 2025, 2026.
+# Ryoko Tsuda <ryoko@quartile.co>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-10 18:47+0000\n"
-"PO-Revision-Date: 2026-02-07 10:30+0000\n"
+"POT-Creation-Date: 2026-11-20 17:45+0000\n"
+"PO-Revision-Date: 2026-11-11 07:33+0000\n"
 "Last-Translator: \"Junko Augias (juau)\" <juau@odoo.com>\n"
 "Language-Team: Japanese <https://translate.odoo.com/projects/odoo-18/"
 "hr_appraisal/ja/>\n"
@@ -22,7 +23,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 5.14.3\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: hr_appraisal
 #. odoo-python
@@ -41,7 +42,7 @@ msgstr "%s (コピー)"
 #. odoo-python
 #: code:addons/hr_appraisal/models/hr_appraisal.py:0
 msgid "%s's Goals"
-msgstr "%sのゴール"
+msgstr "%sの目標"
 
 #. module: hr_appraisal
 #. odoo-python
@@ -144,11 +145,11 @@ msgstr ""
 "                        <br/>\n"
 "                        <t t-out=\"ctx.get('author_name', '')\">Addison "
 "Olson</t> (<t t-out=\"ctx.get('author_mail', '')"
-"\">addison.olson28@example.com</t>) が査定を希望しています。\n"
+"\">addison.olson28@example.com</t>) が評価を希望しています。\n"
 "                        <t t-if=\"ctx.get('user_body')\">\n"
 "                            <div style=\"margin: 16px 0px 16px 0px; padding: "
 "8px 16px 8px 16px; background-color: #F1F1F1;\">\n"
-"                                <t t-out=\"ctx.get('user_body')\">年間査定</"
+"                                <t t-out=\"ctx.get('user_body')\">年間評価</"
 "t>\n"
 "                            </div>\n"
 "                        </t>\n"
@@ -158,7 +159,7 @@ msgstr ""
 "                                <a t-att-href=\"ctx.get('url')\" style=\" "
 "margin: auto; background-color:#875A7B; padding: 8px 16px 8px 16px; text-"
 "decoration: none; color: #fff; border-radius: 5px;\">\n"
-"                                    査定を見る\n"
+"                                    評価を見る\n"
 "                                </a>\n"
 "                            </p>\n"
 "                        </t>\n"
@@ -212,11 +213,11 @@ msgstr ""
 "Olson</t>\n"
 "                        <br/>\n"
 "                        (<t t-out=\"ctx.get('author_mail', '')"
-"\">addison.olson28@example.com</t>)が査定を要求しています。\n"
+"\">addison.olson28@example.com</t>)が評価を要求しています。\n"
 "                        <t t-if=\"ctx.get('user_body')\">\n"
 "                            <div style=\"margin: 16px 0px 16px 0px; padding: "
 "8px 16px 8px 16px; background-color: #F1F1F1;\">\n"
-"                                <t t-out=\"ctx.get('user_body')\">年間査定</"
+"                                <t t-out=\"ctx.get('user_body')\">年間評価</"
 "t>\n"
 "                            </div>\n"
 "                        </t>\n"
@@ -226,7 +227,7 @@ msgstr ""
 "                                <a t-att-href=\"ctx.get('url')\" style=\" "
 "margin: auto; background-color:#875A7B; padding: 8px 16px 8px 16px; text-"
 "decoration: none; color: #fff; border-radius: 5px;\">\n"
-"                                    査定を見る\n"
+"                                    評価を見る\n"
 "                                </a>\n"
 "                            </p>\n"
 "                        </t>\n"
@@ -486,9 +487,9 @@ msgid ""
 "                        </p>"
 msgstr ""
 "<p class=\"o_view_nocontent_smiling_face\">\n"
-"                            査定を予定\n"
+"                            評価を予定\n"
 "                        </p><p>\n"
-"                            同僚と査定を計画し、フィードバックを集めて話し合"
+"                            同僚と評価を計画し、フィードバックを集めて話し合"
 "いましょう。\n"
 "                        </p>"
 
@@ -540,13 +541,13 @@ msgid ""
 "                        </span>"
 msgstr ""
 "<span class=\"o_stat_text\">\n"
-"                            最終査定\n"
+"                            最終評価\n"
 "                        </span>"
 
 #. module: hr_appraisal
 #: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_form
 msgid "<span class=\"o_stat_text\">Appraisals</span>"
-msgstr "<span class=\"o_stat_text\">査定</span>"
+msgstr "<span class=\"o_stat_text\">評価</span>"
 
 #. module: hr_appraisal
 #: model_terms:ir.ui.view,arch_db:hr_appraisal.hr_employee_view_form
@@ -1147,7 +1148,7 @@ msgstr "同じ人たちによる別の評価がすでに進行中です。"
 #: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_form
 #: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_tree
 msgid "Appraisal"
-msgstr "査定"
+msgstr "評価"
 
 #. module: hr_appraisal
 #: model:ir.actions.act_window,name:hr_appraisal.action_appraisal_report_all
@@ -1159,77 +1160,77 @@ msgstr "査定"
 #: model_terms:ir.ui.view,arch_db:hr_appraisal.view_appraisal_report_pivot
 #: model_terms:ir.ui.view,arch_db:hr_appraisal.view_appraisal_report_search
 msgid "Appraisal Analysis"
-msgstr "査定分析"
+msgstr "評価分析"
 
 #. module: hr_appraisal
 #: model:ir.model,name:hr_appraisal.model_hr_appraisal_note
 msgid "Appraisal Assessment Note"
-msgstr "評価査定メモ"
+msgstr "評価評価メモ"
 
 #. module: hr_appraisal
 #: model:ir.model.fields,field_description:hr_appraisal.field_res_company__appraisal_confirm_mail_template
 msgid "Appraisal Confirm Mail Template"
-msgstr "査定確認メールテンプレート"
+msgstr "評価確認メールテンプレート"
 
 #. module: hr_appraisal
 #: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__employee_appraisal_count
 #: model:ir.model.fields,field_description:hr_appraisal.field_hr_employee__appraisal_count
 msgid "Appraisal Count"
-msgstr "査定数"
+msgstr "評価数"
 
 #. module: hr_appraisal
 #: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__date_close
 #: model_terms:ir.ui.view,arch_db:hr_appraisal.hr_appraisal_search
 msgid "Appraisal Date"
-msgstr "査定日"
+msgstr "評価日"
 
 #. module: hr_appraisal
 #: model:ir.model.fields,field_description:hr_appraisal.field_request_appraisal__employee_id
 msgid "Appraisal Employee"
-msgstr "査定従業員"
+msgstr "評価従業員"
 
 #. module: hr_appraisal
 #. odoo-python
 #: code:addons/hr_appraisal/models/hr_appraisal.py:0
 msgid "Appraisal Form to Fill"
-msgstr "査定フォーム未記入"
+msgstr "評価フォーム未記入"
 
 #. module: hr_appraisal
 #: model:ir.model,name:hr_appraisal.model_hr_appraisal_goal
 msgid "Appraisal Goal"
-msgstr "査定目標"
+msgstr "評価目標"
 
 #. module: hr_appraisal
 #: model:ir.model,name:hr_appraisal.model_hr_appraisal_goal_tag
 msgid "Appraisal Goal Tags"
-msgstr "査定目標タグ"
+msgstr "評価目標タグ"
 
 #. module: hr_appraisal
 #. odoo-python
 #: code:addons/hr_appraisal/models/hr_appraisal.py:0
 msgid "Appraisal Officer"
-msgstr "査定役員"
+msgstr "評価役員"
 
 #. module: hr_appraisal
 #: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__appraisal_plan_posted
 msgid "Appraisal Plan Posted"
-msgstr "査定計画が投稿されました"
+msgstr "評価計画が投稿されました"
 
 #. module: hr_appraisal
 #: model:ir.model.fields,field_description:hr_appraisal.field_hr_department__appraisal_properties_definition
 msgid "Appraisal Properties"
-msgstr "査定プロパティ"
+msgstr "評価プロパティ"
 
 #. module: hr_appraisal
 #. odoo-python
 #: code:addons/hr_appraisal/models/hr_appraisal.py:0
 msgid "Appraisal Request"
-msgstr "査定要求"
+msgstr "評価要求"
 
 #. module: hr_appraisal
 #: model:mail.template,subject:hr_appraisal.mail_template_appraisal_request
 msgid "Appraisal Requested"
-msgstr "査定が要求されました"
+msgstr "評価が要求されました"
 
 #. module: hr_appraisal
 #: model:ir.model.fields.selection,name:hr_appraisal.selection__hr_appraisal_report__state__pending
@@ -1240,7 +1241,7 @@ msgstr "評価済"
 #. module: hr_appraisal
 #: model:ir.model,name:hr_appraisal.model_hr_appraisal_report
 msgid "Appraisal Statistics"
-msgstr "査定統計"
+msgstr "評価統計"
 
 #. module: hr_appraisal
 #: model:ir.actions.act_window,name:hr_appraisal.hr_appraisal_config_templates_action
@@ -1251,14 +1252,14 @@ msgstr "査定統計"
 #: model_terms:ir.ui.view,arch_db:hr_appraisal.res_config_settings_view_employee_form
 #: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_template_form
 msgid "Appraisal Template"
-msgstr "査定テンプレート"
+msgstr "評価テンプレート"
 
 #. module: hr_appraisal
 #: model:ir.model.fields,field_description:hr_appraisal.field_hr_department__custom_appraisal_template_id
 #: model:ir.ui.menu,name:hr_appraisal.hr_appraisal_template_menu
 #: model_terms:ir.ui.view,arch_db:hr_appraisal.res_config_settings_view_employee_form
 msgid "Appraisal Templates"
-msgstr "査定テンプレート"
+msgstr "評価テンプレート"
 
 #. module: hr_appraisal
 #. odoo-python
@@ -1280,29 +1281,29 @@ msgstr " %(employee)sの評価、日付: %(date)s"
 #. odoo-python
 #: code:addons/hr_appraisal/models/hr_appraisal.py:0
 msgid "Appraisal for %s to fill"
-msgstr " %s用査定未記入"
+msgstr " %s用評価未記入"
 
 #. module: hr_appraisal
 #. odoo-python
 #: code:addons/hr_appraisal/models/hr_appraisal.py:0
 msgid "Appraisal of %s"
-msgstr "%sの査定"
+msgstr "%sの評価"
 
 #. module: hr_appraisal
 #. odoo-python
 #: code:addons/hr_appraisal/models/hr_appraisal.py:0
 msgid "Appraisal to fill"
-msgstr "査定未記入"
+msgstr "評価未記入"
 
 #. module: hr_appraisal
 #: model:ir.actions.act_window,name:hr_appraisal.hr_appraisal_action_from_department
 msgid "Appraisal to start"
-msgstr "査定開始"
+msgstr "評価開始"
 
 #. module: hr_appraisal
 #: model:ir.actions.server,name:hr_appraisal.ir_cron_scheduler_appraisal_ir_actions_server
 msgid "Appraisal: Run employee appraisal"
-msgstr "査定：従業員査定の実行"
+msgstr "評価：従業員評価の実行"
 
 #. module: hr_appraisal
 #. odoo-javascript
@@ -1318,17 +1319,17 @@ msgstr "評価"
 #. module: hr_appraisal
 #: model_terms:ir.ui.view,arch_db:hr_appraisal.res_config_settings_view_employee_form
 msgid "Appraisals Automation"
-msgstr "査定自動化"
+msgstr "評価自動化"
 
 #. module: hr_appraisal
 #: model_terms:ir.ui.view,arch_db:hr_appraisal.res_config_settings_view_employee_form
 msgid "Appraisals Plans"
-msgstr "査定計画"
+msgstr "評価計画"
 
 #. module: hr_appraisal
 #: model:ir.model.fields,field_description:hr_appraisal.field_hr_department__appraisals_to_process_count
 msgid "Appraisals to Process"
-msgstr "処理待ちの査定"
+msgstr "処理待ちの評価"
 
 #. module: hr_appraisal
 #: model_terms:ir.ui.view,arch_db:hr_appraisal.hr_appraisal_search
@@ -1344,7 +1345,7 @@ msgstr "他の従業員に調査回答を依頼"
 #. module: hr_appraisal
 #: model:ir.model.fields,field_description:hr_appraisal.field_res_company__assessment_note_ids
 msgid "Assessment Note"
-msgstr "査定メモ"
+msgstr "評価メモ"
 
 #. module: hr_appraisal
 #: model_terms:ir.actions.act_window,help:hr_appraisal.action_hr_appraisal_goal
@@ -1352,7 +1353,7 @@ msgid ""
 "Assign Goals to motivate your Employees and keep track of their objectives "
 "between Appraisals."
 msgstr ""
-"従業員のモチベーションを高めるために目標を設定し、査定と査定の間に目標を追跡"
+"従業員のモチベーションを高めるために目標を設定し、評価と評価の間に目標を追跡"
 "します。"
 
 #. module: hr_appraisal
@@ -1370,14 +1371,14 @@ msgstr "作成者"
 #: model:ir.model.fields,field_description:hr_appraisal.field_res_company__appraisal_plan
 #: model:ir.model.fields,field_description:hr_appraisal.field_res_config_settings__appraisal_plan
 msgid "Automatically Generate Appraisals"
-msgstr "査定を自動的に生成"
+msgstr "評価を自動的に生成"
 
 #. module: hr_appraisal
 #: model_terms:ir.ui.view,arch_db:hr_appraisal.res_config_settings_view_employee_form
 msgid ""
 "Automatically creates the confirmed appraisals when Next Appraisal Date is "
 "reached"
-msgstr "次回の査定日に達すると、確定済の査定を自動的に作成します。"
+msgstr "次回の評価日に達すると、確定済の評価を自動的に作成します。"
 
 #. module: hr_appraisal
 #: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__avatar_1920
@@ -1434,12 +1435,12 @@ msgstr "キャンセル"
 #. module: hr_appraisal
 #: model:ir.model.fields,field_description:hr_appraisal.field_hr_departure_wizard__cancel_appraisal
 msgid "Cancel Future Appraisals"
-msgstr "今後の査定を取消"
+msgstr "今後の評価を取消"
 
 #. module: hr_appraisal
 #: model:ir.model.fields,help:hr_appraisal.field_hr_departure_wizard__cancel_appraisal
 msgid "Cancel all appraisal after contract end date."
-msgstr "契約終了日後の全ての査定をキャンセル"
+msgstr "契約終了日後の全ての評価をキャンセル"
 
 #. module: hr_appraisal
 #: model:ir.model.fields.selection,name:hr_appraisal.selection__hr_appraisal__state__cancel
@@ -1451,12 +1452,12 @@ msgstr "取消済"
 #. module: hr_appraisal
 #: model:ir.model.fields,help:hr_appraisal.field_hr_appraisal__date_close
 msgid "Closing date of the current appraisal"
-msgstr "現行の査定の終了日"
+msgstr "現行の評価の終了日"
 
 #. module: hr_appraisal
 #: model:ir.model.fields,help:hr_appraisal.field_hr_appraisal__previous_appraisal_date
 msgid "Closing date of the previous appraisal"
-msgstr "前回の査定の終了日"
+msgstr "前回の評価の終了日"
 
 #. module: hr_appraisal
 #: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal_tag__color
@@ -1485,7 +1486,7 @@ msgstr "Eメール作成"
 #. module: hr_appraisal
 #: model:ir.model,name:hr_appraisal.model_res_config_settings
 msgid "Config Settings"
-msgstr "コンフィグ設定"
+msgstr "構成設定"
 
 #. module: hr_appraisal
 #: model:ir.ui.menu,name:hr_appraisal.menu_hr_appraisal_configuration
@@ -1516,7 +1517,7 @@ msgstr "作成日"
 #: model:ir.model.fields,field_description:hr_appraisal.field_res_company__duration_first_appraisal
 #: model:ir.model.fields,field_description:hr_appraisal.field_res_config_settings__duration_first_appraisal
 msgid "Create a first Appraisal after"
-msgstr "以下以後、初回の査定を作成:"
+msgstr "以下以後、初回の評価を作成:"
 
 #. module: hr_appraisal
 #. odoo-javascript
@@ -1533,13 +1534,13 @@ msgstr "タグを作成しましょう。"
 #: model:ir.model.fields,field_description:hr_appraisal.field_res_company__duration_next_appraisal
 #: model:ir.model.fields,field_description:hr_appraisal.field_res_config_settings__duration_next_appraisal
 msgid "Create a second Appraisal after"
-msgstr "以下以後、2回目の査定を作成:"
+msgstr "以下以後、2回目の評価を作成:"
 
 #. module: hr_appraisal
 #: model:ir.model.fields,field_description:hr_appraisal.field_res_company__duration_after_recruitment
 #: model:ir.model.fields,field_description:hr_appraisal.field_res_config_settings__duration_after_recruitment
 msgid "Create an Appraisal after recruitment"
-msgstr "採用後に査定を作成"
+msgstr "採用後に評価を作成"
 
 #. module: hr_appraisal
 #: model_terms:ir.actions.act_window,help:hr_appraisal.action_hr_appraisal_goal
@@ -1590,7 +1591,7 @@ msgstr "作成日"
 #. module: hr_appraisal
 #: model:ir.model.fields,help:hr_appraisal.field_hr_appraisal__next_appraisal_date
 msgid "Date where the new appraisal will be automatically created"
-msgstr "新規査定が自動的に作成される日"
+msgstr "新規評価が自動的に作成される日"
 
 #. module: hr_appraisal
 #: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal__deadline
@@ -1624,7 +1625,7 @@ msgstr "デフォルトテンプレート"
 #: model_terms:ir.ui.view,arch_db:hr_appraisal.res_config_settings_view_employee_form
 msgid ""
 "Define the next appraisal date automatically based on Appraisal's History"
-msgstr "査定履歴に基づき、次回の査定日を自動的に定義します。"
+msgstr "評価履歴に基づき、次回の評価日を自動的に定義します。"
 
 #. module: hr_appraisal
 #: model_terms:ir.ui.view,arch_db:hr_appraisal.hr_appraisal_goal_view_kanban
@@ -1701,12 +1702,12 @@ msgstr "従業員"
 #. module: hr_appraisal
 #: model:ir.model,name:hr_appraisal.model_hr_appraisal
 msgid "Employee Appraisal"
-msgstr "従業員の査定"
+msgstr "従業員の評価"
 
 #. module: hr_appraisal
 #: model:ir.model,name:hr_appraisal.model_hr_appraisal_template
 msgid "Employee Appraisal Template"
-msgstr "従業員査定テンプレート"
+msgstr "従業員評価テンプレート"
 
 #. module: hr_appraisal
 #: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__employee_autocomplete_ids
@@ -1779,7 +1780,7 @@ msgstr "外部"
 #. odoo-python
 #: code:addons/hr_appraisal/models/hr_appraisal.py:0
 msgid "Fill appraisal for %s"
-msgstr "%s用の査定を記入"
+msgstr "%s用の評価を記入"
 
 #. module: hr_appraisal
 #: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__date_final_interview
@@ -1864,17 +1865,17 @@ msgstr "グル―プ化…"
 #. module: hr_appraisal
 #: model:mail.template,name:hr_appraisal.mail_template_appraisal_confirm
 msgid "HR: Appraisal Confirmation"
-msgstr "人事: 査定確認"
+msgstr "人事: 評価確認"
 
 #. module: hr_appraisal
 #: model:mail.template,name:hr_appraisal.mail_template_appraisal_request_from_employee
 msgid "HR: Employee Appraisal Request"
-msgstr "人事: 従業員査定要求"
+msgstr "人事: 従業員評価要求"
 
 #. module: hr_appraisal
 #: model:mail.template,name:hr_appraisal.mail_template_appraisal_request
 msgid "HR: Manager appraisal request"
-msgstr "人事: マネジャー査定要求"
+msgstr "人事: マネジャー評価要求"
 
 #. module: hr_appraisal
 #: model:hr.appraisal.goal.tag,name:hr_appraisal.hr_appraisal_goal_tag_hardskills
@@ -1942,7 +1943,7 @@ msgstr "チェックした場合は、新しいメッセージに注意が必要
 #: model:ir.model.fields,help:hr_appraisal.field_hr_appraisal_goal__message_has_error
 #: model:ir.model.fields,help:hr_appraisal.field_hr_appraisal_goal__message_has_sms_error
 msgid "If checked, some messages have a delivery error."
-msgstr "チェックした場合は、一部のメッセージに配信エラーが発生されました。"
+msgstr "チェックされている場合、一部のメッセージで送信エラーが発生しています。"
 
 #. module: hr_appraisal
 #: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__image_1920
@@ -1989,7 +1990,7 @@ msgstr "フォロー中　"
 #: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__is_manager
 #: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal__is_manager
 msgid "Is Manager"
-msgstr "管理者"
+msgstr "マネジャー"
 
 #. module: hr_appraisal
 #: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__job_id
@@ -2008,14 +2009,14 @@ msgstr "言語"
 #: model:ir.model.fields,field_description:hr_appraisal.field_hr_employee_public__last_appraisal_id
 #: model:ir.model.fields,field_description:hr_appraisal.field_res_users__last_appraisal_id
 msgid "Last Appraisal"
-msgstr "最終査定"
+msgstr "最終評価"
 
 #. module: hr_appraisal
 #: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__last_appraisal_date
 #: model:ir.model.fields,field_description:hr_appraisal.field_hr_employee__last_appraisal_date
 #: model:ir.model.fields,field_description:hr_appraisal.field_res_users__last_appraisal_date
 msgid "Last Appraisal Date"
-msgstr "最後の査定日"
+msgstr "最後の評価日"
 
 #. module: hr_appraisal
 #. odoo-python
@@ -2052,18 +2053,18 @@ msgstr "遅延"
 #. module: hr_appraisal
 #: model_terms:ir.ui.view,arch_db:hr_appraisal.hr_appraisal_search
 msgid "Late Activities"
-msgstr "遅れた活動"
+msgstr "期限超過の活動"
 
 #. module: hr_appraisal
 #: model:ir.actions.server,name:hr_appraisal.action_load_appraisal_demo_data
 msgid "Load appraisal scenario"
-msgstr "査定シナリオをロード"
+msgstr "評価シナリオをロード"
 
 #. module: hr_appraisal
 #. odoo-javascript
 #: code:addons/hr_appraisal/static/src/views/appraisal_helper_view.xml:0
 msgid "Load sample data"
-msgstr "サンプルデータをロードする"
+msgstr "サンプルデータを読込"
 
 #. module: hr_appraisal
 #: model_terms:hr.appraisal.template,appraisal_manager_feedback_template:hr_appraisal.hr_appraisal_default_template
@@ -2167,7 +2168,7 @@ msgstr "活動期限"
 #: model:ir.actions.act_window,name:hr_appraisal.hr_appraisal_action_my
 #: model_terms:ir.ui.view,arch_db:hr_appraisal.hr_appraisal_search
 msgid "My Appraisals"
-msgstr "自分の査定"
+msgstr "自分の評価"
 
 #. module: hr_appraisal
 #: model_terms:ir.ui.view,arch_db:hr_appraisal.hr_appraisal_goal_view_search
@@ -2221,7 +2222,7 @@ msgstr "次の活動タイプ"
 #. module: hr_appraisal
 #: model_terms:ir.ui.view,arch_db:hr_appraisal.hr_employee_view_search
 msgid "Next Appraisal"
-msgstr "次回査定"
+msgstr "次回評価"
 
 #. module: hr_appraisal
 #: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__next_appraisal_date
@@ -2229,19 +2230,19 @@ msgstr "次回査定"
 #: model:ir.model.fields,field_description:hr_appraisal.field_hr_employee_public__next_appraisal_date
 #: model:ir.model.fields,field_description:hr_appraisal.field_res_users__next_appraisal_date
 msgid "Next Appraisal Date"
-msgstr "次の査定日"
+msgstr "次の評価日"
 
 #. module: hr_appraisal
 #. odoo-python
 #: code:addons/hr_appraisal/models/hr_appraisal.py:0
 msgid "Next Meeting"
-msgstr "次回ミーティング"
+msgstr "次のミーティング"
 
 #. module: hr_appraisal
 #. odoo-javascript
 #: code:addons/hr_appraisal/static/src/views/appraisal_helper_view.xml:0
 msgid "No Appraisals yet ..."
-msgstr "査定がまだありません..."
+msgstr "評価がまだありません..."
 
 #. module: hr_appraisal
 #. odoo-python
@@ -2271,7 +2272,7 @@ msgstr "エラー数"
 #: model:ir.model.fields,help:hr_appraisal.field_hr_appraisal__message_needaction_counter
 #: model:ir.model.fields,help:hr_appraisal.field_hr_appraisal_goal__message_needaction_counter
 msgid "Number of messages requiring action"
-msgstr "アクションを必要とするメッセージの数"
+msgstr "対応が必要なメッセージ数"
 
 #. module: hr_appraisal
 #: model:ir.model.fields,help:hr_appraisal.field_hr_appraisal__message_has_error_counter
@@ -2282,7 +2283,7 @@ msgstr "配信エラーが発生されたメッセージ数"
 #. module: hr_appraisal
 #: model:res.groups,name:hr_appraisal.group_hr_appraisal_user
 msgid "Officer: Access all appraisals"
-msgstr "役員: 全ての査定にアクセス"
+msgstr "役員: 全ての評価にアクセス"
 
 #. module: hr_appraisal
 #: model_terms:ir.ui.view,arch_db:hr_appraisal.hr_employee_view_form
@@ -2295,7 +2296,7 @@ msgstr "進行中"
 #: model:ir.model.fields,field_description:hr_appraisal.field_hr_employee_public__ongoing_appraisal_count
 #: model:ir.model.fields,field_description:hr_appraisal.field_res_users__ongoing_appraisal_count
 msgid "Ongoing Appraisal Count"
-msgstr "進行中の査定数"
+msgstr "進行中の評価数"
 
 #. module: hr_appraisal
 #. odoo-python
@@ -2342,13 +2343,13 @@ msgstr "部下"
 #. module: hr_appraisal
 #: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__previous_appraisal_date
 msgid "Previous Appraisal Date"
-msgstr "前回の査定日"
+msgstr "前回の評価日"
 
 #. module: hr_appraisal
 #. odoo-python
 #: code:addons/hr_appraisal/models/hr_appraisal.py:0
 msgid "Previous Appraisals"
-msgstr "前回の査定"
+msgstr "前回の評価"
 
 #. module: hr_appraisal
 #: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__note
@@ -2428,18 +2429,18 @@ msgstr "レポーティング"
 #: model_terms:ir.ui.view,arch_db:hr_appraisal.hr_employee_view_form
 #: model_terms:ir.ui.view,arch_db:hr_appraisal.res_users_view_form
 msgid "Request Appraisal"
-msgstr "査定を依頼"
+msgstr "評価を依頼"
 
 #. module: hr_appraisal
 #: model:ir.actions.server,name:hr_appraisal.action_create_multi_appraisals
 #: model_terms:ir.ui.view,arch_db:hr_appraisal.view_employee_tree
 msgid "Request Appraisals"
-msgstr "査定を依頼"
+msgstr "評価を依頼"
 
 #. module: hr_appraisal
 #: model:ir.model,name:hr_appraisal.model_request_appraisal
 msgid "Request an Appraisal"
-msgstr "査定を依頼"
+msgstr "評価を依頼"
 
 #. module: hr_appraisal
 #: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__activity_user_id
@@ -2451,12 +2452,12 @@ msgstr "担当ユーザ"
 #: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__message_has_sms_error
 #: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_goal__message_has_sms_error
 msgid "SMS Delivery error"
-msgstr "SMS送信エラー"
+msgstr "SMS配信エラー"
 
 #. module: hr_appraisal
 #: model_terms:ir.ui.view,arch_db:hr_appraisal.hr_appraisal_search
 msgid "Search Appraisal"
-msgstr "査定を検索する。"
+msgstr "評価を検索する。"
 
 #. module: hr_appraisal
 #: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_form
@@ -2483,12 +2484,12 @@ msgstr "評価が確定すると、従業員とマネジャーの双方に自動
 #: model:mail.template,description:hr_appraisal.mail_template_appraisal_request_from_employee
 msgid ""
 "Sent manually to the employee by the manager who wants to do an appraisal"
-msgstr "査定を希望するマネジャーから従業員に手動で送られます"
+msgstr "評価を希望するマネジャーから従業員に手動で送られます"
 
 #. module: hr_appraisal
 #: model:mail.template,description:hr_appraisal.mail_template_appraisal_request
 msgid "Sent manually to the manager by the employee who wants an appraisal"
-msgstr "査定を希望する従業員からマネジャーに手動で送信されます"
+msgstr "評価を希望する従業員からマネジャーに手動で送信されます"
 
 #. module: hr_appraisal
 #: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal_note__sequence
@@ -2498,7 +2499,7 @@ msgstr "シーケンス"
 #. module: hr_appraisal
 #: model_terms:ir.ui.view,arch_db:hr_appraisal.res_config_settings_view_employee_form
 msgid "Set default appraisal template"
-msgstr "デフォルト査定テンプレートの設定"
+msgstr "デフォルト評価テンプレートの設定"
 
 #. module: hr_appraisal
 #: model:ir.actions.act_window,name:hr_appraisal.hr_appraisal_config_settings_action
@@ -2601,7 +2602,7 @@ msgid ""
 "Thanks to your Appraisal Plan, without any new manual Appraisal, the new "
 "Appraisal will be automatically created on %s."
 msgstr ""
-"あなたの査定計画により、新たに手動で査定することなく、新しい査定は以下の日に"
+"あなたの評価計画により、新たに手動で評価することなく、新しい評価は以下の日に"
 "自動的に作成されます: %s"
 
 #. module: hr_appraisal
@@ -2615,14 +2616,14 @@ msgstr ""
 #. odoo-python
 #: code:addons/hr_appraisal/models/hr_appraisal.py:0
 msgid "The appraisal's status has been set to Done by %s"
-msgstr "査定ステータスは%sにより設定されました。"
+msgstr "評価ステータスは%sにより設定されました。"
 
 #. module: hr_appraisal
 #: model:ir.model.fields,help:hr_appraisal.field_hr_appraisal__last_appraisal_date
 #: model:ir.model.fields,help:hr_appraisal.field_hr_employee__last_appraisal_date
 #: model:ir.model.fields,help:hr_appraisal.field_res_users__last_appraisal_date
 msgid "The date of the last appraisal"
-msgstr "最後の査定日"
+msgstr "最後の評価日"
 
 #. module: hr_appraisal
 #: model:ir.model.fields,help:hr_appraisal.field_hr_employee__next_appraisal_date
@@ -2631,7 +2632,7 @@ msgid ""
 "The date of the next appraisal is computed by the appraisal plan's dates "
 "(first appraisal + periodicity)."
 msgstr ""
-"次の査定日は、査定計画の日付によって計算されます（最初の査定日＋査定周期）"
+"次の評価日は、評価計画の日付によって計算されます（最初の評価日＋評価周期）"
 
 #. module: hr_appraisal
 #: model:ir.model.constraint,message:hr_appraisal.constraint_res_company_positif_number_months
@@ -2645,7 +2646,7 @@ msgid ""
 "The employee %(employee)s arrived %(months)s months ago. The appraisal is "
 "created and you can fill it here."
 msgstr ""
-"従業員%(employee)sは%(months)sか月前に入社しました。査定が作成され、ここで記"
+"従業員%(employee)sは%(months)sか月前に入社しました。評価が作成され、ここで記"
 "入できます。"
 
 #. module: hr_appraisal
@@ -2671,7 +2672,7 @@ msgid ""
 "The last appraisal of %(employee)s was %(months)s months ago. The appraisal "
 "is created and you can fill it here."
 msgstr ""
-"前回の%(employee)sの査定は%(months)s月前でした。査定を作成し、ここに記入する"
+"前回の%(employee)sの評価は%(months)s月前でした。評価を作成し、ここに記入する"
 "ことができます。"
 
 #. module: hr_appraisal
@@ -2694,29 +2695,29 @@ msgstr "脅威"
 #. module: hr_appraisal
 #: model:ir.model.fields.selection,name:hr_appraisal.selection__hr_appraisal__state__new
 msgid "To Confirm"
-msgstr "未確認"
+msgstr "確定待ち"
 
 #. module: hr_appraisal
 #: model_terms:ir.ui.view,arch_db:hr_appraisal.hr_appraisal_search
 msgid "To Do"
-msgstr "未処理"
+msgstr "未着手"
 
 #. module: hr_appraisal
 #: model:ir.model.fields.selection,name:hr_appraisal.selection__hr_appraisal_report__state__new
 #: model_terms:ir.ui.view,arch_db:hr_appraisal.view_appraisal_report_search
 msgid "To Start"
-msgstr "査定開始"
+msgstr "評価開始"
 
 #. module: hr_appraisal
 #. odoo-javascript
 #: code:addons/hr_appraisal/static/src/views/appraisal_helper_view.xml:0
 msgid "To create an appraisal, you need at least 2 employees"
-msgstr "査定を作成するには少なくとも2人の従業員が必要です"
+msgstr "評価を作成するには少なくとも2人の従業員が必要です"
 
 #. module: hr_appraisal
 #: model_terms:ir.ui.view,arch_db:hr_appraisal.hr_appraisal_search
 msgid "Today Activities"
-msgstr "本日の活動"
+msgstr "今日の活動"
 
 #. module: hr_appraisal
 #: model:hr.appraisal.goal.tag,name:hr_appraisal.hr_appraisal_goal_tag_training
@@ -2733,7 +2734,7 @@ msgstr "バックエンドとレポートをお試し下さい:"
 #: model:ir.model.fields,help:hr_appraisal.field_hr_appraisal__activity_exception_decoration
 #: model:ir.model.fields,help:hr_appraisal.field_hr_appraisal_goal__activity_exception_decoration
 msgid "Type of the exception activity on record."
-msgstr "記録上の例外活動の種類。"
+msgstr "レコード上の例外の活動タイプ。"
 
 #. module: hr_appraisal
 #: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__uncomplete_goals_count
@@ -2750,7 +2751,7 @@ msgstr "未公開"
 #. module: hr_appraisal
 #: model_terms:ir.ui.view,arch_db:hr_appraisal.hr_employee_view_search
 msgid "Upcoming Appraisals"
-msgstr "次回の査定"
+msgstr "次回の評価"
 
 #. module: hr_appraisal
 #: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_template_form
@@ -2809,7 +2810,7 @@ msgstr "ウェブサイト通信履歴"
 #. module: hr_appraisal
 #: model_terms:hr.appraisal.template,appraisal_employee_feedback_template:hr_appraisal.hr_appraisal_default_template
 msgid "What are my best achievement(s) since my last appraisal?"
-msgstr "前回の査定から、自分が達成した最も良いことは何だろう？"
+msgstr "前回の評価から、自分が達成した最も良いことは何だろう？"
 
 #. module: hr_appraisal
 #: model_terms:hr.appraisal.template,appraisal_employee_feedback_template:hr_appraisal.hr_appraisal_default_template
@@ -2840,7 +2841,7 @@ msgid ""
 "When the Appraisals plan is saved, it will overwrite all Next Appraisal "
 "Dates for employees without ongoing appraisals."
 msgstr ""
-"査定プランが保存されると、継続的な査定のない従業員の次回査定日が全て上書きさ"
+"評価プランが保存されると、継続的な評価のない従業員の次回評価日が全て上書きさ"
 "れます。"
 
 #. module: hr_appraisal
@@ -2851,11 +2852,17 @@ msgstr "自分の仕事で最も楽しい/楽しくないことは何か？"
 #. module: hr_appraisal
 #. odoo-python
 #: code:addons/hr_appraisal/models/hr_appraisal.py:0
+msgid "You are not allowed to create an appraisal for this employee."
+msgstr ""
+
+#. module: hr_appraisal
+#. odoo-python
+#: code:addons/hr_appraisal/models/hr_appraisal.py:0
 msgid ""
 "You arrived %s months ago. Your appraisal is created and you can fill it "
 "here."
 msgstr ""
-"あなたは%sか月前に入社しました。あなたの査定が作成され、ここで記入することが"
+"あなたは%sか月前に入社しました。あなたの評価が作成され、ここで記入することが"
 "できます。"
 
 #. module: hr_appraisal
@@ -2871,19 +2878,19 @@ msgstr ""
 #. odoo-python
 #: code:addons/hr_appraisal/models/hr_appraisal.py:0
 msgid "You cannot delete appraisal which is not in draft or cancelled state"
-msgstr "ドラフトまたは取消されていない鑑定は削除できません。"
+msgstr "下書きまたは取消されていない鑑定は削除できません。"
 
 #. module: hr_appraisal
 #. odoo-python
 #: code:addons/hr_appraisal/models/hr_employee.py:0
 msgid "You cannot set 'Next Appraisal Date' in the past."
-msgstr "'次回査定日'を過去に設定することはできません。"
+msgstr "'次回評価日'を過去に設定することはできません。"
 
 #. module: hr_appraisal
 #. odoo-python
 #: code:addons/hr_appraisal/models/hr_appraisal.py:0
 msgid "Your Appraisal has been completed"
-msgstr "査定が終了しました"
+msgstr "評価が終了しました"
 
 #. module: hr_appraisal
 #. odoo-python
@@ -2892,7 +2899,7 @@ msgid ""
 "Your last appraisal was %s months ago. Your appraisal is created and you can "
 "fill it here."
 msgstr ""
-"あなたの最後の査定は%sか月前でした。あなたの査定が作成され、ここで記入するこ"
+"あなたの最後の評価は%sか月前でした。あなたの評価が作成され、ここで記入するこ"
 "とができます。"
 
 #. module: hr_appraisal
@@ -2904,7 +2911,7 @@ msgstr "新しく作成して下さい"
 #. module: hr_appraisal
 #: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_template_form
 msgid "e.g. Annual Appraisal"
-msgstr "例: 年度査定"
+msgstr "例: 年度評価"
 
 #. module: hr_appraisal
 #: model_terms:ir.ui.view,arch_db:hr_appraisal.hr_appraisal_goal_view_form
@@ -2914,7 +2921,7 @@ msgstr "例: 英語のレベルを向上させる"
 #. module: hr_appraisal
 #: model_terms:ir.ui.view,arch_db:hr_appraisal.view_hr_appraisal_form
 msgid "e.g. John Doe"
-msgstr "例: 鈴木 一郎"
+msgstr "例: John Doe"
 
 #. module: hr_appraisal
 #: model_terms:ir.ui.view,arch_db:hr_appraisal.hr_appraisal_goal_tag_view_tree
@@ -2952,12 +2959,12 @@ msgstr "又は"
 msgid ""
 "{{ hasattr(object, 'name') and object.name or '' }} requests an Appraisal"
 msgstr ""
-"{{ hasattr(object, 'name') およびobject.name or '' }} が査定を要求しています"
+"{{ hasattr(object, 'name') およびobject.name or '' }} が評価を要求しています"
 
 #. module: hr_appraisal
 #: model:mail.template,subject:hr_appraisal.mail_template_appraisal_confirm
 msgid "{{ object.employee_id.name }}: Appraisal Confirmed"
-msgstr "{{ object.employee_id.name }}: 査定が確認されました"
+msgstr "{{ object.employee_id.name }}: 評価が確認されました"
 
 #~ msgid "100%"
 #~ msgstr "100%"

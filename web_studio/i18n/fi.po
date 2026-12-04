@@ -35,8 +35,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-13 18:45+0000\n"
-"PO-Revision-Date: 2026-04-03 10:34+0000\n"
+"POT-Creation-Date: 2026-10-30 17:49+0000\n"
+"PO-Revision-Date: 2026-10-28 10:49+0000\n"
 "Last-Translator: Saara Hakanen <sahak@odoo.com>\n"
 "Language-Team: Finnish <https://translate.odoo.com/projects/odoo-18/"
 "web_studio/fi/>\n"
@@ -45,7 +45,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.16.2\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: web_studio
 #. odoo-python
@@ -1386,6 +1386,12 @@ msgstr "Oletusarvo ryhmittelylle"
 #. module: web_studio
 #. odoo-javascript
 #: code:addons/web_studio/static/src/client_action/view_editor/editors/gantt/gantt_editor_sidebar.xml:0
+msgid "Default Range"
+msgstr ""
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/client_action/view_editor/editors/gantt/gantt_editor_sidebar.xml:0
 msgid "Default Scale"
 msgstr "Oletusasteikko"
 
@@ -1771,7 +1777,7 @@ msgstr "Ulkoinen"
 #: model:ir.model.fields,field_description:web_studio.field_studio_approval_rule__action_xmlid
 #: model:ir.model.fields,field_description:web_studio.field_studio_export_wizard_data__xmlid
 msgid "External ID"
-msgstr "Ulkoinen ID"
+msgstr "Ulkoinen tunnus"
 
 #. module: web_studio
 #. odoo-javascript
@@ -1860,7 +1866,7 @@ msgstr "Suodattimen etiketti"
 #: code:addons/web_studio/static/src/client_action/view_editor/editors/search/search_editor.xml:0
 #: model:ir.model,name:web_studio.model_ir_filters
 msgid "Filters"
-msgstr "Suotimet"
+msgstr "Suodattimet"
 
 #. module: web_studio
 #. odoo-javascript
@@ -1929,6 +1935,12 @@ msgstr "Muotoilu"
 #: code:addons/web_studio/static/src/client_action/view_editor/editors/cohort/cohort_editor.js:0
 msgid "Forward"
 msgstr "Välitä"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/ir_ui_view.py:0
+msgid "Future Activities"
+msgstr "Tulevat toiminnot"
 
 #. module: web_studio
 #. odoo-javascript
@@ -2063,7 +2075,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/web_studio/static/src/client_action/view_editor/interactive_editor/properties/field_properties/field_properties.xml:0
 msgid "Help Tooltip"
-msgstr "Ohje Tooltip"
+msgstr "Työkaluvihjeen ohje"
 
 #. module: web_studio
 #. odoo-javascript
@@ -2385,7 +2397,7 @@ msgstr "Kanban-tila"
 #: code:addons/web_studio/static/src/client_action/view_editor/interactive_editor/field_configuration/selection_content_dialog.xml:0
 #: code:addons/web_studio/static/src/client_action/view_editor/interactive_editor/properties/field_properties/field_properties.xml:0
 msgid "Label"
-msgstr "Otsikko"
+msgstr "Nimike"
 
 #. module: web_studio
 #. odoo-javascript
@@ -2416,6 +2428,12 @@ msgstr "Viimeksi päivittänyt"
 #: model:ir.model.fields,field_description:web_studio.field_studio_export_wizard_data__write_date
 msgid "Last Updated on"
 msgstr "Viimeksi päivitetty"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/ir_ui_view.py:0
+msgid "Late Activities"
+msgstr "Myöhässä olevat toimenpiteet"
 
 #. module: web_studio
 #. odoo-javascript
@@ -2486,7 +2504,7 @@ msgstr "Many2Many"
 #. odoo-javascript
 #: code:addons/web_studio/static/src/client_action/view_editor/editors/components/view_fields.js:0
 msgid "Many2One"
-msgstr "Monesta-moneen (m2o)"
+msgstr "Many2one"
 
 #. module: web_studio
 #. odoo-javascript
@@ -3033,7 +3051,7 @@ msgstr "Ketjun vaiheet"
 #. odoo-javascript
 #: code:addons/web_studio/static/src/client_action/view_editor/editors/form/form_editor_renderer/form_editor_renderer_components.js:0
 msgid "Pipeline status bar"
-msgstr "Ketjun tilapalkki"
+msgstr "Myyntiputken tilapalkki"
 
 #. module: web_studio
 #. odoo-javascript
@@ -3046,7 +3064,7 @@ msgstr "Taulukko"
 #. odoo-javascript
 #: code:addons/web_studio/static/src/client_action/view_editor/interactive_editor/properties/type_widget_properties/type_specific_and_computed_properties.js:0
 msgid "Placeholder"
-msgstr "Paikanpitäjä"
+msgstr "Paikkamerkki"
 
 #. module: web_studio
 #. odoo-python
@@ -3163,7 +3181,7 @@ msgstr "Vain luku"
 #. odoo-python
 #: code:addons/web_studio/models/ir_model.py:0
 msgid "Ready"
-msgstr "Valmis siirrettäväksi"
+msgstr "Valmis"
 
 #. module: web_studio
 #: model_terms:ir.ui.view,arch_db:web_studio.studio_approval_entry_form_view
@@ -3207,7 +3225,7 @@ msgstr "Hylkää"
 #. module: web_studio
 #: model_terms:ir.ui.view,arch_db:web_studio.studio_approval_entry_search_view
 msgid "Rejected"
-msgstr "Rechazado"
+msgstr "Hylätty"
 
 #. module: web_studio
 #: model_terms:ir.ui.view,arch_db:web_studio.notify_approval
@@ -4220,6 +4238,12 @@ msgid "To <b>customize a field</b>, click on its <i>label</i>."
 msgstr "Voit <b>muokata kenttää</b> napsauttamalla sen <i>nimikettä</i>."
 
 #. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/ir_ui_view.py:0
+msgid "Today Activities"
+msgstr "Tämän päivän toimenpiteet"
+
+#. module: web_studio
 #. odoo-javascript
 #: code:addons/web_studio/static/src/systray_item/systray_item.xml:0
 msgid "Toggle Studio"
@@ -4479,6 +4503,12 @@ msgstr "XML"
 #: code:addons/web_studio/static/src/client_action/view_editor/editors/gantt/gantt_editor_sidebar.js:0
 msgid "Year"
 msgstr "Vuosi"
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/studio_approval.py:0
+msgid "You are not allowed to delegate this approval rule."
+msgstr "Et saa delegoida tätä hyväksymissääntöä."
 
 #. module: web_studio
 #. odoo-python

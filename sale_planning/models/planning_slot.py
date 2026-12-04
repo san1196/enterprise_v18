@@ -468,14 +468,14 @@ class PlanningSlot(models.Model):
             ], ['employee_id'], order='end_datetime:max desc, employee_id')
             cache[priority] = [employee.id for [employee] in search]
         elif priority == 'default_role':
-            search = self.env['hr.employee'].sudo().search([
-                ('default_planning_role_id', '=', self.role_id.id),
+            search = self.env['hr.employee'].search([
+                ('resource_id.default_role_id', '=', self.role_id.id),
                 ('id', 'not in', employee_ids_to_exclude),
             ])
             cache[priority] = search.ids
         elif priority == 'roles':
             search = self.env['hr.employee'].search([
-                ('planning_role_ids', '=', self.role_id.id),
+                ('resource_id.role_ids', '=', self.role_id.id),
                 ('id', 'not in', employee_ids_to_exclude),
             ])
             cache[priority] = search.ids

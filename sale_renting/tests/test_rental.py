@@ -551,9 +551,11 @@ class TestRentalCommon(TransactionCase):
     def test_renting_taxes_included_multicompany(self):
 
         company2 = self.env['res.company'].create({'name': 'Company 2'})
-        self.tax_included.company_id = company2
+        company2_tax = self.tax_included.copy(default={
+            'company_id': company2.id,
+        })
 
-        self.product_id.taxes_id = self.tax_included
+        self.product_id.taxes_id = company2_tax
 
         sale_order = self.env['sale.order'].create({
             'partner_id': self.env['res.partner'].create({'name': 'A partner'}).id,

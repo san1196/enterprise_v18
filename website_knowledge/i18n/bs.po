@@ -2,13 +2,13 @@
 # This file contains the translation of the following modules:
 # * website_knowledge
 #
-# Weblate <noreply-mt-weblate@weblate.org>, 2025.
+# Weblate <noreply-mt-weblate@weblate.org>, 2025, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-12-29 18:50+0000\n"
-"PO-Revision-Date: 2025-11-17 16:44+0000\n"
+"PO-Revision-Date: 2026-04-16 16:54+0000\n"
 "Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Bosnian <https://translate.odoo.com/projects/odoo-18/"
 "website_knowledge/bs/>\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
-"X-Generator: Weblate 5.12.2\n"
+"X-Generator: Weblate 5.16.2\n"
 
 #. module: website_knowledge
 #: model_terms:ir.ui.view,arch_db:website_knowledge.article_view_public
@@ -47,14 +47,14 @@ msgstr ""
 #. module: website_knowledge
 #: model:ir.model.fields,field_description:website_knowledge.field_knowledge_article__can_publish
 msgid "Can Publish"
-msgstr ""
+msgstr "Može objavljivati"
 
 #. module: website_knowledge
 #: model:ir.model.fields,field_description:website_knowledge.field_knowledge_article__is_published
 #: model_terms:ir.ui.view,arch_db:website_knowledge.knowledge_article_view_search
 #: model_terms:ir.ui.view,arch_db:website_knowledge.knowledge_article_view_tree
 msgid "Is Published"
-msgstr ""
+msgstr "je objavljeno"
 
 #. module: website_knowledge
 #. odoo-javascript
@@ -70,7 +70,7 @@ msgstr ""
 #. module: website_knowledge
 #: model_terms:ir.ui.view,arch_db:website_knowledge.articles_template
 msgid "Load more"
-msgstr ""
+msgstr "Prikaži više"
 
 #. module: website_knowledge
 #. odoo-javascript
@@ -117,7 +117,7 @@ msgstr ""
 #: code:addons/website_knowledge/static/src/frontend/knowledge_public_view/knowledge_public_view.xml:0
 #: model_terms:ir.ui.view,arch_db:website_knowledge.article_view_public
 msgid "Sign in"
-msgstr ""
+msgstr "Prijava"
 
 #. module: website_knowledge
 #: model:ir.model.fields,field_description:website_knowledge.field_knowledge_article__summary
@@ -173,7 +173,7 @@ msgstr "Nenaslovljeno"
 #. module: website_knowledge
 #: model:ir.model.fields,field_description:website_knowledge.field_knowledge_article__website_published
 msgid "Visible on current website"
-msgstr ""
+msgstr "Vidljivo na trenutnom websiteu"
 
 #. module: website_knowledge
 #: model:ir.model,name:website_knowledge.model_website

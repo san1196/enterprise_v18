@@ -8,6 +8,9 @@ from odoo.addons.stock_account.tests.test_stockvaluationlayer import TestStockVa
 
 from collections import OrderedDict
 
+import zipfile
+import io
+
 
 @tagged("post_install", "post_install_l10n", "-at_install", "l10n_pe_lib")
 class TestPeReportsLib(TestAccountReportsCommon, TestStockValuationCommon):
@@ -67,7 +70,6 @@ class TestPeReportsLib(TestAccountReportsCommon, TestStockValuationCommon):
         cls.move = cls.create_move_on_account_product(cls, cls.account_base)
 
     def create_move_on_account_product(self, account, move_type='out_invoice', partner=None, amount=100):
-        date_invoice = "2024-07-01"
         date_invoice = "2024-07-01"
         move = self.env['account.move'].create({
             'move_type': move_type,
@@ -193,6 +195,7 @@ class TestPeReportsLib(TestAccountReportsCommon, TestStockValuationCommon):
         move_1 = self.create_move_on_account_payment_term(account)
         account = self.env['account.account'].search([("code_store", "=like", "13%")], limit=1)
         move_2 = self.create_move_on_account_payment_term(account)
+        draft_move = self._create_invoice(invoice_date='2024-07-01')
         report_data = self.handler._l10n_pe_get_lib_3_3_data(*self.report_args)
         self.assertEqual([OrderedDict(data) for data in report_data], [
             OrderedDict({
@@ -215,6 +218,17 @@ class TestPeReportsLib(TestAccountReportsCommon, TestStockValuationCommon):
                 'partner_name': 'partner_a',
                 'move_date': '01/07/2024',
                 'move_amount_residual': '100.00',
+                'op_status': '1'
+            }),
+            OrderedDict({
+                'report_date': '20241231',
+                'move_name': '',
+                'move_number': ("M%9d" % int(draft_move.id)).replace(' ', '0'),
+                'id_type_code': '6',
+                'partner_vat': '20557912879',
+                'partner_name': 'partner_a',
+                'move_date': '01/07/2024',
+                'move_amount_residual': '279.66',
                 'op_status': '1'
             }),
             OrderedDict({
@@ -682,3 +696,32 @@ class TestPeReportsLib(TestAccountReportsCommon, TestStockValuationCommon):
                 'op_status': '1'
             })
         ])
+
+    def test_l10n_pe_export_lib_to_txt_csv_format(self):
+        """
+        Test that the CSV generation completes without a ValueError (fixes Python 3.14+ strictness)
+        and correctly ends every row with a pipe to satisfy SUNAT PLE requirements.
+        """
+        self.account_base.l10n_pe_fs_rubric_ids = self.env.ref('l10n_pe_reports_lib.l10n_pe_fs_rubric_1D0109')
+        self.account_base.flush_model()
+
+        result = self.handler.l10n_pe_export_lib_to_txt(self.default_options)
+
+        self.assertEqual(result.get('file_type'), 'zip')
+        self.assertTrue(result.get('file_content'))
+
+        with zipfile.ZipFile(io.BytesIO(result['file_content'])) as z:
+            txt_files = z.namelist()
+            self.assertTrue(txt_files, "The exported zip should not be empty.")
+
+            for filename in txt_files:
+                content = z.read(filename).decode('utf-8')
+                if content:
+                    lines = content.split('\n')
+                    if lines and not lines[-1]:
+                        lines.pop()
+                    for line in lines:
+                        self.assertTrue(
+                            line.endswith('|'),
+                            f"File {filename} has a line that does not end with a pipe: {line}"
+                        )

@@ -465,7 +465,7 @@ class PosOrder(models.Model):
         access_key = "".join(
             [
                 f"{self._l10n_br_get_cuf(self.company_id.state_id):2.2}",
-                f"{self.date_order.strftime('%y%m'):4.4}",  # dhEmi
+                f"{self._get_date_for_external_taxes().strftime('%y%m'):4.4}",  # dhEmi
                 f"{self._l10n_br_edi_vat_for_api(self.company_id.partner_id.vat):14.14}",  # Emitter CNPJ
                 f"{self.env.ref('l10n_br.dt_65').code:>02.2}",  # mod (NFC-e)
                 f"{self.config_id.l10n_br_invoice_serial:>03.3}",  # serie
@@ -484,9 +484,9 @@ class PosOrder(models.Model):
         # Already checked with RedirectWarning in _check_before_creating_new_session(), but check again to avoid
         # potential ugly traceback.
         if not self.company_id.l10n_br_edi_csc_identifier or not self.company_id.l10n_br_edi_csc_number:
-            raise ValidationError(
+            raise ValidationError(_(
                 "Please configure a CSC ID and CSC number in the Accounting settings."
-            )  # RedirectWarning not supported in POS.
+            ))  # RedirectWarning not supported in POS.
 
         qr_code_content = "|".join(
             [

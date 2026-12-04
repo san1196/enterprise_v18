@@ -18,6 +18,7 @@ class TestSEPACreditTransferUpdateCommon(AccountTestInvoicingCommon):
 
         cls.company_data['company'].write({
             'country_id': cls.env.ref('base.be').id,
+            'city': 'Company City',
             'vat': 'BE0477472701',
             'iso20022_lei': '04774727010477472701',
         })
@@ -33,8 +34,8 @@ class TestSEPACreditTransferUpdateCommon(AccountTestInvoicingCommon):
             'country_id': cls.env.ref('base.be'),
             'iso20022_lei': '05874837010477472802',
             'street': 'Test street',
-            'zip': '12345',
-            'city': 'testcity',
+            'zip': '12345678901234567',
+            'city': 'testcity that is way longer than thirty-five characters',
         })
         cls.env['res.partner.bank'].create({
             'acc_type': 'iban',
@@ -99,13 +100,14 @@ class TestSEPACreditTransferUpdate(TestSEPACreditTransferUpdateCommon):
         adr_line = partner_address.findtext('ns:AdrLine', namespaces=namespaces)
 
         self.assertEqual(street, self.partner_a.street)
-        self.assertEqual(postal_code, self.partner_a.zip)
-        self.assertEqual(city, self.partner_a.city)
+        self.assertEqual(postal_code, self.partner_a.zip[:16])
+        self.assertEqual(city, self.partner_a.city[:35])
         self.assertFalse(adr_line)
 
 
 @tagged('external_l10n', 'post_install', '-at_install', '-standard')
 class TestSEPACreditTransferUpdateXmlValidity(TestSEPACreditTransferUpdateCommon):
-    @test_xsd(path='account_sepa/schemas/pain.001.001.09.xsd')
+    @test_xsd(path='account_iso20022/schemas/pain.001.001.09.xsd')
     def test_xml_validity(self):
+        self.batch.validate_batch()
         return etree.fromstring(b64decode(self.batch.export_file))

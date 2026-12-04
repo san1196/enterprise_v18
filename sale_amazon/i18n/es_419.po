@@ -7,12 +7,13 @@
 # Patricia Gutiérrez Capetillo <pagc@odoo.com>, 2024
 # Fernanda Alvarez, 2025
 # "Fernanda Alvarez (mfar)" <mfar@odoo.com>, 2026.
+# Weblate <noreply-mt-weblate@weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-12-29 18:45+0000\n"
-"PO-Revision-Date: 2026-03-12 23:08+0000\n"
+"POT-Creation-Date: 2026-10-24 17:46+0000\n"
+"PO-Revision-Date: 2026-11-10 17:33+0000\n"
 "Last-Translator: \"Fernanda Alvarez (mfar)\" <mfar@odoo.com>\n"
 "Language-Team: Spanish (Latin America) <https://translate.odoo.com/projects/"
 "odoo-18/sale_amazon/es_419/>\n"
@@ -22,7 +23,7 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n != 0 && n % 1000000 == "
 "0) ? 1 : 2);\n"
-"X-Generator: Weblate 5.16.2\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: sale_amazon
 #: model:mail.template,body_html:sale_amazon.order_sync_failure
@@ -174,11 +175,11 @@ msgstr ""
 "                }\n"
 "            </style>\n"
 "            <body><div>\n"
-"                <p>Hubo algunos errores en la sincronización de las ordenes "
-"de envío y no se completó.</p>\n"
-"                <p>Corrija los problemas antes de volver a sincronizar las "
-"ordenes de envío de forma manual, pues no se intentará otra sincronización.</"
-"p>\n"
+"                <p>Ocurrieron algunos errores durante la sincronización de "
+"las ordenes de envío y no se completó.</p>\n"
+"                <p>Corrige los problemas antes de volver a sincronizar las "
+"ordenes de envío de forma manual, el sistema no intentará realizar otra "
+"sincronización.</p>\n"
 "                <p>Estos son algunos de los errores que envió Amazon: </p>\n"
 "                <table class=\"amz_table\">\n"
 "                    <thead>\n"
@@ -196,9 +197,9 @@ msgstr ""
 "out=\"error['message']\"/>\n"
 "                                <t t-else=\"\">Ocurrió un error desconocido "
 "durante la sincronización con Amazon.\n"
-"                                    Desafortunadamente, deberá verificar de "
-"forma manual si el estado de la orden es correcto o no.\n"
-"                                    Puede encontrar toda la información "
+"                                    Desafortunadamente, deberás verificar si "
+"el estado de la orden es correcto o no de forma manual.\n"
+"                                    Encontrarás toda la información "
 "relacionada con esto\n"
 "                                    <a href=\"https://www.odoo.com/"
 "documentation/latest/applications/sales/sales/amazon_connector/"
@@ -327,7 +328,7 @@ msgstr ""
 "out=\"error['message']\"/>\n"
 "                                <t t-else=\"\">Ocurrió un error desconocido "
 "durante la sincronización con Amazon.\n"
-"                                    Desafortunadamente, deberá verificar de "
+"                                    Desafortunadamente, deberás verificar de "
 "forma manual si la cantidad disponible del producto es correcta o no.\n"
 "                                </t>\n"
 "                            </td>\n"
@@ -954,6 +955,12 @@ msgstr "Marketplace"
 #: model_terms:ir.ui.view,arch_db:sale_amazon.amazon_account_view_form
 msgid "Marketplaces"
 msgstr "Marketplaces"
+
+#. module: sale_amazon
+#. odoo-python
+#: code:addons/sale_amazon/models/amazon_account.py:0
+msgid "Missing product name"
+msgstr "Falta el nombre del producto"
 
 #. module: sale_amazon
 #: model:ir.model.fields,field_description:sale_amazon.field_amazon_account__name

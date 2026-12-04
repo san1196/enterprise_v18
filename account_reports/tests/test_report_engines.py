@@ -1,6 +1,7 @@
 from .common import TestAccountReportsCommon
 
 from odoo import fields, Command
+from odoo.exceptions import UserError
 from odoo.tests import tagged
 from odoo.tools import frozendict
 
@@ -1136,6 +1137,19 @@ class TestReportEngines(TestAccountReportsCommon):
                 action_dict = main_report.action_audit_cell(main_report_options, self._get_audit_params_from_report_line(main_report_options, report_line, report_line_dict))
                 self.assertEqual(moves.line_ids.filtered_domain(action_dict['domain']), expected_amls)
 
+        cross_report_missing_line_1 = self._prepare_test_report_line(
+            self._prepare_test_expression_aggregation('other_report_line_3.balance', subformula='cross_report', date_scope='from_beginning'),
+            name='cross_report_missing_line_1', code='cross_report_missing_line_1',
+        )
+        cross_report_missing_line_2 = self._prepare_test_report_line(
+            self._prepare_test_expression_aggregation('other_report_line_3.balance', date_scope='from_beginning'),
+            name='cross_report_missing_line_2', code='cross_report_missing_line_2',
+        )
+        cross_report_missing = self._create_report([cross_report_missing_line_1, cross_report_missing_line_2])
+        cross_report_missing_options = self._generate_options(cross_report_missing, '2021-01-01', '2021-01-01')
+        with self.assertRaises(UserError):
+            cross_report_missing._get_lines(cross_report_missing_options)
+
     def test_engine_aggregation_expansion(self):
         report = self._create_report([
             self._prepare_test_report_line(
@@ -1960,4 +1974,249 @@ class TestReportEngines(TestAccountReportsCommon):
                 ('Undefined',                                                         -100),
             ],
             options,
+        )
+
+    def test_consolidated_report_includes_unmapped_accounts_from_other_companies(self):
+        company_a = self.env['res.company'].sudo().create({
+            'name': "Company A",
+        })
+        company_b = self.env['res.company'].sudo().create({
+            'name': "Company B",
+        })
+
+        context = {
+            **self.env.context,
+            'allowed_company_ids': [company_a.id, company_b.id],
+        }
+        journal_vals = {
+            'name': "Misc",
+            'type': 'general',
+            'code': "MSC",
+        }
+        AccountJournal = self.env['account.journal'].with_context(context)
+        AccountJournal.create(journal_vals | {'company_id': company_a.id})
+        AccountJournal.with_company(company_b).create(journal_vals | {'company_id': company_b.id})
+
+        AccountAccount = self.env['account.account'].with_context(context)
+        account_tag = self.env['account.account.tag']._load_records([
+            {
+                'xml_id': 'account_reports.account_codes_engine_test_tag1',
+                'noupdate': True,
+                'values': {
+                    'name': "account_codes test tag 1",
+                    'applicability': 'accounts',
+                },
+            }
+        ])
+        account_a = AccountAccount.create({
+            'name': "Account A",
+            'code': "100000",
+            'company_ids': company_a.ids,
+            'tag_ids': [(4, account_tag.id)],
+        })
+        counterpart_account_a = AccountAccount.create({
+            'name': "Counterpart A",
+            'code': "200000",
+            'company_ids': company_a.ids,
+            'tag_ids': [(4, account_tag.id)],
+        })
+        account_b = AccountAccount.create({
+            'name': "Account B",
+            'code': "500000",
+            'company_ids': company_b.ids,
+            'tag_ids': [(4, account_tag.id)],
+        })
+        counterpart_account_b = AccountAccount.create({
+            'name': "Counterpart B",
+            'code': "600000",
+            'company_ids': company_b.ids,
+            'tag_ids': [(4, account_tag.id)],
+        })
+
+        date = '2026-01-01'
+
+        AccountMove = self.env['account.move'].with_context(context)
+        AccountMove.create({
+            'move_type': 'entry',
+            'date': date,
+            'line_ids': [
+                Command.create({
+                    'account_id': account_a.id,
+                    'balance': 100,
+                }),
+                Command.create({
+                    'account_id': counterpart_account_a.id,
+                    'balance': -100,
+                }),
+            ],
+            'company_id': company_a.id,
+        }).action_post()
+        AccountMove.create({
+            'move_type': 'entry',
+            'date': date,
+            'line_ids': [
+                Command.create({
+                    'account_id': account_b.id,
+                    'balance': 1000,
+                }),
+                Command.create({
+                    'account_id': counterpart_account_b.id,
+                    'balance': -1000,
+                }),
+            ],
+            'company_id': company_b.id,
+        }).action_post()
+
+        report = self.env['account.report'].with_context(context).create({
+            'name': "Simple Report",
+            'filter_multi_company': 'selector',
+            'column_ids': [Command.create({
+                'name': "Balance",
+                'expression_label': 'balance',
+            })],
+            'line_ids': [Command.create({
+                'name': "The line",
+                'groupby': 'account_id',
+                'expression_ids': [Command.create({
+                    'label': 'balance',
+                    'engine': 'account_codes',
+                    'formula': "tag(account_reports.account_codes_engine_test_tag1)",
+                })],
+            })],
+        })
+        options = self._generate_options(report, date, date)
+        lines = report._get_lines(options)
+        self.assertLinesValues(
+            # pylint: disable=bad-whitespace
+            lines,
+            [   0,                                                                       1],
+            [
+                (report.line_ids.name,                                                   0),
+                (f'{account_a.code} {account_a.name}',                                  100),
+                (f'{counterpart_account_a.code} {counterpart_account_a.name}',         -100),
+                (f'{account_b.name}',                                                  1000),
+                (f'{counterpart_account_b.name}',                                     -1000),
+            ],
+            options,
+        )
+
+    def test_subformula_rounding(self):
+        """ Test the round subformula in a variety of settings. """
+        self.env.company.account_fiscal_country_id = self.fake_country
+
+        # Round to the nearest integer, using the default HALF-EVEN
+        test_1 = self._prepare_test_report_line(
+            self._prepare_test_expression_external('sum', [self._prepare_test_external_values(98745.50, '2020-01-01')], label='external_decimal'),
+            self._prepare_test_expression_aggregation('test_1.external_decimal', subformula='round(0)'),
+            name='test_1', code='test_1',
+        )
+        # Round to the nearest integer, using HALF-UP
+        test_2 = self._prepare_test_report_line(
+            self._prepare_test_expression_aggregation('test_1.external_decimal', subformula='round(0, HALF-UP)'),
+            name='test_2', code='test_2',
+        )
+        # Round to the nearest integer, using HALF-EVEN
+        test_3 = self._prepare_test_report_line(
+            self._prepare_test_expression_aggregation('test_1.external_decimal', subformula='round(0, HALF-EVEN)'),
+            name='test_3', code='test_3',
+        )
+        # Round to the nearest integer, using UP
+        test_4 = self._prepare_test_report_line(
+            self._prepare_test_expression_aggregation('test_1.external_decimal', subformula='round(0, UP)'),
+            name='test_4', code='test_4',
+        )
+        # Round to the nearest integer, using DOWN
+        test_5 = self._prepare_test_report_line(
+            self._prepare_test_expression_aggregation('test_1.external_decimal', subformula='round(0, DOWN)'),
+            name='test_5', code='test_5',
+        )
+        # Round to the tenth, using HALF-EVEN
+        test_6 = self._prepare_test_report_line(
+            self._prepare_test_expression_external('sum', [self._prepare_test_external_values(98745.00, '2020-01-01')], label='external_decimal'),
+            self._prepare_test_expression_aggregation('test_6.external_decimal', subformula='round(-1)'),
+            name='test_6', code='test_6',
+        )
+        # Round to the tenth, using HALF-UP
+        test_7 = self._prepare_test_report_line(
+            self._prepare_test_expression_aggregation('test_1.external_decimal', subformula='round(-1, HALF-UP)'),
+            name='test_7', code='test_7',
+        )
+        # Round to the hundredth
+        test_8 = self._prepare_test_report_line(
+            self._prepare_test_expression_aggregation('test_1.external_decimal', subformula='round(-2)'),
+            name='test_8', code='test_8',
+        )
+
+        report = self._create_report(
+            [
+                test_1, test_2, test_3, test_4, test_5, test_6, test_7, test_8,
+            ],
+            country_id=self.fake_country.id,
+        )
+
+        # Check the values.
+        options = self._generate_options(report, '2020-01-01', '2020-01-01')
+        report_lines = report._get_lines(options)
+        self.assertLinesValues(
+            # pylint: disable=bad-whitespace
+            report_lines,
+            [   0,                    1],
+            [
+                ('test_1',            98746.00),
+                ('test_2',            98746.00),
+                ('test_3',            98746.00),
+                ('test_4',            98746.00),
+                ('test_5',            98745.00),
+                ('test_6',            98740.00),
+                ('test_7',            98750.00),
+                ('test_8',            98700.00),
+            ],
+            options,
+        )
+
+    def test_aggregation_round_subformula_with_integer_rounding(self):
+        line_1 = self._prepare_test_report_line(
+            self._prepare_test_expression_external('sum', [
+                self._prepare_test_external_values(154.0, '2023-01-01'),
+            ]),
+            code='test_1',
+        )
+        line_2 = self._prepare_test_report_line(
+            self._prepare_test_expression_aggregation('test_1.balance + 0.5', subformula='round(0)'),
+            code='test_2',
+        )
+        line_3 = self._prepare_test_report_line(
+            self._prepare_test_expression_aggregation('test_1.balance + 0.5', subformula='round(0, DOWN)'),
+            code='test_3',
+        )
+
+        report = self._create_report([line_1, line_2, line_3], country_id=self.fake_country.id)
+        report.integer_rounding = 'HALF-UP'
+
+        # With integer_rounding_enabled=True, round(0) uses report.integer_rounding ('HALF-UP'),
+        # while explicit round(0, DOWN) overrides it.
+        options = self._generate_options(report, '2023-01-01', '2023-01-01')
+        self.assertLinesValues(
+            report._get_lines(options),
+            [   0,                              1],
+            [
+                ('test_line_1',             154.0),
+                ('test_line_2',             155.0),
+                ('test_line_3',             154.0),
+            ],
+            options,
+        )
+
+        # When integer_rounding_enabled=False, round(0) does not use report.integer_rounding
+        # and falls back to the default rounding method.
+        disabled_options = self._generate_options(report, '2023-01-01', '2023-01-01', default_options={'integer_rounding_enabled': False})
+        self.assertLinesValues(
+            report._get_lines(disabled_options),
+            [   0,                              1],
+            [
+                ('test_line_1',             154.0),
+                ('test_line_2',             154.0),
+                ('test_line_3',             154.0),
+            ],
+            disabled_options,
         )

@@ -342,7 +342,11 @@ class AppointmentController(http.Controller):
                 resource_selected = request.env['appointment.resource'].sudo().browse(resource_selected_id)
             elif appointment_type.assign_method == 'resource_time':
                 resource_default = resources_possible[0]
-        max_capacity_possible = self._get_max_capacity_possible(
+
+        if kwargs.get('skip_resource_selection_reset_resources'):
+            resource_default = resource_selected = request.env['appointment.resource']
+
+        max_capacity_possible = self._get_max_capacity_possible_fast(
             resources_possible,
             resource_selected_id=(resource_selected or resource_default).id,
         )
@@ -482,7 +486,7 @@ class AppointmentController(http.Controller):
 
     @http.route(['/appointment/<int:appointment_type_id>/info'],
                 type='http', auth="public", website=True, sitemap=False)
-    def appointment_type_id_form(self, appointment_type_id, date_time, duration, staff_user_id=None, resource_selected_id=None, available_resource_ids=None, asked_capacity=1, **kwargs):
+    def appointment_type_id_form(self, appointment_type_id, date_time=None, duration=None, staff_user_id=None, resource_selected_id=None, available_resource_ids=None, asked_capacity=1, **kwargs):
         """
         Render the form to get information about the user for the appointment
 
@@ -523,7 +527,7 @@ class AppointmentController(http.Controller):
         date_formated = format_date(date_time_object.date(), locale=get_lang(request.env).code)
         time_locale = format_time(date_time_object.time(), locale=get_lang(request.env).code, format='short')
         resource = request.env['appointment.resource'].sudo().browse(int(resource_selected_id)) if resource_selected_id else request.env['appointment.resource']
-        staff_user = request.env['res.users'].browse(int(staff_user_id)) if staff_user_id else request.env['res.users']
+        staff_user = request.env['res.users'].browse(int(staff_user_id)) if staff_user_id and appointment_type.schedule_based_on == 'users' else request.env['res.users']
         users_possible = self._get_possible_staff_users(
             appointment_type,
             json.loads(unquote_plus(kwargs.get('filter_staff_user_ids') or '[]')),
@@ -667,6 +671,7 @@ class AppointmentController(http.Controller):
             resources = request.env['appointment.resource'].sudo().browse(resource_ids).exists()
             if any(resource not in appointment_type.resource_ids for resource in resources):
                 raise NotFound()
+            self._lock_for_booking(resources)
             resources_remaining_capacity = appointment_type._get_resources_remaining_capacity(resources, date_start, date_end, with_linked_resources=False)
             if resources_remaining_capacity['total_remaining_capacity'] < asked_capacity:
                 return request.redirect('/appointment/%s?%s' % (appointment_type.id, keep_query('*', state='failed-resource')))
@@ -675,6 +680,7 @@ class AppointmentController(http.Controller):
             staff_user = request.env['res.users'].sudo().search([('id', '=', int(staff_user_id))])
             if staff_user not in appointment_type.staff_user_ids:
                 raise NotFound()
+            self._lock_for_booking(staff_user)
             if staff_user and not staff_user.partner_id.calendar_verify_availability(date_start, date_end):
                 return request.redirect('/appointment/%s?%s' % (appointment_type.id, keep_query('*', state='failed-staff-user')))
 
@@ -796,6 +802,14 @@ class AppointmentController(http.Controller):
     # Tools / Data preparation
     # ------------------------------------------------------------
 
+    def _lock_for_booking(self, records):
+        """ Prevent concurrent bookings of the given staff users or resources,
+        see ``appointment.type._lock_for_booking``.
+
+        :param records: <res.users> or <appointment.resource> to book
+        """
+        request.env['appointment.type']._lock_for_booking(records)
+
     def _get_allowed_companies(self, organizer):
         """ Get the allowed companies of the organizer of the event
         :param: <res.users> organizer: the organizer of the event
@@ -837,6 +851,7 @@ class AppointmentController(http.Controller):
             return cookie
         return appointment_type.appointment_tz
 
+    # Remove in master. Use _get_max_capacity_possible_fast instead.
     def _get_max_capacity_possible(self, resources, resource_selected_id=False):
         """
             Returns the maximum capacity possible considering the resources given.
@@ -854,6 +869,26 @@ class AppointmentController(http.Controller):
             if not resource_selected_id or int(resource_selected_id) in resource_ids
         }
         return max(capacity_to_resources.values()) if capacity_to_resources else 1
+
+    def _get_max_capacity_possible_fast(self, resources, resource_selected_id=False):
+        """
+            Returns the maximum capacity possible considering the resources given (resources).
+            We consider all the combinations of linked resources and their capacities.
+            If the selected resource is present in resources, only consider that
+            one as it is then manually selected and slots will be computed using it alone.
+
+            :param resources: an appointment.resource recordset
+            :param resource_selected_id: id of the selected resource
+            :return: int, the maximum capacity possible with the resources given
+        """
+        if not resources:
+            return 1
+        if resource_selected_id and (
+            resource_selected := resources.filtered(lambda r: r.id == int(resource_selected_id))
+        ):
+            return resource_selected.capacity
+        possible_combinations = resources._get_best_combination_per_capacity(1, {})
+        return possible_combinations[-1][1] if possible_combinations else 1
 
     # ------------------------------------------------------------
     # APPOINTMENT TYPE JSON DATA
@@ -959,7 +994,7 @@ class AppointmentController(http.Controller):
         if appointment_type.schedule_based_on != 'resources' or not appointment_type.resource_manage_capacity:
             max_possible_capacity = 1
         else:
-            max_possible_capacity = self._get_max_capacity_possible(filter_resources, resource_selected_id)
+            max_possible_capacity = self._get_max_capacity_possible_fast(filter_resources, resource_selected_id)
 
         return request.env['ir.qweb']._render('appointment.appointment_calendar', {
             'appointment_type': appointment_type,

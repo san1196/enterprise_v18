@@ -32,6 +32,11 @@ SUPPORTED_PATHS = (
     "xl/media",
 )
 
+SUPPORTED_FILE_EXTENSION = (
+    ".xml",
+    ".rels"
+)
+
 XLSX_MIME_TYPES = [
     "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     "application/wps-office.xlsx",
@@ -467,7 +472,7 @@ class Document(models.Model):
             unzipped = {}
             attachments = []
             for info in input_zip.infolist():
-                if not (info.filename.endswith((".xml", ".xml.rels")) or "media/image" in info.filename) or\
+                if not (info.filename.endswith(SUPPORTED_FILE_EXTENSION) or "media/image" in info.filename) or\
                         not info.filename.startswith(SUPPORTED_PATHS):
                     # Don't extract files others than xmls or unsupported xmls
                     continue
@@ -476,7 +481,7 @@ class Document(models.Model):
                 if unzipped_size > 50 * 1000 * 1000:  # 50MB
                     raise UserError(_("The xlsx file is too big"))
 
-                if info.filename.endswith((".xml", ".xml.rels")):
+                if info.filename.endswith(SUPPORTED_FILE_EXTENSION):
                     unzipped[info.filename] = input_zip.read(info.filename).decode()
                 elif "media/image" in info.filename:
                     image_file = input_zip.read(info.filename)
@@ -570,3 +575,13 @@ class Document(models.Model):
 
     def _get_writable_record_name_field(self):
         return 'name'
+
+    def _get_spreadsheet_data_hash(self):
+        """The spreadsheet data is stored in the document's own attachment,
+        not in a `spreadsheet_binary_data` one. `checksum` is already related
+        to `attachment_id.checksum`, so no content is loaded.
+        """
+        self.ensure_one()
+        if self.handler != "spreadsheet":
+            return False
+        return self.sudo().checksum or False

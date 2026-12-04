@@ -11,8 +11,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-12-29 18:45+0000\n"
-"PO-Revision-Date: 2026-02-07 10:31+0000\n"
+"POT-Creation-Date: 2026-10-24 17:46+0000\n"
+"PO-Revision-Date: 2026-08-14 04:10+0000\n"
 "Last-Translator: \"Junko Augias (juau)\" <juau@odoo.com>\n"
 "Language-Team: Japanese <https://translate.odoo.com/projects/odoo-18/"
 "sale_amazon/ja/>\n"
@@ -21,7 +21,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 5.14.3\n"
+"X-Generator: Weblate 2026.6.1\n"
 
 #. module: sale_amazon
 #: model:mail.template,body_html:sale_amazon.order_sync_failure
@@ -169,8 +169,8 @@ msgstr ""
 "                }\n"
 "            </style>\n"
 "            <body><div>\n"
-"                <p>出荷オーダの同期中にエラーが発生し完了できませんでした。"
-"</p>\n"
+"                <p>出荷オーダの同期中にエラーが発生し完了できませんでした。</"
+"p>\n"
 "                <p>出荷オーダを再度手動で同期する前に、問題を訂正して下さい。"
 "他に試行される同期はありません。</p>\n"
 "                <p>Amazonから送られたエラーは以下です:</p>\n"
@@ -182,20 +182,20 @@ msgstr ""
 "                        </tr>\n"
 "                    </thead>\n"
 "                    <tbody>\n"
-"                        <tr t-foreach=\"ctx.get('error_messages')\" t-as="
-"\"error\">\n"
+"                        <tr t-foreach=\"ctx.get('error_messages')\" t-"
+"as=\"error\">\n"
 "                            <th><t t-out=\"error['order_ref']\"/></th>\n"
 "                            <td>\n"
-"                                <t t-if=\"error['message']\" t-out="
-"\"error['message']\"/>\n"
+"                                <t t-if=\"error['message']\" t-"
+"out=\"error['message']\"/>\n"
 "                                <t t-else=\"\">Amazonとの同期中に不明なエラー"
 "が発生しました。\n"
 "                                    お手数ですが、オーダのステートの正誤をマ"
 "ニュアルで確認する必要があります。\n"
 "                                    関連する情報はすべて以下をご確認下さい\n"
 "                                    <a href=\"https://www.odoo.com/"
-"documentation/latest/applications/sales/sales/amazon_connector/manage.html#"
-"manage_deliveries_errors\">\n"
+"documentation/latest/applications/sales/sales/amazon_connector/"
+"manage.html#manage_deliveries_errors\">\n"
 "                                       ドキュメンテーション\n"
 "                                    </a>。</t>\n"
 "                            </td>\n"
@@ -657,7 +657,7 @@ msgstr "会社"
 #. module: sale_amazon
 #: model:ir.model,name:sale_amazon.model_res_config_settings
 msgid "Config Settings"
-msgstr "コンフィグ設定"
+msgstr "構成設定"
 
 #. module: sale_amazon
 #: model:ir.model,name:sale_amazon.model_res_partner
@@ -864,7 +864,7 @@ msgstr "Amazonによって処理中"
 #. module: sale_amazon
 #: model_terms:ir.ui.view,arch_db:sale_amazon.amazon_account_view_search
 msgid "Inactive"
-msgstr "無効"
+msgstr "非アクティブ"
 
 #. module: sale_amazon
 #: model:ir.model.fields,field_description:sale_amazon.field_amazon_account__is_follow_up_displayed
@@ -940,6 +940,12 @@ msgstr "マーケットプレイス"
 #: model_terms:ir.ui.view,arch_db:sale_amazon.amazon_account_view_form
 msgid "Marketplaces"
 msgstr "マーケットプレイス"
+
+#. module: sale_amazon
+#. odoo-python
+#: code:addons/sale_amazon/models/amazon_account.py:0
+msgid "Missing product name"
+msgstr ""
 
 #. module: sale_amazon
 #: model:ir.model.fields,field_description:sale_amazon.field_amazon_account__name

@@ -98,12 +98,9 @@
                         <group name="group_offer">
                             <field name="contract_template_id"/>
                             <field name="final_yearly_costs"/>
-                            <field name="contract_type_id" groups="hr.group_hr_user"
-                                readonly="state in ['cancelled', 'full_signed']"
-                                placeholder="e.g. Permanent, Replacement, Short term" />
-                            <field name="contract_type_id" readonly="1" options="{'no_open': True}"
-                                groups="!hr.group_hr_user"
-                                placeholder="e.g. Permanent, Replacement, Short term" />
+                            <!-- TODO Drop those 2 fields in master -->
+                            <field name="contract_type_id" invisible="1"/>
+                            <field name="contract_type_id" invisible="1"/>
                             <field name="job_title"/>
                             <field name="employee_job_id"/>
                             <field name="department_id"/>

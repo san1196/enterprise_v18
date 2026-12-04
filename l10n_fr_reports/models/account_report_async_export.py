@@ -63,32 +63,30 @@ class AccountReportAsyncExport(models.Model):
             full_logs = json.loads(report.step_1_logs or '[]') + json.loads(report.step_2_logs or '[]')
             msg = report._get_message(full_logs)
             if report.state == 'to_send':
-                report.message = ""
+                report.message = Markup("")
             elif report.state == 'accepted':
-                report.message = Markup("<b> ") + _("The report has been fully processed by the recipient") + Markup(" </b>") + msg
+                report.message = Markup("<b>%s</b>") % _("The report has been fully processed by the recipient") + msg
             elif report.state == 'rejected':
-                report.message = Markup("<b> ") + _("The report has been rejected") + Markup(" </b>") + msg
+                report.message = Markup("<b>%s</b>") % _("The report has been rejected") + msg
             else:
-                report.message = _(
-                    "<b> Warning, the report has not been fully processed by the recipient yet </b>") + msg
+                report.message = Markup("<b>%s</b>") % _("Warning, the report has not been fully processed by the recipient yet") + msg
 
     @api.model
     def _get_message(self, logs):
-        """ Recursively build the message from the logs. See '_collect_errors_in_history'. """
+        """Recursively build the message from the logs."""
         if not logs:
-            return ""
-        msg = "<ul>"
+            return ''
+        errstyle = Markup(" class='text-danger'")
+        msg = [Markup("<ul>")]
         for log in logs:
-            if log['is_error']:
-                msg += "<li style='color: red;'>"
-            else:
-                msg += "<li>"
-            msg += log['name'] + ": " + log['label'] + "</li>"
-            # handle details
-            if log.get('details'):
-                msg += self._get_message(log['details'])
-        msg += "</ul>"
-        return msg
+            msg.append(Markup("<li{style}>{name}: {label}{details}</li>").format(
+                style=errstyle if log['is_error'] else '',
+                name=log['name'],
+                label=log['label'],
+                details=self._get_message(details) if (details := log.get('details')) else '',
+            ))
+        msg.append(Markup("</ul>"))
+        return Markup().join(msg)
 
     @api.model
     def _cron_process_all_reports_async_export(self):
@@ -143,16 +141,24 @@ class AccountReportAsyncExport(models.Model):
                         export.state = 'rejected'
                     elif any(status['is_final'] for status in step_2_logs):
                         export.state = 'accepted'
+                if self.env['account.move']._can_commit():
+                    self.env.cr.commit()
             except Exception as e:  # noqa: BLE001
                 _logger.warning("Error while processing interchanges response: %s", e)
 
             if export.state == 'rejected':
+                # The EDI export is not associated with a specific company so, in order to find the correct move,
+                # we can get that information from the attachment.
+                company_id = export.attachment_ids[0].company_id.id
                 report_closing_entry = export.env['account.move'].search([
                     ('tax_closing_report_id', '=', export.report_id.id),
                     ('date', '=', export.date_to),
+                    ('company_id', '=', company_id),
                 ])
                 period_desc = report_closing_entry._get_tax_period_description()
                 act_type_xmlid = 'account_reports.mail_activity_type_tax_report_error'
+                # We do not want the activty to be assigned to the superuser.
+                report_closing_entry = report_closing_entry.with_user(export.create_uid.id)
                 report_closing_entry.activity_reschedule(
                     act_type_xmlids=[act_type_xmlid],
                     date_deadline=fields.Date.context_today(report_closing_entry)

@@ -4,7 +4,8 @@ from unittest.mock import patch, DEFAULT
 import requests
 
 from odoo.exceptions import UserError, ValidationError
-from odoo.tests import TransactionCase, tagged
+from odoo.tests import Form, TransactionCase, tagged
+from odoo.tools import mute_logger
 from odoo import Command
 
 from ..models.sendcloud_service import SendCloud
@@ -112,6 +113,7 @@ def _mock_sendcloud_call(warehouse_id):
                         'currency': 'USD'
                     }],
                 },
+                'shipping-functionalities': {},
                 'addresses': {'sender_addresses': [{'contact_name': warehouse_id.name, 'id': 1}]},
                 'label': 'mock',
             },
@@ -121,7 +123,7 @@ def _mock_sendcloud_call(warehouse_id):
                         'tracking_number': '123',
                         'tracking_url': 'url',
                         'id': 1, 'weight': 10.0,
-                        'shipment': {'id': 8},
+                        'shipment': {'id': 3},
                         'documents': [{'link': '/label', 'type': 'label'}],
                         'colli_uuid': '4dc5e2dc-e0be-4814-a6fd-fdf96dd4a9b6',
                     }],
@@ -149,7 +151,7 @@ def _mock_sendcloud_call(warehouse_id):
     with patch.object(requests.Session, 'request', _mock_request):
         yield
 
-@tagged('-standard', 'external')
+
 class TestDeliverySendCloud(TransactionCase):
 
     @classmethod
@@ -195,12 +197,14 @@ class TestDeliverySendCloud(TransactionCase):
             'name': 'Door with wings',
             'type': 'consu',
             'weight': 6.0,
+            'hs_code': '1806101500',
         })
 
         cls.product_to_ship2 = cls.env["product.product"].create({
             'name': 'Door with Legs',
             'type': 'consu',
             'weight': 12.0,
+            'hs_code': '1806101501',
         })
 
         shipping_product = cls.env['product.product'].create({
@@ -288,6 +292,7 @@ class TestDeliverySendCloud(TransactionCase):
             self.assertIsNot(picking.sendcloud_parcel_ref, False,
                              "SendCloud Parcel Id not set")
 
+    @mute_logger('odoo.tools.translate')
     def test_deliver_outside_eu(self):
         '''
             Same workflow as inside EU but tests other inner workings of sendcloud service
@@ -319,6 +324,11 @@ class TestDeliverySendCloud(TransactionCase):
             picking.action_assign()
             self.assertGreater(picking.weight, 0.0, "Picking weight should be positive.")
 
+            self.product_to_ship1.hs_code = False
+            with self.assertRaises(UserError) as ue_missing_hs_code:
+                picking._action_done()
+            self.assertIn("Missing HS code for product", str(ue_missing_hs_code.exception))
+            self.product_to_ship1.hs_code = '1806101500'
             picking._action_done()
             self.assertIsNot(picking.sendcloud_parcel_ref, False,
                              "SendCloud Parcel Id not set")
@@ -410,6 +420,37 @@ class TestDeliverySendCloud(TransactionCase):
         self.assertEqual(items[1].get('quantity'), 1)
         self.assertAlmostEqual(12, float(parcels[0].get('weight')))
 
+    def test_total_order_value_rounding(self):
+        """Send the goods total from the line totals, not from the rounded unit price."""
+        tax = self.env['account.tax'].create({
+            'name': 'VAT 21%',
+            'amount_type': 'percent',
+            'amount': 21,
+            'type_tax_use': 'sale',
+            'price_include_override': 'tax_excluded',
+        })
+        self.product_to_ship1.weight = 0.01
+        self.env.company.tax_calculation_rounding_method = 'round_per_line'
+        sale_order = self.env['sale.order'].create({
+            'partner_id': self.eu_partner.id,
+            'carrier_id': self.sendcloud.id,
+            'order_line': [Command.create({
+                'product_id': self.product_to_ship1.id,
+                'product_uom_qty': 10,
+                'price_unit': 5.90,
+                'tax_id': [Command.set(tax.ids)],
+            })],
+        })
+        sale_order.action_confirm()
+        picking = sale_order.picking_ids
+        for move in picking.move_ids:
+            move.quantity = move.product_uom_qty
+        with _mock_sendcloud_call(self.warehouse_id):
+            api = self.sendcloud._get_sendcloud()
+            parcels = api._prepare_parcel(picking, sender_id=1, is_return=False)
+        self.assertAlmostEqual(sale_order.amount_total, 71.39)
+        self.assertEqual(parcels[0]['total_order_value'], '71.39')
+
     def test_multicollo(self):
         """ Functional Test
         Single batch
@@ -441,9 +482,9 @@ class TestDeliverySendCloud(TransactionCase):
             sale_order.action_confirm()
             self.assertGreater(len(sale_order.picking_ids), 0, "The Sales Order did not generate pickings for ups shipment.")
             picking = sale_order.picking_ids[0]
-            picking.action_assign()
+            picking.do_unreserve()
             # Create packages
-            picking.move_ids[0].quantity_done = 2.0
+            picking.move_ids[0].quantity = 2.0
             wiz_action = picking.action_put_in_pack()
             put_in_pack = self.env[wiz_action['res_model']].with_context(wiz_action['context']).create({
                 'delivery_package_type_id': self.package_type.id,
@@ -451,7 +492,7 @@ class TestDeliverySendCloud(TransactionCase):
             put_in_pack._compute_weight_uom_name()
             put_in_pack._compute_shipping_weight()
             put_in_pack.action_put_in_pack()
-            picking.move_ids[1].quantity_done = 1.0
+            picking.move_ids[1].quantity = 1.0
             wiz_action = picking.action_put_in_pack()
             put_in_pack = self.env[wiz_action['res_model']].with_context(wiz_action['context']).create({
                 'delivery_package_type_id': self.package_type.id,
@@ -466,13 +507,13 @@ class TestDeliverySendCloud(TransactionCase):
             sender_id = api._get_pick_sender_address(picking)
             parcels = api._prepare_parcel(picking, sender_id, is_return=False)
 
-        # Check qty & total weight in parcel(s)
+        # Check qty & average weight in parcel(s)
         # qty in DeliveryPackage commodities are rounded (integer)
         self.assertEqual(len(parcels), 1)
         parcel = parcels[0]
         self.assertEqual(parcel.get('quantity'), 2)
         self.assertEqual(parcel.get('shipment', {}).get('id'), 2)
-        self.assertAlmostEqual(24, float(parcel.get('weight')))
+        self.assertAlmostEqual(12, float(parcel.get('weight')))
 
     def test_extract_house_number(self):
         api = self.sendcloud._get_sendcloud()
@@ -486,6 +527,7 @@ class TestDeliverySendCloud(TransactionCase):
             ('20A1 Vo Thi Sau Street, Tan Dinh Ward, District 1', '20A1'),
             ('Innsbruck Straße 8/1/13', '8/1/13'),
             ('7-3/11A Hochköning Straße', '7-3/11A'),
+            ('Place de l\'Alma 1.4', '1.4'),
         ]
         for address in addresses:
             self.assertEqual(api._get_house_number(address[0]), address[1])
@@ -544,9 +586,8 @@ class TestDeliverySendCloud(TransactionCase):
                 self.assertEqual(sale_orders[i].picking_ids.carrier_id.id, sale_orders[i].carrier_id.id)
             pickings = sale_orders.picking_ids
             pickings.action_assign()
-            pickings.action_set_quantities_to_reservation()
             sendcloud_class = 'odoo.addons.delivery_sendcloud.models.sendcloud_service.SendCloud'
-            with patch(sendcloud_class + '.send_shipment', side_effect=fail_send_shipment(pickings[1])):
+            with patch(sendcloud_class + '._send_shipment', side_effect=fail_send_shipment(pickings[1])):
                 pickings.with_user(alien).button_validate()
         # both pickings should be validated but and activity should have been created for the invalid picking
         self.assertEqual(pickings.mapped('state'), ['done', 'done'])
@@ -572,71 +613,25 @@ class TestDeliverySendCloud(TransactionCase):
         with self.assertRaises(UserError):
             picking.open_website_url()
 
-    def test_sendcloud_delivery_with_downpayment(self):
-        """
-        Test validating the delivery of a SO with a downpayment.
-        """
-        basic_tax = self.env['account.tax'].create({
-            'name': 'Basic 15% tax',
-            'amount': 15,
-        })
-        sale_order = self.env['sale.order'].create({
-            'partner_id': self.eu_partner.id,
-            'order_line': [
-                Command.create({
-                    'product_id': self.product_to_ship1.id,
-                    'product_uom_qty': 1.0,
-                    'price_unit': 100,
-                    'tax_id': basic_tax,
-                }),
-            ]
-        })
-        # Create downpayment
-        so_context = {
-            'active_model': 'sale.order',
-            'active_ids': [sale_order.id],
-            'active_id': sale_order.id,
-        }
-        payment_params = {
-            'advance_payment_method': 'fixed',
-            'fixed_amount': 50,
-        }
-        downpayment = self.env['sale.advance.payment.inv'].with_context(so_context).create(payment_params)
-        downpayment.create_invoices()
-        # Downpayment adds 2 SOL
-        self.assertEqual(len(sale_order.order_line), 3)
-
-        wiz_action = sale_order.action_open_delivery_wizard()
-        choose_delivery_carrier = self.env[wiz_action['res_model']].with_context(wiz_action['context']).create({
-            'carrier_id': self.sendcloud.id,
-            'order_id': sale_order.id,
-        })
-        with _mock_sendcloud_call(self.warehouse_id):
-            choose_delivery_carrier.update_price()
-            choose_delivery_carrier.button_confirm()
-            sale_order.action_confirm()
-            self.assertGreater(len(sale_order.picking_ids), 0)
-            picking = sale_order.picking_ids[0]
-            picking.action_assign()
-            picking._action_done()
-            self.assertTrue(picking.sendcloud_parcel_ref)
-
-    def test_customs_information(self):
+    def test_customs_information_1(self):
         '''
-        Ensure customs information is correctly transmitted in the parcel request
+        Ensure freight charges are sent to Sendcloud only for the first confirmed picking.
         '''
         original_send_request = SendCloud._send_request
 
         def patched_send_request(self, endpoint, method='get', data=None, params=None, route="https://panel.sendcloud.sc/api/v2/"):
-            if endpoint == 'parcels' and not data['parcels'][0].get('customs_information', False):
-                raise (ValidationError("International shipment without customs information"))
+            if endpoint == 'parcels':
+                parcel = data['parcels'][0]
+                if parcel['parcel_items'][0]['quantity'] > 1 and parcel['customs_information']['freight_costs'] != '0.00':
+                    raise (ValidationError("Only the first picking should contain freight costs"))
             return original_send_request(self, endpoint, method, data, params, route)
 
         sale_order = self.env['sale.order'].create({
             'partner_id': self.us_partner.id,
             'order_line': [
                 Command.create({
-                    'product_id': self.product_to_ship1.id
+                    'product_id': self.product_to_ship1.id,
+                    'product_uom_qty': 3,
                 }),
             ]
         })
@@ -652,18 +647,57 @@ class TestDeliverySendCloud(TransactionCase):
                 sale_order.action_confirm()
                 self.assertGreater(len(sale_order.picking_ids), 0)
 
+                # Send only 1, leave 2 for a back order
                 picking = sale_order.picking_ids[0]
                 self.assertEqual(picking.carrier_id.id, sale_order.carrier_id.id)
-                picking.action_assign()
+                picking.move_ids[0].quantity = 1
+                back_order_wizard_dict = picking.button_validate()
+                back_order_wizard = Form.from_action(self.env, back_order_wizard_dict).save()
+                back_order_wizard.process()
+                back_order = picking.backorder_ids
+                back_order.action_assign()
+                back_order.button_validate()
 
-                picking._action_done()
+    def test_customs_information_2(self):
+        '''
+        Ensure no freight charges in customs document if the picking does not originate from a SO.
+        '''
+        original_send_request = SendCloud._send_request
+
+        def patched_send_request(self, endpoint, method='get', data=None, params=None, route="https://panel.sendcloud.sc/api/v2/"):
+            if endpoint == 'parcels' and data['parcels'][0]['customs_information']['freight_costs'] != '0.00':
+                raise (ValidationError("There is no SO to retrieve freight costs from."))
+            return original_send_request(self, endpoint, method, data, params, route)
+
+        picking = self.env['stock.picking'].create({
+            'partner_id': self.us_partner.id,
+            'picking_type_id': self.env.ref('stock.picking_type_out').id,
+            'location_id': self.warehouse_id.lot_stock_id.id,
+            'location_dest_id': self.eu_partner.property_stock_customer.id,
+            'carrier_id': self.sendcloud.id,
+            'move_ids_without_package': [
+                Command.create({
+                    'name': self.product_to_ship1.name,
+                    'product_id': self.product_to_ship1.id,
+                    'location_id': self.warehouse_id.lot_stock_id.id,
+                    'location_dest_id': self.eu_partner.property_stock_customer.id,
+                    'product_uom_qty': 1,
+                }),
+            ],
+        })
+
+        with patch.object(SendCloud, '_send_request', side_effect=patched_send_request, autospec=True):
+            with _mock_sendcloud_call(self.warehouse_id):
+                picking.button_validate()
 
     def test_sendcloud_small_weight(self):
         """ Test that a weight smaller than 1g is does not raise an error"""
+        self.env.ref("product.decimal_stock_weight").digits = 5
         small_product = self.env["product.product"].create({
             'name': 'Small product',
             'type': 'consu',
             'weight': 0.00005,
+            'hs_code': '1806101500',
         })
         sale_order = self.env['sale.order'].create({
             'partner_id': self.eu_partner.id,
@@ -726,3 +760,51 @@ class TestDeliverySendCloud(TransactionCase):
         with patch.object(SendCloud, '_send_request', side_effect=patched_send_request, autospec=True):
             with _mock_sendcloud_call(self.warehouse_id):
                 choose_delivery_carrier.update_price()
+
+
+@tagged('post_install', '-at_install')
+class TestDeliverySendCloudPostInstall(TestDeliverySendCloud):
+
+    def test_sendcloud_delivery_with_downpayment(self):
+        """
+        Test validating the delivery of a SO with a downpayment.
+        """
+        sale_order = self.env['sale.order'].create({
+            'partner_id': self.eu_partner.id,
+            'order_line': [
+                Command.create({
+                    'product_id': self.product_to_ship1.id,
+                    'product_uom_qty': 1.0,
+                    'price_unit': 100,
+                }),
+            ]
+        })
+        # Create downpayment
+        so_context = {
+            'active_model': 'sale.order',
+            'active_ids': [sale_order.id],
+            'active_id': sale_order.id,
+        }
+        payment_params = {
+            'advance_payment_method': 'fixed',
+            'fixed_amount': 50,
+        }
+        downpayment = self.env['sale.advance.payment.inv'].with_context(so_context).create(payment_params)
+        downpayment.create_invoices()
+        # Downpayment adds 2 SOL
+        self.assertEqual(len(sale_order.order_line), 3)
+
+        wiz_action = sale_order.action_open_delivery_wizard()
+        choose_delivery_carrier = self.env[wiz_action['res_model']].with_context(wiz_action['context']).create({
+            'carrier_id': self.sendcloud.id,
+            'order_id': sale_order.id,
+        })
+        with _mock_sendcloud_call(self.warehouse_id):
+            choose_delivery_carrier.update_price()
+            choose_delivery_carrier.button_confirm()
+            sale_order.action_confirm()
+            self.assertGreater(len(sale_order.picking_ids), 0)
+            picking = sale_order.picking_ids[0]
+            picking.action_assign()
+            picking._action_done()
+            self.assertTrue(picking.sendcloud_parcel_ref)

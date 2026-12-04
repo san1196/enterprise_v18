@@ -1,6 +1,7 @@
 from freezegun import freeze_time
 
 from odoo import fields
+from odoo.tools import file_open
 from odoo.tests import tagged
 
 from odoo.addons.l10n_es_reports.tests.test_boe_generation import TestBOEGeneration
@@ -23,7 +24,15 @@ class TestBOEGenerationModelo130(TestBOEGeneration):
         self.assertEqual('l10n_es_reports_modelo130.aeat.boe.mod130.export.wizard', wizard_action['res_model'], "Wrong BOE export wizard returned")
         wizard = self.env[wizard_action['res_model']].with_context(wizard_action['context']).create({})
         options['l10n_es_reports_boe_wizard_id'] = wizard.id
-        self.assertTrue(self.env[report.custom_handler_model_name].export_boe(options), "Empty BOE")
+
+        boe_file = self.env[report.custom_handler_model_name].export_boe(options)
+        self.assertTrue(boe_file, "Empty BOE")
+
+        expected_content = ''
+        with file_open('l10n_es_reports_modelo130/tests/data/mod_130_boe.txt', 'rb') as f:
+            expected_content = f.read().replace(b'\n', b'')
+
+        self.assertEqual(expected_content, boe_file['file_content'])
 
     def _check_boe_130(self):
         self.init_invoice('out_invoice', partner=self.spanish_partner, amounts=[10000], invoice_date=fields.Date.today(), taxes=self.spanish_test_tax, post=True)

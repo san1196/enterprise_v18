@@ -39,6 +39,7 @@ export const homeMenuService = {
                 if (homemenuConfig) {
                     reorderApps(apps, homemenuConfig);
                 }
+                this.env.bus.trigger("HOME-MENU:APPS-UPDATED", { apps });
                 this.homeMenuProps = {
                     apps: apps,
                     reorderApps: (order) => {

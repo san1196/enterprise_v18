@@ -1,23 +1,25 @@
 # Translation of Odoo Server.
 # This file contains the translation of the following modules:
-# 	* website_sale_shiprocket
+# * website_sale_shiprocket
 #
 # Translators:
 # Nurlan Farajov <coolinuxoid@gmail.com>, 2025
-#
+# Weblate <noreply-mt-weblate@weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-12-29 18:50+0000\n"
-"PO-Revision-Date: 2024-09-25 09:44+0000\n"
-"Last-Translator: Nurlan Farajov <coolinuxoid@gmail.com>, 2025\n"
-"Language-Team: Azerbaijani (https://app.transifex.com/odoo/teams/41243/az/)\n"
+"PO-Revision-Date: 2026-10-25 00:33+0000\n"
+"Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
+"Language-Team: Azerbaijani <https://translate.odoo.com/projects/odoo-18/"
+"website_sale_shiprocket/az/>\n"
 "Language: az\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: website_sale_shiprocket
 #: model:ir.model.fields,field_description:website_sale_shiprocket.field_payment_provider__custom_mode
@@ -56,9 +58,9 @@ msgstr "Sizin ödənişiniz təsdiqlənmişdir."
 #. module: website_sale_shiprocket
 #: model_terms:payment.provider,cancel_msg:website_sale_shiprocket.payment_provider_shiprocket_cod
 msgid "Your payment has been cancelled."
-msgstr ""
+msgstr "Ödənişiniz ləğv edilib."
 
 #. module: website_sale_shiprocket
 #: model_terms:payment.provider,done_msg:website_sale_shiprocket.payment_provider_shiprocket_cod
 msgid "Your payment has been successfully processed."
-msgstr ""
+msgstr "Ödənişiniz uğurla emal olunub."

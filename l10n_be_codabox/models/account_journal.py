@@ -3,7 +3,7 @@ import requests
 from collections import defaultdict
 from dateutil.relativedelta import relativedelta
 
-from odoo import models, _, fields
+from odoo import modules, models, _, fields
 from odoo.exceptions import UserError
 from odoo.addons.l10n_be_codabox.const import get_error_msg, get_iap_endpoint
 
@@ -110,13 +110,18 @@ class AccountJournal(models.Model):
             if iban not in ibans:
                 ibans[iban] = last_date
             else:
-                ibans[iban] = min(ibans[iban], last_date)
-        date_from = min(ibans.values()) if ibans else date_one_year_ago
+                ibans[iban] = max(ibans[iban], last_date)
+        lock_date = max(company.user_fiscalyear_lock_date, company.user_hard_lock_date)
         statement_ids_all = []
         skipped_bank_accounts = set()
         session = requests.Session()
-        codas = self._l10n_be_codabox_fetch_transactions_from_iap(session, company, "codas", date_from, ibans)
-
+        codas = []
+        if ibans:
+            for iban, last_date in ibans.items():
+                date_from = max(last_date, fields.Date.to_string(lock_date))
+                codas.extend(self._l10n_be_codabox_fetch_transactions_from_iap(session, company, "codas", date_from, (iban,)))
+        else:
+            codas.extend(self._l10n_be_codabox_fetch_transactions_from_iap(session, company, "codas", date_one_year_ago, {}))
         journal_stats = defaultdict(lambda: {
             "count": 0,
             "dates": [],
@@ -133,15 +138,17 @@ class AccountJournal(models.Model):
                 })
                 # We parse first the CODA to get the IBAN and Currency so that we can select a matching journal
                 currency, account_number, __ = self.with_context(ignore_statements=True)._parse_bank_statement_file(coda_attachment)
-                journal = self.search([
+                # Prefer a journal with an explicit currency matching
+                base_domain = [
                     ("bank_acc_number", "=", account_number),
                     ("bank_statements_source", "in", ("l10n_be_codabox", "undefined")),
-                    "|",
-                        ("currency_id.name", "=", currency),
-                        "&",
-                            ("currency_id", "=", False),
-                            ("company_id.currency_id.name", "=", currency),
-                ], limit=1)
+                ]
+                journal = self.search(base_domain + [("currency_id.name", "=", currency)], limit=1)
+                if not journal:
+                    journal = self.search(
+                        base_domain + [("currency_id", "=", False), ("company_id.currency_id.name", "=", currency)],
+                        limit=1,
+                    )
                 if journal:
                     journal.bank_statements_source = "l10n_be_codabox"
                 else:
@@ -170,7 +177,8 @@ class AccountJournal(models.Model):
                     })
                     self.env['account.bank.statement'].browse(statement_id).attachment_ids |= pdf + coda_attachment
                     # We may have a lot of files to import, so we commit after each file so that a later error doesn't discard previous work
-                    self.env.cr.commit()
+                    if not modules.module.current_test:
+                        self.env.cr.commit()
             except (UserError, ValueError) as e:
                 _logger.error("L10nBeCodabox: Error while importing CodaBox file: %s", e)
                 # We need to rollback here otherwise the next iteration will still have the error when trying to commit
@@ -186,7 +194,7 @@ class AccountJournal(models.Model):
 
     def l10n_be_codabox_manually_fetch_coda_transactions(self):
         self.ensure_one()
-        statement_ids = self._l10n_be_codabox_fetch_coda_transactions(self.company_id)
+        statement_ids = self._l10n_be_codabox_fetch_coda_transactions(self.company_id.with_context(read_only=True))
         return self.env["account.bank.statement.line"]._action_open_bank_reconciliation_widget(
             extra_domain=[("statement_id", "in", statement_ids)],
         )
@@ -213,7 +221,10 @@ class AccountJournal(models.Model):
         ], order="date DESC", limit=1).date
         if not last_soda_date:
             last_soda_date = fields.Date.today() - relativedelta(years=2)  # API goes back 2 years max
-        sodas = self._l10n_be_codabox_fetch_transactions_from_iap(session, soda_journal.company_id, "sodas", fields.Date.to_string(last_soda_date))
+
+        lock_date = max(company.user_fiscalyear_lock_date, company.user_hard_lock_date)
+        date_from = max(last_soda_date, lock_date)
+        sodas = self._l10n_be_codabox_fetch_transactions_from_iap(session, soda_journal.company_id, "sodas", fields.Date.to_string(date_from))
         _logger.info("L10nBeCodabox: %s SODAs fetched", len(sodas))
         moves = self.env["account.move"]
         for soda in sodas:
