@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-12-29 18:48+0000\n"
-"PO-Revision-Date: 2026-03-30 06:13+0000\n"
+"PO-Revision-Date: 2026-05-26 13:09+0000\n"
 "Last-Translator: Alina Lisnenko <alina.lisnenko@erp.co.ua>\n"
 "Language-Team: Ukrainian <https://translate.odoo.com/projects/odoo-18/"
 "project_forecast/uk/>\n"
@@ -24,7 +24,7 @@ msgstr ""
 "? 0 : n % 1 == 0 && n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > "
 "14) ? 1 : n % 1 == 0 && (n % 10 ==0 || (n % 10 >=5 && n % 10 <=9) || (n % "
 "100 >=11 && n % 100 <=14 )) ? 2: 3);\n"
-"X-Generator: Weblate 5.16.2\n"
+"X-Generator: Weblate 5.17\n"
 
 #. module: project_forecast
 #: model_terms:ir.ui.view,arch_db:project_forecast.planning_shift_ics_description_inherit
@@ -34,7 +34,7 @@ msgstr "<b>Проєкт:</b>"
 #. module: project_forecast
 #: model:ir.ui.menu,name:project_forecast.planning_menu_schedule_by_project
 msgid "By Project"
-msgstr "За проектом"
+msgstr "За проєктом"
 
 #. module: project_forecast
 #: model:ir.model.fields,field_description:project_forecast.field_planning_slot_template__company_id
@@ -50,7 +50,7 @@ msgstr "Розпочніть планування, додавши нову зм�
 #: model_terms:ir.ui.view,arch_db:project_forecast.planning_slot_template_inherit_view_search
 #: model_terms:ir.ui.view,arch_db:project_forecast.planning_slot_view_search
 msgid "My Projects"
-msgstr "Мої проекти"
+msgstr "Мої проєкти"
 
 #. module: project_forecast
 #: model_terms:ir.actions.act_window,help:project_forecast.planning_action_schedule_by_project
@@ -94,17 +94,17 @@ msgstr "Планування зміни"
 #: model_terms:ir.ui.view,arch_db:project_forecast.planning_slot_view_search
 #: model_terms:ir.ui.view,arch_db:project_forecast.resource_planning_project_forecast
 msgid "Project"
-msgstr "Проект"
+msgstr "Проєкт"
 
 #. module: project_forecast
 #: model_terms:ir.ui.view,arch_db:project_forecast.planning_shift_ics_description_inherit
 msgid "Project:"
-msgstr ""
+msgstr "Проєкт:"
 
 #. module: project_forecast
 #: model:ir.actions.act_window,name:project_forecast.planning_action_schedule_by_project
 msgid "Schedule by Project"
-msgstr "Запланувати за проектом"
+msgstr "Запланувати за проєктом"
 
 #. module: project_forecast
 #: model:ir.actions.act_window,name:project_forecast.project_forecast_action_schedule_by_employee
@@ -141,3 +141,7 @@ msgid ""
 "To change it, first clear the company field for the project. Then move the "
 "shifts to the new company, and update the project's company."
 msgstr ""
+"Ви не можете оновити компанію для проєкту %(project_name)s, оскільки вона "
+"пов’язана зі змінами в іншій компанії.\n"
+"Щоб змінити це, спочатку очистіть поле компанії для проєкту. Потім "
+"перемістіть зміни до нової компанії та оновіть компанію проєкту."

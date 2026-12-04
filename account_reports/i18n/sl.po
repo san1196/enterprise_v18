@@ -16,8 +16,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-17 18:46+0000\n"
-"PO-Revision-Date: 2026-04-18 18:31+0000\n"
+"POT-Creation-Date: 2026-05-29 17:48+0000\n"
+"PO-Revision-Date: 2026-10-12 17:33+0000\n"
 "Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Slovenian <https://translate.odoo.com/projects/odoo-18/"
 "account_reports/sl/>\n"
@@ -27,7 +27,7 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=4; plural=n%100==1 ? 0 : n%100==2 ? 1 : n%100==3 || "
 "n%100==4 ? 2 : 3;\n"
-"X-Generator: Weblate 5.16.2\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: account_reports
 #. odoo-javascript
@@ -633,7 +633,7 @@ msgstr "Analitika"
 #: model:ir.model.fields,field_description:account_reports.field_account_analytic_line__analytic_coverage
 #: model:ir.model.fields,field_description:account_reports.field_account_move_line__analytic_coverage
 msgid "Analytic Coverage"
-msgstr ""
+msgstr "Analitična pokritost"
 
 #. module: account_reports
 #: model:ir.model.fields,field_description:account_reports.field_account_report__filter_analytic_groupby
@@ -656,7 +656,7 @@ msgstr "Analitične simulacije"
 #: code:addons/account_reports/static/src/components/account_report/header/header.xml:0
 #: model_terms:ir.ui.view,arch_db:account_reports.pdf_export_main_table_header
 msgid "Analytic coverage"
-msgstr ""
+msgstr "Analitična pokritost"
 
 #. module: account_reports
 #. odoo-javascript
@@ -824,7 +824,7 @@ msgstr "Bančni in gotovinski računi"
 #. module: account_reports
 #: model_terms:ir.ui.view,arch_db:account_reports.bank_information_customer_report
 msgid "Bank:"
-msgstr ""
+msgstr "Banka:"
 
 #. module: account_reports
 #. odoo-javascript
@@ -888,7 +888,7 @@ msgstr "CSV"
 #. odoo-python
 #: code:addons/account_reports/models/account_general_ledger.py:0
 msgid "CSV export only works with one column group"
-msgstr ""
+msgstr "Izvoz v CSV deluje samo z eno skupino stolpcev"
 
 #. module: account_reports
 #. odoo-javascript
@@ -1200,12 +1200,6 @@ msgid ""
 msgstr ""
 "Could not expand term %(term)s med ocenjevanjem formule %"
 "(unexpanded_formula)s"
-
-#. module: account_reports
-#. odoo-python
-#: code:addons/account_reports/models/account_report.py:0
-msgid "Could not parse account_code formula from token '%s'"
-msgstr "Formule account_code iz žetona ni bilo mogoče razčleniti. '%s'"
 
 #. module: account_reports
 #. odoo-javascript
@@ -1546,6 +1540,8 @@ msgid ""
 "Division by zero occurred while evaluating Expression: %(line_name)s > %"
 "(label)s."
 msgstr ""
+"Med vrednotenjem izraza je prišlo do deljenja z nič: %(line_name)s > %(label)"
+"s."
 
 #. module: account_reports
 #. odoo-python
@@ -4452,7 +4448,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/account_reports/models/account_report.py:0
 msgid "You cannot update this value as it's locked by: %s"
-msgstr ""
+msgstr "Te vrednosti ne morete posodobiti, ker jo je zaklenil: %s"
 
 #. module: account_reports
 #. odoo-python
@@ -4679,3 +4675,6 @@ msgstr ""
 #: code:addons/account_reports/static/src/components/multicurrency_revaluation_report/warnings.xml:0
 msgid "⇒ Reset to Odoo’s Rate"
 msgstr "⇒ Ponastavi na Odoojev tečaj"
+
+#~ msgid "Could not parse account_code formula from token '%s'"
+#~ msgstr "Formule account_code iz žetona ni bilo mogoče razčleniti. '%s'"

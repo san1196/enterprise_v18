@@ -8,6 +8,7 @@
         <field name="filter_unfold_all" eval="True"/>
         <field name="filter_journals" eval="True"/>
         <field name="filter_multi_company">selector</field>
+        <field name="filter_growth_comparison" eval="False"/>
         <field name="default_opening_date_filter">today</field>
         <field name="country_id" ref="base.vn"/>
         <field name="column_ids">
@@ -36,7 +37,7 @@
                     <record id="account_financial_report_l10n_vn_bs_sta_balance" model="account.report.expression">
                         <field name="label">balance</field>
                         <field name="engine">aggregation</field>
-                        <field name="formula">CCE.balance + STI.balance + STR.balance + INV.balance + OCA.balance</field>
+                        <field name="formula">CCE.balance + STI.balance + STR.balance + INV.balance + BIO.balance + OCA.balance</field>
                     </record>
                 </field>
                 <field name="children_ids">
@@ -91,7 +92,7 @@
                                     <record id="account_financial_report_l10n_vn_bs_ce_balance" model="account.report.expression">
                                         <field name="label">balance</field>
                                         <field name="engine">account_codes</field>
-                                        <field name="formula">12811 + 12881 + 12831</field>
+                                        <field name="formula">12811 + 12881</field>
                                     </record>
                                 </field>
                             </record>
@@ -161,7 +162,7 @@
                                     <record id="account_financial_report_l10n_vn_bs_hmi_balance" model="account.report.expression">
                                         <field name="label">balance</field>
                                         <field name="engine">account_codes</field>
-                                        <field name="formula">12812 + 12822 + 12882 + 12832 + 13812</field>
+                                        <field name="formula">12812 + 12822 + 12882 + 12831</field>
                                     </record>
                                 </field>
                             </record>
@@ -420,7 +421,7 @@
                                     <record id="account_financial_report_l10n_vn_bs_saar_balance" model="account.report.expression">
                                         <field name="label">balance</field>
                                         <field name="engine">domain</field>
-                                        <field name="formula" eval="[('account_id.code', '=like', '13811%')]"/>
+                                        <field name="formula" eval="[('account_id.code', '=like', '1381%')]"/>
                                         <field name="subformula">sum_if_pos</field>
                                     </record>
                                 </field>
@@ -689,7 +690,7 @@
                     <record id="account_financial_report_l10n_vn_bs_lta_balance" model="account.report.expression">
                         <field name="label">balance</field>
                         <field name="engine">aggregation</field>
-                        <field name="formula">LTR.balance + FA.balance + IP.balance + LTAP.balance + LTI.balance + OLTI.balance</field>
+                        <field name="formula">LTR.balance + FA.balance + LTBA.balance + IP.balance + LTAP.balance + LTI.balance + OLTI.balance</field>
                     </record>
                 </field>
                 <field name="children_ids">
@@ -706,7 +707,7 @@
                             <record id="account_financial_report_l10n_vn_bs_ltr_balance" model="account.report.expression">
                                 <field name="label">balance</field>
                                 <field name="engine">aggregation</field>
-                                <field name="formula">LTRR.balance + LTRS.balance + WCPS.balance + LTIR.balance + LTBA.balance + LTOR.balance + LTADD.balance</field>
+                                <field name="formula">LTRR.balance + LTRS.balance + WCPS.balance + LTIR.balance + LTOR.balance + LTADD.balance</field>
                             </record>
                         </field>
                         <field name="children_ids">
@@ -1423,7 +1424,7 @@
                                     <record id="account_financial_report_l10n_vn_bs_htmi_balance" model="account.report.expression">
                                         <field name="label">balance</field>
                                         <field name="engine">account_codes</field>
-                                        <field name="formula">12813 + 12823 + 12883</field>
+                                        <field name="formula">12813 + 12823 + 12832 + 12883</field>
                                     </record>
                                 </field>
                             </record>
@@ -1536,7 +1537,7 @@
                 </field>
             </record>
             <record id="account_financial_report_l10n_vn_bs_ta" model="account.report.line">
-                <field name="name">TOTAL ASSETS (270 = 100 + 200)</field>
+                <field name="name">TOTAL ASSETS (280 = 100 + 200)</field>
                 <field name="code">TA</field>
                 <field name="hierarchy_level" eval="0"/>
                 <field name="expression_ids">
@@ -1544,7 +1545,7 @@
                         <field name="label">code</field>
                         <field name="auditable" eval="False"/>
                         <field name="engine">aggregation</field>
-                        <field name="formula">270</field>
+                        <field name="formula">280</field>
                     </record>
                     <record id="account_financial_report_l10n_vn_bs_ta_balance" model="account.report.expression">
                         <field name="label">balance</field>
@@ -1776,7 +1777,7 @@
                                     <record id="account_financial_report_l10n_vn_bs_ostp_sub_balance_1" model="account.report.expression">
                                         <field name="label">sub_balance_1</field>
                                         <field name="engine">domain</field>
-                                        <field name="formula" eval="[('account_id.code', '=like', '13811%')]"/>
+                                        <field name="formula" eval="[('account_id.code', '=like', '1381%')]"/>
                                         <field name="subformula">-sum_if_neg</field>
                                     </record>
                                     <record id="account_financial_report_l10n_vn_bs_ostp_sub_balance_3" model="account.report.expression">
@@ -1894,7 +1895,7 @@
                                         <field name="label">code</field>
                                         <field name="auditable" eval="False"/>
                                         <field name="engine">aggregation</field>
-                                        <field name="formula">234</field>
+                                        <field name="formula">324</field>
                                     </record>
                                     <record id="account_financial_report_l10n_vn_bs_psf_balance" model="account.report.expression">
                                         <field name="label">balance</field>
@@ -1990,7 +1991,7 @@
                                     <record id="account_financial_report_l10n_vn_bs_topgblt_balance" model="account.report.expression">
                                         <field name="label">balance</field>
                                         <field name="engine">aggregation</field>
-                                        <field name="formula">TOPGBLT.sub_balance_1 + TOPGBLT.sub_balance_3 + TOPGBLT.sub_balance_4 + TOPGBLT.sub_balance_5 + TOPGBLT.sub_balance_6 + TOPGBLT.sub_balance_7 + TOPGBLT.sub_balance_8</field>
+                                        <field name="formula">TOPGBLT.sub_balance_1 + TOPGBLT.sub_balance_2 + TOPGBLT.sub_balance_3 + TOPGBLT.sub_balance_4 + TOPGBLT.sub_balance_5 + TOPGBLT.sub_balance_6 + TOPGBLT.sub_balance_7 + TOPGBLT.sub_balance_8</field>
                                     </record>
                                     <record id="account_financial_report_l10n_vn_bs_topgblt_sub_balance_1" model="account.report.expression">
                                         <field name="label">sub_balance_1</field>

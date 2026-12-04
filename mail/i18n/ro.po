@@ -11,22 +11,23 @@
 # Larisa_nexterp, 2025
 # Weblate <noreply-mt-weblate@weblate.org>, 2025, 2026.
 # Odoo Translation Bot <c3p@odoo.com>, 2026.
+# Dorin Hongu <dhongu@gmail.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-17 18:36+0000\n"
-"PO-Revision-Date: 2026-04-18 13:57+0000\n"
-"Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
-"Language-Team: Romanian <https://translate.odoo.com/projects/odoo-18/mail/"
-"ro/>\n"
+"POT-Creation-Date: 2026-11-27 18:35+0000\n"
+"PO-Revision-Date: 2026-11-19 19:36+0000\n"
+"Last-Translator: Dorin Hongu <dhongu@gmail.com>\n"
+"Language-Team: Romanian <https://translate.odoo.com/projects/odoo-18/mail/ro/"
+">\n"
 "Language: ro\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=3; plural=n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < "
 "20)) ? 1 : 2;\n"
-"X-Generator: Weblate 5.16.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: mail
 #. odoo-python
@@ -218,7 +219,7 @@ msgstr "%(recipientCount)s în plus"
 #. odoo-javascript
 #: code:addons/mail/static/src/discuss/core/web/discuss_core_web_service.js:0
 msgid "%(user)s just connected for the first time. Wish them luck!"
-msgstr ""
+msgstr "%(user)s tocmai s-a conectat pentru prima dată. Succes!"
 
 #. module: mail
 #. odoo-python
@@ -961,24 +962,27 @@ msgid "Add Reaction"
 msgstr "Adaugă reacție"
 
 #. module: mail
-#. odoo-javascript
-#: code:addons/mail/static/src/core/common/message_actions.js:0
-msgid "Add a Reaction"
-msgstr "Adaugă o reacție"
-
-#. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.res_config_settings_view_form
-msgid "Add a Tenor GIF API key to enable GIFs support."
-msgstr "Adaugă o cheie API Tenor GIF pentru a activa suportul pentru GIF-uri."
+msgid ""
+"Add a Klipy GIF API key to enable GIFs support. If you were using a Tenor "
+"GIF API key (service shutdown on June 30, 2026), please replace it here with "
+"a Klipy GIF API key"
+msgstr ""
 
 #. module: mail
 #: model:ir.model.fields,help:mail.field_res_config_settings__tenor_api_key
 msgid ""
-"Add a Tenor GIF API key to enable GIFs support. https://"
-"developers.google.com/tenor/guides/quickstart#setup"
+"Add a Klipy GIF API key to enable GIFs support. https://docs.klipy.com/"
+"getting-started\n"
+"If you were using a Tenor GIF API key (service shutdown on June 30, 2026), "
+"please replace it here with a Klipy GIF API key"
 msgstr ""
-"Adaugă o cheie API Tenor GIF pentru a activa suportul pentru GIF-uri. "
-"https://developers.google.com/tenor/guides/quickstart#setup"
+
+#. module: mail
+#. odoo-javascript
+#: code:addons/mail/static/src/core/common/message_actions.js:0
+msgid "Add a Reaction"
+msgstr "Adaugă o reacție"
 
 #. module: mail
 #. odoo-javascript
@@ -1758,7 +1762,7 @@ msgstr "Estompează fundalul"
 #. odoo-javascript
 #: code:addons/mail/static/src/discuss/call/common/call_settings.xml:0
 msgid "Blur video background"
-msgstr "Estompează fundalul video"
+msgstr "Flou fundal video"
 
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_mail_template__body_html
@@ -2265,7 +2269,7 @@ msgstr "Clic aici pentru a reîncerca"
 #. odoo-javascript
 #: code:addons/mail/static/src/core/common/message_in_reply.xml:0
 msgid "Click to see the attachments"
-msgstr "Clic pentru a vedea atașamentele"
+msgstr "Faceți clic pentru a vedea atașamentele"
 
 #. module: mail
 #. odoo-javascript
@@ -3375,7 +3379,7 @@ msgstr "Finalizat & Lansează următorul"
 #: model_terms:ir.ui.view,arch_db:mail.mail_activity_schedule_view_form
 #: model_terms:ir.ui.view,arch_db:mail.mail_activity_view_form_popup
 msgid "Done & Schedule Next"
-msgstr "Finalizat & Programează următorul"
+msgstr "Făcut & Planificare Nouă"
 
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_mail_activity__date_done
@@ -3413,7 +3417,7 @@ msgstr "Descarcă jurnale"
 #. odoo-javascript
 #: code:addons/mail/static/src/discuss/call/common/call_context_menu.xml:0
 msgid "Download:"
-msgstr "Descarcă:"
+msgstr "Descărcare:"
 
 #. module: mail
 #. odoo-javascript
@@ -3437,7 +3441,7 @@ msgstr "Scadență în"
 #. odoo-javascript
 #: code:addons/mail/static/src/core/web/activity.xml:0
 msgid "Due in"
-msgstr "Scadent în"
+msgstr "Cu scadență în"
 
 #. module: mail
 #. odoo-javascript
@@ -3987,6 +3991,13 @@ msgid ""
 "Template Source Snippet:\n"
 "%(template_src)s"
 msgstr ""
+"Șablonul QWeb pentru %(template_label)s nu a putut fi generat\n"
+"Model țintă: %(model_name)s\n"
+"Context lingvistic: %(lang_context)s\n"
+"Eroare: %(error_details)s\n"
+"\n"
+"Fragment din sursa șablonului:\n"
+"%(template_src)s"
 
 #. module: mail
 #. odoo-python
@@ -3995,6 +4006,8 @@ msgid ""
 "Failed to render inline_template template: %(template_txt)s\n"
 "Error details: %(error)s"
 msgstr ""
+"Șablonul inline_template nu a putut fi generat: %(template_txt)s\n"
+"Detalii eroare: %(error)s"
 
 #. module: mail
 #. odoo-python
@@ -4304,7 +4317,7 @@ msgstr "Din mesaj"
 #. odoo-javascript
 #: code:addons/mail/static/src/discuss/call/common/call_context_menu.xml:0
 msgid "From peer:"
-msgstr "De la partener:"
+msgstr "De la egal la egal:"
 
 #. module: mail
 #. odoo-javascript
@@ -4901,6 +4914,16 @@ msgid "If you want to use twilio as TURN/STUN server provider"
 msgstr "Dacă doriți să folosiți twilio ca furnizor de server TURN/STUN"
 
 #. module: mail
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/gif_picker/common/gif_picker.xml:0
+msgid ""
+"If you were using a Tenor API key, please replace it with a Klipy API key in "
+"the General Settings."
+msgstr ""
+"Dacă foloseați o cheie API Tenor, înlocuiți-o cu o cheie API Klipy în Setări "
+"generale."
+
+#. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.mail_resend_message_view_form
 msgid "Ignore all"
 msgstr "Ignoră tot"
@@ -5468,6 +5491,32 @@ msgid "Kind Regards"
 msgstr "Cu stimă"
 
 #. module: mail
+#: model:ir.model.fields,field_description:mail.field_res_config_settings__tenor_api_key
+msgid "Klipy API key"
+msgstr "Cheie API Klipy"
+
+#. module: mail
+#: model_terms:ir.ui.view,arch_db:mail.res_config_settings_view_form
+msgid "Klipy GIF API key"
+msgstr ""
+
+#. module: mail
+#: model_terms:ir.ui.view,arch_db:mail.res_config_settings_view_form
+msgid "Klipy GIF content filter"
+msgstr ""
+
+#. module: mail
+#: model:ir.model.fields,field_description:mail.field_res_config_settings__tenor_gif_limit
+#: model_terms:ir.ui.view,arch_db:mail.res_config_settings_view_form
+msgid "Klipy GIF limits"
+msgstr ""
+
+#. module: mail
+#: model:ir.model.fields,field_description:mail.field_res_config_settings__tenor_content_filter
+msgid "Klipy content filter"
+msgstr ""
+
+#. module: mail
 #. odoo-javascript
 #: code:addons/mail/static/src/discuss/call/common/call_participant_card.xml:0
 #: code:addons/mail/static/src/discuss/call/public_web/discuss_sidebar_call_participants.xml:0
@@ -5482,6 +5531,11 @@ msgstr "ÎN DIRECT"
 #: model:ir.model.fields,field_description:mail.field_mail_template__lang
 msgid "Language"
 msgstr "Limba"
+
+#. module: mail
+#: model:ir.model.fields,help:mail.field_mail_message_translation__target_lang
+msgid "Language code used as the target for the translation request."
+msgstr "Codul limbii folosit ca țintă pentru cererea de traducere."
 
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_fetchmail_server__date
@@ -5751,7 +5805,7 @@ msgstr "Jurnalizează acum"
 #. odoo-javascript
 #: code:addons/mail/static/src/discuss/call/common/call_settings.xml:0
 msgid "Log RTC events"
-msgstr "Jurnalizează evenimentele RTC"
+msgstr "Jurnalul evenimentelor RTC"
 
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.mail_activity_schedule_view_form
@@ -5783,7 +5837,7 @@ msgstr "Adaugă notă"
 #. odoo-javascript
 #: code:addons/mail/static/src/discuss/call/common/call_context_menu.xml:0
 msgid "Log step:"
-msgstr "Pas jurnalizare:"
+msgstr "Pașii de înregistrare:"
 
 #. module: mail
 #. odoo-javascript
@@ -5916,7 +5970,7 @@ msgstr "Resetare șablon e-mail"
 #. odoo-python
 #: code:addons/mail/models/mail_render_mixin.py:0
 msgid "Mail Template: '%(name)s' (ID: %(record_id)s)"
-msgstr ""
+msgstr "Șablon de e-mail: „%(name)s” (ID: %(record_id)s)"
 
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.model_search_view
@@ -6073,7 +6127,7 @@ msgstr "Marchează ca efectuat"
 #. odoo-python
 #: code:addons/mail/models/mail_render_mixin.py:0
 msgid "Mass Mailing Template: '%(name)s' (ID: %(record_id)s)"
-msgstr ""
+msgstr "Șablon de e-mailing în masă: „%(name)s” (ID: %(record_id)s)"
 
 #. module: mail
 #. odoo-javascript
@@ -6724,7 +6778,7 @@ msgstr "Nu există mesaje istorice"
 #. odoo-python
 #: code:addons/mail/models/mail_render_mixin.py:0
 msgid "No language detected in context"
-msgstr ""
+msgstr "Nu a fost detectată nicio limbă în context"
 
 #. module: mail
 #. odoo-python
@@ -7170,8 +7224,9 @@ msgstr "Doar administratorii au voie să exporte mesaje de e-mail"
 #. module: mail
 #. odoo-python
 #: code:addons/mail/models/mail_message.py:0
-msgid "Only administrators can modify 'model' and 'res_id' fields."
-msgstr "Doar administratorii pot modifica câmpurile 'model' și 'res_id'."
+msgid ""
+"Only administrators can modify 'model', 'res_id' and 'message_type' fields."
+msgstr ""
 
 #. module: mail
 #. odoo-python
@@ -7838,6 +7893,12 @@ msgid "Pop out Attachments"
 msgstr "Deschide atașamentele într-o fereastră separată"
 
 #. module: mail
+#. odoo-javascript
+#: code:addons/mail/static/src/core/common/attachment_view.js:0
+msgid "Pop out is not supported on mobile."
+msgstr "Detașarea ferestrei nu este acceptată pe mobil."
+
+#. module: mail
 #: model:ir.model.fields,field_description:mail.field_fetchmail_server__port
 msgid "Port"
 msgstr "Port"
@@ -8126,14 +8187,14 @@ msgstr "Data citirii"
 #: code:addons/mail/static/src/chatter/web/scheduled_message.xml:0
 #: code:addons/mail/static/src/core/web_portal/message_patch.js:0
 msgid "Read Less"
-msgstr "Citește mai puțin"
+msgstr "Mai puțin"
 
 #. module: mail
 #. odoo-javascript
 #: code:addons/mail/static/src/chatter/web/scheduled_message.xml:0
 #: code:addons/mail/static/src/core/web_portal/message_patch.js:0
 msgid "Read More"
-msgstr "Citește mai mult"
+msgstr "Mai mult"
 
 #. module: mail
 #. odoo-javascript
@@ -8615,7 +8676,7 @@ msgstr "Salvează"
 #. odoo-javascript
 #: code:addons/mail/static/src/core/web/mail_composer_template_selector.xml:0
 msgid "Save as Template"
-msgstr "Salvează ca șablon"
+msgstr "Salvare ca Șablon"
 
 #. module: mail
 #. odoo-javascript
@@ -8681,7 +8742,7 @@ msgstr "Programează activități pentru a te ajuta să finalizezi sarcinile."
 #. odoo-javascript
 #: code:addons/mail/static/src/views/web/activity/activity_renderer.xml:0
 msgid "Schedule activity"
-msgstr "Programează activitate"
+msgstr "Planifică activitate"
 
 #. module: mail
 #. odoo-python
@@ -8766,6 +8827,12 @@ msgstr "Caută servere de e-mail primite"
 
 #. module: mail
 #. odoo-javascript
+#: code:addons/mail/static/src/discuss/gif_picker/common/gif_picker.xml:0
+msgid "Search Klipy"
+msgstr "Caută în Klipy"
+
+#. module: mail
+#. odoo-javascript
 #: code:addons/mail/static/src/core/common/search_messages_panel.js:0
 msgid "Search Message"
 msgstr "Caută mesaj"
@@ -8807,12 +8874,6 @@ msgstr "Buton de căutare"
 #: code:addons/mail/static/src/discuss/core/public_web/sub_channel_list.xml:0
 msgid "Search by name"
 msgstr "Caută după nume"
-
-#. module: mail
-#. odoo-javascript
-#: code:addons/mail/static/src/discuss/gif_picker/common/gif_picker.xml:0
-msgid "Search for a GIF"
-msgstr "Caută un GIF"
 
 #. module: mail
 #. odoo-javascript
@@ -8941,6 +9002,8 @@ msgstr "Selectează filtrul de conținut folosit pentru filtrarea GIF-urilor"
 #: code:addons/mail/wizard/mail_activity_schedule.py:0
 msgid "Selected user '%(user)s' cannot upload documents on model '%(model)s'"
 msgstr ""
+"Utilizatorul selectat „%(user)s” nu poate încărca documente pe modelul „%"
+"(model)s”"
 
 #. module: mail
 #. odoo-javascript
@@ -9163,12 +9226,6 @@ msgid "Shortcut"
 msgstr "Comandă rapidă"
 
 #. module: mail
-#: model:ir.model.fields,help:mail.field_mail_message_translation__target_lang
-msgid "Shortened language code used as the target for the translation request."
-msgstr ""
-"Codul prescurtat al limbii utilizat ca țintă pentru cererea de traducere."
-
-#. module: mail
 #. odoo-javascript
 #: code:addons/mail/static/src/chatter/web/chatter_patch.js:0
 msgid "Show Followers"
@@ -9299,6 +9356,12 @@ msgstr "Marcat cu stea"
 #: model:ir.model.fields,field_description:mail.field_res_users__starred_message_ids
 msgid "Starred Message"
 msgstr "Mesaj marcat cu stea"
+
+#. module: mail
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/core/web/channel_selector.xml:0
+msgid "Start"
+msgstr "Start"
 
 #. module: mail
 #. odoo-javascript
@@ -9627,7 +9690,7 @@ msgstr "Crearea șablonului din compozitor necesită un model valid."
 #. odoo-python
 #: code:addons/mail/models/mail_render_mixin.py:0
 msgid "Template name not identified"
-msgstr ""
+msgstr "Numele șablonului nu a fost identificat"
 
 #. module: mail
 #. odoo-python
@@ -9656,36 +9719,6 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:mail.view_email_template_search
 msgid "Templates"
 msgstr "Șabloane"
-
-#. module: mail
-#: model:ir.model.fields,field_description:mail.field_res_config_settings__tenor_api_key
-msgid "Tenor API key"
-msgstr "Cheie API Tenor"
-
-#. module: mail
-#: model_terms:ir.ui.view,arch_db:mail.res_config_settings_view_form
-msgid "Tenor GIF API key"
-msgstr "Cheie API Tenor GIF"
-
-#. module: mail
-#: model_terms:ir.ui.view,arch_db:mail.res_config_settings_view_form
-msgid "Tenor GIF content filter"
-msgstr "Filtru de conținut Tenor GIF"
-
-#. module: mail
-#: model_terms:ir.ui.view,arch_db:mail.res_config_settings_view_form
-msgid "Tenor GIF limits"
-msgstr "Limite GIF Tenor"
-
-#. module: mail
-#: model:ir.model.fields,field_description:mail.field_res_config_settings__tenor_gif_limit
-msgid "Tenor Gif Limit"
-msgstr "Limită GIF Tenor"
-
-#. module: mail
-#: model:ir.model.fields,field_description:mail.field_res_config_settings__tenor_content_filter
-msgid "Tenor content filter"
-msgstr "Filtru de conținut Tenor"
 
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.view_email_server_form
@@ -10226,7 +10259,7 @@ msgstr "Către:"
 #. odoo-javascript
 #: code:addons/mail/static/src/discuss/call/common/call_context_menu.xml:0
 msgid "To peer:"
-msgstr "Către partener:"
+msgstr "La egalitate:"
 
 #. module: mail
 #: model:mail.activity.type,name:mail.mail_activity_data_todo
@@ -10401,6 +10434,12 @@ msgstr "Corp traducere"
 #: code:addons/mail/static/src/core/common/message.xml:0
 msgid "Translation Failure"
 msgstr "Eroare traducere"
+
+#. module: mail
+#. odoo-python
+#: code:addons/mail/controllers/google_translate.py:0
+msgid "Translation service unavailable"
+msgstr ""
 
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_mail_activity_plan_template__delay_from
@@ -10632,19 +10671,19 @@ msgstr "Fără nume"
 #. odoo-python
 #: code:addons/mail/models/mail_tracking_value.py:0
 msgid "Unnamed %(record_model_name)s (%(record_id)s)"
-msgstr ""
+msgstr "%(record_model_name)s fără nume (%(record_id)s)"
 
 #. module: mail
 #. odoo-python
 #: code:addons/mail/models/mail_render_mixin.py:0
 msgid "Unnamed Mail Template"
-msgstr ""
+msgstr "Șablon de e-mail fără nume"
 
 #. module: mail
 #. odoo-python
 #: code:addons/mail/models/mail_render_mixin.py:0
 msgid "Unnamed Mailing"
-msgstr ""
+msgstr "Mailing fără nume"
 
 #. module: mail
 #. odoo-javascript
@@ -11454,6 +11493,12 @@ msgstr "Puteți ignora acest mesaj în siguranță"
 
 #. module: mail
 #. odoo-python
+#: code:addons/mail/models/mail_alias_domain.py:0
+msgid "You cannot assign an empty domain name."
+msgstr "Nu puteți atribui un nume de domeniu gol."
+
+#. module: mail
+#. odoo-python
 #: code:addons/mail/models/mail_activity_type.py:0
 msgid "You cannot delete %(activity_names)s as it is required in various apps."
 msgstr ""
@@ -11763,7 +11808,7 @@ msgstr "zile"
 #. odoo-javascript
 #: code:addons/mail/static/src/core/web/activity.xml:0
 msgid "days overdue:"
-msgstr "zile restante:"
+msgstr "zile cu scadență depășite:"
 
 #. module: mail
 #. odoo-javascript
@@ -11954,8 +11999,8 @@ msgstr "tocmai v-a atribuit următoarea activitate:"
 
 #. module: mail
 #: model:ir.model.fields,help:mail.field_res_config_settings__tenor_content_filter
-msgid "https://developers.google.com/tenor/guides/content-filtering"
-msgstr "https://developers.google.com/tenor/guides/content-filtering"
+msgid "https://docs.klipy.com/migrate-from-tenor/content-filtering"
+msgstr ""
 
 #. module: mail
 #. odoo-javascript
@@ -12271,6 +12316,49 @@ msgstr "„%(member_name)s” în „%(channel_name)s”"
 #: code:addons/mail/static/src/core/web/activity.js:0
 msgid "“%s”"
 msgstr ""
+
+#~ msgid "Only administrators can modify 'model' and 'res_id' fields."
+#~ msgstr "Doar administratorii pot modifica câmpurile 'model' și 'res_id'."
+
+#~ msgid ""
+#~ "Shortened language code used as the target for the translation request."
+#~ msgstr ""
+#~ "Codul prescurtat al limbii utilizat ca țintă pentru cererea de traducere."
+
+#~ msgid "Search for a GIF"
+#~ msgstr "Caută un GIF"
+
+#~ msgid "Add a Tenor GIF API key to enable GIFs support."
+#~ msgstr ""
+#~ "Adaugă o cheie API Tenor GIF pentru a activa suportul pentru GIF-uri."
+
+#~ msgid ""
+#~ "Add a Tenor GIF API key to enable GIFs support. https://"
+#~ "developers.google.com/tenor/guides/quickstart#setup"
+#~ msgstr ""
+#~ "Adaugă o cheie API Tenor GIF pentru a activa suportul pentru GIF-uri. "
+#~ "https://developers.google.com/tenor/guides/quickstart#setup"
+
+#~ msgid "Tenor API key"
+#~ msgstr "Cheie API Tenor"
+
+#~ msgid "Tenor GIF API key"
+#~ msgstr "Cheie API Tenor GIF"
+
+#~ msgid "Tenor GIF content filter"
+#~ msgstr "Filtru de conținut Tenor GIF"
+
+#~ msgid "Tenor GIF limits"
+#~ msgstr "Limite GIF Tenor"
+
+#~ msgid "Tenor Gif Limit"
+#~ msgstr "Limită GIF Tenor"
+
+#~ msgid "Tenor content filter"
+#~ msgstr "Filtru de conținut Tenor"
+
+#~ msgid "https://developers.google.com/tenor/guides/content-filtering"
+#~ msgstr "https://developers.google.com/tenor/guides/content-filtering"
 
 #~ msgid ""
 #~ "Failed to render QWeb template: %(template_src)s\n"

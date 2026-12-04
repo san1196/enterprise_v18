@@ -1,20 +1,23 @@
 # Translation of Odoo Server.
 # This file contains the translation of the following modules:
-# 	* l10n_nl_reports_sbr
+# * l10n_nl_reports_sbr
 #
+# Bren Driesen <brdri@odoo.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-08 18:17+0000\n"
-"PO-Revision-Date: 2024-04-15 17:45+0200\n"
-"Last-Translator: \n"
-"Language-Team: \n"
+"POT-Creation-Date: 2026-10-24 18:05+0000\n"
+"PO-Revision-Date: 2026-05-23 18:21+0000\n"
+"Last-Translator: Bren Driesen <brdri@odoo.com>\n"
+"Language-Team: Dutch <https://translate.odoo.com/projects/odoo-18-l10n/"
+"l10n_nl_reports_sbr/nl/>\n"
 "Language: nl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 5.17\n"
 
 #. module: l10n_nl_reports_sbr
 #. odoo-python
@@ -57,6 +60,9 @@ msgid ""
 "valid PKIoverheid certificate is required for both pre-production and "
 "production environments."
 msgstr ""
+"Vink dit aan als je wilt dat het systeem de pre-productieomgeving gebruikt. "
+"Voor zowel de pre-productie- als de productieomgeving is een geldig "
+"PKIoverheid-certificaat vereist."
 
 #. module: l10n_nl_reports_sbr
 #: model_terms:ir.ui.view,arch_db:l10n_nl_reports_sbr.l10n_nl_reports_sbr_tax_report_wizard_form
@@ -206,19 +212,19 @@ msgstr "Laatst bijgewerkt op"
 #: model:ir.model.fields.selection,name:l10n_nl_reports_sbr.selection__l10n_nl_reports_sbr_icp_icp_wizard__tax_consultant_order__nba
 #: model:ir.model.fields.selection,name:l10n_nl_reports_sbr.selection__l10n_nl_reports_sbr_tax_report_wizard__tax_consultant_order__nba
 msgid "NBA - Accountants"
-msgstr ""
+msgstr "NBA - Accountants"
 
 #. module: l10n_nl_reports_sbr
 #: model:ir.model.fields.selection,name:l10n_nl_reports_sbr.selection__l10n_nl_reports_sbr_icp_icp_wizard__tax_consultant_order__noab
 #: model:ir.model.fields.selection,name:l10n_nl_reports_sbr.selection__l10n_nl_reports_sbr_tax_report_wizard__tax_consultant_order__noab
 msgid "NOAB - Dutch Order of Administrative and Tax Experts"
-msgstr ""
+msgstr "NOAB - Nederlandse Orde van Administratie- en Belastingdeskundigen"
 
 #. module: l10n_nl_reports_sbr
 #: model:ir.model.fields.selection,name:l10n_nl_reports_sbr.selection__l10n_nl_reports_sbr_icp_icp_wizard__tax_consultant_order__nob
 #: model:ir.model.fields.selection,name:l10n_nl_reports_sbr.selection__l10n_nl_reports_sbr_tax_report_wizard__tax_consultant_order__nob
 msgid "NOB - Dutch Order of Tax Advisors"
-msgstr ""
+msgstr "NOB - Nederlandse Orde van Belastingadviseurs"
 
 #. module: l10n_nl_reports_sbr
 #: model_terms:ir.ui.view,arch_db:l10n_nl_reports_sbr.l10n_nl_reports_sbr_tax_report_wizard_form
@@ -259,7 +265,7 @@ msgstr ""
 #: model:ir.model.fields.selection,name:l10n_nl_reports_sbr.selection__l10n_nl_reports_sbr_icp_icp_wizard__tax_consultant_order__rb
 #: model:ir.model.fields.selection,name:l10n_nl_reports_sbr.selection__l10n_nl_reports_sbr_tax_report_wizard__tax_consultant_order__rb
 msgid "RB - Register of Tax Advisors"
-msgstr ""
+msgstr "RB - Register belastingadviseurs"
 
 #. module: l10n_nl_reports_sbr
 #: model:ir.model.fields,field_description:l10n_nl_reports_sbr.field_res_company__l10n_nl_reports_sbr_server_root_cert_id
@@ -309,9 +315,8 @@ msgstr "Beconnummer"
 
 #. module: l10n_nl_reports_sbr
 #: model:ir.model.fields,field_description:l10n_nl_reports_sbr.field_l10n_nl_reports_sbr_tax_report_wizard__tax_consultant_order
-#, fuzzy
 msgid "Tax Consultant Order"
-msgstr "Beconnummer"
+msgstr "Orde van belastingconsulenten"
 
 #. module: l10n_nl_reports_sbr
 #. odoo-python
@@ -366,6 +371,15 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_nl_reports_sbr/wizard/l10n_nl_reports_sbr_tax_report_wizard.py:0
 msgid ""
+"The VAT return for a period before 2026 can no longer be filed "
+"electronically. Since September 1st 2026, older periods are no longer "
+"accepted in Digipoort."
+msgstr ""
+
+#. module: l10n_nl_reports_sbr
+#. odoo-python
+#: code:addons/l10n_nl_reports_sbr/wizard/l10n_nl_reports_sbr_tax_report_wizard.py:0
+msgid ""
 "The certificate or the private key is missing. Please upload it in the "
 "Accounting Settings first."
 msgstr ""
@@ -375,7 +389,7 @@ msgstr ""
 #. module: l10n_nl_reports_sbr
 #: model:ir.model.fields,help:l10n_nl_reports_sbr.field_l10n_nl_reports_sbr_tax_report_wizard__tax_consultant_order
 msgid "The order of tax consultants the tax consultant belongs to."
-msgstr ""
+msgstr "De beroepsorde waarbij de belastingconsulent is aangesloten."
 
 #. module: l10n_nl_reports_sbr
 #. odoo-python
@@ -391,7 +405,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_nl_reports_sbr/wizard/l10n_nl_reports_sbr_tax_report_wizard.py:0
 msgid "The signing certificate is not trusted."
-msgstr ""
+msgstr "Het ondertekeningscertificaat is niet vertrouwd."
 
 #. module: l10n_nl_reports_sbr
 #: model:ir.model.fields,help:l10n_nl_reports_sbr.field_l10n_nl_reports_sbr_tax_report_wizard__tax_consultant_number

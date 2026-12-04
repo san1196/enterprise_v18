@@ -705,7 +705,7 @@ class AccountPayment(models.Model):
 
             pay.qr_code = None
 
-    @api.depends('move_id.line_ids.matched_debit_ids', 'move_id.line_ids.matched_credit_ids')
+    @api.depends('move_id.line_ids.matched_debit_ids', 'move_id.line_ids.matched_credit_ids', 'invoice_ids')
     def _compute_stat_buttons_from_reconciliation(self):
         ''' Retrieve the invoices reconciled to the payments through the reconciliation (account.partial.reconcile). '''
         stored_payments = self.filtered('id')
@@ -1173,7 +1173,7 @@ class AccountPayment(models.Model):
                 raise UserError(_(
                     "To record payments with %(method_name)s, the recipient bank account must be manually validated. "
                     "You should go on the partner bank account of %(partner)s in order to validate it.",
-                    method_name=self.payment_method_line_id.name,
+                    method_name=payment.payment_method_line_id.name,
                     partner=payment.partner_id.display_name,
                 ))
         self.filtered(lambda pay: pay.outstanding_account_id.account_type == 'asset_cash').state = 'paid'

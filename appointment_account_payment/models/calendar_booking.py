@@ -139,6 +139,8 @@ class CalendarBooking(models.Model):
         if not self:
             return
         todo = self.filtered(lambda booking: not booking.calendar_event_id)
+        self.env['appointment.type']._lock_for_booking(todo.staff_user_id)
+        self.env['appointment.type']._lock_for_booking(todo.booking_line_ids.appointment_resource_id)
         unavailable_bookings = todo._filter_unavailable_bookings()
 
         for booking in todo - unavailable_bookings:

@@ -861,6 +861,10 @@ class AccountAsset(models.Model):
         return result
 
     def validate(self):
+        if assets_missing_period := self.filtered(lambda asset: not asset.method_period):
+            raise UserError(
+                _("Atleast one asset (%s) couldn't be set as running because it lacks any required information", ", ".join(assets_missing_period.mapped('name')))
+            )
         fields = [
             'method',
             'method_number',
@@ -1213,6 +1217,11 @@ class AccountAsset(models.Model):
             :param date: the date at which we want the asset's value
             :return: the value at date of the asset without taking reverse entries into account (as it should be in a "normal" flow of the asset)
         """
+        # moves dated on `date` (e.g. re-evaluations) are complete at that date, we take the value of the previous
+        moves_at_date = self.depreciation_move_ids.filtered(lambda mv: mv.date == date and not mv.reversed_entry_id and not mv.reversal_move_ids)
+        if moves_at_date:
+            return moves_at_date.sorted('id')[-1].asset_remaining_value
+
         current_and_previous_depreciation = self.depreciation_move_ids.filtered(
             lambda mv:
             mv.asset_depreciation_beginning_date < date

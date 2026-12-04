@@ -12,9 +12,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-10 18:52+0000\n"
-"PO-Revision-Date: 2026-05-06 21:40+0000\n"
-"Last-Translator: Bren Driesen <brdri@odoo.com>\n"
+"POT-Creation-Date: 2026-10-24 17:49+0000\n"
+"PO-Revision-Date: 2026-10-27 17:33+0000\n"
+"Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Dutch <https://translate.odoo.com/projects/odoo-18/"
 "social_twitter/nl/>\n"
 "Language: nl\n"
@@ -22,7 +22,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.17\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: social_twitter
 #. odoo-python
@@ -255,16 +255,6 @@ msgid "Likes"
 msgstr "Vind-ik-leuks"
 
 #. module: social_twitter
-#. odoo-python
-#: code:addons/social_twitter/models/social_stream.py:0
-msgid ""
-"Looks like you've made too many requests. Please wait a few minutes before "
-"giving it another try."
-msgstr ""
-"Het lijkt erop dat je te veel verzoeken hebt ingediend. Wacht een paar "
-"minuten voordat je het opnieuw probeert."
-
-#. module: social_twitter
 #: model:ir.model.fields,field_description:social_twitter.field_social_media__media_type
 msgid "Media Type"
 msgstr "Soort media"
@@ -352,6 +342,12 @@ msgstr ""
 "Reacties op posts ouder dan 7 dagen moeten worden geopened op Twitter.com"
 
 #. module: social_twitter
+#. odoo-javascript
+#: code:addons/social_twitter/static/src/xml/social_twitter_templates.xml:0
+msgid "Reply"
+msgstr "Beantwoorden"
+
+#. module: social_twitter
 #: model_terms:ir.ui.view,arch_db:social_twitter.social_stream_post_view_kanban
 msgid "Repost"
 msgstr "Reposten"
@@ -423,16 +419,6 @@ msgstr "Socialmedia-post"
 #: model:ir.model,name:social_twitter.model_social_twitter_account
 msgid "Social X Account"
 msgstr "X-account"
-
-#. module: social_twitter
-#. odoo-python
-#: code:addons/social_twitter/models/social_stream.py:0
-msgid ""
-"The keyword you've typed in does not look valid. Please try again with other "
-"words."
-msgstr ""
-"Het ingevoerde trefwoord ziet er niet geldig uit. Probeer het opnieuw met "
-"andere woorden."
 
 #. module: social_twitter
 #. odoo-python
@@ -686,6 +672,26 @@ msgstr "X Post ID"
 
 #. module: social_twitter
 #. odoo-python
+#: code:addons/social_twitter/models/social_stream.py:0
+msgid ""
+"X: Looks like you've made too many requests. Please wait a few minutes "
+"before giving it another try."
+msgstr ""
+"X: Het lijkt erop dat je te veel verzoeken hebt ingediend. Wacht een paar "
+"minuten voordat je het opnieuw probeert."
+
+#. module: social_twitter
+#. odoo-python
+#: code:addons/social_twitter/models/social_stream.py:0
+msgid ""
+"X: The keyword you've typed in does not look valid. Please try again with "
+"other words."
+msgstr ""
+"X: Het trefwoord dat je hebt ingevoerd, lijkt niet geldig. Probeer het "
+"opnieuw met andere woorden."
+
+#. module: social_twitter
+#. odoo-python
 #: code:addons/social_twitter/models/social_stream_post.py:0
 msgid "You are not authenticated"
 msgstr "J`e bent niet geverifieerd"
@@ -708,6 +714,16 @@ msgstr ""
 "zorgen dat je het volgt voordat je het opnieuw probeert."
 
 #. module: social_twitter
+#. odoo-javascript
+#: code:addons/social_twitter/static/src/xml/social_twitter_templates.xml:0
+msgid ""
+"You cannot reply from an external service because this post doesn't mention "
+"or quote your account."
+msgstr ""
+"Je kunt niet reageren vanuit een externe service, omdat dit bericht je "
+"account niet noemt of citeert."
+
+#. module: social_twitter
 #. odoo-python
 #: code:addons/social_twitter/models/social_media.py:0
 msgid "You don't have an active subscription. Please buy one here: %s"
@@ -726,3 +742,17 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:social_twitter.social_stream_view_form
 msgid "e.g. #odoo"
 msgstr "Bijv. #Odoo"
+
+#~ msgid ""
+#~ "Looks like you've made too many requests. Please wait a few minutes "
+#~ "before giving it another try."
+#~ msgstr ""
+#~ "Het lijkt erop dat je te veel verzoeken hebt ingediend. Wacht een paar "
+#~ "minuten voordat je het opnieuw probeert."
+
+#~ msgid ""
+#~ "The keyword you've typed in does not look valid. Please try again with "
+#~ "other words."
+#~ msgstr ""
+#~ "Het ingevoerde trefwoord ziet er niet geldig uit. Probeer het opnieuw met "
+#~ "andere woorden."

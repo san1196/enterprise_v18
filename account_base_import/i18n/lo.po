@@ -1,259 +1,264 @@
 # Translation of Odoo Server.
 # This file contains the translation of the following modules:
-# 	* account_base_import
+# * account_base_import
 #
+# Weblate <noreply-mt-weblate@weblate.org>, 2026.
+# Bone NI <bounkirdni@gmail.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-12-29 18:46+0000\n"
-"PO-Revision-Date: 2025-12-29 18:46+0000\n"
-"Last-Translator: \n"
-"Language-Team: \n"
+"PO-Revision-Date: 2026-05-18 11:47+0000\n"
+"Last-Translator: Bone NI <bounkirdni@gmail.com>\n"
+"Language-Team: Lao <https://translate.odoo.com/projects/odoo-18/"
+"account_base_import/lo/>\n"
+"Language: lo\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: \n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 5.17\n"
 
 #. module: account_base_import
 #: model_terms:ir.ui.view,arch_db:account_base_import.res_config_settings_import_view_form
 msgid "<span class=\"text-muted\">(end of year balances)</span>"
-msgstr ""
+msgstr "<span class=\"text-muted\">(ຍອດເຫຼືອທ້າຍປີ)</span>"
 
 #. module: account_base_import
 #: model_terms:ir.ui.view,arch_db:account_base_import.res_config_settings_import_view_form
 msgid "<span class=\"text-muted\">(for full history)</span>"
-msgstr ""
+msgstr "<span class=\"text-muted\">(ສຳລັບປະຫວັດທັງໝົດ)</span>"
 
 #. module: account_base_import
 #: model:ir.model,name:account_base_import.model_account_account
 msgid "Account"
-msgstr ""
+msgstr "ບັນຊີ"
 
 #. module: account_base_import
 #. odoo-javascript
 #: code:addons/account_base_import/static/src/xml/account_import.xml:0
 msgid "Account Winbooks Import module"
-msgstr ""
+msgstr "ໂມດູນນຳເຂົ້າບັນຊີ Winbooks"
 
 #. module: account_base_import
 #: model:ir.model,name:account_base_import.model_account_import_summary
 msgid "Account import summary view"
-msgstr ""
+msgstr "ເບິ່ງບົດສະຫຼຸບການນຳເຂົ້າບັນຊີ"
 
 #. module: account_base_import
 #: model_terms:ir.ui.view,arch_db:account_base_import.res_config_settings_import_view_form
 msgid "Accounting Import"
-msgstr ""
+msgstr "ການນຳເຂົ້າບັນຊີ"
 
 #. module: account_base_import
 #. odoo-javascript
 #: code:addons/account_base_import/static/src/js/account_import_guide.js:0
 #: model:ir.actions.client,name:account_base_import.action_open_import_guide
 msgid "Accounting Import Guide"
-msgstr ""
+msgstr "ຄູ່ມືການນຳເຂົ້າບັນຊີ"
 
 #. module: account_base_import
 #. odoo-javascript
 #: code:addons/account_base_import/static/src/xml/account_import.xml:0
 msgid "Accounting Import Options"
-msgstr ""
+msgstr "ຕົວເລືອກການນຳເຂົ້າບັນຊີ"
 
 #. module: account_base_import
 #: model:ir.model,name:account_base_import.model_base_import_import
 msgid "Base Import"
-msgstr ""
+msgstr "ການນຳເຂົ້າພື້ນຖານ"
 
 #. module: account_base_import
 #. odoo-javascript
 #: code:addons/account_base_import/static/src/js/account_import_action.js:0
 #: model:ir.actions.act_window,name:account_base_import.action_open_coa_setup
 msgid "Chart of Accounts"
-msgstr ""
+msgstr "ຜັງບັນຊີ"
 
 #. module: account_base_import
 #: model_terms:ir.ui.view,arch_db:account_base_import.res_config_settings_import_view_form
 msgid "Choose how you want to setup your CoA"
-msgstr ""
+msgstr "ເລືອກວິທີທີ່ທ່ານຕ້ອງການຕິດຕັ້ງຜັງບັນຊີຂອງທ່ານ"
 
 #. module: account_base_import
 #: model:ir.model.fields,field_description:account_base_import.field_account_import_summary__create_uid
 msgid "Created by"
-msgstr ""
+msgstr "ສ້າງໂດຍ"
 
 #. module: account_base_import
 #: model:ir.model.fields,field_description:account_base_import.field_account_import_summary__create_date
 msgid "Created on"
-msgstr ""
+msgstr "ສ້າງເມື່ອ"
 
 #. module: account_base_import
 #. odoo-javascript
 #: code:addons/account_base_import/static/src/js/account_import_action.js:0
 msgid "Customers"
-msgstr ""
+msgstr "ລູກຄ້າ"
 
 #. module: account_base_import
 #: model:ir.model.fields,field_description:account_base_import.field_account_import_summary__display_name
 msgid "Display Name"
-msgstr ""
+msgstr "ຊື່ທີ່ສະແດງ"
 
 #. module: account_base_import
 #. odoo-javascript
 #: code:addons/account_base_import/static/src/xml/account_import.xml:0
 msgid "Download"
-msgstr ""
+msgstr "ດາວໂຫຼດ"
 
 #. module: account_base_import
 #. odoo-javascript
 #: code:addons/account_base_import/static/src/xml/account_import.xml:0
 msgid "Excel Import"
-msgstr ""
+msgstr "ການນຳເຂົ້າ Excel"
 
 #. module: account_base_import
 #. odoo-javascript
 #: code:addons/account_base_import/static/src/xml/account_import.xml:0
 msgid "FEC"
-msgstr ""
+msgstr "FEC"
 
 #. module: account_base_import
 #. odoo-javascript
 #: code:addons/account_base_import/static/src/xml/account_import.xml:0
 msgid "FEC Import module"
-msgstr ""
+msgstr "ໂມດູນນຳເຂົ້າ FEC"
 
 #. module: account_base_import
 #: model:ir.model.fields,field_description:account_base_import.field_account_import_summary__id
 msgid "ID"
-msgstr ""
+msgstr "ລະຫັດ"
 
 #. module: account_base_import
 #: model_terms:ir.ui.view,arch_db:account_base_import.res_config_settings_import_view_form
 #: model_terms:ir.ui.view,arch_db:account_base_import.view_account_base_import_list
 #: model_terms:ir.ui.view,arch_db:account_base_import.view_account_setup_base_import_list
 msgid "Import"
-msgstr ""
+msgstr "ນຳເຂົ້າ"
 
 #. module: account_base_import
 #. odoo-javascript
 #: code:addons/account_base_import/static/src/xml/account_import.xml:0
 #: model:ir.actions.client,name:account_base_import.action_account_import
 msgid "Import Chart of Accounts"
-msgstr ""
+msgstr "ນຳເຂົ້າຜັງບັນຊີ"
 
 #. module: account_base_import
 #. odoo-javascript
 #: code:addons/account_base_import/static/src/xml/account_import.xml:0
 msgid "Import CoA"
-msgstr ""
+msgstr "ນຳເຂົ້າຜັງບັນຊີ"
 
 #. module: account_base_import
 #. odoo-javascript
 #: code:addons/account_base_import/static/src/xml/account_import.xml:0
 msgid "Import Contacts"
-msgstr ""
+msgstr "ນຳເຂົ້າຜູ້ຕິດຕໍ່"
 
 #. module: account_base_import
 #. odoo-javascript
 #: code:addons/account_base_import/static/src/xml/account_import.xml:0
 #: model:ir.actions.client,name:account_base_import.action_account_move_line_import
 msgid "Import Journal Items"
-msgstr ""
+msgstr "ນຳເຂົ້າລາຍການປຶ້ມລາຍວັນ"
 
 #. module: account_base_import
 #: model:ir.actions.client,name:account_base_import.action_partner_import
 msgid "Import Partners"
-msgstr ""
+msgstr "ນຳເຂົ້າຄູ່ຄ້າ"
 
 #. module: account_base_import
 #. odoo-python
 #: code:addons/account_base_import/wizard/account_import_summary.py:0
 msgid "Import Summary"
-msgstr ""
+msgstr "ບົດສະຫຼຸບການນຳເຂົ້າ"
 
 #. module: account_base_import
 #: model:ir.model.fields,field_description:account_base_import.field_account_import_summary__import_summary_account_ids
 msgid "Import Summary Account"
-msgstr ""
+msgstr "ບົດສະຫຼຸບການນຳເຂົ້າບັນຊີ"
 
 #. module: account_base_import
 #: model:ir.model.fields,field_description:account_base_import.field_account_import_summary__import_summary_journal_ids
 msgid "Import Summary Journal"
-msgstr ""
+msgstr "ບົດສະຫຼຸບການນຳເຂົ້າປຶ້ມລາຍວັນ"
 
 #. module: account_base_import
 #: model:ir.model.fields,field_description:account_base_import.field_account_import_summary__import_summary_move_ids
 msgid "Import Summary Move"
-msgstr ""
+msgstr "ບົດສະຫຼຸບການນຳເຂົ້າລາຍການເຄື່ອນໄຫວ"
 
 #. module: account_base_import
 #: model:ir.model.fields,field_description:account_base_import.field_account_import_summary__import_summary_name
 msgid "Import Summary Name"
-msgstr ""
+msgstr "ຊື່ບົດສະຫຼຸບການນຳເຂົ້າ"
 
 #. module: account_base_import
 #: model:ir.model.fields,field_description:account_base_import.field_account_import_summary__import_summary_partner_ids
 msgid "Import Summary Partner"
-msgstr ""
+msgstr "ບົດສະຫຼຸບການນຳເຂົ້າຄູ່ຄ້າ"
 
 #. module: account_base_import
 #: model:ir.model.fields,field_description:account_base_import.field_account_import_summary__import_summary_tax_ids
 msgid "Import Summary Tax"
-msgstr ""
+msgstr "ບົດສະຫຼຸບການນຳເຂົ້າພາສີ"
 
 #. module: account_base_import
 #. odoo-javascript
 #: code:addons/account_base_import/static/src/xml/account_import.xml:0
 msgid "Import contacts"
-msgstr ""
+msgstr "ນຳເຂົ້າຜູ້ຕິດຕໍ່"
 
 #. module: account_base_import
 #. odoo-javascript
 #: code:addons/account_base_import/static/src/xml/account_import.xml:0
 msgid "Import customers or suppliers (partners) and their contacts using a"
-msgstr ""
+msgstr "ນຳເຂົ້າລູກຄ້າ ຫຼື ຜູ້ສະໜອງ (ຄູ່ຄ້າ) ແລະ ຜູ້ຕິດຕໍ່ຂອງພວກເຂົາໂດຍໃຊ້"
 
 #. module: account_base_import
 #. odoo-javascript
 #: code:addons/account_base_import/static/src/xml/account_import.xml:0
 msgid "Import the Chart of Accounts and initial balances using a"
-msgstr ""
+msgstr "ນຳເຂົ້າຜັງບັນຊີ ແລະ ຍອດຍົກມາເລີ່ມຕົ້ນໂດຍໃຊ້"
 
 #. module: account_base_import
 #: model_terms:ir.ui.view,arch_db:account_base_import.account_import_summary_form
 msgid "Imported Data"
-msgstr ""
+msgstr "ຂໍ້ມູນທີ່ນຳເຂົ້າ"
 
 #. module: account_base_import
 #: model_terms:ir.ui.view,arch_db:account_base_import.res_config_settings_import_view_form
 msgid "Initial Setup"
-msgstr ""
+msgstr "ການຕິດຕັ້ງເບື້ອງຕົ້ນ"
 
 #. module: account_base_import
 #. odoo-javascript
 #: code:addons/account_base_import/static/src/js/account_import_guide.js:0
 msgid "Install a module"
-msgstr ""
+msgstr "ຕິດຕັ້ງໂມດູນ"
 
 #. module: account_base_import
 #: model:ir.model,name:account_base_import.model_account_move_line
 msgid "Journal Item"
-msgstr ""
+msgstr "ລາຍການປຶ້ມລາຍວັນ"
 
 #. module: account_base_import
 #. odoo-javascript
 #: code:addons/account_base_import/static/src/js/account_import_action.js:0
 msgid "Journal Items"
-msgstr ""
+msgstr "ລາຍການປຶ້ມລາຍວັນ"
 
 #. module: account_base_import
 #: model:ir.model.fields,field_description:account_base_import.field_account_import_summary__write_uid
 msgid "Last Updated by"
-msgstr ""
+msgstr "ແກ້ໄຂຫຼ້າສຸດໂດຍ"
 
 #. module: account_base_import
 #: model:ir.model.fields,field_description:account_base_import.field_account_import_summary__write_date
 msgid "Last Updated on"
-msgstr ""
+msgstr "ແກ້ໄຂຫຼ້າສຸດເມື່ອ"
 
 #. module: account_base_import
 #. odoo-javascript
@@ -262,6 +267,8 @@ msgid ""
 "Most accounting software in Europe support exporting SAF-T file for audit purposes.\n"
 "                            Use the"
 msgstr ""
+"ຊອບແວການບັນຊີສ່ວນໃຫຍ່ໃນເອີຣົບຮອງຮັບການສົ່ງອອກໄຟລ໌ SAF-T ເພື່ອຈຸດປະສົງໃນການກວດສອບບັນຊີ.\n"
+"                            ໃຊ້"
 
 #. module: account_base_import
 #. odoo-javascript
@@ -270,54 +277,56 @@ msgid ""
 "Most accounting software in France support exporting FEC file for audit purposes.\n"
 "                            Use the"
 msgstr ""
+"ຊອບແວການບັນຊີສ່ວນໃຫຍ່ໃນຝຣັ່ງຮອງຮັບການສົ່ງອອກໄຟລ໌ FEC ເພື່ອຈຸດປະສົງໃນການກວດສອບບັນຊີ.\n"
+"                            ໃຊ້"
 
 #. module: account_base_import
 #: model_terms:ir.ui.view,arch_db:account_base_import.account_import_summary_form
 msgid "No data was imported."
-msgstr ""
+msgstr "ບໍ່ມີຂໍ້ມູນຖືກນຳເຂົ້າ."
 
 #. module: account_base_import
 #. odoo-javascript
 #: code:addons/account_base_import/static/src/xml/account_import.xml:0
 msgid "Optional, but useful to import open receivables & payables using a"
-msgstr ""
+msgstr "ທາງເລືອກ, ແຕ່ມີປະໂຫຍດໃນການນຳເຂົ້າລູກໜີ້ ແລະ ເຈົ້າໜີ້ທີ່ຍັງຄ້າງໂດຍໃຊ້"
 
 #. module: account_base_import
 #. odoo-javascript
 #: code:addons/account_base_import/static/src/xml/account_import.xml:0
 #: model_terms:ir.ui.view,arch_db:account_base_import.res_config_settings_import_view_form
 msgid "Review Manually"
-msgstr ""
+msgstr "ກວດສອບດ້ວຍຕົນເອງ"
 
 #. module: account_base_import
 #. odoo-javascript
 #: code:addons/account_base_import/static/src/xml/account_import.xml:0
 msgid "SAF-T"
-msgstr ""
+msgstr "SAF-T"
 
 #. module: account_base_import
 #. odoo-javascript
 #: code:addons/account_base_import/static/src/xml/account_import.xml:0
 msgid "SAF-T Import module"
-msgstr ""
+msgstr "ໂມດູນນຳເຂົ້າ SAF-T"
 
 #. module: account_base_import
 #. odoo-javascript
 #: code:addons/account_base_import/static/src/xml/account_import.xml:0
 msgid "SIE 4 Import module"
-msgstr ""
+msgstr "ໂມດູນນຳເຂົ້າ SIE 4"
 
 #. module: account_base_import
 #. odoo-javascript
 #: code:addons/account_base_import/static/src/xml/account_import.xml:0
 msgid "SIE 4/5"
-msgstr ""
+msgstr "SIE 4/5"
 
 #. module: account_base_import
 #. odoo-javascript
 #: code:addons/account_base_import/static/src/xml/account_import.xml:0
 msgid "SIE 5 Import module"
-msgstr ""
+msgstr "ໂມດູນນຳເຂົ້າ SIE 5"
 
 #. module: account_base_import
 #. odoo-javascript
@@ -326,12 +335,16 @@ msgid ""
 "The SIE standard file format is very common in Sweden for several purposes such as auditing, importing and exporting data\n"
 "                            from and to other accounting applications. Odoo support importing data from both type 4 and 5 of SIE."
 msgstr ""
+"ຮູບແບບໄຟລ໌ມາດຕະຖານ SIE ແມ່ນເປັນທີ່ນິຍົມຫຼາຍໃນປະເທດສະວີເດັນ ສຳລັບຫຼາຍຈຸດປະສົງ ເຊັ່ນ: ການກວດສອບບັ"
+"ນຊີ, ການນຳເຂົ້າ ແລະ ສົ່ງອອກຂໍ້ມູນ\n"
+"                            ຈາກ ແລະ ໄປຫາ ແອັບພລິເຄຊັນການບັນຊີອື່ນໆ. Odoo ຮອງຮັບການນຳເ"
+"ຂົ້າຂໍ້ມູນທັງປະເພດ 4 ແລະ 5 ຂອງ SIE."
 
 #. module: account_base_import
 #. odoo-python
 #: code:addons/account_base_import/models/account_move_line.py:0
 msgid "The import file is missing the following required columns: %s"
-msgstr ""
+msgstr "ໄຟລ໌ທີ່ນຳເຂົ້າຂາດຄໍລຳທີ່ຈຳເປັນດັ່ງຕໍ່ໄປນີ້: %s"
 
 #. module: account_base_import
 #. odoo-javascript
@@ -341,18 +354,20 @@ msgid ""
 " import. Only use the Journal Items import for unreconciled entries in your "
 "Payable and Receivable Accounts."
 msgstr ""
+"ຄຳແນະນຳ: ພວກເຮົາແນະນຳໃຫ້ນຳເຂົ້າພາສີຍອດຍົກມາເລີ່ມຕົ້ນຂອງທ່ານ ໂດຍການນຳເຂົ້າຜັງບັນຊີ. ໃຫ້ໃຊ້ການນຳເ"
+"ຂົ້າລາຍການປຶ້ມລາຍວັນ ສຳລັບລາຍການທີ່ຍັງບໍ່ທັນໄດ້ສະສາງໃນບັນຊີເຈົ້າໜີ້ ແລະ ລູກໜີ້ຂອງທ່ານເທົ່ານັ້ນ."
 
 #. module: account_base_import
 #. odoo-javascript
 #: code:addons/account_base_import/static/src/xml/account_import.xml:0
 msgid "Use predefined format to import your data faster."
-msgstr ""
+msgstr "ໃຊ້ຮູບແບບທີ່ກຳນົດໄວ້ລ່ວງໜ້າ ເພື່ອນຳເຂົ້າຂໍ້ມູນຂອງທ່ານໃຫ້ໄວຂຶ້ນ."
 
 #. module: account_base_import
 #. odoo-javascript
 #: code:addons/account_base_import/static/src/xml/account_import.xml:0
 msgid "Use templates to import CSV or Excel for your accounting setup."
-msgstr ""
+msgstr "ໃຊ້ແມ່ແບບ ເພື່ອນຳເຂົ້າ CSV ຫຼື Excel ສຳລັບການຕິດຕັ້ງການບັນຊີຂອງທ່ານ."
 
 #. module: account_base_import
 #. odoo-javascript
@@ -361,12 +376,13 @@ msgid ""
 "We will setup your charts of accounts and the history of journal entries, "
 "that will stay in draft."
 msgstr ""
+"ພວກເຮົາຈະຕິດຕັ້ງຜັງບັນຊີຂອງທ່ານ ແລະ ປະຫວັດຂອງການລົງລາຍການບັນຊີ, ເຊິ່ງຈະຢູ່ໃນສະຖານະສະບັບຮ່າງ."
 
 #. module: account_base_import
 #. odoo-javascript
 #: code:addons/account_base_import/static/src/xml/account_import.xml:0
 msgid "Winbooks"
-msgstr ""
+msgstr "Winbooks"
 
 #. module: account_base_import
 #. odoo-javascript
@@ -375,6 +391,8 @@ msgid ""
 "Winbooks is an old school Belgian accounting software acquired by Exact.\n"
 "                            Use the"
 msgstr ""
+"Winbooks ແມ່ນຊອບແວການບັນຊີແບບດັ້ງເດີມຂອງແບນຊິກ ທີ່ຖືກຊື້ໂດຍ Exact.\n"
+"                            ໃຊ້"
 
 #. module: account_base_import
 #. odoo-python
@@ -383,11 +401,12 @@ msgid ""
 "You must provide both the `code_mapping_ids/company_id` and the "
 "`code_mapping_ids/code` columns."
 msgstr ""
+"ທ່ານຕ້ອງລະບຸທັງຄໍລຳ `code_mapping_ids/company_id` ແລະ `code_mapping_ids/code`."
 
 #. module: account_base_import
 #: model_terms:ir.ui.view,arch_db:account_base_import.account_import_summary_form
 msgid "accounts imported"
-msgstr ""
+msgstr "ບັນຊີທີ່ນຳເຂົ້າແລ້ວ"
 
 #. module: account_base_import
 #. odoo-javascript
@@ -397,6 +416,10 @@ msgid ""
 "                                    By design, it's also backward compatible with previous SIE versions (version 1 up to 3).\n"
 "                                    This import will not validate the correctness of the file."
 msgstr ""
+"ແມ່ນມີຄວາມຈຳເປັນໃນການນຳເຂົ້າໄຟລ໌ SIE 4.\n"
+"                                    ໂດຍການອອກແບບ, ມັນຍັງສາມາດໃຊ້ງານຮ່ວມກັບເວີຊັນ "
+"SIE ກ່ອນໜ້ານີ້ໄດ້ (ເວີຊັນ 1 ເຖິງ 3).\n"
+"                                    ການນຳເຂົ້ານີ້ຈະບໍ່ກວດສອບຄວາມຖືກຕ້ອງຂອງໄຟລ໌."
 
 #. module: account_base_import
 #. odoo-javascript
@@ -407,38 +430,44 @@ msgid ""
 "                                    (journals data must be present in the file).\n"
 "                                    For the SIE 5 entry, only entries and partners will be created, the rest must already be present in the system."
 msgstr ""
+"ແມ່ນມີຄວາມຈຳເປັນໃນການນຳເຂົ້າໄຟລ໌ SIE 5 ແລະ SIE 5 entry.\n"
+"                                    ສຳລັບ SIE 5 ທົ່ວໄປ, ພວກເຮົາຈະຕິດຕັ້ງຍອດເຫຼືອຜັງບັນ"
+"ຊີ, ປຶ້ມລາຍວັນ, ຄູ່ຄ້າ ແລະ ປະຫວັດຂອງການລົງລາຍການບັນຊີ\n"
+"                                    (ຂໍ້ມູນປຶ້ມລາຍວັນຕ້ອງມີຢູ່ໃນໄຟລ໌).\n"
+"                                    ສຳລັບ SIE 5 entry, ຈະມີພຽງແຕ່ລາຍການບັນຊີ ແລະ ຄູ່"
+"ຄ້າເທົ່ານັ້ນທີ່ຈະຖືກສ້າງຂຶ້ນ, ສ່ວນທີ່ເຫຼືອຕ້ອງມີຢູ່ໃນລະບົບແລ້ວ."
 
 #. module: account_base_import
 #: model_terms:ir.ui.view,arch_db:account_base_import.account_import_summary_form
 msgid "journals imported"
-msgstr ""
+msgstr "ປຶ້ມລາຍວັນທີ່ນຳເຂົ້າແລ້ວ"
 
 #. module: account_base_import
 #: model_terms:ir.ui.view,arch_db:account_base_import.account_import_summary_form
 msgid "moves imported"
-msgstr ""
+msgstr "ລາຍການເຄື່ອນໄຫວທີ່ນຳເຂົ້າແລ້ວ"
 
 #. module: account_base_import
 #. odoo-javascript
 #: code:addons/account_base_import/static/src/xml/account_import.xml:0
 msgid "or"
-msgstr ""
+msgstr "ຫຼື"
 
 #. module: account_base_import
 #: model_terms:ir.ui.view,arch_db:account_base_import.account_import_summary_form
 msgid "partners imported"
-msgstr ""
+msgstr "ຄູ່ຄ້າທີ່ນຳເຂົ້າແລ້ວ"
 
 #. module: account_base_import
 #: model_terms:ir.ui.view,arch_db:account_base_import.account_import_summary_form
 msgid "taxes imported"
-msgstr ""
+msgstr "ພາສີທີ່ນຳເຂົ້າແລ້ວ"
 
 #. module: account_base_import
 #. odoo-javascript
 #: code:addons/account_base_import/static/src/xml/account_import.xml:0
 msgid "template."
-msgstr ""
+msgstr "ແມ່ແບບ."
 
 #. module: account_base_import
 #. odoo-javascript
@@ -447,6 +476,9 @@ msgid ""
 "to import a Winbooks full back-up (Maintenance > Backup) to get the chart of accounts, contacts, taxes, history of journal entries, and documents.\n"
 "                            Support versions: Winbooks Desktop 5.50, 6, 7, 8."
 msgstr ""
+"ເພື່ອນຳເຂົ້າການສຳຮອງຂໍ້ມູນທັງໝົດຂອງ Winbooks (ການບຳລຸງຮັກສາ > ການສຳຮອງຂໍ້ມູນ) ເພື່ອໃຫ້ໄດ້ຜັງບັນ"
+"ຊີ, ຜູ້ຕິດຕໍ່, ພາສີ, ປະຫວັດຂອງການລົງລາຍການບັນຊີ ແລະ ເອກະສານ.\n"
+"                            ເວີຊັນທີ່ຮອງຮັບ: Winbooks Desktop 5.50, 6, 7, 8."
 
 #. module: account_base_import
 #. odoo-javascript
@@ -455,9 +487,10 @@ msgid ""
 "to import the FEC file. We will setup your charts of accounts and the "
 "history of journal entries."
 msgstr ""
+"ເພື່ອນຳເຂົ້າໄຟລ໌ FEC. ພວກເຮົາຈະຕິດຕັ້ງຜັງບັນຊີຂອງທ່ານ ແລະ ປະຫວັດຂອງການລົງລາຍການບັນຊີ."
 
 #. module: account_base_import
 #. odoo-javascript
 #: code:addons/account_base_import/static/src/xml/account_import.xml:0
 msgid "to import the SAF-T file."
-msgstr ""
+msgstr "ເພື່ອນຳເຂົ້າໄຟລ໌ SAF-T."

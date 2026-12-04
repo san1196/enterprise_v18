@@ -1,7 +1,7 @@
 import datetime
 from dateutil.relativedelta import relativedelta
 from markupsafe import Markup
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 from odoo.addons.account_accountant.tests.test_signature import TestInvoiceSignature
 from odoo.addons.mail.tests.common import MockEmail
@@ -2320,6 +2320,30 @@ class TestSubscription(TestSubscriptionCommon, MockEmail):
                     'product_uom': delivered_product_tmpl.product_variant_id.uom_id.id
         })],})
 
+        # Test constraint works when product is added through catalog.
+        # the base _update_order_line_info calls request.update_context() which
+        # requires an active HTTP request. We mock it so the validation logic can be tested.
+        sub3 = self.subscription.copy()
+        sub3.order_line.unlink()
+        sub3.order_line = [Command.create({
+            'name': self.product_tmpl_5.name,
+            'product_id': self.product_tmpl_5.product_variant_id.id,
+            'product_uom_qty': 1,
+            'product_uom': self.product_tmpl_5.product_variant_id.uom_id.id,
+        })]
+        sub3.plan_id = False
+        sub3.action_confirm()
+        with patch('odoo.addons.sale.models.sale_order.request', new=MagicMock()):
+            with self.assertRaisesRegex(UserError, 'Please add a recurring plan on the subscription or remove the recurring product.'):
+                sub3._update_order_line_info(self.product.id, 1)
+
+        # Test adding recurring product in draft SO through catalog should NOT raise.
+        sub4 = self.subscription.copy()
+        sub4.order_line.unlink()
+        sub4.plan_id = False
+        with patch('odoo.addons.sale.models.sale_order.request', new=MagicMock()):
+            sub4._update_order_line_info(self.product.id, 1)
+
     def test_multiple_renew(self):
         """ Prevent to confirm several renewal quotation for the same subscription """
         self.subscription.write({'start_date': False, 'next_invoice_date': False})
@@ -3913,7 +3937,7 @@ class TestSubscription(TestSubscriptionCommon, MockEmail):
         self.assertFalse(nr_product in self.subscription.order_line.product_template_id)
 
     def test_upsell_descriptions(self):
-        """ On invoicing upsells, only subscription-based items should display a duration. """
+        """ On invoicing upsells, only subscription-based items should display a duration and deferred dates. """
         with freeze_time("2022-10-31"):
             self.subscription.action_confirm()
             self.env['sale.order']._cron_recurring_create_invoice()
@@ -3931,8 +3955,10 @@ class TestSubscription(TestSubscriptionCommon, MockEmail):
                 sol_name = line.sale_line_ids.name
                 if line.sale_line_ids.recurring_invoice:
                     self.assertIn("1 Month", name, "Sub lines require duration")
+                    self.assertTrue(line.deferred_start_date and line.deferred_end_date)
                 else:
                     self.assertEqual(name, sol_name, "Non-sub lines shouldn't add duration")
+                    self.assertFalse(line.deferred_start_date or line.deferred_end_date)
 
     def test_change_recurrence_plan_with_option(self):
         """

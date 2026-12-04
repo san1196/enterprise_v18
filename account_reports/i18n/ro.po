@@ -5,7 +5,7 @@
 # Translators:
 # Lyall Kindmurr, 2024
 # Claudia Baisan, 2024
-# Dorin Hongu <dhongu@gmail.com>, 2025
+# Dorin Hongu <dhongu@gmail.com>, 2025, 2026.
 # Flavia0320, 2025
 # Wil Odoo, 2025
 # Larisa_nexterp, 2025
@@ -14,9 +14,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-17 18:46+0000\n"
-"PO-Revision-Date: 2026-04-18 18:31+0000\n"
-"Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
+"POT-Creation-Date: 2026-05-29 17:48+0000\n"
+"PO-Revision-Date: 2026-11-19 19:35+0000\n"
+"Last-Translator: Dorin Hongu <dhongu@gmail.com>\n"
 "Language-Team: Romanian <https://translate.odoo.com/projects/odoo-18/"
 "account_reports/ro/>\n"
 "Language: ro\n"
@@ -25,7 +25,7 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=3; plural=n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < "
 "20)) ? 1 : 2;\n"
-"X-Generator: Weblate 5.16.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: account_reports
 #. odoo-javascript
@@ -276,7 +276,7 @@ msgstr "Cont"
 #. module: account_reports
 #: model:ir.model,name:account_reports.model_account_chart_template
 msgid "Account Chart Template"
-msgstr "Șablon Plan de Conturi"
+msgstr "Plan de Conturi"
 
 #. module: account_reports
 #. odoo-python
@@ -451,7 +451,7 @@ msgstr "Tip activitate"
 #: code:addons/account_reports/static/src/components/account_report/line_name/popover/annotations_popover.xml:0
 #: code:addons/account_reports/static/src/widgets/account_report_x2many/account_report_x2many.xml:0
 msgid "Add a line"
-msgstr "Adaugă o linie"
+msgstr "Adăugă o linie"
 
 #. module: account_reports
 #: model_terms:ir.ui.view,arch_db:account_reports.account_report_send_form
@@ -633,7 +633,7 @@ msgstr "Analitic"
 #: model:ir.model.fields,field_description:account_reports.field_account_analytic_line__analytic_coverage
 #: model:ir.model.fields,field_description:account_reports.field_account_move_line__analytic_coverage
 msgid "Analytic Coverage"
-msgstr ""
+msgstr "Acoperire analitică"
 
 #. module: account_reports
 #: model:ir.model.fields,field_description:account_reports.field_account_report__filter_analytic_groupby
@@ -656,7 +656,7 @@ msgstr "Simulări analitice"
 #: code:addons/account_reports/static/src/components/account_report/header/header.xml:0
 #: model_terms:ir.ui.view,arch_db:account_reports.pdf_export_main_table_header
 msgid "Analytic coverage"
-msgstr ""
+msgstr "Acoperire analitică"
 
 #. module: account_reports
 #. odoo-javascript
@@ -888,7 +888,7 @@ msgstr "CSV"
 #. odoo-python
 #: code:addons/account_reports/models/account_general_ledger.py:0
 msgid "CSV export only works with one column group"
-msgstr ""
+msgstr "Exportul CSV funcționează doar cu un singur grup de coloane"
 
 #. module: account_reports
 #. odoo-javascript
@@ -1200,12 +1200,6 @@ msgstr ""
 "(unexpanded_formula)s"
 
 #. module: account_reports
-#. odoo-python
-#: code:addons/account_reports/models/account_report.py:0
-msgid "Could not parse account_code formula from token '%s'"
-msgstr "Nu s-a putut interpreta formula account_code din token-ul '%s'"
-
-#. module: account_reports
 #. odoo-javascript
 #. odoo-python
 #: code:addons/account_reports/models/account_journal_report.py:0
@@ -1432,13 +1426,13 @@ msgstr "Deductibil"
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/deferred_reports/warnings.xml:0
 msgid "Deferrals have not yet been completely generated for this period."
-msgstr "Amânările nu au fost încă generate complet pentru această perioadă."
+msgstr "Reportările nu au fost încă generate complet pentru această perioadă."
 
 #. module: account_reports
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/deferred_reports/warnings.xml:0
 msgid "Deferrals have not yet been generated for this period."
-msgstr "Amânările nu au fost încă generate pentru această perioadă."
+msgstr "Reportările nu au fost încă generate pentru această perioadă."
 
 #. module: account_reports
 #. odoo-python
@@ -1544,6 +1538,8 @@ msgid ""
 "Division by zero occurred while evaluating Expression: %(line_name)s > %"
 "(label)s."
 msgstr ""
+"A apărut o împărțire la zero la evaluarea expresiei: %(line_name)s > %(label)"
+"s."
 
 #. module: account_reports
 #. odoo-python
@@ -1692,7 +1688,7 @@ msgstr "Activează trimiterea e-mailului"
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/account_report/filters/filter_variant.xml:0
 msgid "Enable more ..."
-msgstr "Activează mai multe ..."
+msgstr "Permite mai multe ..."
 
 #. module: account_reports
 #. odoo-python
@@ -1745,7 +1741,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/multicurrency_revaluation_report/filters/filter_exchange_rate.xml:0
 msgid "Exchange Rates"
-msgstr "Cursuri de schimb"
+msgstr "Rate de schimb"
 
 #. module: account_reports
 #: model:ir.model.fields,field_description:account_reports.field_account_move_line__exclude_bank_lines
@@ -2292,7 +2288,7 @@ msgstr "Intervalele nu pot fi mai mici de 1"
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/sales_report/warnings.xml:0
 msgid "Intra-community taxes are applied on"
-msgstr "Taxele intracomunitare se aplică la"
+msgstr "Taxele intracomunitare se aplică pe"
 
 #. module: account_reports
 #. odoo-python
@@ -3076,7 +3072,7 @@ msgstr "Perioada 4"
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/account_report/filters/filter_comparison.xml:0
 msgid "Period order"
-msgstr "Ordine perioadă"
+msgstr "Ordinea perioadei"
 
 #. module: account_reports
 #: model:ir.model.fields,field_description:account_reports.field_res_config_settings__account_tax_periodicity
@@ -3438,7 +3434,7 @@ msgstr "Reguli"
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/account_report/filters/filter_comparison.xml:0
 msgid "Same Period Last Year"
-msgstr "Aceeași perioadă anul trecut"
+msgstr "Aceeași perioadă a anului trecut"
 
 #. module: account_reports
 #. odoo-javascript
@@ -3561,7 +3557,7 @@ msgstr "Destinatar unic"
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/bank_reconciliation_report/warnings.xml:0
 msgid "Some"
-msgstr "Unele"
+msgstr "Câteva"
 
 #. module: account_reports
 #. odoo-javascript
@@ -3954,7 +3950,7 @@ msgstr "Operatorul folosit nu este acceptat pentru această expresie."
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/account_report/warnings.xml:0
 msgid "There are"
-msgstr "Există"
+msgstr "Sunt"
 
 #. module: account_reports
 #. odoo-python
@@ -4018,7 +4014,7 @@ msgid ""
 "This company is part of a tax unit. You're currently not viewing the whole "
 "unit."
 msgstr ""
-"Această companie face parte dintr-o unitate fiscală. În prezent, nu "
+"Această companie face parte dintr-o unitate fiscală. În prezent nu "
 "vizualizați întreaga unitate."
 
 #. module: account_reports
@@ -4316,7 +4312,7 @@ msgstr "Vizualizare extras bancar"
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/account_report/line_cell/popover/carryover_popover.xml:0
 msgid "View Carryover Lines"
-msgstr "Vizualizare linii reportate"
+msgstr "Vizualizare linii de raportare"
 
 #. module: account_reports
 #. odoo-python
@@ -4513,7 +4509,7 @@ msgstr "[Proiect]"
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/sales_report/warnings.xml:0
 msgid "addressed to"
-msgstr "adresată către"
+msgstr "adresat către"
 
 #. module: account_reports
 #. odoo-javascript
@@ -4558,7 +4554,7 @@ msgstr "la fiecare 4 luni"
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/bank_reconciliation_report/warnings.xml:0
 msgid "have a starting balance different from the previous ending balance."
-msgstr "au un sold inițial diferit de soldul final anterior."
+msgstr "au un sold de început diferit de soldul final anterior."
 
 #. module: account_reports
 #. odoo-javascript
@@ -4605,7 +4601,7 @@ msgstr "parteneri"
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/account_report/warnings.xml:0
 msgid "prior or included in this period."
-msgstr "anterioare sau incluse în această perioadă."
+msgstr "anterioară sau inclusă în această perioadă."
 
 #. module: account_reports
 #: model:ir.model.fields.selection,name:account_reports.selection__res_company__account_tax_periodicity__trimester
@@ -4638,7 +4634,7 @@ msgstr "unitate fiscală [%s]"
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/sales_report/warnings.xml:0
 msgid "that are not established abroad."
-msgstr "care nu sunt stabilite în străinătate."
+msgstr "care nu sunt înființate în străinătate."
 
 #. module: account_reports
 #. odoo-javascript
@@ -4663,7 +4659,7 @@ msgstr "înregistrări jurnal nepostate"
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/account_report/line_cell/popover/carryover_popover.xml:0
 msgid "were carried over to this line from previous period."
-msgstr "au fost reportate pe această linie din perioada anterioară."
+msgstr "au fost transferate pe această linie din perioada anterioară."
 
 #. module: account_reports
 #. odoo-javascript
@@ -4675,25 +4671,25 @@ msgstr "care nu provin dintr-un extras de cont bancar sau dintr-o plată."
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/sales_report/warnings.xml:0
 msgid "who are not established in any of the EC countries."
-msgstr "care nu sunt stabiliți în niciuna dintre țările CE."
+msgstr "care nu sunt înființate în niciuna dintre țările CE."
 
 #. module: account_reports
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/account_report/line_cell/popover/carryover_popover.xml:0
 msgid "will be carried over to"
-msgstr "vor fi reportate la"
+msgstr "vor fi transferate la"
 
 #. module: account_reports
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/account_report/line_cell/popover/carryover_popover.xml:0
 msgid "will be carried over to this line in the next period."
-msgstr "vor fi reportate pe această linie în perioada următoare."
+msgstr "vor fi transferate la această linie în următoarea perioadă."
 
 #. module: account_reports
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/sales_report/warnings.xml:0
 msgid "without a valid intra-community VAT number."
-msgstr "fără un număr de TVA intracomunitar valid."
+msgstr "fără un număr valid de TVA intracomunitar."
 
 #. module: account_reports
 #: model:mail.template,subject:account_reports.email_template_customer_statement
@@ -4710,4 +4706,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/multicurrency_revaluation_report/warnings.xml:0
 msgid "⇒ Reset to Odoo’s Rate"
-msgstr "⇒ Resetează la cursul Odoo"
+msgstr "⇒ Resetațre la Tarifele Odoo"
+
+#~ msgid "Could not parse account_code formula from token '%s'"
+#~ msgstr "Nu s-a putut interpreta formula account_code din token-ul '%s'"

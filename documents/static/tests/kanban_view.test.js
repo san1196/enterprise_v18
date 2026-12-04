@@ -11,9 +11,8 @@ import {
 } from "@web/../tests/web_test_helpers";
 import { inputFiles } from "@web/../tests/utils";
 import { mailModels } from "@mail/../tests/mail_test_helpers";
-import { describe, expect, test } from "@odoo/hoot";
+import { animationFrame, describe, expect, test } from "@odoo/hoot";
 import { waitFor, waitForNone, setInputFiles } from "@odoo/hoot-dom";
-import { animationFrame } from "@odoo/hoot-mock";
 
 import {
     DocumentsModels,
@@ -350,4 +349,26 @@ test("Uploading to 'All' from a bridge uploads to the bridge's default folder no
     await animationFrame();
 
     expect.verifySteps(["upload_done"]);
+});
+
+test("orderBy is updated when navigating between 'Recent' and 'All'", async function () {
+    // Assert the `order` sent to web_search_read rather than the model config.
+    let lastOrder;
+    onRpc("web_search_read", ({ kwargs }) => {
+        lastOrder = kwargs.order;
+    });
+    const serverData = getDocumentsTestServerData([
+        { id: 2, folder_id: 1, name: "b.txt" },
+        { id: 3, folder_id: 1, name: "a.txt" },
+    ]);
+    await makeDocumentsMockEnv({ serverData });
+    await mountDocumentsKanbanView();
+
+    await contains("span.o_search_panel_label_title:contains('Recent')").click();
+    await animationFrame();
+    expect(lastOrder).toBe("is_folder ASC, last_access_date_group DESC, write_date DESC");
+
+    await contains("span.o_search_panel_label_title:contains('All')").click();
+    await animationFrame();
+    expect(lastOrder).toBe("create_date DESC, id DESC");
 });

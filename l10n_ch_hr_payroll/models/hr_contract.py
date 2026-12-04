@@ -35,7 +35,7 @@ class HrContract(models.Model):
     l10n_ch_compensation_fund_id = fields.Many2one(
         'l10n.ch.compensation.fund', string="Family Compensation Fund")
     l10n_ch_lesson_wage = fields.Float('Lesson Wage', tracking=True, help="Employee's gross wage by lesson.")
-    l10n_ch_contractual_13th_month_rate = fields.Float("Contractual allowances for 13th/14th month", digits='Payroll Rate', default=8.3333)
+    l10n_ch_contractual_13th_month_rate = fields.Float("Contractual allowances for 13th/14th month", digits=(16, 6), default=100 / 12)
     l10n_ch_location_unit_id = fields.Many2one("l10n.ch.location.unit", string="Workplace")
     l10n_ch_avs_status = fields.Selection([
         ('youth', 'Youth'),

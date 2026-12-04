@@ -13,6 +13,7 @@ from odoo.exceptions import UserError, ValidationError
 from odoo.tools.float_utils import float_is_zero
 from odoo.osv import expression
 from odoo.tools import config, format_amount, format_list, plaintext2html, split_every, str2bool
+from odoo.tools.sql import column_exists, create_column
 from odoo.tools.misc import format_date
 
 _logger = logging.getLogger(__name__)
@@ -123,8 +124,9 @@ class SaleOrder(models.Model):
     #  Notes  #
     ###########
     note_order = fields.Many2one('sale.order', compute='_compute_note_order', search='_search_note_order')
-    internal_note = fields.Html()
-    internal_note_display = fields.Html(compute='_compute_internal_note_display', inverse='_inverse_internal_note_display')
+    internal_note = fields.Html(groups="base.group_user")
+    internal_note_display = fields.Html(
+        compute='_compute_internal_note_display', inverse='_inverse_internal_note_display', groups="base.group_user")
 
     ###########
     # UI / UX #
@@ -165,21 +167,44 @@ class SaleOrder(models.Model):
             if so.subscription_state == '7_upsell' and so.subscription_id.pricelist_id.currency_id != so.pricelist_id.currency_id:
                 raise ValidationError(_('You cannot upsell a subscription using a different currency.'))
 
+    def _is_exempt_from_subscription_plan_check(self):
+        """Return True if this order is exempt from subscription plan validation.
+
+        Exempt cases:
+        - Draft or cancelled orders: plan is not required yet.
+        - Upsell orders (7_upsell): plan is inherited from the parent subscription.
+        - Legacy orders created before the sale.subscription/sale.order merge.
+        """
+        self.ensure_one()
+        return (
+            self.state in ['draft', 'cancel']
+            or self.subscription_state == '7_upsell'
+            or (self.subscription_id and not self.subscription_state)
+        )
+
+    def _check_recurring_plan_mismatch(self, has_recurring_product):
+        """Raise a UserError if there is a mismatch between recurring products and the
+        subscription plan on this order.
+
+        Does not check for exempt states — the caller is responsible for calling
+        :meth:`_is_exempt_from_subscription_plan_check` first.
+
+        :param bool has_recurring_product: True when the order contains or will contain
+            at least one recurring product.
+        """
+        self.ensure_one()
+        if has_recurring_product and not self.plan_id:
+            raise UserError(_('Please add a recurring plan on the subscription or remove the recurring product.'))
+        if self.plan_id and not has_recurring_product:
+            raise UserError(_('Please add a recurring product in the subscription or remove the recurring plan.'))
+
     @api.constrains('plan_id', 'state', 'order_line')
     def _constraint_subscription_plan(self):
         recurring_product_orders = self.order_line.filtered(lambda l: l.product_id.recurring_invoice).order_id
         for so in self:
-            if so.state in ['draft', 'cancel'] or so.subscription_state == '7_upsell':
+            if so._is_exempt_from_subscription_plan_check():
                 continue
-            if so.subscription_id and not so.subscription_state:
-                # so created before merge sale.subscription into sale.order upgrade.
-                # This is the so that created the sale.subscription records.
-                continue
-
-            if so.has_recurring_line and not so.plan_id:
-                raise UserError(_('Please add a recurring plan on the subscription or remove the recurring product.'))
-            if so.plan_id and not so.has_recurring_line:
-                raise UserError(_('Please add a recurring product in the subscription or remove the recurring plan.'))
+            so._check_recurring_plan_mismatch(so in recurring_product_orders)
 
     @api.constrains('subscription_state', 'state')
     def _constraint_canceled_subscription(self):
@@ -489,6 +514,11 @@ class SaleOrder(models.Model):
         if 'subscription_state' in init_values:
             return self.env.ref('sale_subscription.subtype_state_change')
         return super()._track_subtype(init_values)
+
+    def _auto_init(self):
+        if not column_exists(self.env.cr, 'sale_order', 'plan_id'):
+            create_column(self.env.cr, 'sale_order', 'plan_id', 'int4')
+        return super()._auto_init()
 
     @api.depends('sale_order_template_id')
     def _compute_plan_id(self):
@@ -803,7 +833,6 @@ class SaleOrder(models.Model):
         """
         When confirming a renewal order, the recurring product lines must be updated
         """
-        today = fields.Date.today()
         for renew in self:
             # When parent subscription reaches his end_date, it will be closed with a close_reason_renew, so it won't be considered as a simple churn.
             parent = renew.subscription_id
@@ -832,7 +861,7 @@ class SaleOrder(models.Model):
             parent.update({'end_date': parent.next_invoice_date})
             # This can create hole that are not taken into account by progress_sub upselling, it's an assumed choice over more upselling complexity
             start_date = renew.start_date or parent.next_invoice_date
-            renew.write({'date_order': today, 'start_date': start_date})
+            renew.write({'start_date': start_date})
             if renew._check_token_saving_conditions():
                 renew._save_token_from_payment()
 
@@ -1200,6 +1229,26 @@ class SaleOrder(models.Model):
                     if order.partner_id.is_company:
                         partners_to_update |= order.partner_id.child_ids
                     partners_to_update.sudo().write({'user_id': subscription_user.id})
+
+    def _update_order_line_info(self, product_id, quantity, **kwargs):
+        """
+        Override to validate subscription plan when adding products via catalog view.
+        This prevents bypassing the subscription plan validation that occurs when manually
+        adding products and saving.
+        """
+        product = self.env['product.product'].browse(product_id)
+        if product.recurring_invoice and not self._is_exempt_from_subscription_plan_check():
+            # The product being added is not yet in self.order_line, so compute whether
+            # the order will have a recurring product after this catalog operation.
+            # Exclude the current product_id to avoid double-counting an existing line.
+            has_other_recurring = any(
+                line.product_id.recurring_invoice
+                for line in self.order_line
+                if line.product_id.id != product_id
+            )
+            will_have_recurring = has_other_recurring or quantity > 0
+            self._check_recurring_plan_mismatch(will_have_recurring)
+        return super()._update_order_line_info(product_id, quantity, **kwargs)
 
     ####################
     # Invoicing Methods #
@@ -1742,7 +1791,7 @@ class SaleOrder(models.Model):
             } for order in self])
             mail.send()
             if invoice.state == 'draft':
-                if not last_tx_sudo or last_tx_sudo.renewal_state in ['pending', 'authorized']:
+                if not last_tx_sudo.exists() or last_tx_sudo.renewal_state in ['draft', 'cancel']:
                     invoice.unlink()
                     return
         return invoice

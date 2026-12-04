@@ -7,13 +7,14 @@
 # Junko Augias, 2025
 #
 # "Junko Augias (juau)" <juau@odoo.com>, 2025, 2026.
+# Ryoko Tsuda <ryoko@quartile.co>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-03-20 18:37+0000\n"
-"PO-Revision-Date: 2026-04-24 07:53+0000\n"
-"Last-Translator: \"Junko Augias (juau)\" <juau@odoo.com>\n"
+"PO-Revision-Date: 2026-10-20 10:01+0000\n"
+"Last-Translator: Ryoko Tsuda <ryoko@quartile.co>\n"
 "Language-Team: Japanese <https://translate.odoo.com/projects/odoo-18/"
 "calendar/ja/>\n"
 "Language: ja\n"
@@ -21,7 +22,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 5.17\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: calendar
 #: model:ir.model.fields,field_description:calendar.field_res_partner__meeting_count
@@ -525,12 +526,12 @@ msgstr ""
 "object.appointment_type_id\"/>\n"
 "    <t t-set=\"target_responsible\" t-value=\"object.partner_id == "
 "object.partner_id\"/>\n"
-"    <t t-set=\"target_customer\" t-value=\"object.partner_id == customer\"/"
-">\n"
-"    <t t-set=\"recurrent\" t-value=\"object.recurrence_id and not "
-"ctx.get('calendar_template_ignore_recurrence')\"/>\n"
-"    <t t-set=\"mail_tz\" t-value=\"object._get_mail_tz() or "
-"ctx.get('mail_tz')\"/>\n"
+"    <t t-set=\"target_customer\" t-value=\"object.partner_id == customer\"/>"
+"\n"
+"    <t t-set=\"recurrent\" t-value=\"object.recurrence_id and not ctx.get"
+"('calendar_template_ignore_recurrence')\"/>\n"
+"    <t t-set=\"mail_tz\" t-value=\"object._get_mail_tz() or ctx.get"
+"('mail_tz')\"/>\n"
 "    <div>\n"
 "        <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\">\n"
 "            <tr>\n"
@@ -558,8 +559,8 @@ msgstr ""
 "                    </div>\n"
 "                    <div style=\"border-collapse: separate; color: #5F5F5F; "
 "text-align: center; font-size: 12px; border-bottom-end-radius: 3px; font-"
-"weight: bold; border: 1px solid #875A7B; border-bottom-start-radius: 3px;"
-"\">\n"
+"weight: bold; border: 1px solid #875A7B; border-bottom-start-radius: 3px;\">"
+"\n"
 "                        <t t-if=\"not object.allday\">\n"
 "                            <div>\n"
 "                                <t t-out=\"format_time(time=object.start, "
@@ -583,8 +584,8 @@ msgstr ""
 "                    <ul>\n"
 "                        <t t-if=\"not is_html_empty(object.description)\">\n"
 "                            <li>説明:\n"
-"                            <t t-out=\"object.description\">プロダクトとサー"
-"ビスの新規価格についての内部ディスカッションミーティング</t></li>\n"
+"                            <t t-out=\"object.description\">プロダクトと"
+"サービスの新規価格についての内部ディスカッションミーティング</t></li>\n"
 "                        </t>\n"
 "                        <t t-if=\"object.videocall_location\">\n"
 "                            <li>\n"
@@ -593,13 +594,13 @@ msgstr ""
 "object.videocall_location\"> Odooディスカスで参加</t>\n"
 "                                <t t-else=\"\"> 以下で参加</t><br/>\n"
 "                                <a t-att-href=\"object.videocall_location\" "
-"target=\"_blank\" t-out=\"object.videocall_location or "
-"''\">www.mycompany.com/calendar/join_videocall/xyz</a>\n"
+"target=\"_blank\" t-out=\"object.videocall_location or ''\">"
+"www.mycompany.com/calendar/join_videocall/xyz</a>\n"
 "                            </li>\n"
 "                        </t>\n"
 "                        <t t-if=\"object.location\">\n"
-"                            <li>場所: <t t-out=\"object.location or ''\">ブ"
-"リュッセル</t>\n"
+"                            <li>場所: <t t-out=\"object.location or ''\">"
+"ブリュッセル</t>\n"
 "                                <a target=\"_blank\" t-if=\"not is_online or "
 "is_online and object.location != "
 "object.appointment_type_id.location_id.name\" t-attf-href=\"http://"
@@ -880,8 +881,9 @@ msgid ""
 "Actions may trigger specific behavior like opening calendar view or "
 "automatically mark as done when a document is uploaded"
 msgstr ""
-"アクションは、カレンダービューを開くなどの特定の動作をトリガーしたり、ドキュ"
-"メントのアップロード時に完了として自動的にマークを付けたりする場合があります"
+"アクションは、カレンダービューを開くなどの特定の動作をトリガーしたり、"
+"ドキュメントのアップロード時に完了として自動的にマークを付けたりする場合があ"
+"ります"
 
 #. module: calendar
 #: model:ir.model.fields,field_description:calendar.field_calendar_event__active
@@ -980,7 +982,7 @@ msgstr "参加者"
 #: model:ir.model.fields,field_description:calendar.field_calendar_event__partner_ids
 #: model_terms:ir.ui.view,arch_db:calendar.invitation_page_anonymous
 msgid "Attendees"
-msgstr "出席者"
+msgstr "参加者"
 
 #. module: calendar
 #: model:ir.model.fields,field_description:calendar.field_calendar_event__attendees_count
@@ -1558,8 +1560,7 @@ msgstr " %(interval)s月ごと、 %(position)s %(weekday)sに"
 msgid ""
 "Every %(interval)s Months on the %(position)s %(weekday)s for %(count)s "
 "events"
-msgstr ""
-" %(interval)s月ごと、 %(position)s %(weekday)sに、 %(count)sイベントにつき"
+msgstr " %(interval)s月ごと、 %(position)s %(weekday)sに、 %(count)sイベントにつき"
 
 #. module: calendar
 #. odoo-python
@@ -1732,7 +1733,7 @@ msgstr "チェックした場合は、新しいメッセージに注意が必要
 #. module: calendar
 #: model:ir.model.fields,help:calendar.field_calendar_event__message_has_error
 msgid "If checked, some messages have a delivery error."
-msgstr "チェックした場合は、一部のメッセージに配信エラーが発生されました。"
+msgstr "チェックされている場合、一部のメッセージで送信エラーが発生しています。"
 
 #. module: calendar
 #: model:ir.model.fields,help:calendar.field_calendar_event__active
@@ -1754,9 +1755,9 @@ msgid ""
 "available during that period of time."
 msgstr ""
 "もし、その時間が'予定あり'と表示された場合、このイベントは他の人に表示され、"
-"プライバシーに応じて、完全な情報が表示されるか、単に'予定あり'と表示されま"
-"す。このオプションを使うと、その時間帯にあなたが不在であることを他の人に知ら"
-"せることができます。\n"
+"プライバシーに応じて、完全な情報が表示されるか、単に'予定あり'と表示されます"
+"。このオプションを使うと、その時間帯にあなたが不在であることを他の人に知らせ"
+"ることができます。\n"
 "イベントが'空きあり'と表示されている場合、他のユーザはあなたの予定が空いてい"
 "ると知ることができます。"
 
@@ -1995,7 +1996,7 @@ msgstr "月"
 #. odoo-javascript
 #: code:addons/calendar/static/src/views/calendar_form/calendar_quick_create.xml:0
 msgid "More Options"
-msgstr "さらなるオプション"
+msgstr "他のオプション"
 
 #. module: calendar
 #: model_terms:ir.ui.view,arch_db:calendar.view_calendar_event_search
@@ -2108,7 +2109,7 @@ msgstr "エラー数"
 #. module: calendar
 #: model:ir.model.fields,help:calendar.field_calendar_event__message_needaction_counter
 msgid "Number of messages requiring action"
-msgstr "アクションを必要とするメッセージの数"
+msgstr "対応が必要なメッセージ数"
 
 #. module: calendar
 #: model:ir.model.fields,help:calendar.field_calendar_event__message_has_error_counter
@@ -2362,7 +2363,7 @@ msgstr "2番目"
 #. module: calendar
 #: model_terms:ir.ui.view,arch_db:calendar.view_calendar_event_form
 msgid "Select attendees..."
-msgstr "出席者選択..."
+msgstr "参加者選択..."
 
 #. module: calendar
 #: model_terms:ir.ui.view,arch_db:calendar.view_calendar_event_form
@@ -2785,7 +2786,7 @@ msgstr "ベースイベントなしに繰返しを更新することはできま
 #. odoo-python
 #: code:addons/calendar/models/calendar_attendee.py:0
 msgid "You cannot duplicate a calendar attendee."
-msgstr "カレンダの出席者は重複できません。"
+msgstr "カレンダの参加者は重複できません。"
 
 #. module: calendar
 #. odoo-python
@@ -2803,7 +2804,7 @@ msgstr "このミーティングにはあなたしかいません。"
 #. odoo-javascript
 #: code:addons/calendar/static/src/views/fields/many2many_attendee_expandable.xml:0
 msgid "accepted"
-msgstr "受諾済"
+msgstr "承諾済"
 
 #. module: calendar
 #. odoo-javascript

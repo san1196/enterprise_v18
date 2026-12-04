@@ -2,24 +2,24 @@
 # This file contains the translation of the following modules:
 # * l10n_cl_edi
 #
-# Weblate <noreply-mt-weblate@weblate.org>, 2025.
+# Weblate <noreply-mt-weblate@weblate.org>, 2025, 2026.
 # "Fernanda Alvarez (mfar)" <mfar@odoo.com>, 2025, 2026.
 # Marco Antonio Iribe Sepulveda <masi@odoo.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 17.3alpha1+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-10 19:05+0000\n"
-"PO-Revision-Date: 2026-05-16 09:04+0000\n"
-"Last-Translator: \"Fernanda Alvarez (mfar)\" <mfar@odoo.com>\n"
+"POT-Creation-Date: 2026-10-24 18:01+0000\n"
+"PO-Revision-Date: 2026-11-01 17:33+0000\n"
+"Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Spanish (Latin America) <https://translate.odoo.com/projects/"
-"odoo-18-l10n/l10n_cl_edi/es_419/>\n"
+"odoo-18/l10n_cl_edi/es_419/>\n"
 "Language: es_419\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.17\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: l10n_cl_edi
 #: model:ir.model.fields,help:l10n_cl_edi.field_account_bank_statement_line__l10n_cl_dte_partner_status
@@ -384,12 +384,6 @@ msgstr "<span>Razón</span>"
 #: model_terms:ir.ui.view,arch_db:l10n_cl_edi.informations
 msgid "<span>Reference Doc Type</span>"
 msgstr "<span>Tipo de Doc. Ref</span>"
-
-#. module: l10n_cl_edi
-#. odoo-python
-#: code:addons/l10n_cl_edi/models/account_move.py:0
-msgid "<strong>WARNING: Simulating %s in Demo Mode</strong>"
-msgstr "<strong>WARNING: Simulando %s en modo Demo</strong>"
 
 #. module: l10n_cl_edi
 #. odoo-python
@@ -1003,6 +997,11 @@ msgid "DTE Has been Successfully Received"
 msgstr "El DTE fue recibido exitosamente"
 
 #. module: l10n_cl_edi
+#: model:ir.model.fields.selection,name:l10n_cl_edi.selection__account_move__l10n_cl_claim__pag
+msgid "DTE Paid with Cash"
+msgstr "DTE pagado en efectivo"
+
+#. module: l10n_cl_edi
 #: model:mail.template,name:l10n_cl_edi.email_template_receipt_ack
 msgid "DTE Receipt Acknowledgment"
 msgstr "Acuse de Recibo"
@@ -1072,10 +1071,8 @@ msgstr "El DTE ha sido enviado al cliente"
 #. module: l10n_cl_edi
 #. odoo-python
 #: code:addons/l10n_cl_edi/models/fetchmail_server.py:0
-msgid "DTE reception status established as <b>%s</b> by incoming email"
+msgid "DTE reception status established as %s by incoming email"
 msgstr ""
-"El estado de recepción del DTE se estableció como <b>%s</b> a través de "
-"email entrante"
 
 #. module: l10n_cl_edi
 #: model:ir.model.fields,field_description:l10n_cl_edi.field_fetchmail_server__l10n_cl_is_dte
@@ -1106,14 +1103,17 @@ msgstr "Nombre mostrado"
 #. module: l10n_cl_edi
 #. odoo-python
 #: code:addons/l10n_cl_edi/models/account_move.py:0
-msgid "Document %s failed with the following response:"
-msgstr "Documento %s falló con la siguiente respuesta:"
+msgid ""
+"Document %(document)s was accepted with the following response: %(response)s"
+msgstr ""
+"El documento %(document)s fue aceptado con la siguiente respuesta: %"
+"(response)s"
 
 #. module: l10n_cl_edi
 #. odoo-python
 #: code:addons/l10n_cl_edi/models/account_move.py:0
-msgid "Document %s was accepted with the following response:"
-msgstr "Documento %s fue aceptado con la siguiente respuesta:"
+msgid "Document %s failed with the following response:"
+msgstr "Documento %s falló con la siguiente respuesta:"
 
 #. module: l10n_cl_edi
 #: model:ir.model.fields,field_description:l10n_cl_edi.field_l10n_cl_account_invoice_reference__date
@@ -1167,6 +1167,12 @@ msgstr "Email Alias Facturación electrónica"
 #: model_terms:ir.ui.view,arch_db:l10n_cl_edi.res_config_settings_view_cl_form
 msgid "Email Box Electronic Invoicing"
 msgstr "Buzón de correo electrónico Facturación electrónica"
+
+#. module: l10n_cl_edi
+#. odoo-python
+#: code:addons/l10n_cl_edi/models/l10n_cl_edi_util.py:0
+msgid "Empty response when checking DTE status."
+msgstr "Respuesta vacía al verificar el estado de DTE."
 
 #. module: l10n_cl_edi
 #: model:ir.model.fields,field_description:l10n_cl_edi.field_l10n_cl_dte_caf__final_nb
@@ -1299,21 +1305,8 @@ msgstr "Servidor de correo entrante"
 #. module: l10n_cl_edi
 #. odoo-python
 #: code:addons/l10n_cl_edi/models/fetchmail_server.py:0
-msgid ""
-"Incoming SII DTE result:<br/> <li><b>ESTADO</b>: %(status)s</"
-"li><li><b>REVISIONDTE/ESTADO</b>: %(error_status)s</li><li><b>REVISIONDTE/"
-"DETALLE</b>: %(details)s</li>"
-msgstr ""
-"Resultado del DTE entrante del SII:<br/> <li><b>ESTADO</b>: %(status)s</"
-"li><li><b>REVISIONDTE/ESTADO</b>: %(error_status)s</li><li><b>REVISIONDTE/"
-"DETALLE</b>: %(details)s</li>"
-
-#. module: l10n_cl_edi
-#. odoo-python
-#: code:addons/l10n_cl_edi/models/fetchmail_server.py:0
-msgid "Incoming SII DTE result:<br/><li><b>ESTADO</b>: %s</li>"
-msgstr ""
-"DTE entrante, con el siguiente resultado:<br/><li><b>ESTADO</b>: %s</li>"
+msgid "Incoming SII DTE result: %s"
+msgstr "Resultado del DTE entrante del SII: %s"
 
 #. module: l10n_cl_edi
 #. odoo-python
@@ -1516,6 +1509,19 @@ msgstr "Manual"
 #: model:ir.model.fields.selection,name:l10n_cl_edi.selection__res_company__l10n_cl_sii_regional_office__ur_melipilla
 msgid "Melipilla"
 msgstr "Melipilla"
+
+#. module: l10n_cl_edi
+#: model:ir.model.fields.selection,name:l10n_cl_edi.selection__account_move__l10n_cl_claim__eri
+msgid "Merchandise and Service Receipt Acknowledge Printed in Previous Month"
+msgstr "Acuse de recibo de mercaderías o servicios impreso el mes anterior"
+
+#. module: l10n_cl_edi
+#: model:ir.model.fields.selection,name:l10n_cl_edi.selection__account_move__l10n_cl_claim__erg
+msgid ""
+"Merchandise and Service Receipt Acknowledge in Delivery Guide Previous Month"
+msgstr ""
+"Acuse de recibo de mercaderías o servicios en guía de despacho del mes "
+"anterior"
 
 #. module: l10n_cl_edi
 #: model:ir.model.fields.selection,name:l10n_cl_edi.selection__l10n_cl_company_activities__tax_category__nd
@@ -1794,6 +1800,11 @@ msgid "Reception of Cancellation that References Document"
 msgstr "Recepción de NC de Anulación que Referencia Documento"
 
 #. module: l10n_cl_edi
+#: model:ir.model.fields.selection,name:l10n_cl_edi.selection__account_move__l10n_cl_claim__enc
+msgid "Reception of Credit note different to Cancellation"
+msgstr "Recepción de nota de crédito distinta de una anulación"
+
+#. module: l10n_cl_edi
 #: model:ir.model.fields,field_description:l10n_cl_edi.field_account_bank_statement_line__l10n_cl_reference_ids
 #: model:ir.model.fields,field_description:l10n_cl_edi.field_account_move__l10n_cl_reference_ids
 msgid "Reference Records"
@@ -1884,7 +1895,7 @@ msgstr "Actividades económicas de la compañía"
 #: model:ir.model.fields,field_description:l10n_cl_edi.field_account_bank_statement_line__l10n_cl_dte_status
 #: model:ir.model.fields,field_description:l10n_cl_edi.field_account_move__l10n_cl_dte_status
 msgid "SII DTE status"
-msgstr "Estado del DTE en SII"
+msgstr "Estado del DTE en el SII"
 
 #. module: l10n_cl_edi
 #: model:ir.model.fields,field_description:l10n_cl_edi.field_l10n_cl_account_invoice_reference__l10n_cl_reference_doc_type_id
@@ -2208,6 +2219,26 @@ msgid "The document type with code %(code)s cannot be %(status)s"
 msgstr "El tipo de documento con el código %(code)s no puede ser %(status)s"
 
 #. module: l10n_cl_edi
+#. odoo-python
+#: code:addons/l10n_cl_edi/models/account_move.py:0
+msgid ""
+"The maximum amount of Activities Names is 4. Please go to your company and "
+"select only 4 or less options."
+msgstr ""
+"El número máximo de nombres de actividades es 4. Ve a tu empresa y "
+"selecciona solo 4 opciones o menos."
+
+#. module: l10n_cl_edi
+#. odoo-python
+#: code:addons/l10n_cl_edi/models/res_company.py:0
+msgid ""
+"The maximum amount of Activities Names is 4. Please select only 4 or less "
+"options."
+msgstr ""
+"El número máximo de nombres de actividades es 4. Selecciona solo 4 opciones "
+"o menos."
+
+#. module: l10n_cl_edi
 #: model_terms:ir.ui.view,arch_db:l10n_cl_edi.res_config_settings_view_cl_form
 msgid "The parameters to configure the signature certificate."
 msgstr "Los parámetros para configurar el certificado de firma."
@@ -2250,26 +2281,24 @@ msgid ""
 "    Reception 19983: means that the merchandise or services reception has "
 "been created and sent.\n"
 "    Accepted and RG 19983: means that both the content of the document has "
-"been accepted and the merchandise or \n"
+"been accepted and the merchandise or\n"
 "services reception has been received as well.\n"
 "    "
 msgstr ""
 "El estado de aceptación del DTE\n"
-"   Recibido: el DTE fue recibido por nosotros si es una factura o documento "
-"del proveedor, o por nuestros clientes si es una \n"
-"      factura o doc de venta.\n"
-"   Acuse de recibo enviado: el acuse de recibo ha sido enviado al "
-"proveedor.\n"
-"   Reclamado: El DTE fue reclamado por nosotros a nuestro proveedor, o por "
-"nuestros clientes para las facturas de venta.\n"
-"   Aceptado: el DTE fue aceptado por nosotros para las facturas de "
-"proveedor, o por nuestros clientes si es una factura de venta.\n"
-"    Recepción RG 19.983: significa que la recepción de mercaderías o "
-"servicios ha sido creada y enviada.\n"
-"    Aceptado y RG 19983: significa que ambos, el contenido del documento ha "
-"sido aceptado y la recepción de mercaderías o servicios ha sido creada y "
-"enviada también\n"
-"   "
+"   Recibido: Recibimos el DTE si es una factura o documento de proveedor o "
+"lo reciben los clientes si es una factura o documento de venta.\n"
+"   Acuse de recibo enviado: Enviaste el acuse de recibo al proveedor.\n"
+"   Reclamado: Reclamamos el DTE para facturas de proveedor o por los "
+"clientes para las facturas de venta.\n"
+"   Aceptado: Aceptamos el DTE para las facturas de proveedor o por los "
+"clientes si es una factura de venta.\n"
+"    Recepción RG 19.983: Indica que la recepción de mercaderías o servicios "
+"ha sido creada y enviada.\n"
+"    Aceptado y RG 19983: Indica que el contenido del documento ha sido "
+"aceptado y que, además, la recepción de mercaderías o \n"
+"servicios también ha sido creada y enviada.\n"
+"    "
 
 #. module: l10n_cl_edi
 #. odoo-python
@@ -2447,9 +2476,10 @@ msgid ""
 "and printed in the invoice barcode should be present in the printed invoice "
 "report to be valid"
 msgstr ""
-"Este XML contiene la porción del DTE que debe ser codificada en código de "
-"barras formato PDF417 para imprimir el código de barras, el que debe estar "
-"presente en el reporte de factura para que el mismo sea válido"
+"Este XML contiene la porción del XML del DTE que debe codificarse en PDF417 "
+"e imprimirse en el código de barras de la factura; este código de barras "
+"debe estar presente en el reporte de la guía de despacho para que la misma "
+"sea válida"
 
 #. module: l10n_cl_edi
 #: model_terms:ir.ui.view,arch_db:l10n_cl_edi.res_config_settings_view_cl_form
@@ -2668,6 +2698,12 @@ msgstr "Viña del Mar"
 #. module: l10n_cl_edi
 #. odoo-python
 #: code:addons/l10n_cl_edi/models/account_move.py:0
+msgid "WARNING: Simulating %s in Demo Mode"
+msgstr "ADVERTENCIA: Simulando %s en modo de demostración"
+
+#. module: l10n_cl_edi
+#. odoo-python
+#: code:addons/l10n_cl_edi/models/account_move.py:0
 msgid "Warning:"
 msgstr "Advertencia:"
 
@@ -2677,6 +2713,11 @@ msgstr "Advertencia:"
 #: code:addons/l10n_cl_edi/wizard/account_move_debit.py:0
 msgid "Where it says: %(original_text)s should say: %(corrected_text)s"
 msgstr "Donde dice: %(original_text)s debería decir: %(corrected_text)s"
+
+#. module: l10n_cl_edi
+#: model:ir.model.fields.selection,name:l10n_cl_edi.selection__account_move__l10n_cl_claim__ced
+msgid "Yielded DTE"
+msgstr "DTE generado"
 
 #. module: l10n_cl_edi
 #. odoo-python
@@ -2807,6 +2848,63 @@ msgstr "⇒ Enviar ahora al SII"
 #: model_terms:ir.ui.view,arch_db:l10n_cl_edi.invoice_status_form_cl
 msgid "⇒ Verify on SII"
 msgstr "⇒ Verificar en SII"
+
+#~ msgid "<strong>WARNING: Simulating %s in Demo Mode</strong>"
+#~ msgstr "<strong>WARNING: Simulando %s en modo Demo</strong>"
+
+#~ msgid "DTE reception status established as <b>%s</b> by incoming email"
+#~ msgstr ""
+#~ "El estado de recepción del DTE se estableció como <b>%s</b> a través de "
+#~ "email entrante"
+
+#~ msgid "Document %s was accepted with the following response:"
+#~ msgstr "Documento %s fue aceptado con la siguiente respuesta:"
+
+#~ msgid ""
+#~ "Incoming SII DTE result:<br/> <li><b>ESTADO</b>: %(status)s</"
+#~ "li><li><b>REVISIONDTE/ESTADO</b>: %(error_status)s</li><li><b>REVISIONDTE/"
+#~ "DETALLE</b>: %(details)s</li>"
+#~ msgstr ""
+#~ "Resultado del DTE entrante del SII:<br/> <li><b>ESTADO</b>: %(status)s</"
+#~ "li><li><b>REVISIONDTE/ESTADO</b>: %(error_status)s</li><li><b>REVISIONDTE/"
+#~ "DETALLE</b>: %(details)s</li>"
+
+#~ msgid "Incoming SII DTE result:<br/><li><b>ESTADO</b>: %s</li>"
+#~ msgstr ""
+#~ "DTE entrante, con el siguiente resultado:<br/><li><b>ESTADO</b>: %s</li>"
+
+#~ msgid ""
+#~ "The status of the DTE Acceptation\n"
+#~ "    Received: the DTE was received by us for vendor bills, by our "
+#~ "customers for customer invoices.\n"
+#~ "    Acknowledge Sent: the Acknowledge has been sent to the vendor.\n"
+#~ "    Claimed: the DTE was claimed by us for vendor bills, by our customers "
+#~ "for customer invoices.\n"
+#~ "    Accepted: the DTE was accepted by us for vendor bills, by our "
+#~ "customers for customer invoices.\n"
+#~ "    Reception 19983: means that the merchandise or services reception has "
+#~ "been created and sent.\n"
+#~ "    Accepted and RG 19983: means that both the content of the document "
+#~ "has been accepted and the merchandise or \n"
+#~ "services reception has been received as well.\n"
+#~ "    "
+#~ msgstr ""
+#~ "El estado de aceptación del DTE\n"
+#~ "   Recibido: el DTE fue recibido por nosotros si es una factura o "
+#~ "documento del proveedor, o por nuestros clientes si es una \n"
+#~ "      factura o doc de venta.\n"
+#~ "   Acuse de recibo enviado: el acuse de recibo ha sido enviado al "
+#~ "proveedor.\n"
+#~ "   Reclamado: El DTE fue reclamado por nosotros a nuestro proveedor, o "
+#~ "por nuestros clientes para las facturas de venta.\n"
+#~ "   Aceptado: el DTE fue aceptado por nosotros para las facturas de "
+#~ "proveedor, o por nuestros clientes si es una factura de venta.\n"
+#~ "    Recepción RG 19.983: significa que la recepción de mercaderías o "
+#~ "servicios ha sido creada y enviada.\n"
+#~ "    Aceptado y RG 19983: significa que ambos, el contenido del documento "
+#~ "ha sido aceptado y la recepción de mercaderías o servicios ha sido creada "
+#~ "y enviada también\n"
+#~ "   "
 
 #~ msgid "01"
 #~ msgstr "01"

@@ -763,3 +763,460 @@ class TestPosMrp(TestPointOfSaleCommon):
             {'product_id': product_2.id, 'total_cost': 20},
             {'product_id': product_1.id, 'total_cost': 10},
         ])
+
+    def test_pos_picking_kit_qty(self):
+        """
+        Tests that when ordering a kit and its component, the move quantity in the generated
+        picking is the kit's quantity and not the component's.
+        """
+        kit, component = self.env['product.template'].create([
+            {
+                'name': 'Kit Product',
+                'available_in_pos': True,
+                'list_price': 10.0,
+                'type': 'consu',
+                'is_storable': True,
+            },
+            {
+                'name': 'Kit Component',
+                'available_in_pos': True,
+                'list_price': 5.0,
+                'tracking': 'lot',
+                'type': 'consu',
+                'is_storable': True,
+            }
+        ])
+        self.env['mrp.bom'].create({
+            'product_tmpl_id': kit.id,
+            'product_qty': 1.0,
+            'type': 'phantom',
+            'bom_line_ids': [Command.create({
+                'product_id': component.product_variant_id.id,
+                'product_qty': 0.5,
+            })],
+        })
+        self.pos_config.open_ui()
+        order = self.env['pos.order'].create({
+            'company_id': self.env.company.id,
+            'session_id': self.pos_config.current_session_id.id,
+            'partner_id': self.partner1.id,
+            'lines': [
+                Command.create({
+                    'product_id': kit.product_variant_id.id,
+                    'price_unit': 10.0,
+                    'qty': 1.0,
+                    'price_subtotal': 10.0,
+                    'price_subtotal_incl': 10.0,
+                }),
+                Command.create({
+                    'product_id': component.product_variant_id.id,
+                    'price_unit': 5.0,
+                    'qty': 2.0,
+                    'price_subtotal': 10.0,
+                    'price_subtotal_incl': 10.0,
+                    'pack_lot_ids': [Command.create({
+                        'lot_name': 'lot',
+                    })],
+                }),
+            ],
+            'amount_total': 20.0,
+            'amount_tax': 0.0,
+            'amount_paid': 20.0,
+            'amount_return': 0.0,
+        })
+        payment_context = {"active_ids": order.ids, "active_id": order.id}
+        order_payment = self.env['pos.make.payment'].with_context(**payment_context).create({
+            'amount': order.amount_total,
+            'payment_method_id': self.cash_payment_method.id,
+        })
+        order_payment.with_context(**payment_context).check()
+
+        self.assertEqual(order.picking_ids.move_ids[0].quantity, 2)
+        self.assertEqual(order.picking_ids.move_ids[1].quantity, 0.5)
+
+    def test_kit_with_lot_tracked_component_multiple_orders(self):
+        """
+        Tests that ordering the same kit product across multiple lines/orders in a
+        session does not raise a singleton error when closing the session, since
+        _get_lot_line_qty must sum quantities across all matching order lines
+        instead of accessing .qty on a single record.
+        """
+
+        product_a = self.env['product.template'].create({
+            'name': 'Product A - Lot Tracked',
+            'available_in_pos': True,
+            'list_price': 5.0,
+            'tracking': 'lot',
+            'type': 'consu',
+        })
+
+        kit_product = self.env['product.template'].create({
+            'name': 'Kit with Lot Tracked Component',
+            'available_in_pos': True,
+            'list_price': 10.0,
+            'type': 'consu',
+        })
+        self.env['mrp.bom'].create({
+            'product_tmpl_id': kit_product.id,
+            'product_qty': 1.0,
+            'type': 'phantom',
+            'bom_line_ids': [Command.create({
+                'product_id': product_a.product_variant_id.id,
+                'product_qty': 2.0,
+            })],
+        })
+
+        self.pos_config.open_ui()
+        current_session = self.pos_config.current_session_id
+        current_session.update_stock_at_closing = True
+
+        order_1 = self.env['pos.order'].create({
+            'session_id': current_session.id,
+            'partner_id': self.partner1.id,
+            'lines': [
+                Command.create({
+                    'product_id': product_a.product_variant_id.id,
+                    'price_unit': 5.0,
+                    'qty': 1.0,
+                    'price_subtotal': 5.0,
+                    'price_subtotal_incl': 5.0,
+                    'pack_lot_ids': [Command.create({
+                        'lot_name': 'lot_a_1',
+                    })],
+                }),
+            ],
+            'amount_total': 5.0,
+            'amount_tax': 0.0,
+            'amount_paid': 5.0,
+            'amount_return': 0.0,
+        })
+        payment_context = {"active_ids": order_1.ids, "active_id": order_1.id}
+        order_payment_1 = self.env['pos.make.payment'].with_context(**payment_context).create({
+            'amount': order_1.amount_total,
+            'payment_method_id': self.cash_payment_method.id,
+        })
+        order_payment_1.with_context(**payment_context).check()
+
+        order_2 = self.env['pos.order'].create({
+            'session_id': current_session.id,
+            'partner_id': self.partner1.id,
+            'lines': [
+                Command.create({
+                    'product_id': kit_product.product_variant_id.id,
+                    'price_unit': 10.0,
+                    'qty': 1.0,
+                    'price_subtotal': 10.0,
+                    'price_subtotal_incl': 10.0,
+                }),
+            ],
+            'amount_total': 10.0,
+            'amount_tax': 0.0,
+            'amount_paid': 10.0,
+            'amount_return': 0.0,
+        })
+        payment_context = {"active_ids": order_2.ids, "active_id": order_2.id}
+        order_payment_2 = self.env['pos.make.payment'].with_context(**payment_context).create({
+            'amount': order_2.amount_total,
+            'payment_method_id': self.cash_payment_method.id,
+        })
+        order_payment_2.with_context(**payment_context).check()
+
+        order_3 = self.env['pos.order'].create({
+            'session_id': current_session.id,
+            'partner_id': self.partner1.id,
+            'lines': [
+                Command.create({
+                    'product_id': product_a.product_variant_id.id,
+                    'price_unit': 5.0,
+                    'qty': 2.0,
+                    'price_subtotal': 10.0,
+                    'price_subtotal_incl': 10.0,
+                    'pack_lot_ids': [Command.create({
+                        'lot_name': 'lot_a_2',
+                    })],
+                }),
+                Command.create({
+                    'product_id': kit_product.product_variant_id.id,
+                    'price_unit': 10.0,
+                    'qty': 1.0,
+                    'price_subtotal': 10.0,
+                    'price_subtotal_incl': 10.0,
+                }),
+            ],
+            'amount_total': 20.0,
+            'amount_tax': 0.0,
+            'amount_paid': 20.0,
+            'amount_return': 0.0,
+        })
+        payment_context = {"active_ids": order_3.ids, "active_id": order_3.id}
+        order_payment_3 = self.env['pos.make.payment'].with_context(**payment_context).create({
+            'amount': order_3.amount_total,
+            'payment_method_id': self.cash_payment_method.id,
+        })
+        order_payment_3.with_context(**payment_context).check()
+
+        # Close the PoS session - this should not raise a singleton error
+        current_session.action_pos_session_closing_control()
+        self.assertEqual(current_session.state, 'closed')
+
+    def test_bom_kit_variant_specific_bom_with_lot_component(self):
+        """
+        Tests that ordering a kit variant (not the first one) alongside its lot-tracked component
+        does not crash when variant-specific BOMs are used.
+        """
+        color_attr = self.env['product.attribute'].create({'name': 'Color'})
+        color_red = self.env['product.attribute.value'].create({'name': 'Red', 'attribute_id': color_attr.id})
+        color_blue = self.env['product.attribute.value'].create({'name': 'Blue', 'attribute_id': color_attr.id})
+
+        kit_tmpl = self.env['product.template'].create({
+            'name': 'Dinner Set',
+            'available_in_pos': True,
+            'is_storable': True,
+            'list_price': 20.0,
+            'attribute_line_ids': [Command.create({
+                'attribute_id': color_attr.id,
+                'value_ids': [Command.set([color_red.id, color_blue.id])],
+            })],
+        })
+        component = self.env['product.product'].create({
+            'name': 'Cup',
+            'available_in_pos': True,
+            'is_storable': True,
+            'tracking': 'lot',
+            'list_price': 5.0,
+        })
+        kit_red, kit_blue = kit_tmpl.product_variant_ids
+        for kit_variant in (kit_red, kit_blue):
+            self.env['mrp.bom'].create({
+                'product_tmpl_id': kit_tmpl.id,
+                'product_id': kit_variant.id,
+                'product_qty': 1.0,
+                'type': 'phantom',
+                'bom_line_ids': [Command.create({'product_id': component.id, 'product_qty': 2.0})],
+            })
+
+        self.pos_config.open_ui()
+        order = self.env['pos.order'].create({
+            'company_id': self.env.company.id,
+            'session_id': self.pos_config.current_session_id.id,
+            'partner_id': self.partner1.id,
+            'lines': [
+                Command.create({
+                    'product_id': kit_blue.id,
+                    'price_unit': 20.0,
+                    'qty': 1.0,
+                    'price_subtotal': 20.0,
+                    'price_subtotal_incl': 20.0,
+                }),
+                Command.create({
+                    'product_id': component.id,
+                    'price_unit': 5.0,
+                    'qty': 1.0,
+                    'price_subtotal': 5.0,
+                    'price_subtotal_incl': 5.0,
+                    'pack_lot_ids': [Command.create({'lot_name': 'lot-001'})],
+                }),
+            ],
+            'amount_total': 25.0,
+            'amount_tax': 0.0,
+            'amount_paid': 25.0,
+            'amount_return': 0.0,
+        })
+        payment_context = {'active_ids': order.ids, 'active_id': order.id}
+        self.env['pos.make.payment'].with_context(**payment_context).create({
+            'amount': order.amount_total,
+            'payment_method_id': self.cash_payment_method.id,
+        }).with_context(**payment_context).check()
+        self.assertTrue(order.picking_ids, "Expected a stock picking to be created")
+
+    def test_bom_kit_template_level_bom_with_lot_component(self):
+        """
+        Tests that ordering a kit variant (not the first one) alongside its lot-tracked component
+        does not crash when a template-level BOM is used.
+        """
+        color_attr = self.env['product.attribute'].create({'name': 'Color'})
+        color_red = self.env['product.attribute.value'].create({'name': 'Red', 'attribute_id': color_attr.id})
+        color_blue = self.env['product.attribute.value'].create({'name': 'Blue', 'attribute_id': color_attr.id})
+
+        kit_tmpl = self.env['product.template'].create({
+            'name': 'Dinner Set',
+            'available_in_pos': True,
+            'is_storable': True,
+            'list_price': 20.0,
+            'attribute_line_ids': [Command.create({
+                'attribute_id': color_attr.id,
+                'value_ids': [Command.set([color_red.id, color_blue.id])],
+            })],
+        })
+        component = self.env['product.product'].create({
+            'name': 'Cup',
+            'available_in_pos': True,
+            'is_storable': True,
+            'tracking': 'lot',
+            'list_price': 5.0,
+        })
+        _kit_red, kit_blue = kit_tmpl.product_variant_ids
+        self.env['mrp.bom'].create({
+            'product_tmpl_id': kit_tmpl.id,
+            'product_qty': 1.0,
+            'type': 'phantom',
+            'bom_line_ids': [Command.create({'product_id': component.id, 'product_qty': 2.0})],
+        })
+
+        self.pos_config.open_ui()
+        order = self.env['pos.order'].create({
+            'company_id': self.env.company.id,
+            'session_id': self.pos_config.current_session_id.id,
+            'partner_id': self.partner1.id,
+            'lines': [
+                Command.create({
+                    'product_id': kit_blue.id,
+                    'price_unit': 20.0,
+                    'qty': 1.0,
+                    'price_subtotal': 20.0,
+                    'price_subtotal_incl': 20.0,
+                }),
+                Command.create({
+                    'product_id': component.id,
+                    'price_unit': 5.0,
+                    'qty': 1.0,
+                    'price_subtotal': 5.0,
+                    'price_subtotal_incl': 5.0,
+                    'pack_lot_ids': [Command.create({'lot_name': 'lot-001'})],
+                }),
+            ],
+            'amount_total': 25.0,
+            'amount_tax': 0.0,
+            'amount_paid': 25.0,
+            'amount_return': 0.0,
+        })
+        payment_context = {'active_ids': order.ids, 'active_id': order.id}
+        self.env['pos.make.payment'].with_context(**payment_context).create({
+            'amount': order.amount_total,
+            'payment_method_id': self.cash_payment_method.id,
+        }).with_context(**payment_context).check()
+        self.assertTrue(order.picking_ids, "Expected a stock picking to be created")
+
+    def test_bom_kit_different_uom_invoice_valuation_avco(self):
+        """This test make sure that when a kit is made of product using UoM A but the bom line uses UoM B
+            the price is correctly computed on the session's invoice cogs lines.
+        """
+        self.env.ref('uom.product_uom_unit').rounding = 0.001
+        dozen_uom = self.env.ref('uom.product_uom_dozen')
+        dozen_uom.write({'rounding': 0.001})
+
+        self.env.user.groups_id += self.env.ref('uom.group_uom')
+        category = self.env['product.category'].create({
+            'name': 'Category for kit',
+            'property_cost_method': 'average',
+            'property_valuation': 'real_time',
+        })
+
+        self.kit = self.env['product.product'].create({
+            'name': 'Final Kit',
+            'available_in_pos': True,
+            'taxes_id': False,
+            'is_storable': True,
+        })
+
+        self.component_a = self.env['product.product'].create({
+            'name': 'Comp A',
+            'categ_id': category.id,
+            'taxes_id': False,
+            'uom_id': self.env.ref('uom.product_uom_dozen').id,
+            'is_storable': True,
+        })
+
+        bom_product_form = Form(self.env['mrp.bom'])
+        bom_product_form.product_tmpl_id = self.kit.product_tmpl_id
+        bom_product_form.product_qty = 1.0
+        bom_product_form.type = 'phantom'
+        with bom_product_form.bom_line_ids.new() as bom_line:
+            bom_line.product_id = self.component_a
+            bom_line.product_qty = 2.0
+            bom_line.product_uom_id = self.env.ref('uom.product_uom_unit')
+        self.bom_a = bom_product_form.save()
+
+        picking_type_in = self.env['stock.picking.type'].search([
+            ('code', '=', 'incoming')
+        ], limit=1)
+        picking1 = self.env['stock.picking'].create({
+            'picking_type_id': picking_type_in.id,
+            'location_id': self.env.ref('stock.stock_location_suppliers').id,
+            'location_dest_id': picking_type_in.default_location_dest_id.id,
+        })
+        self.env['stock.move'].create({
+            'name': self.component_a.name,
+            'product_id': self.component_a.id,
+            'product_uom_qty': 1.0,
+            'product_uom': self.component_a.uom_id.id,
+            'picking_id': picking1.id,
+            'location_id': picking1.location_id.id,
+            'location_dest_id': picking1.location_dest_id.id,
+            'price_unit': 12.0,
+        })
+        picking1.action_confirm()
+        picking1.button_validate()
+
+        self.assertEqual(self.component_a.standard_price, 12)
+
+        self.pos_config.open_ui()
+        current_session = self.pos_config.current_session_id
+        order_data = {'to_invoice': False,
+            'amount_paid': 5.0,
+            'amount_return': 0,
+            'amount_tax': 0,
+            'amount_total': 5.0,
+            'date_order': fields.Datetime.to_string(fields.Datetime.now()),
+            'fiscal_position_id': False,
+            'pricelist_id': self.pos_config.pricelist_id.id,
+            'lines': [[0,
+                        0,
+                        {'discount': 0,
+                        'pack_lot_ids': [],
+                        'price_unit': 5,
+                        'product_id': self.kit.id,
+                        'price_subtotal': 5,
+                        'price_subtotal_incl': 5,
+                        'qty': 1,
+                        'tax_ids': []}],
+                        ],
+                'name': 'Order 00042-003-0014',
+                'partner_id': self.partner1.id,
+                'session_id': current_session.id,
+                'sequence_number': 2,
+                'payment_ids': [[0,
+                                    0,
+                                    {'amount': 5.0,
+                                    'name': fields.Datetime.now(),
+                                    'payment_method_id': self.cash_payment_method.id}]],
+                'uuid': '00042-003-0014',
+                'user_id': self.env.uid
+        }
+        order = self.env['pos.order'].sync_from_ui([order_data])
+        order = self.env['pos.order'].browse(order['pos.order'][0]['id'])
+
+        picking2 = self.env['stock.picking'].create({
+            'picking_type_id': picking_type_in.id,
+            'location_id': self.env.ref('stock.stock_location_suppliers').id,
+            'location_dest_id': picking_type_in.default_location_dest_id.id,
+        })
+        self.env['stock.move'].create({
+            'name': self.component_a.name,
+            'product_id': self.component_a.id,
+            'product_uom_qty': 1.0,
+            'product_uom': self.component_a.uom_id.id,
+            'picking_id': picking2.id,
+            'location_id': picking2.location_id.id,
+            'location_dest_id': picking2.location_dest_id.id,
+            'price_unit': 24.0,
+        })
+        picking2.action_confirm()
+        picking2.button_validate()
+
+        current_session.action_pos_session_closing_control()
+
+        accounts = self.kit.product_tmpl_id.get_product_accounts()
+        interim_line = current_session.move_id.line_ids.filtered(lambda l: l.account_id.id == accounts['stock_output'].id)
+        self.assertEqual(interim_line.credit, 2.0)
+        self.assertEqual(interim_line.debit, 0.0)

@@ -178,6 +178,37 @@ class TestTaskGanttView(TestProjectCommon):
             else:
                 self.assertDictEqual(milestone_result, project_pigs_milestone_2_expected)
 
+    @freeze_time('2020-01-12')
+    def test_get_all_deadlines_1(self):
+        """ Test if get_all_deadlines() correctly avoids milestones whose project is archived. """
+        self.project_pigs.write({'date_start': '2020-01-05', 'date': '2020-02-10'})
+        self.project_goats.write({'date_start': '2019-01-01', 'date': '2020-01-15'})
+        self.env['project.milestone'].create([
+            {'name': 'Milestone 1 (project pigs)', 'project_id': self.project_pigs.id, 'deadline': '2020-01-10'},
+            {'name': 'Milestone 1 (project goats)', 'project_id': self.project_goats.id, 'deadline': '2020-01-15'},
+        ])
+        self.project_pigs.active = False
+        results = self.env['project.task'].get_all_deadlines("2020-01-01", "2020-01-31")
+        projects, milestones = results['project_id'], results['milestone_id']
+        self.assertEqual(len(projects), 1)
+        self.assertEqual(len(milestones), 1)
+
+    @freeze_time('2026-07-12')
+    def test_get_all_deadlines_task_domain_filter(self):
+        self.project_pigs.write({'date_start': '2026-07-05', 'date': '2026-08-10'})
+        self.project_goats.write({'date_start': '2026-07-01', 'date': '2026-07-15'})
+        milestone_pigs = self.env['project.milestone'].create({'name': 'Milestone Pigs', 'project_id': self.project_pigs.id, 'deadline': '2026-07-10'})
+
+        results_filtered = self.env['project.task'].with_context(gantt_task_domain=[('id', '=', self.task_1.id)]).get_all_deadlines('2026-07-01', '2026-07-31')
+        self.assertEqual(len(results_filtered['project_id']), 1, "Should return only the filtered project")
+        self.assertEqual(results_filtered['project_id'][0]['id'], self.project_pigs.id, "Should return the Pigs project")
+        self.assertEqual(len(results_filtered['milestone_id']), 1, "Should return only the filtered milestone")
+        self.assertEqual(results_filtered['milestone_id'][0]['id'], milestone_pigs.id, "Should return the Pigs milestone")
+
+        results_empty = self.env['project.task'].with_context(gantt_task_domain=[(0, '=', 1)]).get_all_deadlines('2026-07-05', '2026-08-10')
+        self.assertEqual(len(results_empty['project_id']), 0, "Should return no projects when no tasks match")
+        self.assertEqual(len(results_empty['milestone_id']), 0, "Should return no milestones when no tasks match")
+
     def test_plan_tasks_no_assignee_allocated_hours(self):
         self.tasks.write({
             'planned_date_begin': '2024-03-07 00:00:00',

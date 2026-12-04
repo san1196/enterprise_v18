@@ -8,12 +8,13 @@
 # Martin Trigaux, 2024
 # Jakob Krabbe <jakob.krabbe@vertel.se>, 2024
 # Hanna Kharraziha <hakha@odoo.com>, 2026.
+# Weblate <noreply-mt-weblate@weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-13 18:46+0000\n"
-"PO-Revision-Date: 2026-04-29 18:44+0000\n"
+"POT-Creation-Date: 2026-10-24 17:46+0000\n"
+"PO-Revision-Date: 2026-11-06 12:39+0000\n"
 "Last-Translator: Hanna Kharraziha <hakha@odoo.com>\n"
 "Language-Team: Swedish <https://translate.odoo.com/projects/odoo-18/"
 "account_online_payment/sv/>\n"
@@ -22,7 +23,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.17\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: account_online_payment
 #. odoo-python
@@ -51,7 +52,7 @@ msgstr "Accepterad"
 #. module: account_online_payment
 #: model:ir.model.fields,field_description:account_online_payment.field_account_batch_payment__account_online_linked
 msgid "Account Online Linked"
-msgstr "Aktivera signaturer online"
+msgstr "Anslut onlinekonto"
 
 #. module: account_online_payment
 #: model:ir.actions.server,name:account_online_payment.ir_cron_bank_sync_update_payment_status_ir_actions_server
@@ -86,7 +87,7 @@ msgstr "Kontrollera status"
 #. module: account_online_payment
 #: model:ir.model.fields,field_description:account_online_payment.field_account_payment__end_to_end_id
 msgid "End to End ID"
-msgstr "End to End ID"
+msgstr "ID för konto-till-konto"
 
 #. module: account_online_payment
 #: model_terms:ir.ui.view,arch_db:account_online_payment.view_batch_payment_form_inherit
@@ -127,7 +128,7 @@ msgstr ""
 #. module: account_online_payment
 #: model:ir.model.fields,field_description:account_online_payment.field_account_batch_payment__redirect_url
 msgid "Redirect URL"
-msgstr "Redirect URL"
+msgstr "URL för omdirigering"
 
 #. module: account_online_payment
 #: model:ir.model.fields.selection,name:account_online_payment.selection__account_batch_payment__payment_online_status__rejected
@@ -138,6 +139,19 @@ msgstr "Avvisad"
 #: model_terms:ir.ui.view,arch_db:account_online_payment.view_batch_payment_form_inherit
 msgid "Sign Payment"
 msgstr "Skriv under betalning"
+
+#. module: account_online_payment
+#. odoo-python
+#: code:addons/account_online_payment/models/account_online_account.py:0
+msgid ""
+"The maximum amount for payments with your bank is %(amount)s.\n"
+"If you want to send your payment(s) through Odoo, please split your batch or "
+"create separate smaller payments."
+msgstr ""
+"Det maximalt tillåtna beloppet för betalningar genom din bank är %(amount)"
+"s.\n"
+"För att kunna skicka betalningarna genom Odoo, vänligen dela upp din "
+"batchbetalning eller skapa flera mindre betalningar."
 
 #. module: account_online_payment
 #. odoo-python
@@ -177,3 +191,19 @@ msgid "You cannot modify a payment that has already been sent to the bank."
 msgstr ""
 "Det är inte möjligt att redigera en betalning som redan har skickats till "
 "banken."
+
+#. module: account_online_payment
+#. odoo-python
+#: code:addons/account_online_payment/models/account_online_account.py:0
+msgid ""
+"Your bank allows a maximum of %(limit)s payments per batch.\n"
+"If you want to send your payments through Odoo, please split your batch."
+msgstr ""
+"Din bank tillåter maximalt %(limit)s betalningar per batch.\n"
+"För att kunna skicka betalningar genom Odoo, vänligen dela upp "
+"batchbetalningen."
+
+#. module: account_online_payment
+#: model:ir.model,name:account_online_payment.model_account_online_account
+msgid "representation of an online bank account"
+msgstr "representation av ett bankkonto online"

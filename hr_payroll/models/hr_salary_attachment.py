@@ -294,5 +294,20 @@ class HrSalaryAttachment(models.Model):
                 remaining -= amount
                 _record_payment(attachment, amount)
 
+    def _cancel_payment(self, total_amount):
+        remaining = total_amount
+        # The payslip amounts go back first, in the reverse order of record_payment.
+        attachments_sorted = self.sorted(key=lambda a: a.has_total_amount)[::-1]
+        for cap in ('monthly_amount', 'paid_amount'):
+            for attachment in attachments_sorted:
+                amount = attachment.currency_id.round(min(attachment[cap], attachment.paid_amount, remaining))
+                if amount <= 0:
+                    continue
+                remaining -= amount
+                # An attachment closed by hand before it was fully paid, or one without end date, stays closed.
+                if attachment.state == 'close' and not attachment.no_end_date and attachment.paid_amount >= attachment.total_amount:
+                    attachment.action_open()
+                attachment.paid_amount -= amount
+
     def _get_active_amount(self):
         return sum(a.active_amount * (-1 if a.is_refund else 1) for a in self)

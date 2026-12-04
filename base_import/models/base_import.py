@@ -20,12 +20,11 @@ import os
 import re
 import requests
 
-from PIL import Image
-
 from collections import defaultdict
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 from odoo.tools.translate import _
+from odoo.tools.image import ImageProcess
 from odoo.tools.mimetypes import guess_mimetype
 from odoo.tools import config, DEFAULT_SERVER_DATE_FORMAT, DEFAULT_SERVER_DATETIME_FORMAT, parse_version
 
@@ -64,6 +63,13 @@ if xlsx:
     #
     # Ignore the check and set the relevant flags directly using lxml as we have a
     # hard dependency on it.
+    original_iterparse = getattr(etree, 'iterparse')
+
+    def iterparse(source, *args, **kwargs):
+        kwargs['resolve_entities'] = False
+        return original_iterparse(source, *args, **kwargs)
+
+    etree.iterparse = iterparse
     xlsx.ET = etree
     xlsx.ET_has_iterparse = True
     xlsx.Element_has_iter = True
@@ -1291,8 +1297,8 @@ class Import(models.TransientModel):
                 index = import_fields.index(name)
                 self._parse_date_from_data(data, index, name, field['type'], options)
             # Check if the field is in import_field and is a relational (followed by /)
-            # Also verify that the field name exactly match the import_field at the correct level.
-            elif any(name + '/' in import_field and name == import_field.split('/')[prefix.count('/')] for import_field in import_fields):
+            # Also verify that an import_field starts with the full path of the field, at any level.
+            elif field.get('relation') and any(import_field.startswith(name + '/') for import_field in import_fields):
                 # Recursive call with the relational as new model and add the field name to the prefix
                 self._parse_import_data_recursive(field['relation'], name + '/', data, import_fields, options)
             elif field['type'] in ('float', 'monetary') and name in import_fields:
@@ -1392,14 +1398,7 @@ class Import(models.TransientModel):
                         field=field
                     )
 
-            image = Image.open(io.BytesIO(content))
-            w, h = image.size
-            if w * h > 42e6:  # Nokia Lumia 1020 photo resolution
-                raise ImportValidationError(
-                    _("Image size excessive, imported images must be smaller than 42 million pixel"),
-                    field=field
-                )
-
+            ImageProcess(bytes(content), verify_resolution=True)
             return base64.b64encode(content)
         except Exception as e:
             _logger.warning(e, exc_info=True)

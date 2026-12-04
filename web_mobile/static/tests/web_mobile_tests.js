@@ -12,6 +12,7 @@ import { patchUserWithCleanup } from "@web/../tests/helpers/mock_services";
 import { mount, getFixture, destroy, patchWithCleanup, clickSave, nextTick } from "@web/../tests/helpers/utils";
 import { makeView, setupViewRegistries } from "@web/../tests/views/helpers";
 import { registry } from "@web/core/registry";
+import { session } from "@web/session";
 
 import { Component, useState, xml } from "@odoo/owl";
 
@@ -313,19 +314,22 @@ QUnit.module("web_mobile", {
     QUnit.module("UpdateDeviceAccountControllerMixin");
 
     QUnit.test("controller should call native updateAccount method when saving record", async function (assert) {
-        assert.expect(4);
+        assert.expect(6);
         patchWithCleanup(mobile.methods, {
             updateAccount( options ) {
-                const { avatar, name, username } = options;
+                const { avatar, name, username, uid, db } = options;
                 assert.ok("should call updateAccount");
                 assert.ok(avatar.startsWith(BASE64_PNG_HEADER), "should have a PNG base64 encoded avatar");
                 assert.strictEqual(name, "Marc Demo");
                 assert.strictEqual(username, "demo");
+                assert.strictEqual(uid, 42);
+                assert.strictEqual(db, "prod");
                 return Promise.resolve();
             }
         });
 
-        patchUserWithCleanup({ login: "demo", name: "Marc Demo" });
+        patchUserWithCleanup({ login: "demo", name: "Marc Demo", userId: 42 });
+        patchWithCleanup(session, { db: "prod" });
 
         patchWithCleanup(accountMethodsForMobile, {
             url(path) {
@@ -351,20 +355,23 @@ QUnit.module("web_mobile", {
     });
 
     QUnit.test("controller should call native updateAccount method with SVG avatar when saving record", async function (assert) {
-        assert.expect(4);
+        assert.expect(6);
 
         patchWithCleanup(mobile.methods, {
             updateAccount( options ) {
-                const { avatar, name, username } = options;
+                const { avatar, name, username, uid, db } = options;
                 assert.ok("should call updateAccount");
                 assert.ok(avatar.startsWith(BASE64_PNG_HEADER), "should have a PNG base64 encoded avatar");
                 assert.strictEqual(name, "Marc Demo");
                 assert.strictEqual(username, "demo");
+                assert.strictEqual(uid, 42);
+                assert.strictEqual(db, "prod");
                 return Promise.resolve();
             }
         });
 
-        patchUserWithCleanup({ login: "demo", name: "Marc Demo" });
+        patchUserWithCleanup({ login: "demo", name: "Marc Demo", userId: 42 });
+        patchWithCleanup(session, { db: "prod" });
 
         patchWithCleanup(accountMethodsForMobile, {
             url(path) {

@@ -6,7 +6,7 @@ class AccountMoveSend(models.AbstractModel):
 
     @api.model
     def _is_co_edi_applicable(self, move):
-        return not move.invoice_pdf_report_id and move.l10n_co_dian_is_enabled
+        return not move.invoice_pdf_report_id and move.l10n_co_dian_is_enabled and not move.l10n_co_edi_cufe_cude_ref
 
     def _get_all_extra_edis(self) -> dict:
         # EXTENDS 'account'

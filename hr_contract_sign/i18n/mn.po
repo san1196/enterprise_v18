@@ -11,13 +11,13 @@
 # Batmunkh Ganbat <batmunkh2522@gmail.com>, 2024
 # Martin Trigaux, 2024
 # Baskhuu Lodoikhuu <baskhuujacara@gmail.com>, 2025
-# Weblate <noreply-mt-weblate@weblate.org>, 2025.
+# Weblate <noreply-mt-weblate@weblate.org>, 2025, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-12-29 18:47+0000\n"
-"PO-Revision-Date: 2025-12-31 10:26+0000\n"
+"PO-Revision-Date: 2026-11-11 17:01+0000\n"
 "Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Mongolian <https://translate.odoo.com/projects/odoo-18/"
 "hr_contract_sign/mn/>\n"
@@ -26,7 +26,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.14.3\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: hr_contract_sign
 #. odoo-python
@@ -62,7 +62,7 @@ msgstr "<span class=\"o_stat_text\">Гарын үсэг зурах хүсэлт<
 #. module: hr_contract_sign
 #: model:ir.model,name:hr_contract_sign.model_mail_activity_plan_template
 msgid "Activity plan template"
-msgstr ""
+msgstr "Ажилбарын төлөвлөгөөний загвар"
 
 #. module: hr_contract_sign
 #: model:ir.model,name:hr_contract_sign.model_mail_activity_schedule
@@ -358,7 +358,7 @@ msgstr "Хэрэглэгч"
 #. module: hr_contract_sign
 #: model:ir.model.fields.selection,name:hr_contract_sign.selection__hr_contract_sign_document_wizard__mail_to__work
 msgid "Work"
-msgstr ""
+msgstr "Ажил"
 
 #. module: hr_contract_sign
 #: model_terms:ir.ui.view,arch_db:hr_contract_sign.view_hr_contract_sign
@@ -380,4 +380,4 @@ msgstr "баримт"
 #. module: hr_contract_sign
 #: model_terms:ir.ui.view,arch_db:hr_contract_sign.hr_contract_history_view_form
 msgid "documents"
-msgstr ""
+msgstr "баримтууд"

@@ -122,6 +122,13 @@ class RentalOrderLine(models.Model):
                         from_date=from_date,
                         to_date=to_date,
                         warehouse_id=warehouse_id).qty_available
+                    # The rented_qty_during_period can overlap with ongoing rentals already picked up
+                    # and therefore already subtracted from qty_available
+                    rentable_qty += line.product_id._get_physical_unavailable_qty_in_rent(
+                        pivot_date=from_date,
+                        ignored_soline_id=line and line.state == 'draft' and line.id,
+                        warehouse_id=line.order_id.warehouse_id.id,
+                    )
                 else:
                     # For performance reason it is not reasonable to find the minimal forecasted quantity
                     # during the rental period so that we fallback on the forecasted quantity at the
@@ -353,7 +360,7 @@ class RentalOrderLine(models.Model):
     def _create_procurements(self, product_qty, procurement_uom, origin, values):
         """ Change the destination for rental procurement groups. """
         if self.is_rental and self._are_rental_pickings_enabled():
-            values['route_ids'] = values.get('route_ids') or self.env.ref('sale_stock_renting.route_rental')
+            values['route_ids'] = values.get('route_ids', self.env['stock.route']) | (self.env.ref('sale_stock_renting.route_rental', raise_if_not_found=False) or self.env['stock.route'])
             delivery_values = {
                 **values,
                 'date_planned': self.order_id.rental_start_date,

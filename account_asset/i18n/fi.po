@@ -27,13 +27,14 @@
 # Jessica Jakara, 2025
 # "Jessica Tuulia Sade Jäkärä (jtsj)" <jtsj@odoo.com>, 2025.
 # Saara Hakanen <sahak@odoo.com>, 2026.
+# Weblate <noreply-mt-weblate@weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-12-29 18:45+0000\n"
-"PO-Revision-Date: 2026-01-17 09:04+0000\n"
-"Last-Translator: Saara Hakanen <sahak@odoo.com>\n"
+"POT-Creation-Date: 2026-10-24 17:46+0000\n"
+"PO-Revision-Date: 2026-10-27 16:09+0000\n"
+"Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Finnish <https://translate.odoo.com/projects/odoo-18/"
 "account_asset/fi/>\n"
 "Language: fi\n"
@@ -41,7 +42,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.14.3\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: account_asset
 #: model:ir.model.fields,field_description:account_asset.field_account_asset__total_depreciation_entries_count
@@ -362,12 +363,12 @@ msgstr "Omaisuuserän arvonnousua varten luodaan omaisuuserä. <br/>"
 #. module: account_asset
 #: model:ir.model.fields,field_description:account_asset.field_account_asset__analytic_distribution
 msgid "Analytic Distribution"
-msgstr "Analyyttinen jakauma"
+msgstr "Laskentakohteiden kohdistus"
 
 #. module: account_asset
 #: model:ir.model.fields,field_description:account_asset.field_account_asset__analytic_precision
 msgid "Analytic Precision"
-msgstr "Analyyttinen tarkkuus"
+msgstr "Laskennallinen tarkkuus"
 
 #. module: account_asset
 #: model_terms:ir.ui.view,arch_db:account_asset.view_account_asset_form
@@ -517,7 +518,7 @@ msgstr "Omaisuuserä(t)"
 #. module: account_asset
 #: model:ir.model,name:account_asset.model_account_asset
 msgid "Asset/Revenue Recognition"
-msgstr "Omaisuuden/tulojen kirjaaminen"
+msgstr "Omaisuuserän/tulojen kirjaaminen"
 
 #. module: account_asset
 #. odoo-python
@@ -927,7 +928,7 @@ msgstr "Luovutus"
 #. module: account_asset
 #: model:ir.model.fields,field_description:account_asset.field_account_asset__distribution_analytic_account_ids
 msgid "Distribution Analytic Account"
-msgstr "Analyyttisen tilin jako"
+msgstr "Laskentakohteen kohdistus"
 
 #. module: account_asset
 #: model:ir.model.fields.selection,name:account_asset.selection__account_asset__state__draft
@@ -1621,7 +1622,8 @@ msgstr "Jotkin vaaditut arvot puuttuvat"
 msgid ""
 "Starting date of the period used in the prorata calculation of the first "
 "depreciation"
-msgstr "Ensimmäisen poiston prorata-laskennassa käytettävän jakson aloituspäivä"
+msgstr ""
+"Ensimmäisen poiston prorata-laskennassa käytettävän jakson aloituspäivä"
 
 #. module: account_asset
 #: model:ir.model.fields,field_description:account_asset.field_account_asset__state
@@ -1661,7 +1663,7 @@ msgid ""
 "You can use this field for quick search."
 msgstr ""
 "Kaksimerkkinen ISO-maakoodi. \n"
-"Voit käyttää tätä kenttää pikahakuun."
+"Voit käyttää tätä kenttää nopeaa hakua varten."
 
 #. module: account_asset
 #. odoo-python
@@ -1671,9 +1673,9 @@ msgid ""
 "account %(dep_acc)s has been debited by %(dep_delta)s. This corresponds to %"
 "(move_count)s cancelled %(word)s:"
 msgstr ""
-"Tilille %(exp_acc)s on hyvitetty tililtä %(exp_delta)s ja tililtä %(dep_acc)"
-"s on veloitettu tilille %(dep_delta)s. Tämä vastaa sitä, että %(move_count)s "
-"peruutti %(word)s:"
+"Tilille %(exp_acc)s on hyvitetty tililtä %(exp_delta)s ja tililtä %"
+"(dep_acc)s on veloitettu tilille %(dep_delta)s. Tämä vastaa sitä, että %"
+"(move_count)s peruutti %(word)s:"
 
 #. module: account_asset
 #: model:ir.model.fields,help:account_asset.field_account_asset__method_period
@@ -1689,8 +1691,8 @@ msgid ""
 "Purchase's value (%(purchase_value)s). Please make sure this is what you "
 "want."
 msgstr ""
-"Syöttämäsi summa (%(entered_amount)s) ei vastaa liitännäisostosten arvoa "
-"(%(purchase_value)s). Varmista, että tämä on haluamasi summa."
+"Syöttämäsi summa (%(entered_amount)s) ei vastaa liitännäisostosten arvoa (%"
+"(purchase_value)s). Varmista, että tämä on haluamasi summa."
 
 #. module: account_asset
 #: model:ir.model.fields,help:account_asset.field_asset_modify__asset_id
@@ -1708,6 +1710,12 @@ msgid ""
 "The disposal invoice is needed in order to generate the closing journal "
 "entry."
 msgstr "Luovutuslasku tarvitaan tilinpäätöskirjauksen luomiseksi."
+
+#. module: account_asset
+#. odoo-javascript
+#: code:addons/account_asset/static/src/components/depreciation_schedule/warnings.xml:0
+msgid "The fixed asset account differs from the account on the bill. Click"
+msgstr "Käyttöomaisuustili eroaa laskussa olevasta tilistä. Klikkaa"
 
 #. module: account_asset
 #: model:ir.model.fields,help:account_asset.field_account_asset__method_number
@@ -1989,6 +1997,12 @@ msgstr "voitto"
 #: code:addons/account_asset/wizard/asset_modify.py:0
 msgid "gain/loss"
 msgstr "voitto/tappio"
+
+#. module: account_asset
+#. odoo-javascript
+#: code:addons/account_asset/static/src/components/depreciation_schedule/warnings.xml:0
+msgid "here"
+msgstr "tänne"
 
 #. module: account_asset
 #. odoo-python

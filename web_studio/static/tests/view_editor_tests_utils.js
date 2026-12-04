@@ -155,6 +155,7 @@ function prepareRegistry() {
         "overlay",
         "ui",
         "effect",
+        "datetime_picker",
         "web_studio.get_approval_spec_batched",
         "datetime_picker",
     ];

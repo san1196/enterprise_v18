@@ -22,8 +22,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-17 18:46+0000\n"
-"PO-Revision-Date: 2026-04-18 18:31+0000\n"
+"POT-Creation-Date: 2026-05-29 17:48+0000\n"
+"PO-Revision-Date: 2026-11-12 17:33+0000\n"
 "Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Mongolian <https://translate.odoo.com/projects/odoo-18/"
 "account_reports/mn/>\n"
@@ -32,7 +32,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.16.2\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: account_reports
 #. odoo-javascript
@@ -44,19 +44,19 @@ msgstr "\" дансны үлдэгдэл нь дараахаас тооцогд�
 #. odoo-python
 #: code:addons/account_reports/models/account_journal_report.py:0
 msgid "%(journal)s - %(account)s"
-msgstr ""
+msgstr "%(journal)s - %(account)s"
 
 #. module: account_reports
 #. odoo-python
 #: code:addons/account_reports/models/account_report.py:0
 msgid "%(names)s and %(remaining)s others"
-msgstr ""
+msgstr "%(names)s болон бусад %(remaining)s"
 
 #. module: account_reports
 #. odoo-python
 #: code:addons/account_reports/models/account_report.py:0
 msgid "%(names)s and one other"
-msgstr ""
+msgstr "%(names)s болон өөр нэг"
 
 #. module: account_reports
 #. odoo-python
@@ -97,6 +97,8 @@ msgid ""
 "'View Bank Statement' caret option is only available for report lines "
 "targeting bank statements."
 msgstr ""
+"'Банкны хуулга харах' сонголт зөвхөн банкны хуулгад чиглэсэн тайлангийн "
+"мөрөнд боломжтой."
 
 #. module: account_reports
 #. odoo-python
@@ -210,7 +212,7 @@ msgstr "Ижил нэртэй хэвтээ бүлэг аль хэдийнээ т
 #. odoo-javascript
 #: code:addons/account_reports/static/src/widgets/account_report_x2many/account_report_x2many.js:0
 msgid "A line with a 'Group By' value cannot have children."
-msgstr ""
+msgstr "'Бүлэглэлт' утгатай мөр дэд мөртэй байж болохгүй."
 
 #. module: account_reports
 #. odoo-python
@@ -219,6 +221,8 @@ msgid ""
 "A tax unit can only be created between companies sharing the same main "
 "currency."
 msgstr ""
+"Татварын нэгжийг зөвхөн ижил үндсэн валюттай компаниудын хооронд үүсгэх "
+"боломжтой."
 
 #. module: account_reports
 #. odoo-python
@@ -227,6 +231,8 @@ msgid ""
 "A tax unit must contain a minimum of two companies. You might want to delete "
 "the unit."
 msgstr ""
+"Татварын нэгж дор хаяж хоёр компанитай байх ёстой. Нэгжийг устгах хэрэгтэй "
+"байж магадгүй."
 
 #. module: account_reports
 #: model:account.report.line,name:account_reports.account_financial_report_total_assets0
@@ -294,12 +300,12 @@ msgstr "Санхүүгийн тайлан боловсруулагч"
 #. module: account_reports
 #: model:ir.model,name:account_reports.model_account_tax_report_handler
 msgid "Account Report Handler for Tax Reports"
-msgstr ""
+msgstr "Татварын тайлангийн боловсруулагч"
 
 #. module: account_reports
 #: model:ir.model,name:account_reports.model_account_report_send
 msgid "Account Report Send"
-msgstr ""
+msgstr "Санхүүгийн тайлан илгээх"
 
 #. module: account_reports
 #: model:ir.model.fields,field_description:account_reports.field_res_config_settings__account_reports_show_per_company_setting
@@ -310,7 +316,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:account_reports.field_res_partner__account_represented_company_ids
 #: model:ir.model.fields,field_description:account_reports.field_res_users__account_represented_company_ids
 msgid "Account Represented Company"
-msgstr ""
+msgstr "Төлөөлсөн компани"
 
 #. module: account_reports
 #: model:ir.model.fields,field_description:account_reports.field_res_company__account_revaluation_journal_id
@@ -326,7 +332,7 @@ msgstr "Данс:"
 #. module: account_reports
 #: model:ir.model.fields,field_description:account_reports.field_res_company__account_representative_id
 msgid "Accounting Firm"
-msgstr ""
+msgstr "Нягтлан бодох бүртгэлийн пүүс"
 
 #. module: account_reports
 #: model:ir.model,name:account_reports.model_account_report
@@ -336,12 +342,12 @@ msgstr "Санхүүгийн Тайлан"
 #. module: account_reports
 #: model:ir.model,name:account_reports.model_account_report_budget
 msgid "Accounting Report Budget"
-msgstr ""
+msgstr "Санхүүгийн тайлангийн төсөв"
 
 #. module: account_reports
 #: model:ir.model,name:account_reports.model_account_report_budget_item
 msgid "Accounting Report Budget Item"
-msgstr ""
+msgstr "Санхүүгийн тайлангийн төсвийн мөр"
 
 #. module: account_reports
 #: model:ir.model,name:account_reports.model_account_report_expression
@@ -377,7 +383,7 @@ msgstr "Бүртгэлүүд"
 #: code:addons/account_reports/models/account_report.py:0
 #: model_terms:ir.ui.view,arch_db:account_reports.account_report_form
 msgid "Accounts Coverage Report"
-msgstr ""
+msgstr "Дансны хамрах хүрээний тайлан"
 
 #. module: account_reports
 #: model:account.report.line,name:account_reports.multicurrency_revaluation_to_adjust
@@ -398,7 +404,7 @@ msgstr "Үйлдэл"
 #. module: account_reports
 #: model:ir.model.fields,field_description:account_reports.field_account_report_file_download_error_wizard__actionable_errors
 msgid "Actionable Errors"
-msgstr ""
+msgstr "Засаж болох алдаанууд"
 
 #. module: account_reports
 #: model:ir.model.fields,help:account_reports.field_mail_activity_type__category
@@ -469,7 +475,7 @@ msgstr "Дэвшилтэт"
 #. module: account_reports
 #: model:ir.model,name:account_reports.model_account_aged_partner_balance_report_handler
 msgid "Aged Partner Balance Custom Handler"
-msgstr ""
+msgstr "Харилцагчийн насжилтын тайлан боловсруулагч"
 
 #. module: account_reports
 #: model:account.report,name:account_reports.aged_payable_report
@@ -482,7 +488,7 @@ msgstr "Өглөгийн насжилт"
 #. module: account_reports
 #: model:ir.model,name:account_reports.model_account_aged_payable_report_handler
 msgid "Aged Payable Custom Handler"
-msgstr ""
+msgstr "Өглөгийн насжилтын тайлан боловсруулагч"
 
 #. module: account_reports
 #: model_terms:ir.ui.view,arch_db:account_reports.account_reports_journal_dashboard_kanban_view
@@ -500,7 +506,7 @@ msgstr "Авлагын насжилт"
 #. module: account_reports
 #: model:ir.model,name:account_reports.model_account_aged_receivable_report_handler
 msgid "Aged Receivable Custom Handler"
-msgstr ""
+msgstr "Авлагын насжилтын тайлан боловсруулагч"
 
 #. module: account_reports
 #: model_terms:ir.ui.view,arch_db:account_reports.account_reports_journal_dashboard_kanban_view
@@ -607,7 +613,7 @@ msgstr "Шинжилгээ"
 #: model:ir.model.fields,field_description:account_reports.field_account_analytic_line__analytic_coverage
 #: model:ir.model.fields,field_description:account_reports.field_account_move_line__analytic_coverage
 msgid "Analytic Coverage"
-msgstr ""
+msgstr "Шинжилгээний хамрах хүрээ"
 
 #. module: account_reports
 #: model:ir.model.fields,field_description:account_reports.field_account_report__filter_analytic_groupby
@@ -623,14 +629,14 @@ msgstr "Шинжилгээний мөр"
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/account_report/filters/filter_extra_options.xml:0
 msgid "Analytic Simulations"
-msgstr ""
+msgstr "Шинжилгээний симуляци"
 
 #. module: account_reports
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/account_report/header/header.xml:0
 #: model_terms:ir.ui.view,arch_db:account_reports.pdf_export_main_table_header
 msgid "Analytic coverage"
-msgstr ""
+msgstr "Шинжилгээний хамрах хүрээ"
 
 #. module: account_reports
 #. odoo-javascript
@@ -700,7 +706,7 @@ msgstr "Зээлдэгчийн дундаж өдөр"
 #. odoo-python
 #: code:addons/account_reports/models/account_journal_report.py:0
 msgid "B: %s"
-msgstr ""
+msgstr "Б: %s"
 
 #. module: account_reports
 #. odoo-python
@@ -798,7 +804,7 @@ msgstr "Банк, бэлэн мөнгөний дансууд"
 #. module: account_reports
 #: model_terms:ir.ui.view,arch_db:account_reports.bank_information_customer_report
 msgid "Bank:"
-msgstr ""
+msgstr "Банк:"
 
 #. module: account_reports
 #. odoo-javascript
@@ -832,7 +838,7 @@ msgstr "Төсөв"
 #. module: account_reports
 #: model:ir.model.fields,field_description:account_reports.field_account_account__budget_item_ids
 msgid "Budget Item"
-msgstr ""
+msgstr "Төсвийн мөр"
 
 #. module: account_reports
 #: model_terms:ir.ui.view,arch_db:account_reports.account_report_budget_form
@@ -850,19 +856,19 @@ msgstr "Төсвийн нэр"
 #. odoo-python
 #: code:addons/account_reports/models/account_report.py:0
 msgid "Budget items can only be edited from account lines."
-msgstr ""
+msgstr "Төсвийн мөрийг зөвхөн дансны мөрөөс засах боломжтой."
 
 #. module: account_reports
 #. odoo-python
 #: code:addons/account_reports/models/account_general_ledger.py:0
 msgid "CSV"
-msgstr ""
+msgstr "CSV"
 
 #. module: account_reports
 #. odoo-python
 #: code:addons/account_reports/models/account_general_ledger.py:0
 msgid "CSV export only works with one column group"
-msgstr ""
+msgstr "CSV экспорт зөвхөн нэг баганын бүлэгтэй ажиллана"
 
 #. module: account_reports
 #. odoo-javascript
@@ -877,7 +883,7 @@ msgstr "Цуцлах"
 #. odoo-python
 #: code:addons/account_reports/models/account_generic_tax_report.py:0
 msgid "Cannot audit tax from another model than account.tax."
-msgstr ""
+msgstr "account.tax-аас өөр моделийн татварыг аудитлах боломжгүй."
 
 #. module: account_reports
 #. odoo-python
@@ -889,31 +895,31 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/account_report/line_cell/popover/carryover_popover.xml:0
 msgid "Carryover"
-msgstr ""
+msgstr "Шилжүүлэг"
 
 #. module: account_reports
 #. odoo-python
 #: code:addons/account_reports/models/account_report.py:0
 msgid "Carryover adjustment for tax unit"
-msgstr ""
+msgstr "Татварын нэгжийн шилжүүлгийн тохируулга"
 
 #. module: account_reports
 #. odoo-python
 #: code:addons/account_reports/models/account_report.py:0
 msgid "Carryover can only be generated for a single column group."
-msgstr ""
+msgstr "Шилжүүлгийг зөвхөн нэг баганын бүлэгт үүсгэх боломжтой."
 
 #. module: account_reports
 #. odoo-python
 #: code:addons/account_reports/models/account_report.py:0
 msgid "Carryover from %(date_from)s to %(date_to)s"
-msgstr ""
+msgstr "%(date_from)s-с %(date_to)s хүртэлх шилжүүлэг"
 
 #. module: account_reports
 #. odoo-python
 #: code:addons/account_reports/models/account_report.py:0
 msgid "Carryover lines for: %s"
-msgstr ""
+msgstr "Шилжүүлгийн мөрүүд: %s"
 
 #. module: account_reports
 #: model:account.report.line,name:account_reports.account_financial_report_executivesummary_cash0
@@ -1016,7 +1022,7 @@ msgstr "Түгжих огноо солих"
 #. odoo-python
 #: code:addons/account_reports/wizard/account_report_send.py:0
 msgid "Check Partner(s) Email(s)"
-msgstr ""
+msgstr "Харилцагч(ид)-н имэйл шалгах"
 
 #. module: account_reports
 #. odoo-javascript
@@ -1087,6 +1093,8 @@ msgid ""
 "Company %(company)s already belongs to a tax unit in %(country)s. A company "
 "can at most be part of one tax unit per country."
 msgstr ""
+"%(company)s компани %(country)s-д аль хэдийн татварын нэгжид харьяалагддаг. "
+"Компани нэг улсад зөвхөн нэг татварын нэгжид харьяалагдах боломжтой."
 
 #. module: account_reports
 #. odoo-python
@@ -1099,7 +1107,7 @@ msgstr "Компанийн валют"
 #: code:addons/account_reports/static/src/components/account_report/filters/filter_tax_unit.xml:0
 #: code:addons/account_reports/static/src/components/account_report/filters/filters.js:0
 msgid "Company Only"
-msgstr ""
+msgstr "Зөвхөн компани"
 
 #. module: account_reports
 #. odoo-python
@@ -1169,12 +1177,6 @@ msgid ""
 msgstr ""
 
 #. module: account_reports
-#. odoo-python
-#: code:addons/account_reports/models/account_report.py:0
-msgid "Could not parse account_code formula from token '%s'"
-msgstr ""
-
-#. module: account_reports
 #. odoo-javascript
 #. odoo-python
 #: code:addons/account_reports/models/account_journal_report.py:0
@@ -1199,7 +1201,7 @@ msgstr "Үүсгэх"
 #. module: account_reports
 #: model:ir.actions.server,name:account_reports.action_create_composite_report_list
 msgid "Create Composite Report"
-msgstr ""
+msgstr "Нэгдмэл тайлан үүсгэх"
 
 #. module: account_reports
 #: model_terms:ir.ui.view,arch_db:account_reports.view_account_multicurrency_revaluation_wizard
@@ -1209,7 +1211,7 @@ msgstr "Гүйлгээ үүсгэх"
 #. module: account_reports
 #: model:ir.actions.server,name:account_reports.action_create_report_menu
 msgid "Create Menu Item"
-msgstr ""
+msgstr "Цэсийн зүйл үүсгэх"
 
 #. module: account_reports
 #: model:ir.model.fields,field_description:account_reports.field_account_multicurrency_revaluation_wizard__create_uid
@@ -1264,7 +1266,7 @@ msgstr "Валют"
 #. odoo-python
 #: code:addons/account_reports/models/account_report.py:0
 msgid "Currency Code"
-msgstr ""
+msgstr "Валютын код"
 
 #. module: account_reports
 #. odoo-python
@@ -1315,17 +1317,17 @@ msgstr "Өр төлбөрт харгалзах эргэлтийн хөрөнгө
 #: code:addons/account_reports/static/src/components/account_report/filters/filter_comparison.xml:0
 #: code:addons/account_reports/static/src/components/account_report/filters/filter_date.xml:0
 msgid "Custom Dates"
-msgstr ""
+msgstr "Тусгай огноо"
 
 #. module: account_reports
 #: model:ir.model.fields,field_description:account_reports.field_account_report__custom_handler_model_id
 msgid "Custom Handler Model"
-msgstr ""
+msgstr "Тусгай боловсруулагч модел"
 
 #. module: account_reports
 #: model:ir.model.fields,field_description:account_reports.field_account_report__custom_handler_model_name
 msgid "Custom Handler Model Name"
-msgstr ""
+msgstr "Тусгай боловсруулагч моделийн нэр"
 
 #. module: account_reports
 #. odoo-python
@@ -1340,12 +1342,12 @@ msgstr ""
 #: model:ir.actions.client,name:account_reports.action_account_report_customer_statement
 #: model:mail.template,name:account_reports.email_template_customer_statement
 msgid "Customer Statement"
-msgstr ""
+msgstr "Захиалагчийн хуулга"
 
 #. module: account_reports
 #: model:ir.model,name:account_reports.model_account_customer_statement_report_handler
 msgid "Customer Statement Custom Handler"
-msgstr ""
+msgstr "Захиалагчийн хуулгын тайлан боловсруулагч"
 
 #. module: account_reports
 #. odoo-javascript
@@ -1367,7 +1369,7 @@ msgstr "Огноо хоосон байж болохгүй"
 #. module: account_reports
 #: model:ir.model.fields,help:account_reports.field_account_report_annotation__date
 msgid "Date considered as annotated by the annotation."
-msgstr ""
+msgstr "Тайлбар тэмдэглэлд хамаарах огноо."
 
 #. module: account_reports
 #. odoo-javascript
@@ -1393,26 +1395,26 @@ msgstr "Дебит"
 #: code:addons/account_reports/static/src/components/journal_report/line/line.xml:0
 #: model_terms:ir.ui.view,arch_db:account_reports.pdf_journal_report_taxes_summary
 msgid "Deductible"
-msgstr ""
+msgstr "Хасагдах"
 
 #. module: account_reports
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/deferred_reports/warnings.xml:0
 msgid "Deferrals have not yet been completely generated for this period."
-msgstr ""
+msgstr "Энэ хугацааны хойшлуулалт бүрэн үүсээгүй байна."
 
 #. module: account_reports
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/deferred_reports/warnings.xml:0
 msgid "Deferrals have not yet been generated for this period."
-msgstr ""
+msgstr "Энэ хугацааны хойшлуулалт үүсээгүй байна."
 
 #. module: account_reports
 #. odoo-python
 #: code:addons/account_reports/models/account_deferred_reports.py:0
 #: code:addons/account_reports/models/account_report.py:0
 msgid "Deferred Entries"
-msgstr ""
+msgstr "Хойшлуулсан бичилтүүд"
 
 #. module: account_reports
 #: model:ir.actions.client,name:account_reports.action_account_report_deferred_expense
@@ -1423,17 +1425,17 @@ msgstr "Хойшлуулсан зардал"
 #. module: account_reports
 #: model:ir.model,name:account_reports.model_account_deferred_expense_report_handler
 msgid "Deferred Expense Custom Handler"
-msgstr ""
+msgstr "Хойшлуулсан зардлын тайлан боловсруулагч"
 
 #. module: account_reports
 #: model:account.report,name:account_reports.deferred_expense_report
 msgid "Deferred Expense Report"
-msgstr ""
+msgstr "Хойшлуулсан зардлын тайлан"
 
 #. module: account_reports
 #: model:ir.model,name:account_reports.model_account_deferred_report_handler
 msgid "Deferred Expense Report Custom Handler"
-msgstr ""
+msgstr "Хойшлуулсан зардлын тайлангийн боловсруулагч"
 
 #. module: account_reports
 #: model:ir.actions.client,name:account_reports.action_account_report_deferred_revenue
@@ -1444,12 +1446,12 @@ msgstr "Хойшлуулсан орлого"
 #. module: account_reports
 #: model:ir.model,name:account_reports.model_account_deferred_revenue_report_handler
 msgid "Deferred Revenue Custom Handler"
-msgstr ""
+msgstr "Хойшлуулсан орлогын тайлан боловсруулагч"
 
 #. module: account_reports
 #: model:account.report,name:account_reports.deferred_revenue_report
 msgid "Deferred Revenue Report"
-msgstr ""
+msgstr "Хойшлуулсан орлогын тайлан"
 
 #. module: account_reports
 #: model_terms:ir.ui.view,arch_db:account_reports.account_report_expression_form
@@ -1465,29 +1467,29 @@ msgstr "Хоцролтын нэгж"
 #. odoo-python
 #: code:addons/account_reports/models/account_move.py:0
 msgid "Depending moves"
-msgstr ""
+msgstr "Хамаарал бүхий хөдөлгөөн"
 
 #. module: account_reports
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/account_report/filters/filters.js:0
 msgid "Descending"
-msgstr ""
+msgstr "Буурах эрэмбэ"
 
 #. module: account_reports
 #. odoo-python
 #: code:addons/account_reports/models/account_generic_tax_report.py:0
 msgid "Difference from rounding taxes"
-msgstr ""
+msgstr "Татварыг бүхэлчлэхэд үүссэн зөрүү"
 
 #. module: account_reports
 #: model:ir.model.fields,field_description:account_reports.field_account_report_line__display_custom_groupby_warning
 msgid "Display Custom Groupby Warning"
-msgstr ""
+msgstr "Тусгай бүлэглэлтийн анхааруулга харуулах"
 
 #. module: account_reports
 #: model:ir.model.fields,field_description:account_reports.field_account_report_send__display_mail_composer
 msgid "Display Mail Composer"
-msgstr ""
+msgstr "Имэйл бичих цонх харуулах"
 
 #. module: account_reports
 #: model:ir.model.fields,field_description:account_reports.field_account_multicurrency_revaluation_wizard__display_name
@@ -1511,6 +1513,8 @@ msgid ""
 "Division by zero occurred while evaluating Expression: %(line_name)s > %"
 "(label)s."
 msgstr ""
+"Илэрхийллийг үнэлэх үед тэгээр хуваах алдаа гарлаа: %(line_name)s > %(label)"
+"s."
 
 #. module: account_reports
 #. odoo-python
@@ -1543,18 +1547,18 @@ msgstr "Татаж авах"
 #. module: account_reports
 #: model_terms:ir.ui.view,arch_db:account_reports.view_account_report_file_download_error_wizard_form
 msgid "Download Anyway"
-msgstr ""
+msgstr "Ямар ч байсан татах"
 
 #. module: account_reports
 #: model_terms:ir.ui.view,arch_db:account_reports.res_config_settings_view_form
 msgid "Download the Data Inalterability Check Report"
-msgstr ""
+msgstr "Өгөгдлийн хувиршгүй байдлын шалгалтын тайланг татах"
 
 #. module: account_reports
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/account_report/filters/filter_extra_options.xml:0
 msgid "Draft Entries"
-msgstr ""
+msgstr "Ноорог бичилт"
 
 #. module: account_reports
 #. odoo-python
@@ -1596,13 +1600,13 @@ msgstr ""
 #. odoo-python
 #: code:addons/account_reports/models/account_sales_report.py:0
 msgid "EC tax on non EC countries"
-msgstr ""
+msgstr "ЕХ-ны бус улсад ЕХ-ны татвар"
 
 #. module: account_reports
 #. odoo-python
 #: code:addons/account_reports/models/account_sales_report.py:0
 msgid "EC tax on same country"
-msgstr ""
+msgstr "Ижил улсад ЕХ-ны татвар"
 
 #. module: account_reports
 #: model:account.report.line,name:account_reports.account_financial_report_equity0
@@ -1624,6 +1628,7 @@ msgid ""
 "Editing a manual report line is not allowed when multiple companies are "
 "selected."
 msgstr ""
+"Олон компани сонгосон үед гараар оруулах тайлангийн мөрийг засах боломжгүй."
 
 #. module: account_reports
 #: model:ir.model.fields,field_description:account_reports.field_account_report_send__checkbox_send_mail
@@ -1633,65 +1638,65 @@ msgstr "Имэйл"
 #. module: account_reports
 #: model:ir.model.fields,field_description:account_reports.field_account_report_send__mail_template_id
 msgid "Email template"
-msgstr ""
+msgstr "Имэйлийн загвар"
 
 #. module: account_reports
 #: model:ir.model.fields,field_description:account_reports.field_account_report_send__enable_download
 msgid "Enable Download"
-msgstr ""
+msgstr "Татахыг идэвхжүүлэх"
 
 #. module: account_reports
 #. odoo-python
 #: code:addons/account_reports/models/account_report.py:0
 msgid "Enable Sections"
-msgstr ""
+msgstr "Хэсгүүдийг идэвхжүүлэх"
 
 #. module: account_reports
 #: model:ir.model.fields,field_description:account_reports.field_account_report_send__enable_send_mail
 msgid "Enable Send Mail"
-msgstr ""
+msgstr "Имэйл илгээхийг идэвхжүүлэх"
 
 #. module: account_reports
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/account_report/filters/filter_variant.xml:0
 msgid "Enable more ..."
-msgstr ""
+msgstr "Бусдыг идэвхжүүлэх ..."
 
 #. module: account_reports
 #. odoo-python
 #: code:addons/account_reports/models/account_trial_balance_report.py:0
 msgid "End Balance"
-msgstr ""
+msgstr "Эцсийн үлдэгдэл"
 
 #. module: account_reports
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/account_report/filters/filters.js:0
 msgid "End of Month"
-msgstr ""
+msgstr "Сарын төгсгөл"
 
 #. module: account_reports
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/account_report/filters/filters.js:0
 msgid "End of Quarter"
-msgstr ""
+msgstr "Улирлын төгсгөл"
 
 #. module: account_reports
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/account_report/filters/filters.js:0
 msgid "End of Year"
-msgstr ""
+msgstr "Жилийн төгсгөл"
 
 #. module: account_reports
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/account_report/line/popover/debug_popover.xml:0
 msgid "Engine"
-msgstr ""
+msgstr "Хөдөлгүүр"
 
 #. module: account_reports
 #. odoo-python
 #: code:addons/account_reports/models/account_sales_report.py:0
 msgid "Entries with partners with no VAT"
-msgstr ""
+msgstr "НӨАТ-ын дугааргүй харилцагчтай бичилтүүд"
 
 #. module: account_reports
 #. odoo-python
@@ -1708,17 +1713,17 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/multicurrency_revaluation_report/filters/filter_exchange_rate.xml:0
 msgid "Exchange Rates"
-msgstr ""
+msgstr "Валютын ханш"
 
 #. module: account_reports
 #: model:ir.model.fields,field_description:account_reports.field_account_move_line__exclude_bank_lines
 msgid "Exclude Bank Lines"
-msgstr ""
+msgstr "Банкны мөрүүдийг хасах"
 
 #. module: account_reports
 #: model_terms:ir.ui.view,arch_db:account_reports.view_journal_report_audit_move_line_search
 msgid "Exclude Bank lines"
-msgstr ""
+msgstr "Банкны мөрүүдийг хасах"
 
 #. module: account_reports
 #: model:ir.model.fields,field_description:account_reports.field_account_account__exclude_provision_currency_ids
@@ -1751,7 +1756,7 @@ msgstr "Зардал тохируулах данс"
 #. odoo-python
 #: code:addons/account_reports/wizard/multicurrency_revaluation.py:0
 msgid "Expense Provision for %s"
-msgstr ""
+msgstr "%s-ийн зардлын нөөц"
 
 #. module: account_reports
 #: model:account.report.line,name:account_reports.account_financial_report_executivesummary_expenses0
@@ -1791,6 +1796,9 @@ msgid ""
 "computing the current report. Make sure the cross-report aggregations of "
 "this report only reference terms belonging to other reports."
 msgstr ""
+"Одоогийн тайланг тооцоолох үед '%(line)s' мөрийн '%(label)s' шошготой "
+"илэрхийлэл дарагдаж байна. Энэ тайлангийн cross-report нэгтгэлүүд зөвхөн "
+"бусад тайлангийн нэр томьёонд хандаж буйг шалгана уу."
 
 #. module: account_reports
 #: model:ir.model.fields,field_description:account_reports.field_account_report_horizontal_group_rule__field_name
@@ -1804,18 +1812,21 @@ msgid ""
 "Field %s does not exist on account.move.line, and is not supported by this "
 "report's custom handler."
 msgstr ""
+"%s талбар account.move.line-д байхгүй бөгөөд энэ тайлангийн тусгай "
+"боловсруулагч дэмжихгүй."
 
 #. module: account_reports
 #. odoo-python
 #: code:addons/account_reports/models/account_report.py:0
 msgid "Field %s does not exist on account.move.line."
-msgstr ""
+msgstr "%s талбар account.move.line-д байхгүй."
 
 #. module: account_reports
 #. odoo-python
 #: code:addons/account_reports/models/account_report.py:0
 msgid "Field %s of account.move.line cannot be used in a groupby expression."
 msgstr ""
+"account.move.line-ийн %s талбарыг groupby илэрхийлэлд ашиглах боломжгүй."
 
 #. module: account_reports
 #. odoo-python
@@ -1824,6 +1835,8 @@ msgid ""
 "Field %s of account.move.line is not searchable and can therefore not be "
 "used in a groupby expression."
 msgstr ""
+"account.move.line-ийн %s талбараар хайх боломжгүй тул groupby илэрхийлэлд "
+"ашиглах боломжгүй."
 
 #. module: account_reports
 #. odoo-python
@@ -1831,16 +1844,18 @@ msgstr ""
 msgid ""
 "Field 'Custom Handler Model' can only reference records inheriting from [%s]."
 msgstr ""
+"'Тусгай боловсруулагч модел' талбар зөвхөн [%s]-ээс удамшсан бичлэгт хандах "
+"боломжтой."
 
 #. module: account_reports
 #: model:ir.model.fields,field_description:account_reports.field_account_report_file_download_error_wizard__file_content
 msgid "File Content"
-msgstr ""
+msgstr "Файлын агуулга"
 
 #. module: account_reports
 #: model_terms:ir.ui.view,arch_db:account_reports.view_account_report_file_download_error_wizard_form
 msgid "File Download Errors"
-msgstr ""
+msgstr "Файл татах алдаанууд"
 
 #. module: account_reports
 #: model:ir.model.fields,field_description:account_reports.field_account_report_file_download_error_wizard__file_name
@@ -1859,13 +1874,13 @@ msgstr "Шүүлтүүр"
 #: code:addons/account_reports/static/src/components/account_report/filters/filter_aml_ir_filters.xml:0
 #: model_terms:ir.ui.view,arch_db:account_reports.pdf_export_filters
 msgid "Filters:"
-msgstr ""
+msgstr "Шүүлтүүрүүд:"
 
 #. module: account_reports
 #: model:ir.actions.act_window,name:account_reports.action_account_report_budget_tree
 #: model:ir.ui.menu,name:account_reports.menu_action_account_report_budget_tree
 msgid "Financial Budgets"
-msgstr ""
+msgstr "Санхүүгийн төсөв"
 
 #. module: account_reports
 #: model:ir.model,name:account_reports.model_account_fiscal_position
@@ -1882,7 +1897,7 @@ msgstr ""
 #. module: account_reports
 #: model:ir.model.fields,field_description:account_reports.field_account_tax_unit__fpos_synced
 msgid "Fiscal Positions Synchronised"
-msgstr ""
+msgstr "Татварын тайлангийн тохируулга ижилсүүлсэн"
 
 #. module: account_reports
 #: model_terms:ir.ui.view,arch_db:account_reports.view_tax_unit_form
@@ -1890,6 +1905,8 @@ msgid ""
 "Fiscal Positions should apply to all companies of the tax unit. You may want "
 "to"
 msgstr ""
+"Татварын тайлангийн тохируулга татварын нэгжийн бүх компанид хэрэгжих ёстой. "
+"Та дараахыг хийж болно:"
 
 #. module: account_reports
 #: model:account.report,name:account_reports.followup_report
@@ -1899,7 +1916,7 @@ msgstr ""
 #. module: account_reports
 #: model:ir.model,name:account_reports.model_account_followup_report_handler
 msgid "Follow-Up Report Custom Handler"
-msgstr ""
+msgstr "Төлбөрийн хяналтын тайлан боловсруулагч"
 
 #. module: account_reports
 #. odoo-python
@@ -1926,7 +1943,7 @@ msgstr ""
 #. module: account_reports
 #: model:ir.model.fields,field_description:account_reports.field_account_reports_export_wizard_format__fun_param
 msgid "Function Parameter"
-msgstr ""
+msgstr "Функцийн параметр"
 
 #. module: account_reports
 #: model:ir.model.fields,field_description:account_reports.field_account_reports_export_wizard_format__fun_to_call
@@ -1949,13 +1966,13 @@ msgstr "Ерөнхий журнал"
 #. module: account_reports
 #: model:ir.model,name:account_reports.model_account_general_ledger_report_handler
 msgid "General Ledger Custom Handler"
-msgstr ""
+msgstr "Ерөнхий дэвтрийн тайлан боловсруулагч"
 
 #. module: account_reports
 #. odoo-python
 #: code:addons/account_reports/models/account_deferred_reports.py:0
 msgid "Generate entry"
-msgstr ""
+msgstr "Бичилт үүсгэх"
 
 #. module: account_reports
 #. odoo-python
@@ -1971,24 +1988,24 @@ msgstr ""
 #. module: account_reports
 #: model:ir.model,name:account_reports.model_account_generic_tax_report_handler
 msgid "Generic Tax Report Custom Handler"
-msgstr ""
+msgstr "Ерөнхий татварын тайлан боловсруулагч"
 
 #. module: account_reports
 #: model:ir.model,name:account_reports.model_account_generic_tax_report_handler_account_tax
 msgid "Generic Tax Report Custom Handler (Account -> Tax)"
-msgstr ""
+msgstr "Ерөнхий татварын тайлан боловсруулагч (Данс -> Татвар)"
 
 #. module: account_reports
 #: model:ir.model,name:account_reports.model_account_generic_tax_report_handler_tax_account
 msgid "Generic Tax Report Custom Handler (Tax -> Account)"
-msgstr ""
+msgstr "Ерөнхий татварын тайлан боловсруулагч (Татвар -> Данс)"
 
 #. module: account_reports
 #. odoo-python
 #: code:addons/account_reports/models/account_journal_report.py:0
 #: model_terms:ir.ui.view,arch_db:account_reports.journal_report_pdf_export_main
 msgid "Global Tax Summary"
-msgstr ""
+msgstr "Татварын ерөнхий хураангуй"
 
 #. module: account_reports
 #. odoo-python
@@ -2041,7 +2058,7 @@ msgstr "Бүлэглэх"
 #. odoo-python
 #: code:addons/account_reports/models/account_deferred_reports.py:0
 msgid "Grouped Deferral Entry of %s"
-msgstr ""
+msgstr "%s-ийн бүлэглэсэн хойшлуулалтын бичилт"
 
 #. module: account_reports
 #. odoo-javascript
@@ -2059,7 +2076,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/account_report/filters/filter_extra_options.xml:0
 msgid "Hide lines at 0"
-msgstr ""
+msgstr "0 утгатай мөрүүд нуух"
 
 #. module: account_reports
 #. odoo-javascript
@@ -2072,7 +2089,7 @@ msgstr "Шатлал ба дэд дүн"
 #: code:addons/account_reports/models/account_report.py:0
 #: model:ir.model.fields,field_description:account_reports.field_account_report_horizontal_group_rule__horizontal_group_id
 msgid "Horizontal Group"
-msgstr ""
+msgstr "Хэвтээ бүлэг"
 
 #. module: account_reports
 #. odoo-javascript
@@ -2085,22 +2102,22 @@ msgstr ""
 #: model:ir.model.fields,field_description:account_reports.field_account_report__horizontal_group_ids
 #: model:ir.ui.menu,name:account_reports.menu_action_account_report_horizontal_groups
 msgid "Horizontal Groups"
-msgstr ""
+msgstr "Хэвтээ бүлгүүд"
 
 #. module: account_reports
 #: model:ir.model,name:account_reports.model_account_report_horizontal_group
 msgid "Horizontal group for reports"
-msgstr ""
+msgstr "Тайлангийн хэвтээ бүлэг"
 
 #. module: account_reports
 #: model:ir.model,name:account_reports.model_account_report_horizontal_group_rule
 msgid "Horizontal group rule for reports"
-msgstr ""
+msgstr "Тайлангийн хэвтээ бүлгийн дүрэм"
 
 #. module: account_reports
 #: model_terms:ir.ui.view,arch_db:account_reports.pdf_export_filters
 msgid "Horizontal:"
-msgstr ""
+msgstr "Хэвтээ:"
 
 #. module: account_reports
 #: model_terms:ir.ui.view,arch_db:account_reports.res_config_settings_view_form
@@ -2129,14 +2146,14 @@ msgstr "ID"
 #: code:addons/account_reports/static/src/components/journal_report/line/line.xml:0
 #: model_terms:ir.ui.view,arch_db:account_reports.pdf_journal_report_taxes_summary
 msgid "Impact On Grid"
-msgstr ""
+msgstr "Хүснэгтэд үзүүлэх нөлөө"
 
 #. module: account_reports
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/journal_report/line/line.xml:0
 #: model_terms:ir.ui.view,arch_db:account_reports.pdf_journal_report_taxes_summary
 msgid "Impacted Tax Grids"
-msgstr ""
+msgstr "Нөлөөлөгдсөн татварын хүснэгтүүд"
 
 #. module: account_reports
 #. odoo-javascript
@@ -2153,7 +2170,7 @@ msgstr "Идэвхигүй"
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/journal_report/filter_extra_options.xml:0
 msgid "Include Payments"
-msgstr ""
+msgstr "Төлбөрийг оруулах"
 
 #. module: account_reports
 #. odoo-javascript
@@ -2162,7 +2179,7 @@ msgstr ""
 #: code:addons/account_reports/static/src/components/account_report/filters/filters.js:0
 #: model_terms:ir.ui.view,arch_db:account_reports.pdf_export_filter_extra_options_template
 msgid "Including Analytic Simulations"
-msgstr ""
+msgstr "Шинжилгээний симуляцийг оролцуулан"
 
 #. module: account_reports
 #: model:account.report.line,name:account_reports.no_statement_unreconciled_payments
@@ -2190,7 +2207,7 @@ msgstr "Тохируулгын орлогын данс"
 #. odoo-python
 #: code:addons/account_reports/wizard/multicurrency_revaluation.py:0
 msgid "Income Provision for %s"
-msgstr ""
+msgstr "%s-ийн орлогын нөөц"
 
 #. module: account_reports
 #. odoo-python
@@ -2205,6 +2222,8 @@ msgid ""
 "Inconsistent data: more than one external value at the same date for a "
 "'most_recent' external line."
 msgstr ""
+"Өгөгдөл зөрчилтэй: 'most_recent' гадаад мөрөнд нэг огноонд нэгээс олон "
+"гадаад утга байна."
 
 #. module: account_reports
 #. odoo-python
@@ -2213,6 +2232,8 @@ msgid ""
 "Inconsistent report_id in options dictionary. Options says %"
 "(options_report)s; report is %(report)s."
 msgstr ""
+"Сонголтын толь бичиг дэх report_id зөрчилтэй. Сонголтод %(options_report)s; "
+"тайлан нь %(report)s."
 
 #. module: account_reports
 #. odoo-python
@@ -2226,19 +2247,19 @@ msgstr "Эхний үлдэгдэл"
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/account_report/filters/filter_extra_options.xml:0
 msgid "Integer Rounding"
-msgstr ""
+msgstr "Бүхэл тоонд дугуйруулах"
 
 #. module: account_reports
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/aged_partner_balance/filters.js:0
 msgid "Intervals cannot be smaller than 1"
-msgstr ""
+msgstr "Интервал 1-ээс бага байж болохгүй"
 
 #. module: account_reports
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/sales_report/warnings.xml:0
 msgid "Intra-community taxes are applied on"
-msgstr ""
+msgstr "ЕХ-ны доторх татварыг дараахад хэрэглэсэн:"
 
 #. module: account_reports
 #. odoo-python
@@ -2247,12 +2268,14 @@ msgid ""
 "Invalid domain formula in expression \"%(expression)s\" of line \"%"
 "(line)s\": %(formula)s"
 msgstr ""
+"\"%(line)s\" мөрийн \"%(expression)s\" илэрхийлэлд домэйн томьёо буруу "
+"байна: %(formula)s"
 
 #. module: account_reports
 #. odoo-python
 #: code:addons/account_reports/models/account_report.py:0
 msgid "Invalid method “%s”"
-msgstr ""
+msgstr "Буруу арга “%s”"
 
 #. module: account_reports
 #. odoo-python
@@ -2261,12 +2284,14 @@ msgid ""
 "Invalid subformula in expression \"%(expression)s\" of line \"%(line)s\": %"
 "(subformula)s"
 msgstr ""
+"\"%(line)s\" мөрийн \"%(expression)s\" илэрхийлэлд дэд томьёо буруу байна: %"
+"(subformula)s"
 
 #. module: account_reports
 #. odoo-python
 #: code:addons/account_reports/models/account_report.py:0
 msgid "Invalid token '%(token)s' in account_codes formula '%(formula)s'"
-msgstr ""
+msgstr "account_codes томьёо '%(formula)s'-д буруу токен '%(token)s' байна"
 
 #. module: account_reports
 #. odoo-javascript
@@ -2287,7 +2312,7 @@ msgstr "Нэхэмжлэхийн мөрүүд"
 #. module: account_reports
 #: model:ir.model.fields,field_description:account_reports.field_account_report__is_account_coverage_report_available
 msgid "Is Account Coverage Report Available"
-msgstr ""
+msgstr "Дансны хамрах хүрээний тайлан боломжтой эсэх"
 
 #. module: account_reports
 #. odoo-python
@@ -2328,7 +2353,7 @@ msgstr "Журнал"
 #: model:ir.actions.client,name:account_reports.action_account_report_ja
 #: model:ir.ui.menu,name:account_reports.menu_action_account_report_ja
 msgid "Journal Audit"
-msgstr ""
+msgstr "Журналын аудит"
 
 #. module: account_reports
 #: model:ir.model,name:account_reports.model_account_move
@@ -2362,18 +2387,18 @@ msgstr "Ажил гүйлгээ татвар аудитаар"
 #. module: account_reports
 #: model:account.report,name:account_reports.journal_report
 msgid "Journal Report"
-msgstr ""
+msgstr "Журналын тайлан"
 
 #. module: account_reports
 #: model:ir.model,name:account_reports.model_account_journal_report_handler
 msgid "Journal Report Custom Handler"
-msgstr ""
+msgstr "Журналын тайлан боловсруулагч"
 
 #. module: account_reports
 #. odoo-python
 #: code:addons/account_reports/models/account_generic_tax_report.py:0
 msgid "Journal items with archived tax tags"
-msgstr ""
+msgstr "Архивласан татварын пайзтай журналын бичилтүүд"
 
 #. module: account_reports
 #. odoo-python
@@ -2408,12 +2433,12 @@ msgstr "Гүйлгээний утга"
 #. module: account_reports
 #: model:ir.model.fields,field_description:account_reports.field_account_report_send__mail_lang
 msgid "Lang"
-msgstr ""
+msgstr "Хэл"
 
 #. module: account_reports
 #: model_terms:ir.ui.view,arch_db:account_reports.account_reports_journal_dashboard_kanban_view
 msgid "Last Statement balance + Transactions since statement"
-msgstr ""
+msgstr "Сүүлийн хуулганы үлдэгдэл + хуулгаас хойшхи гүйлгээнүүд"
 
 #. module: account_reports
 #: model:ir.model.fields,field_description:account_reports.field_account_multicurrency_revaluation_wizard__write_uid
@@ -2483,6 +2508,8 @@ msgid ""
 "Line '%(child)s' is configured to appear before its parent '%(parent)s'. "
 "This is not allowed."
 msgstr ""
+"'%(child)s' мөр нь эцэг мөр '%(parent)s'-ээс өмнө харагдахаар тохируулагдсан "
+"байна. Үүнийг зөвшөөрөхгүй."
 
 #. module: account_reports
 #: model_terms:ir.ui.view,arch_db:account_reports.account_report_form
@@ -2498,18 +2525,19 @@ msgstr ""
 #. module: account_reports
 #: model:ir.model.fields,field_description:account_reports.field_account_report_send__mail_attachments_widget
 msgid "Mail Attachments Widget"
-msgstr ""
+msgstr "Имэйлийн хавсралтын виджет"
 
 #. module: account_reports
 #: model:ir.model.fields,field_description:account_reports.field_account_tax_unit__main_company_id
 msgid "Main Company"
-msgstr ""
+msgstr "Үндсэн компани"
 
 #. module: account_reports
 #: model:ir.model.fields,help:account_reports.field_account_tax_unit__main_company_id
 msgid ""
 "Main company of this unit; the one actually reporting and paying the taxes."
 msgstr ""
+"Энэ нэгжийн үндсэн компани; татварыг бодитоор тайлагнаж, төлдөг компани."
 
 #. module: account_reports
 #. odoo-python
@@ -2521,19 +2549,19 @@ msgstr "Тохируулах бичилт үүсгэх"
 #. module: account_reports
 #: model:ir.model,name:account_reports.model_account_report_file_download_error_wizard
 msgid "Manage the file generation errors from report exports."
-msgstr ""
+msgstr "Тайлан экспортлох үеийн файл үүсгэх алдааг удирдах."
 
 #. module: account_reports
 #. odoo-python
 #: code:addons/account_reports/models/account_report.py:0
 msgid "Manual value"
-msgstr ""
+msgstr "Гараар оруулсан утга"
 
 #. module: account_reports
 #. odoo-python
 #: code:addons/account_reports/models/account_report.py:0
 msgid "Manual values"
-msgstr ""
+msgstr "Гараар оруулсан утгууд"
 
 #. module: account_reports
 #: model:account.report.column,name:account_reports.partner_ledger_report_matching_number
@@ -2543,18 +2571,18 @@ msgstr "Тулгалт"
 #. module: account_reports
 #: model:ir.model.fields,help:account_reports.field_account_tax_unit__company_ids
 msgid "Members of this unit"
-msgstr ""
+msgstr "Энэ нэгжийн гишүүд"
 
 #. module: account_reports
 #. odoo-python
 #: code:addons/account_reports/models/account_report.py:0
 msgid "Method '%(method_name)s' must start with the '%(prefix)s' prefix."
-msgstr ""
+msgstr "'%(method_name)s' арга '%(prefix)s' угтвараар эхлэх ёстой."
 
 #. module: account_reports
 #: model:account.report.line,name:account_reports.misc_operations
 msgid "Misc. operations"
-msgstr ""
+msgstr "Бусад ажилбар"
 
 #. module: account_reports
 #: model:ir.model.fields,field_description:account_reports.field_account_report_send__mode
@@ -2580,18 +2608,18 @@ msgstr "Сар"
 #. module: account_reports
 #: model_terms:ir.ui.view,arch_db:account_reports.pdf_export_filters
 msgid "Multi-Ledger:"
-msgstr ""
+msgstr "Олон Ledger:"
 
 #. module: account_reports
 #. odoo-python
 #: code:addons/account_reports/models/account_report.py:0
 msgid "Multi-ledger"
-msgstr ""
+msgstr "Олон дэвтэр"
 
 #. module: account_reports
 #: model:ir.model,name:account_reports.model_account_multicurrency_revaluation_report_handler
 msgid "Multicurrency Revaluation Report Custom Handler"
-msgstr ""
+msgstr "Олон валютын дахин үнэлгээний тайлан боловсруулагч"
 
 #. module: account_reports
 #: model:ir.model,name:account_reports.model_account_multicurrency_revaluation_wizard
@@ -2601,7 +2629,7 @@ msgstr "Валютын ханш тохируулгын визард"
 #. module: account_reports
 #: model:ir.model.fields.selection,name:account_reports.selection__account_report_send__mode__multi
 msgid "Multiple Recipients"
-msgstr ""
+msgstr "Олон хүлээн авагч"
 
 #. module: account_reports
 #. odoo-python
@@ -2663,7 +2691,7 @@ msgstr "Мөнгө ба түүнтэй тэнцэх зүйлсийн цэвэр 
 #. module: account_reports
 #: model:account.report.line,name:account_reports.account_financial_report_executivesummary_npmargin0
 msgid "Net profit margin (net profit / revenue)"
-msgstr ""
+msgstr "Цэвэр ашгийн маржин (цэвэр ашиг / орлого)"
 
 #. module: account_reports
 #: model_terms:ir.ui.view,arch_db:account_reports.account_reports_journal_dashboard_kanban_view
@@ -2694,7 +2722,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/account_reports/models/account_report.py:0
 msgid "No VAT number associated with your company. Please define one."
-msgstr ""
+msgstr "Таны компанид НӨАТ-ын дугаар холбогдоогүй байна. Нэгийг тодорхойлно уу."
 
 #. module: account_reports
 #. odoo-python
@@ -2706,7 +2734,7 @@ msgstr "Тохируулга шаардлагагүй"
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/account_report/account_report.xml:0
 msgid "No data to display !"
-msgstr ""
+msgstr "Харуулах өгөгдөл алга !"
 
 #. module: account_reports
 #. odoo-python
@@ -2718,31 +2746,31 @@ msgstr ""
 #. odoo-python
 #: code:addons/account_reports/models/account_deferred_reports.py:0
 msgid "No entry to generate."
-msgstr ""
+msgstr "Үүсгэх бичилт алга."
 
 #. module: account_reports
 #. odoo-python
 #: code:addons/account_reports/wizard/multicurrency_revaluation.py:0
 msgid "No provision needed was found."
-msgstr ""
+msgstr "Шаардлагатай нөөц олдсонгүй."
 
 #. module: account_reports
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/account_report/filters/filters.js:0
 msgid "Non Trade Partners"
-msgstr ""
+msgstr "Худалдааны бус харилцагчид"
 
 #. module: account_reports
 #. odoo-python
 #: code:addons/account_reports/models/account_report.py:0
 msgid "Non Trade Payable"
-msgstr ""
+msgstr "Үндсэн бус өглөг"
 
 #. module: account_reports
 #. odoo-python
 #: code:addons/account_reports/models/account_report.py:0
 msgid "Non Trade Receivable"
-msgstr ""
+msgstr "Үндсэн бус авлага"
 
 #. module: account_reports
 #. odoo-javascript
@@ -2751,7 +2779,7 @@ msgstr ""
 #: code:addons/account_reports/static/src/components/journal_report/line/line.xml:0
 #: model_terms:ir.ui.view,arch_db:account_reports.pdf_journal_report_taxes_summary
 msgid "Non-Deductible"
-msgstr ""
+msgstr "Хасагдахгүй"
 
 #. module: account_reports
 #. odoo-javascript
@@ -2766,13 +2794,13 @@ msgstr "Байхгүй"
 #. odoo-python
 #: code:addons/account_reports/models/account_deferred_reports.py:0
 msgid "Not Started"
-msgstr ""
+msgstr "Эхлээгүй"
 
 #. module: account_reports
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/account_report/filters/filters.js:0
 msgid "Number of periods cannot be smaller than 1"
-msgstr ""
+msgstr "Хугацааны тоо 1-ээс бага байж болохгүй"
 
 #. module: account_reports
 #: model:account.report.line,name:account_reports.account_financial_report_off_sheet
@@ -2796,7 +2824,7 @@ msgstr "Хуучин"
 #. odoo-python
 #: code:addons/account_reports/wizard/report_export_wizard.py:0
 msgid "One of the formats chosen can not be exported in the DMS"
-msgstr ""
+msgstr "Сонгосон форматуудын нэгийг DMS-д экспортлох боломжгүй"
 
 #. module: account_reports
 #. odoo-python
@@ -2808,7 +2836,7 @@ msgstr ""
 #. module: account_reports
 #: model:ir.actions.server,name:account_reports.action_account_reports_customer_statements
 msgid "Open Customer Statements"
-msgstr ""
+msgstr "Захиалагчийн хуулгуудыг нээх"
 
 #. module: account_reports
 #: model:ir.model,name:account_reports.model_account_financial_year_op
@@ -2818,7 +2846,7 @@ msgstr "Санхүүгийн жилийн нээлтийн баланс"
 #. module: account_reports
 #: model:account.report.line,name:account_reports.account_financial_report_operating_income0
 msgid "Operating Income (or Loss)"
-msgstr ""
+msgstr "Үндсэн үйл ажиллагааны ашиг (алдагдал)"
 
 #. module: account_reports
 #. odoo-javascript
@@ -2833,12 +2861,12 @@ msgstr "Сонголтууд"
 #. module: account_reports
 #: model_terms:ir.ui.view,arch_db:account_reports.pdf_export_filter_extra_options_template
 msgid "Options:"
-msgstr ""
+msgstr "Сонголтууд:"
 
 #. module: account_reports
 #: model:account.report.line,name:account_reports.outstanding
 msgid "Outstanding Receipts/Payments"
-msgstr ""
+msgstr "Төлөгдөөгүй орлого/төлбөр"
 
 #. module: account_reports
 #. odoo-python
@@ -2875,7 +2903,7 @@ msgstr "Харилцагч"
 #. odoo-python
 #: code:addons/account_reports/models/account_report.py:0
 msgid "Partner Categories"
-msgstr ""
+msgstr "Харилцагчийн ангилал"
 
 #. module: account_reports
 #: model:account.report,name:account_reports.partner_ledger_report
@@ -2887,27 +2915,27 @@ msgstr "Харилцагчийн тайлан"
 #. module: account_reports
 #: model:ir.model,name:account_reports.model_account_partner_ledger_report_handler
 msgid "Partner Ledger Custom Handler"
-msgstr ""
+msgstr "Харилцагчийн тайлан боловсруулагч"
 
 #. module: account_reports
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/aged_partner_balance/line_name/line_name.xml:0
 #: code:addons/account_reports/static/src/components/partner_ledger/line_name.xml:0
 msgid "Partner is bad"
-msgstr ""
+msgstr "Харилцагч муу"
 
 #. module: account_reports
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/aged_partner_balance/line_name/line_name.xml:0
 #: code:addons/account_reports/static/src/components/partner_ledger/line_name.xml:0
 msgid "Partner is good"
-msgstr ""
+msgstr "Харилцагч сайн"
 
 #. module: account_reports
 #. odoo-python
 #: code:addons/account_reports/wizard/account_report_send.py:0
 msgid "Partner(s) should have an email address."
-msgstr ""
+msgstr "Харилцагч(ид) имэйл хаягтай байх ёстой."
 
 #. module: account_reports
 #. odoo-javascript
@@ -2920,7 +2948,7 @@ msgstr "Харилцагч"
 #. module: account_reports
 #: model_terms:ir.ui.view,arch_db:account_reports.pdf_export_filters
 msgid "Partners Categories:"
-msgstr ""
+msgstr "Харилцагчийн ангилал:"
 
 #. module: account_reports
 #. odoo-python
@@ -2978,31 +3006,31 @@ msgstr "Үргэлжлэх хугацаа"
 #: model:account.report.column,name:account_reports.aged_payable_report_period1
 #: model:account.report.column,name:account_reports.aged_receivable_report_period1
 msgid "Period 1"
-msgstr ""
+msgstr "Хугацаа 1"
 
 #. module: account_reports
 #: model:account.report.column,name:account_reports.aged_payable_report_period2
 #: model:account.report.column,name:account_reports.aged_receivable_report_period2
 msgid "Period 2"
-msgstr ""
+msgstr "Хугацаа 2"
 
 #. module: account_reports
 #: model:account.report.column,name:account_reports.aged_payable_report_period3
 #: model:account.report.column,name:account_reports.aged_receivable_report_period3
 msgid "Period 3"
-msgstr ""
+msgstr "Хугацаа 3"
 
 #. module: account_reports
 #: model:account.report.column,name:account_reports.aged_payable_report_period4
 #: model:account.report.column,name:account_reports.aged_receivable_report_period4
 msgid "Period 4"
-msgstr ""
+msgstr "Хугацаа 4"
 
 #. module: account_reports
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/account_report/filters/filter_comparison.xml:0
 msgid "Period order"
-msgstr ""
+msgstr "Хугацааны дараалал"
 
 #. module: account_reports
 #: model:ir.model.fields,field_description:account_reports.field_res_config_settings__account_tax_periodicity
@@ -3022,7 +3050,7 @@ msgstr "Сарын мөчлөгтэй"
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/account_report/filters/filters.js:0
 msgid "Periods"
-msgstr ""
+msgstr "Хугацаанууд"
 
 #. module: account_reports
 #. odoo-javascript
@@ -3036,19 +3064,19 @@ msgstr "Төлөвлөгөө"
 #: code:addons/account_reports/models/budget.py:0
 #: code:addons/account_reports/static/src/components/account_report/filters/filters.js:0
 msgid "Please enter a valid budget name."
-msgstr ""
+msgstr "Төсвийн зөв нэр оруулна уу."
 
 #. module: account_reports
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/multicurrency_revaluation_report/filters/filters.js:0
 msgid "Please enter a valid number."
-msgstr ""
+msgstr "Зөв тоо оруулна уу."
 
 #. module: account_reports
 #. odoo-python
 #: code:addons/account_reports/wizard/account_report_send.py:0
 msgid "Please select a mail template to send multiple statements."
-msgstr ""
+msgstr "Олон хуулга илгээхийн тулд мэйл загвар сонгоно уу."
 
 #. module: account_reports
 #. odoo-python
@@ -3057,6 +3085,8 @@ msgid ""
 "Please select the main company and its branches in the company selector to "
 "proceed."
 msgstr ""
+"Үргэлжлүүлэхийн тулд компани сонгогчоос үндсэн компани болон түүний "
+"салбаруудыг сонгоно уу."
 
 #. module: account_reports
 #. odoo-python
@@ -3068,7 +3098,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/account_reports/models/account_deferred_reports.py:0
 msgid "Please set the deferred journal in the accounting settings."
-msgstr ""
+msgstr "Санхүүгийн тохиргоонд хойшлуулсан журнал тохируулна уу."
 
 #. module: account_reports
 #. odoo-python
@@ -3133,7 +3163,7 @@ msgstr "Өмнөх мөчлөг"
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/account_report/filters/filter_comparison.xml:0
 msgid "Previous Periods"
-msgstr ""
+msgstr "Өмнөх хугацаанууд"
 
 #. module: account_reports
 #. odoo-javascript
@@ -3145,7 +3175,7 @@ msgstr "Өмнөх жил"
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/account_report/filters/filter_comparison.xml:0
 msgid "Previous Years"
-msgstr ""
+msgstr "Өмнөх жилүүд"
 
 #. module: account_reports
 #: model:account.report.line,name:account_reports.account_financial_retained_earnings_line_2
@@ -3160,7 +3190,7 @@ msgstr "Өнгөрсөн жилийн хуримтлагдсан ашиг"
 #. module: account_reports
 #: model_terms:ir.ui.view,arch_db:account_reports.account_report_send_form
 msgid "Print & Send"
-msgstr ""
+msgstr "Хэвлэх & Илгээх"
 
 #. module: account_reports
 #. odoo-python
@@ -3174,6 +3204,8 @@ msgid ""
 "Proceed with caution as there might be an existing adjustment for this "
 "period ("
 msgstr ""
+"Энэ хугацаанд тохируулга аль хэдийн байж болзошгүй тул болгоомжтой "
+"үргэлжлүүлнэ үү ("
 
 #. module: account_reports
 #. odoo-javascript
@@ -3210,7 +3242,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/account_reports/wizard/multicurrency_revaluation.py:0
 msgid "Provision for %(for_cur)s (1 %(comp_cur)s = %(rate)s %(for_cur)s)"
-msgstr ""
+msgstr "%(for_cur)s-ийн нөөц (1 %(comp_cur)s = %(rate)s %(for_cur)s)"
 
 #. module: account_reports
 #. odoo-javascript
@@ -3281,19 +3313,19 @@ msgstr "Тайлангийн нэр"
 #. module: account_reports
 #: model:ir.model.fields,field_description:account_reports.field_account_report_send__report_options
 msgid "Report Options"
-msgstr ""
+msgstr "Тайлангийн сонголтууд"
 
 #. module: account_reports
 #. odoo-python
 #: code:addons/account_reports/models/account_report.py:0
 msgid "Report lines mentioning the account code"
-msgstr ""
+msgstr "Дансны кодыг дурдсан тайлангийн мөрүүд"
 
 #. module: account_reports
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/account_report/filters/filter_variant.xml:0
 msgid "Report:"
-msgstr ""
+msgstr "Тайлан:"
 
 #. module: account_reports
 #: model_terms:ir.ui.view,arch_db:account_reports.res_config_settings_view_form
@@ -3308,7 +3340,7 @@ msgstr "Тайлан"
 #. module: account_reports
 #: model_terms:ir.ui.view,arch_db:account_reports.account_report_line_form
 msgid "Reset to Standard"
-msgstr ""
+msgstr "Стандарт руу буцаах"
 
 #. module: account_reports
 #: model:account.report.line,name:account_reports.account_financial_retained_earnings0
@@ -3335,7 +3367,7 @@ msgstr "Эсрэг бичилтийн огноо"
 #. odoo-python
 #: code:addons/account_reports/models/account_deferred_reports.py:0
 msgid "Reversal of Grouped Deferral Entry of %s"
-msgstr ""
+msgstr "%s-ийн бүлэглэсэн хойшлуулалтын бичилтийн буцаалт"
 
 #. module: account_reports
 #. odoo-python
@@ -3368,7 +3400,7 @@ msgstr "Хайх..."
 #. module: account_reports
 #: model_terms:ir.ui.view,arch_db:account_reports.account_report_form
 msgid "Sections"
-msgstr ""
+msgstr "Хэсгүүд"
 
 #. module: account_reports
 #. odoo-python
@@ -3381,17 +3413,17 @@ msgstr "Илгээх"
 #. odoo-python
 #: code:addons/account_reports/models/account_partner_ledger.py:0
 msgid "Send %s Statement"
-msgstr ""
+msgstr "%s хуулга илгээх"
 
 #. module: account_reports
 #: model:ir.model.fields,field_description:account_reports.field_account_report__send_and_print_values
 msgid "Send And Print Values"
-msgstr ""
+msgstr "Илгээх ба хэвлэх утгууд"
 
 #. module: account_reports
 #: model:ir.model.fields,field_description:account_reports.field_account_report_send__send_mail_readonly
 msgid "Send Mail Readonly"
-msgstr ""
+msgstr "Имэйл илгээх зөвхөн унших"
 
 #. module: account_reports
 #. odoo-python
@@ -3402,7 +3434,7 @@ msgstr ""
 #. module: account_reports
 #: model:ir.actions.server,name:account_reports.ir_cron_account_report_send_ir_actions_server
 msgid "Send account reports automatically"
-msgstr ""
+msgstr "Санхүүгийн тайланг автоматаар илгээх"
 
 #. module: account_reports
 #. odoo-python
@@ -3414,7 +3446,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/account_reports/wizard/account_report_send.py:0
 msgid "Sending statements"
-msgstr ""
+msgstr "Хуулга илгээж байна"
 
 #. module: account_reports
 #: model:ir.model.fields,field_description:account_reports.field_account_report_budget__sequence
@@ -3435,7 +3467,7 @@ msgstr "Шалгасан болгох"
 #. module: account_reports
 #: model_terms:ir.ui.view,arch_db:account_reports.duplicated_vat_partner_tree_view
 msgid "Set as main"
-msgstr ""
+msgstr "Үндсэн болгох"
 
 #. module: account_reports
 #: model:account.report.line,name:account_reports.account_financial_report_executivesummary_st_cash_forecast0
@@ -3446,41 +3478,41 @@ msgstr "Богино хугацааны мөнгөн төлөвлөлт"
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/aged_partner_balance/filter_extra_options.xml:0
 msgid "Show Account"
-msgstr ""
+msgstr "Данс харуулах"
 
 #. module: account_reports
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/account_report/filters/filter_budgets.xml:0
 msgid "Show All Accounts"
-msgstr ""
+msgstr "Бүх дансыг харуулах"
 
 #. module: account_reports
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/aged_partner_balance/filter_extra_options.xml:0
 msgid "Show Currency"
-msgstr ""
+msgstr "Валют харуулах"
 
 #. module: account_reports
 #: model:ir.model.fields,field_description:account_reports.field_account_multicurrency_revaluation_wizard__show_warning_move_id
 msgid "Show Warning Move"
-msgstr ""
+msgstr "Гүйлгээний анхааруулга харуулах"
 
 #. module: account_reports
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/deferred_reports/warnings.xml:0
 msgid "Show already generated deferrals."
-msgstr ""
+msgstr "Аль хэдийн үүсгэсэн хойшлуулалтыг харуулах."
 
 #. module: account_reports
 #: model:ir.model.fields.selection,name:account_reports.selection__account_report_send__mode__single
 msgid "Single Recipient"
-msgstr ""
+msgstr "Нэг хүлээн авагч"
 
 #. module: account_reports
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/bank_reconciliation_report/warnings.xml:0
 msgid "Some"
-msgstr ""
+msgstr "Зарим"
 
 #. module: account_reports
 #. odoo-javascript
@@ -3510,12 +3542,14 @@ msgid ""
 "Specify an Accounting Firm that will act as a representative when exporting "
 "reports."
 msgstr ""
+"Тайлан экспортлох үед төлөөлөгчөөр ажиллах нягтлан бодох бүртгэлийн пүүсийг "
+"заана уу."
 
 #. module: account_reports
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/account_report/filters/filter_extra_options.xml:0
 msgid "Split Horizontally"
-msgstr ""
+msgstr "Хэвтээ байдлаар хуваах"
 
 #. module: account_reports
 #: model:ir.model.fields,field_description:account_reports.field_account_report__tax_closing_start_date
@@ -3543,13 +3577,13 @@ msgstr "Хуулга"
 #. odoo-python
 #: code:addons/account_reports/wizard/account_report_send.py:0
 msgid "Statements are being sent in the background."
-msgstr ""
+msgstr "Хуулгуудыг арын горимд илгээж байна."
 
 #. module: account_reports
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/account_report/line/popover/debug_popover.xml:0
 msgid "Subformula"
-msgstr ""
+msgstr "Дэд томьёо"
 
 #. module: account_reports
 #: model:ir.model.fields,field_description:account_reports.field_account_report_send__mail_subject
@@ -3565,7 +3599,7 @@ msgstr "Гарчиг..."
 #. odoo-python
 #: code:addons/account_reports/models/account_journal_report.py:0
 msgid "T: %s"
-msgstr ""
+msgstr "Т: %s"
 
 #. module: account_reports
 #. odoo-javascript
@@ -3586,7 +3620,7 @@ msgstr "Татварын дүн"
 #. module: account_reports
 #: model_terms:ir.ui.view,arch_db:account_reports.pdf_journal_report_taxes_summary
 msgid "Tax Applied"
-msgstr ""
+msgstr "Хэрэглэсэн татвар"
 
 #. module: account_reports
 #: model:ir.model.fields,field_description:account_reports.field_account_bank_statement_line__tax_closing_alert
@@ -3621,7 +3655,7 @@ msgstr "Татварын ID"
 #: model_terms:ir.ui.view,arch_db:account_reports.company_information
 #: model_terms:ir.ui.view,arch_db:account_reports.tax_information_customer_report
 msgid "Tax ID:"
-msgstr ""
+msgstr "Татварын ID:"
 
 #. module: account_reports
 #. odoo-python
@@ -3662,31 +3696,31 @@ msgstr ""
 #: model:ir.actions.client,name:account_reports.action_account_report_gt
 #: model:ir.ui.menu,name:account_reports.menu_action_account_report_gt
 msgid "Tax Return"
-msgstr ""
+msgstr "Татварын тайлан"
 
 #. module: account_reports
 #: model_terms:ir.ui.view,arch_db:account_reports.res_config_settings_view_form
 msgid "Tax Return Periodicity"
-msgstr ""
+msgstr "Татварын тайлангийн давтамж"
 
 #. module: account_reports
 #: model:ir.model,name:account_reports.model_account_tax_unit
 #: model_terms:ir.ui.view,arch_db:account_reports.view_tax_unit_form
 msgid "Tax Unit"
-msgstr ""
+msgstr "Татварын нэгж"
 
 #. module: account_reports
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/account_report/filters/filter_tax_unit.xml:0
 msgid "Tax Unit:"
-msgstr ""
+msgstr "Татварын нэгж:"
 
 #. module: account_reports
 #: model:ir.actions.act_window,name:account_reports.action_view_tax_units
 #: model:ir.model.fields,field_description:account_reports.field_res_company__account_tax_unit_ids
 #: model:ir.ui.menu,name:account_reports.menu_view_tax_units
 msgid "Tax Units"
-msgstr ""
+msgstr "Татварын нэгжүүд"
 
 #. module: account_reports
 #: model:ir.model.fields,field_description:account_reports.field_mail_activity__account_tax_closing_params
@@ -3734,23 +3768,25 @@ msgid ""
 "Technical field indicating whether Fiscal Positions exist for all companies "
 "in the unit"
 msgstr ""
+"Нэгжийн бүх компанид татварын тайлангийн тохируулга байгаа эсэхийг заах "
+"техникийн талбар"
 
 #. module: account_reports
 #: model:ir.model,name:account_reports.model_ir_actions_account_report_download
 msgid "Technical model for accounting report downloads"
-msgstr ""
+msgstr "Санхүүгийн тайлан татах техникийн модел"
 
 #. module: account_reports
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/account_report/ellipsis/ellipsis.js:0
 msgid "Text copied"
-msgstr ""
+msgstr "Текст хуулагдлаа"
 
 #. module: account_reports
 #. odoo-python
 #: code:addons/account_reports/models/account_report.py:0
 msgid "The Accounts Coverage Report is not available for this report."
-msgstr ""
+msgstr "Энэ тайланд дансны хамрах хүрээний тайлан боломжгүй."
 
 #. module: account_reports
 #. odoo-javascript
@@ -3784,6 +3820,8 @@ msgid ""
 "The country detected for this VAT number does not match the one set on this "
 "Tax Unit."
 msgstr ""
+"Энэ НӨАТ-ын дугаараас тодорхойлсон улс энэ татварын нэгжид тохируулсан "
+"улстай таарахгүй байна."
 
 #. module: account_reports
 #: model:ir.model.fields,help:account_reports.field_account_tax_unit__country_id
@@ -3791,12 +3829,14 @@ msgid ""
 "The country in which this tax unit is used to group your companies' tax "
 "reports declaration."
 msgstr ""
+"Энэ татварын нэгжийг компаниудын татварын тайлангийн мэдүүлгийг бүлэглэхэд "
+"ашигладаг улс."
 
 #. module: account_reports
 #. odoo-python
 #: code:addons/account_reports/models/account_multicurrency_revaluation_report.py:0
 msgid "The currency rate cannot be equal to zero"
-msgstr ""
+msgstr "Валютын ханш тэгтэй тэнцүү байж болохгүй"
 
 #. module: account_reports
 #. odoo-javascript
@@ -3831,24 +3871,24 @@ msgstr ""
 #. module: account_reports
 #: model:ir.model.fields,help:account_reports.field_account_tax_unit__vat
 msgid "The identifier to be used when submitting a report for this unit."
-msgstr ""
+msgstr "Энэ нэгжийн тайланг илгээхэд ашиглах таних дугаар."
 
 #. module: account_reports
 #. odoo-python
 #: code:addons/account_reports/models/account_tax.py:0
 msgid "The main company of a tax unit has to be part of it."
-msgstr ""
+msgstr "Татварын нэгжийн үндсэн компани тухайн нэгжид багтсан байх ёстой."
 
 #. module: account_reports
 #: model:ir.model.fields,help:account_reports.field_res_company__account_tax_unit_ids
 msgid "The tax units this company belongs to."
-msgstr ""
+msgstr "Энэ компанийн харьяалагддаг татварын нэгжүүд."
 
 #. module: account_reports
 #. odoo-python
 #: code:addons/account_reports/models/account_report.py:0
 msgid "The used operator is not supported for this expression."
-msgstr ""
+msgstr "Энэ илэрхийлэлд ашигласан операторыг дэмжихгүй."
 
 #. module: account_reports
 #. odoo-javascript
@@ -3861,12 +3901,13 @@ msgstr "Энд"
 #: code:addons/account_reports/wizard/account_report_send.py:0
 msgid "There are currently reports waiting to be sent, please try again later."
 msgstr ""
+"Одоогоор илгээхийг хүлээж буй тайлангууд байна, дараа дахин оролдоно уу."
 
 #. module: account_reports
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/account_report/account_report.xml:0
 msgid "There is no data to display for the given filters."
-msgstr ""
+msgstr "Өгөгдсөн шүүлтүүрээр харуулах өгөгдөл алга."
 
 #. module: account_reports
 #. odoo-python
@@ -3875,6 +3916,8 @@ msgid ""
 "This account exists in the Chart of Accounts but is not mentioned in any "
 "line of the report"
 msgstr ""
+"Энэ данс дансны модонд байгаа боловч тайлангийн аль ч мөрөнд дурдагдаагүй "
+"байна"
 
 #. module: account_reports
 #. odoo-python
@@ -3883,18 +3926,19 @@ msgid ""
 "This account is reported in a line of the report but does not exist in the "
 "Chart of Accounts"
 msgstr ""
+"Энэ данс тайлангийн мөрөнд тусгагдсан боловч дансны модонд байхгүй байна"
 
 #. module: account_reports
 #. odoo-python
 #: code:addons/account_reports/models/account_report.py:0
 msgid "This account is reported in multiple lines of the report"
-msgstr ""
+msgstr "Энэ данс тайлангийн олон мөрөнд тусгагдсан байна"
 
 #. module: account_reports
 #. odoo-python
 #: code:addons/account_reports/models/account_report.py:0
 msgid "This account is reported multiple times on the same line of the report"
-msgstr ""
+msgstr "Энэ данс тайлангийн нэг мөрөнд олон удаа тусгагдсан байна"
 
 #. module: account_reports
 #: model_terms:ir.ui.view,arch_db:account_reports.res_config_settings_view_form
@@ -3909,6 +3953,8 @@ msgid ""
 "This company is part of a tax unit. You're currently not viewing the whole "
 "unit."
 msgstr ""
+"Энэ компани татварын нэгжид багтдаг. Та одоогоор нэгжийг бүхэлд нь харахгүй "
+"байна."
 
 #. module: account_reports
 #. odoo-javascript
@@ -3917,12 +3963,14 @@ msgid ""
 "This line and all its children will be deleted. Are you sure you want to "
 "proceed?"
 msgstr ""
+"Энэ мөр болон түүний бүх дэд мөр устгагдана. Үргэлжлүүлэхдээ итгэлтэй байна "
+"уу?"
 
 #. module: account_reports
 #. odoo-javascript
 #: code:addons/account_reports/static/src/widgets/account_report_x2many/account_report_x2many.xml:0
 msgid "This line is out of sequence."
-msgstr ""
+msgstr "Энэ мөр дарааллаас гадуур байна."
 
 #. module: account_reports
 #. odoo-javascript
@@ -3931,22 +3979,24 @@ msgid ""
 "This line is placed before its parent, which is not allowed. You can fix it "
 "by dragging it to the proper position."
 msgstr ""
+"Энэ мөр эцэг мөрөөсөө өмнө байрласан тул зөвшөөрөхгүй. Зөв байрлал руу чирж "
+"засах боломжтой."
 
 #. module: account_reports
 #: model_terms:ir.ui.view,arch_db:account_reports.account_report_line_form
 msgid "This line uses a custom user-defined 'Group By' value."
-msgstr ""
+msgstr "Энэ мөр хэрэглэгчийн тодорхойлсон тусгай 'Бүлэглэлт' утга ашигладаг."
 
 #. module: account_reports
 #: model_terms:ir.ui.view,arch_db:account_reports.account_report_form
 msgid "This option hides lines with a value of 0"
-msgstr ""
+msgstr "Энэ сонголт 0 утгатай мөрүүдийг нууна"
 
 #. module: account_reports
 #. odoo-python
 #: code:addons/account_reports/models/account_report.py:0
 msgid "This report already has a menuitem."
-msgstr ""
+msgstr "Энэ тайлан аль хэдийн цэсийн зүйлтэй байна."
 
 #. module: account_reports
 #. odoo-javascript
@@ -3955,12 +4005,13 @@ msgid ""
 "This report contains inconsistencies. The affected lines are marked with a "
 "warning."
 msgstr ""
+"Энэ тайланд зөрчил байна. Нөлөөлөгдсөн мөрүүдийг анхааруулгаар тэмдэглэсэн."
 
 #. module: account_reports
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/multicurrency_revaluation_report/warnings.xml:0
 msgid "This report only displays the data of the active company."
-msgstr ""
+msgstr "Энэ тайлан зөвхөн идэвхтэй компанийн өгөгдлийг харуулна."
 
 #. module: account_reports
 #: model_terms:ir.ui.view,arch_db:account_reports.account_report_form
@@ -3978,12 +4029,15 @@ msgid ""
 "using different currencies,\n"
 "        which can lead the report to be unbalanced."
 msgstr ""
+"Энэ тайлан өөр өөр валюттай олон компанийг нэгтгэхдээ CTA хөрвүүлэх аргыг "
+"ашигладаг,\n"
+"        энэ нь тайланг тэнцээгүй болгож болзошгүй."
 
 #. module: account_reports
 #. odoo-python
 #: code:addons/account_reports/models/account_report.py:0
 msgid "This subformula references an unknown expression: %s"
-msgstr ""
+msgstr "Энэ дэд томьёо үл мэдэгдэх илэрхийлэлд хандаж байна: %s"
 
 #. module: account_reports
 #. odoo-python
@@ -3992,6 +4046,8 @@ msgid ""
 "This tag is reported in a line of the report but is not linked to any "
 "account of the Chart of Accounts"
 msgstr ""
+"Энэ пайз тайлангийн мөрөнд тусгагдсан боловч дансны модны аль ч данстай "
+"холбогдоогүй байна"
 
 #. module: account_reports
 #: model_terms:ir.ui.view,arch_db:account_reports.view_move_form_vat_return
@@ -4030,7 +4086,7 @@ msgstr "Нийт %s"
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/account_report/filters/filters.js:0
 msgid "Trade Partners"
-msgstr ""
+msgstr "Худалдааны харилцагчид"
 
 #. module: account_reports
 #: model:account.report.line,name:account_reports.transaction_without_statement
@@ -4047,7 +4103,7 @@ msgstr "Шалгах баланс"
 #. module: account_reports
 #: model:ir.model,name:account_reports.model_account_trial_balance_report_handler
 msgid "Trial Balance Custom Handler"
-msgstr ""
+msgstr "Шалгах балансын тайлан боловсруулагч"
 
 #. module: account_reports
 #. odoo-python
@@ -4062,6 +4118,7 @@ msgid ""
 "Trying to dispatch an action on a report not compatible with the provided "
 "options."
 msgstr ""
+"Өгөгдсөн сонголтуудтай нийцэхгүй тайланд үйлдэл илгээхийг оролдож байна."
 
 #. module: account_reports
 #. odoo-python
@@ -4069,19 +4126,21 @@ msgstr ""
 msgid ""
 "Trying to expand a group for a line which was not generated by a report "
 "line: %s"
-msgstr ""
+msgstr "Тайлангийн мөрөөс үүсээгүй мөрийн бүлгийг дэлгэхийг оролдож байна: %s"
 
 #. module: account_reports
 #. odoo-python
 #: code:addons/account_reports/models/account_report.py:0
 msgid "Trying to expand a line without an expansion function."
-msgstr ""
+msgstr "Дэлгэх функцгүй мөрийг дэлгэхийг оролдож байна."
 
 #. module: account_reports
 #. odoo-python
 #: code:addons/account_reports/models/account_report.py:0
 msgid "Trying to expand groupby results on lines without a groupby value."
 msgstr ""
+"Бүлэглэлтийн утгагүй мөрүүд дээр бүлэглэлтийн үр дүнг дэлгэхийг оролдож "
+"байна."
 
 #. module: account_reports
 #: model:account.report.line,name:account_reports.account_financial_unaffected_earnings0
@@ -4117,13 +4176,13 @@ msgstr "Үл мэдэх харилцагч"
 #. odoo-python
 #: code:addons/account_reports/models/account_report.py:0
 msgid "Unknown bound criterium: %s"
-msgstr ""
+msgstr "Үл мэдэгдэх хязгаарын шалгуур: %s"
 
 #. module: account_reports
 #. odoo-python
 #: code:addons/account_reports/models/account_report.py:0
 msgid "Unknown date scope: %s"
-msgstr ""
+msgstr "Үл мэдэгдэх огнооны хүрээ: %s"
 
 #. module: account_reports
 #: model:account.report,name:account_reports.multicurrency_revaluation_report
@@ -4179,7 +4238,7 @@ msgstr "Банкны хуулга харах"
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/account_report/line_cell/popover/carryover_popover.xml:0
 msgid "View Carryover Lines"
-msgstr ""
+msgstr "Шилжүүлгийн мөрүүдийг харах"
 
 #. module: account_reports
 #. odoo-python
@@ -4216,7 +4275,7 @@ msgstr "Анхааруулга"
 #: model_terms:ir.ui.view,arch_db:account_reports.res_config_settings_view_form
 msgid ""
 "When ticked, totals and subtotals appear below the sections of the report"
-msgstr ""
+msgstr "Чагталсан үед нийт болон дэд дүн тайлангийн хэсгүүдийн доор харагдана"
 
 #. module: account_reports
 #: model:ir.model.fields,help:account_reports.field_res_company__totals_below_sections
@@ -4232,7 +4291,7 @@ msgstr ""
 msgid ""
 "Whether or not we have to make provisions for the selected foreign "
 "currencies."
-msgstr ""
+msgstr "Сонгосон гадаад валютуудад нөөц үүсгэх шаардлагатай эсэх."
 
 #. module: account_reports
 #. odoo-javascript
@@ -4259,13 +4318,13 @@ msgstr ""
 #. odoo-python
 #: code:addons/account_reports/models/account_report.py:0
 msgid "Wrong format for if_other_expr_above/if_other_expr_below formula: %s"
-msgstr ""
+msgstr "if_other_expr_above/if_other_expr_below томьёоны формат буруу байна: %s"
 
 #. module: account_reports
 #. odoo-python
 #: code:addons/account_reports/models/account_report.py:0
 msgid "XLSX"
-msgstr ""
+msgstr "XLSX"
 
 #. module: account_reports
 #. odoo-javascript
@@ -4285,7 +4344,7 @@ msgstr "Тийм"
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/multicurrency_revaluation_report/warnings.xml:0
 msgid "You are using custom exchange rates."
-msgstr ""
+msgstr "Та тусгай валютын ханш ашиглаж байна."
 
 #. module: account_reports
 #. odoo-python
@@ -4297,7 +4356,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/account_reports/models/account_move_line.py:0
 msgid "You cannot add taxes on a tax closing move line."
-msgstr ""
+msgstr "Татварын хаалтын гүйлгээний мөрөнд татвар нэмэх боломжгүй."
 
 #. module: account_reports
 #. odoo-python
@@ -4305,13 +4364,13 @@ msgstr ""
 msgid ""
 "You cannot generate entries for a period that does not end at the end of the "
 "month."
-msgstr ""
+msgstr "Сарын төгсгөлд дуусахгүй хугацаанд бичилт үүсгэх боломжгүй."
 
 #. module: account_reports
 #. odoo-python
 #: code:addons/account_reports/models/account_deferred_reports.py:0
 msgid "You cannot generate entries for a period that is locked."
-msgstr ""
+msgstr "Түгжигдсэн хугацаанд бичилт үүсгэх боломжгүй."
 
 #. module: account_reports
 #. odoo-python
@@ -4329,18 +4388,21 @@ msgid ""
 "values impacting the tax report of a locked period. Please change the "
 "following lock dates to proceed: %(lock_date_info)s."
 msgstr ""
+"Энэ хаалтын бичилтийг ноорог болгох нь түгжигдсэн хугацааны татварын тайланд "
+"нөлөөлөх шилжүүлгийн утгуудыг устгах тул боломжгүй. Үргэлжлүүлэхийн тулд "
+"дараах түгжих огноог өөрчилнө үү: %(lock_date_info)s."
 
 #. module: account_reports
 #. odoo-python
 #: code:addons/account_reports/models/account_report.py:0
 msgid "You cannot update this value as it's locked by: %s"
-msgstr ""
+msgstr "Энэ утга дараахаар түгжигдсэн тул шинэчлэх боломжгүй: %s"
 
 #. module: account_reports
 #. odoo-python
 #: code:addons/account_reports/models/account_multicurrency_revaluation_report.py:0
 msgid "You need to activate more than one currency to access this report."
-msgstr ""
+msgstr "Энэ тайланд хандахын тулд нэгээс олон валют идэвхжүүлэх шаардлагатай."
 
 #. module: account_reports
 #. odoo-python
@@ -4355,13 +4417,13 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:account_reports.pdf_export_main
 #: model_terms:ir.ui.view,arch_db:account_reports.pdf_export_main_customer_report
 msgid "[Draft]"
-msgstr ""
+msgstr "[Ноорог]"
 
 #. module: account_reports
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/sales_report/warnings.xml:0
 msgid "addressed to"
-msgstr ""
+msgstr "хүлээн авагч:"
 
 #. module: account_reports
 #. odoo-javascript
@@ -4406,13 +4468,13 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/bank_reconciliation_report/warnings.xml:0
 msgid "have a starting balance different from the previous ending balance."
-msgstr ""
+msgstr "өмнөх эцсийн үлдэгдлээс өөр эхний үлдэгдэлтэй байна."
 
 #. module: account_reports
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/account_report/line_cell/popover/carryover_popover.xml:0
 msgid "in the next period."
-msgstr ""
+msgstr "дараагийн хугацаанд."
 
 #. module: account_reports
 #. odoo-javascript
@@ -4447,13 +4509,13 @@ msgstr "б/гүй"
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/sales_report/warnings.xml:0
 msgid "partners"
-msgstr ""
+msgstr "харилцагч"
 
 #. module: account_reports
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/account_report/warnings.xml:0
 msgid "prior or included in this period."
-msgstr ""
+msgstr "энэ хугацааны өмнөх эсвэл түүнд багтсан."
 
 #. module: account_reports
 #: model:ir.model.fields.selection,name:account_reports.selection__res_company__account_tax_periodicity__trimester
@@ -4469,24 +4531,24 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/bank_reconciliation_report/warnings.xml:0
 msgid "statements"
-msgstr ""
+msgstr "хуулга"
 
 #. module: account_reports
 #: model_terms:ir.ui.view,arch_db:account_reports.view_tax_unit_form
 msgid "synchronize fiscal positions"
-msgstr ""
+msgstr "татварын тайлангийн тохируулгыг ижилсүүлэх"
 
 #. module: account_reports
 #. odoo-python
 #: code:addons/account_reports/models/account_tax.py:0
 msgid "tax unit [%s]"
-msgstr ""
+msgstr "татварын нэгж [%s]"
 
 #. module: account_reports
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/sales_report/warnings.xml:0
 msgid "that are not established abroad."
-msgstr ""
+msgstr "гадаадад байгуулагдаагүй."
 
 #. module: account_reports
 #. odoo-javascript
@@ -4511,7 +4573,7 @@ msgstr "ноорог ажил гүйлгээ"
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/account_report/line_cell/popover/carryover_popover.xml:0
 msgid "were carried over to this line from previous period."
-msgstr ""
+msgstr "өмнөх хугацаанаас энэ мөрөнд шилжүүлсэн."
 
 #. module: account_reports
 #. odoo-javascript
@@ -4523,25 +4585,25 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/sales_report/warnings.xml:0
 msgid "who are not established in any of the EC countries."
-msgstr ""
+msgstr "ЕХ-ны аль ч улсад байгуулагдаагүй."
 
 #. module: account_reports
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/account_report/line_cell/popover/carryover_popover.xml:0
 msgid "will be carried over to"
-msgstr ""
+msgstr "дараах руу шилжүүлнэ:"
 
 #. module: account_reports
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/account_report/line_cell/popover/carryover_popover.xml:0
 msgid "will be carried over to this line in the next period."
-msgstr ""
+msgstr "дараагийн хугацаанд энэ мөрөнд шилжүүлнэ."
 
 #. module: account_reports
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/sales_report/warnings.xml:0
 msgid "without a valid intra-community VAT number."
-msgstr ""
+msgstr "ЕХ-ны доторх хүчинтэй НӨАТ-ын дугааргүй."
 
 #. module: account_reports
 #: model:mail.template,subject:account_reports.email_template_customer_statement
@@ -4555,4 +4617,4 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/multicurrency_revaluation_report/warnings.xml:0
 msgid "⇒ Reset to Odoo’s Rate"
-msgstr ""
+msgstr "⇒ Odoo-гийн ханш руу буцаах"

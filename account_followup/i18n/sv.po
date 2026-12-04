@@ -25,8 +25,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-10 18:48+0000\n"
-"PO-Revision-Date: 2026-04-29 19:53+0000\n"
+"POT-Creation-Date: 2026-11-06 17:49+0000\n"
+"PO-Revision-Date: 2026-11-10 09:33+0000\n"
 "Last-Translator: Hanna Kharraziha <hakha@odoo.com>\n"
 "Language-Team: Swedish <https://translate.odoo.com/projects/odoo-18/"
 "account_followup/sv/>\n"
@@ -35,7 +35,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.17\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: account_followup
 #. odoo-python
@@ -128,6 +128,51 @@ msgid ""
 "                </div>\n"
 "            "
 msgstr ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"                    <p style=\"margin: 0px; padding: 0px;\">\n"
+"                        <t t-if=\"object.id != "
+"object.commercial_partner_id.id\">Hej <t t-out=\"object.name or ''\"/> (<t t-"
+"out=\"object.commercial_partner_id.name or ''\"/>),</t>\n"
+"                        <t t-else=\"\">Hej <t t-out=\"object.name or ''\"/>,"
+"</t>\n"
+"                        <br/>\n"
+"                        Vi har lagt märke till att det finns ett "
+"&nbsp;obetalt belopp på <t t-"
+"out=\"format_amount(object.total_overdue_followup, object.currency_id) or "
+"''\"/>\n"
+"                        <br/>\n"
+"                        Vi begär härmed att åtgärder vidtas för att reglera "
+"beloppet inom de kommande 8 dagarna.\n"
+"                        <br/>\n"
+"                        </p><div t-if=\"object._show_pay_now_button()\" "
+"class=\"d-flex\">\n"
+"                            <a t-att-href=\"'/my/invoices/overdue'\" "
+"class=\"btn btn-primary\">Betala nu</a>\n"
+"                        </div>\n"
+"                        Om betalningen redan har utfärdats, vänligen "
+"ignorera det här meddelandet.\n"
+"                        Vår ekonomiavdelning finns tillgänglig, vänligen "
+"kontakta dem eventuella frågor eller funderingar.\n"
+"                        <br/>\n"
+"                        Tack för fortsatt samarbete.\n"
+"                        <br/>\n"
+"                        Med vänliga hälsningar,\n"
+"                        <t t-if=\"not "
+"is_html_empty(object._get_followup_responsible().signature)\">\n"
+"                            <br/>\n"
+"                            <t t-"
+"out=\"object._get_followup_responsible().signature\"/>\n"
+"                        </t>\n"
+"                        <t t-else=\"\">\n"
+"                            <br/>\n"
+"                            --\n"
+"                            <br/>\n"
+"                            <t t-"
+"out=\"object._get_followup_responsible().name\"/>\n"
+"                        </t>\n"
+"                    \n"
+"                </div>\n"
+"            "
 
 #. module: account_followup
 #: model:mail.template,body_html:account_followup.demo_followup_email_template_4
@@ -174,8 +219,8 @@ msgstr ""
 "                        <t t-if=\"object.id != "
 "object.commercial_partner_id.id\">Dear <t t-out=\"object.name or ''\"/> (<t "
 "t-out=\"object.commercial_partner_id.name or ''\"/>),</t>\n"
-"                        <t t-else=\"\">Hej <t t-out=\"object.name or ''\"/>"
-",</t>\n"
+"                        <t t-else=\"\">Hej <t t-out=\"object.name or ''\"/>,"
+"</t>\n"
 "                        <br/>\n"
 "                        Trots flera påminnelser finns det fortfarande "
 "obetalda fakturor på ditt konto.\n"
@@ -188,18 +233,18 @@ msgstr ""
 "                        <br/>\n"
 "                        Med vänliga hälsningar,\n"
 "                        <br/>\n"
-"                        <t t-if=\"not is_html_empty"
-"(object._get_followup_responsible().signature)\">\n"
+"                        <t t-if=\"not "
+"is_html_empty(object._get_followup_responsible().signature)\">\n"
 "                            <br/>\n"
-"                            <t t-out=\"object._get_followup_responsible()"
-".signature\"/>\n"
+"                            <t t-"
+"out=\"object._get_followup_responsible().signature\"/>\n"
 "                        </t>\n"
 "                        <t t-else=\"\">\n"
 "                            <br/>\n"
 "                            --\n"
 "                            <br/>\n"
-"                            <t t-out=\"object._get_followup_responsible()"
-".name\"/>\n"
+"                            <t t-"
+"out=\"object._get_followup_responsible().name\"/>\n"
 "                        </t>\n"
 "                    </p>\n"
 "                </div>\n"
@@ -254,8 +299,8 @@ msgstr ""
 "                        <t t-if=\"object.id != "
 "object.commercial_partner_id.id\">Dear <t t-out=\"object.name or ''\"/> (<t "
 "t-out=\"object.commercial_partner_id.name or ''\"/>),</t>\n"
-"                        <t t-else=\"\">Hej <t t-out=\"object.name or ''\"/>"
-",</t>\n"
+"                        <t t-else=\"\">Hej <t t-out=\"object.name or ''\"/>,"
+"</t>\n"
 "                        <br/>\n"
 "                        Ditt konto har obetalda fakturor som är väldigt "
 "försenade, trots upprepade påminnelser.\n"
@@ -272,18 +317,18 @@ msgstr ""
 "                        Information om de obetalda fakturorna finns nedan.\n"
 "                        <br/>\n"
 "                        Med vänliga hälsningar,\n"
-"                        <t t-if=\"not is_html_empty"
-"(object._get_followup_responsible().signature)\">\n"
+"                        <t t-if=\"not "
+"is_html_empty(object._get_followup_responsible().signature)\">\n"
 "                            <br/>\n"
-"                            <t t-out=\"object._get_followup_responsible()"
-".signature\"/>\n"
+"                            <t t-"
+"out=\"object._get_followup_responsible().signature\"/>\n"
 "                        </t>\n"
 "                        <t t-else=\"\">\n"
 "                            <br/>\n"
 "                            --\n"
 "                            <br/>\n"
-"                            <t t-out=\"object._get_followup_responsible()"
-".name\"/>\n"
+"                            <t t-"
+"out=\"object._get_followup_responsible().name\"/>\n"
 "                        </t>\n"
 "                    </p>\n"
 "                </div>\n"
@@ -292,7 +337,7 @@ msgstr ""
 #. module: account_followup
 #: model_terms:ir.ui.view,arch_db:account_followup.res_partner_view_form
 msgid "<span class=\"o_stat_text\">Customer Statement</span>"
-msgstr ""
+msgstr "<span class=\"o_stat_text\">Kontoutdrag för kund</span>"
 
 #. module: account_followup
 #: model_terms:ir.ui.view,arch_db:account_followup.res_partner_view_form
@@ -300,6 +345,8 @@ msgid ""
 "<span>Preferred address for follow-up reports. Selected by default when you "
 "send reminders about overdue invoices.</span>"
 msgstr ""
+"<span>Angiven adress för uppföljningsrapporter. Används som standard när "
+"påminnelser om obetalda fakturor skickas.</span>"
 
 #. module: account_followup
 #: model_terms:ir.ui.view,arch_db:account_followup.template_followup_report
@@ -345,7 +392,7 @@ msgstr "Aktivitet"
 #. module: account_followup
 #: model_terms:ir.ui.view,arch_db:account_followup.view_account_followup_followup_line_form
 msgid "Activity Notes"
-msgstr "Aktivitetsanteckningar"
+msgstr "Anteckningar"
 
 #. module: account_followup
 #: model:ir.model.fields,field_description:account_followup.field_account_followup_followup_line__activity_type_id
@@ -399,12 +446,12 @@ msgstr "Automatisk"
 #. module: account_followup
 #: model:ir.model.fields,field_description:account_followup.field_account_followup_manual_reminder__body_has_template_value
 msgid "Body content is the same as the template"
-msgstr "Brödtextens innehåll är samma som mallens"
+msgstr "Innehållet i brödtexten är detsamma som i mallen"
 
 #. module: account_followup
 #: model:ir.model.fields,field_description:account_followup.field_account_followup_manual_reminder__can_edit_body
 msgid "Can Edit Body"
-msgstr "Kan redigera brödtexten"
+msgstr "Kan redigera brödtext"
 
 #. module: account_followup
 #: model_terms:ir.ui.view,arch_db:account_followup.manual_reminder_view_form
@@ -465,7 +512,7 @@ msgstr "Kundreferens:"
 #. module: account_followup
 #: model:ir.actions.client,name:account_followup.action_account_followup
 msgid "Customers Statement"
-msgstr "Kunders kontoutdrag"
+msgstr "Kontoutdrag från kunder"
 
 #. module: account_followup
 #. odoo-python
@@ -720,6 +767,11 @@ msgid "Is Editor"
 msgstr "Kan redigera"
 
 #. module: account_followup
+#: model:ir.model,name:account_followup.model_account_move
+msgid "Journal Entry"
+msgstr "Verifikation"
+
+#. module: account_followup
 #: model:ir.model,name:account_followup.model_account_move_line
 msgid "Journal Item"
 msgstr "Affärshändelse"
@@ -814,7 +866,7 @@ msgstr "Anteckning"
 #. module: account_followup
 #: model_terms:ir.ui.view,arch_db:account_followup.view_account_followup_followup_line_form
 msgid "Notification"
-msgstr "Avisering"
+msgstr "Notis"
 
 #. module: account_followup
 #: model:ir.model.fields,help:account_followup.field_account_followup_manual_reminder__lang
@@ -888,7 +940,7 @@ msgstr "Referens"
 #. module: account_followup
 #: model_terms:ir.ui.view,arch_db:account_followup.view_account_followup_followup_line_form
 msgid "Remind"
-msgstr "Påminn"
+msgstr "Skicka påminnelse"
 
 #. module: account_followup
 #: model:ir.model.fields,field_description:account_followup.field_res_partner__followup_reminder_type
@@ -921,7 +973,7 @@ msgstr "Ansvarig"
 #. module: account_followup
 #: model_terms:ir.ui.view,arch_db:account_followup.manual_reminder_view_form
 msgid "SMS"
-msgstr "SMS"
+msgstr "Sms"
 
 #. module: account_followup
 #: model:ir.model.fields.selection,name:account_followup.selection__account_followup_followup_line__activity_default_responsible_type__salesperson
@@ -962,7 +1014,7 @@ msgstr "Skicka e-post"
 #. module: account_followup
 #: model:ir.model.fields,field_description:account_followup.field_account_followup_followup_line__send_sms
 msgid "Send SMS Message"
-msgstr "Skicka SMS"
+msgstr "Skicka sms"
 
 #. module: account_followup
 #: model:ir.actions.act_window,name:account_followup.manual_reminder_action
@@ -1160,8 +1212,9 @@ msgid ""
 "object._get_followup_responsible().company_id).name }} Payment Reminder - "
 "{{ object.commercial_company_name }}"
 msgstr ""
-"{{ (object.company_id or object._get_followup_responsible().company_id)"
-".name }} Betalningspåminnelse - {{ object.commercial_company_name }}"
+"{{ (object.company_id or "
+"object._get_followup_responsible().company_id).name }} Betalningspåminnelse "
+"- {{ object.commercial_company_name }}"
 
 #~ msgid "2023-09-06"
 #~ msgstr "2023-09-06"

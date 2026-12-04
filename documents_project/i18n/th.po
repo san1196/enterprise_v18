@@ -1,24 +1,27 @@
 # Translation of Odoo Server.
 # This file contains the translation of the following modules:
-# 	* documents_project
+# * documents_project
 #
 # Translators:
 # Rasareeyar Lappiam, 2025
 # Wil Odoo, 2025
 #
+# Nusara Boonma <nuboo@odoo.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-12-29 18:47+0000\n"
-"PO-Revision-Date: 2024-09-25 09:44+0000\n"
-"Last-Translator: Wil Odoo, 2025\n"
-"Language-Team: Thai (https://app.transifex.com/odoo/teams/41243/th/)\n"
+"PO-Revision-Date: 2026-05-28 12:47+0000\n"
+"Last-Translator: Nusara Boonma <nuboo@odoo.com>\n"
+"Language-Team: Thai <https://translate.odoo.com/projects/odoo-18/"
+"documents_project/th/>\n"
 "Language: th\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 5.17\n"
 
 #. module: documents_project
 #: model:ir.actions.server,name:documents_project.ir_actions_server_tag_add_draft
@@ -125,8 +128,8 @@ msgid ""
 "All of the attachments of your tasks will be automatically added as "
 "documents in this workspace as well."
 msgstr ""
-"โฟลเดอร์ที่เอกสารทั้งหมดของโปรเจ็กต์นี้จะถูกจัดหมวดหมู่ "
-"ไฟล์แนบของงานทั้งหมดของคุณจะถูกเพิ่มเป็นเอกสารในพื้นที่ทำงานนี้โดยอัตโนมัติเช่นกัน"
+"โฟลเดอร์ที่เอกสารทั้งหมดของโปรเจกต์นี้จะถูกจัดหมวดหมู่ ไฟล์แนบของงานทั้งหมดของคุณจะถูกเพิ่มเป็นเอ"
+"กสารในพื้นที่ทำงานนี้โดยอัตโนมัติเช่นกัน"
 
 #. module: documents_project
 #. odoo-python
@@ -142,13 +145,13 @@ msgid ""
 "with different `res_models` when some are linked to projects or tasks."
 msgstr ""
 "ไม่สามารถอัปเดตการเขียน `res_id` ได้โดยไม่มี `access_internal` สำหรับบันทึกที่มี "
-"`res_models` ที่แตกต่างกันเมื่อบางรายการเชื่อมโยงกับโปรเจ็กต์หรืองาน"
+"`res_models` ที่แตกต่างกันเมื่อบางรายการเชื่อมโยงกับโปรเจกต์หรืองาน"
 
 #. module: documents_project
 #. odoo-python
 #: code:addons/documents_project/models/documents_document.py:0
 msgid "Invalid project search"
-msgstr "ค้นหาโปรเจ็กต์ที่ไม่ถูกต้อง"
+msgstr "ค้นหาโปรเจกต์ที่ไม่ถูกต้อง"
 
 #. module: documents_project
 #. odoo-python
@@ -176,12 +179,12 @@ msgstr "งานใหม่จากเอกสาร"
 #: model:ir.model,name:documents_project.model_project_project
 #: model_terms:ir.ui.view,arch_db:documents_project.document_view_search_inherit
 msgid "Project"
-msgstr "โปรเจ็กต์"
+msgstr "โปรเจกต์"
 
 #. module: documents_project
 #: model:ir.model.fields,field_description:documents_project.field_documents_document__project_ids
 msgid "Projects"
-msgstr "โปรเจ็กต์"
+msgstr "โปรเจกต์"
 
 #. module: documents_project
 #: model:ir.actions.server,name:documents_project.ir_actions_server_tag_remove_draft
@@ -234,8 +237,8 @@ msgid ""
 "The \"%(folder)s\" folder should either be in the \"%(company)s\" company "
 "like this project or be open to all companies."
 msgstr ""
-"โฟลเดอร์ \"%(folder)s\" ควรอยู่ในบริษัท \"%(company)s\" เช่นโปรเจ็กต์นี้ "
-"หรือเปิดให้บริษัททั้งหมดเข้าถึงได้"
+"โฟลเดอร์ \"%(folder)s\" ควรอยู่ในบริษัท \"%(company)s\" เช่นโปรเจกต์นี้ หรือเปิดให้บริษัททั้ง"
+"หมดเข้าถึงได้"
 
 #. module: documents_project
 #. odoo-python
@@ -243,7 +246,7 @@ msgstr ""
 msgid ""
 "The \"%s\" workspace is required by the Project application and cannot be "
 "archived."
-msgstr "พื้นที่ทำงาน \"%s\" จำเป็นสำหรับแอปโปรเจ็กต์และไม่สามารถเก็บถาวรได้"
+msgstr "พื้นที่ทำงาน \"%s\" จำเป็นสำหรับแอปโปรเจกต์และไม่สามารถเก็บถาวรได้"
 
 #. module: documents_project
 #. odoo-python
@@ -251,7 +254,7 @@ msgstr "พื้นที่ทำงาน \"%s\" จำเป็นสำห�
 msgid ""
 "The \"%s\" workspace is required by the Project application and cannot be "
 "deleted."
-msgstr "แอปพลิเคชันโปรเจ็กต์จำเป็นต้องใช้เวิร์กสเปซ \"%s\" และไม่สามารถลบได้"
+msgstr "แอปพลิเคชันโปรเจกต์จำเป็นต้องใช้เวิร์กสเปซ \"%s\" และไม่สามารถลบได้"
 
 #. module: documents_project
 #. odoo-python
@@ -272,8 +275,8 @@ msgid ""
 "to which it is linked. Please update the company of the \"%(project)s\" "
 "project, or leave the company of this workspace empty."
 msgstr ""
-"โฟลเดอร์นี้ควรอยู่ในบริษัทเดียวกันกับโปรเจ็กต์ \"%(project)s\" ที่ลิงก์อยู่ "
-"โปรดอัปเดตบริษัทของโปรเจ็กต์ \"%(project)s\" หรือปล่อยให้บริษัทของพื้นที่ทำงานนี้ว่างเปล่า"
+"โฟลเดอร์นี้ควรอยู่ในบริษัทเดียวกันกับโปรเจกต์ \"%(project)s\" ที่ลิงก์อยู่ โปรดอัปเดตบริษัทของโปร"
+"เจกต์ \"%(project)s\" หรือปล่อยให้บริษัทของพื้นที่ทำงานนี้ว่างเปล่า"
 
 #. module: documents_project
 #. odoo-python
@@ -286,10 +289,10 @@ msgid ""
 "Please update the company of those projects, or leave the company of this "
 "workspace empty."
 msgstr ""
-"โฟลเดอร์นี้ควรอยู่ในบริษัทเดียวกันกับโปรเจ็กต์ต่อไปนี้ที่ลิงก์ไว้:\n"
+"โฟลเดอร์นี้ควรอยู่ในบริษัทเดียวกันกับโปรเจกต์ต่อไปนี้ที่ลิงก์ไว้:\n"
 "%s\n"
 "\n"
-"โปรดอัปเดตบริษัทของโปรเจ็กต์เหล่านั้นหรือปล่อยให้บริษัทของพื้นที่ทำงานนี้ว่างเปล่า"
+"โปรดอัปเดตบริษัทของโปรเจกต์เหล่านั้นหรือปล่อยให้บริษัทของพื้นที่ทำงานนี้ว่างเปล่า"
 
 #. module: documents_project
 #: model_terms:ir.actions.act_window,help:documents_project.action_view_documents_project_project
@@ -329,12 +332,12 @@ msgid ""
 "company as their workspace, or leave the company of the \"%(workspace)s\" "
 "workspace blank."
 msgstr ""
-"คุณไม่สามารถเปลี่ยนบริษัทของโปรเจ็กต์นี้ได้ เนื่องจากพื้นที่ทำงานเชื่อมโยงกับโปรเจ็กต์อื่นๆ "
-"ต่อไปนี้ที่ยังคงอยู่ในบริษัท \"%(other_company)s\" :\n"
+"คุณไม่สามารถเปลี่ยนบริษัทของโปรเจกต์นี้ได้ เนื่องจากพื้นที่ทำงานเชื่อมโยงกับโปรเจ็กต์อื่นๆ ต่อไปนี้ที่ยังค"
+"งอยู่ในบริษัท \"%(other_company)s\" :\n"
 "%(other_workspaces)s\n"
 "\n"
-"โปรดอัปเดตบริษัทของโปรเจ็กต์ทั้งหมดเพื่อให้ยังคงอยู่ในบริษัทเดียวกันกับเวิร์กสเปซ "
-"หรือเว้นว่างบริษัทของเวิร์กสเปซ \"%(workspace)s\" ไว้"
+"โปรดอัปเดตบริษัทของโปรเจกต์ทั้งหมดเพื่อให้ยังคงอยู่ในบริษัทเดียวกันกับเวิร์กสเปซ หรือเว้นว่างบริษัทขอ"
+"งเวิร์กสเปซ \"%(workspace)s\" ไว้"
 
 #. module: documents_project
 #. odoo-python

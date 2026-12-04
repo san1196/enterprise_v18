@@ -12,8 +12,9 @@ export class StreamPostCommentInstagram extends StreamPostComment {
     //--------
 
     get authorPictureSrc() {
-        return sprintf('https://graph.facebook.com/v17.0/%s/picture',
-            this.originalPost.instagram_facebook_author_id.raw_value);
+        return this.isAuthor
+            ? sprintf('https://graph.facebook.com/v17.0/%s/picture', this.originalPost.instagram_facebook_author_id.raw_value)
+            : '/social_instagram/static/src/img/instagram_user.png';
     }
 
     get link() {

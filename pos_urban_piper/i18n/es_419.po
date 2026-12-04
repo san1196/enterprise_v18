@@ -8,13 +8,14 @@
 # Fernanda Alvarez, 2025
 # "Fernanda Alvarez (mfar)" <mfar@odoo.com>, 2025, 2026.
 # "Patricia Gutiérrez (pagc)" <pagc@odoo.com>, 2025.
+# Weblate <noreply-mt-weblate@weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-12-29 18:48+0000\n"
-"PO-Revision-Date: 2026-03-12 23:08+0000\n"
-"Last-Translator: \"Fernanda Alvarez (mfar)\" <mfar@odoo.com>\n"
+"POT-Creation-Date: 2026-11-13 17:50+0000\n"
+"PO-Revision-Date: 2026-10-27 14:35+0000\n"
+"Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Spanish (Latin America) <https://translate.odoo.com/projects/"
 "odoo-18/pos_urban_piper/es_419/>\n"
 "Language: es_419\n"
@@ -23,7 +24,7 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n != 0 && n % 1000000 == "
 "0) ? 1 : 2);\n"
-"X-Generator: Weblate 5.16.2\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: pos_urban_piper
 #. odoo-javascript
@@ -97,6 +98,12 @@ msgstr "Regresar"
 #: model:ir.model.fields.selection,name:pos_urban_piper.selection__pos_order__delivery_status__cancelled
 msgid "Cancelled"
 msgstr "Cancelado"
+
+#. module: pos_urban_piper
+#. odoo-python
+#: code:addons/pos_urban_piper/models/pos_urban_piper_request.py:0
+msgid "Cannot reach the server. Please try again later."
+msgstr "No pudimos conectarnos al servidor. Inténtalo más tarde."
 
 #. module: pos_urban_piper
 #. odoo-javascript
@@ -346,6 +353,12 @@ msgstr "Ocurrió un error al actualizar el estado."
 #: code:addons/pos_urban_piper/static/src/point_of_sale_overrirde/override/store/pos_store.js:0
 msgid "Error to send in preparation display."
 msgstr "Error al enviar en la pantalla de preparación"
+
+#. module: pos_urban_piper
+#. odoo-python
+#: code:addons/pos_urban_piper/models/pos_urban_piper_request.py:0
+msgid "Failed to parse server response."
+msgstr "No fue posible interpretar la respuesta del servidor."
 
 #. module: pos_urban_piper
 #: model_terms:ir.ui.view,arch_db:pos_urban_piper.res_config_settings_view_form_pos_urban_piper
@@ -1129,9 +1142,25 @@ msgstr "Crédito de billetera"
 
 #. module: pos_urban_piper
 #. odoo-python
+#: code:addons/pos_urban_piper/models/pos_payment_method.py:0
+msgid ""
+"You cannot archive this payment method because it is linked to a delivery "
+"provider that is configured in a POS."
+msgstr ""
+
+#. module: pos_urban_piper
+#. odoo-python
 #: code:addons/pos_urban_piper/models/ir_config_parameter.py:0
 msgid "You cannot change the pos_urban_piper.uuid."
 msgstr "No puede cambiar el pos_urban_piper.uuid."
+
+#. module: pos_urban_piper
+#. odoo-python
+#: code:addons/pos_urban_piper/models/pos_payment_method.py:0
+msgid ""
+"You cannot delete this payment method because it is linked to a delivery "
+"provider that is configured in a POS."
+msgstr ""
 
 #. module: pos_urban_piper
 #. odoo-python

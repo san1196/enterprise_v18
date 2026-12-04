@@ -21,6 +21,7 @@ import {
     getBaseContainerSelector,
 } from "@html_editor/utils/base_container";
 import { DIRECTIONS } from "../utils/position";
+import { EMAIL_REGEX } from "@html_editor/main/link/utils";
 
 /**
  * @typedef { import("./selection_plugin").EditorSelection } EditorSelection
@@ -97,11 +98,14 @@ export const CLIPBOARD_WHITELISTS = {
         /^btn/,
         /^fa/,
     ],
-    attributes: ["class", "href", "src", "target"],
+    attributes: ["class", "href", "src", "target", "colspan", "rowspan"],
     styledTags: ["SPAN", "B", "STRONG", "I", "S", "U", "FONT", "TD"],
 };
 
-const ONLY_LINK_REGEX = /^(https?:\/\/)?([\w-]+\.)+[\w-]+(\/[\w-./?%&=]*)?$/i;
+const ONLY_LINK_REGEX = new RegExp(
+    `^(https?:\\/\\/)?([\\w-]+\\.)+[\\w-]+(\\/[\\w-./?%&=]*)?$|${EMAIL_REGEX.source}`,
+    "i"
+);
 
 /**
  * @typedef {Object} ClipboardShared
@@ -245,9 +249,8 @@ export class ClipboardPlugin extends Plugin {
         }
         ev.preventDefault();
 
-        this.dependencies.history.stageSelection();
-
         this.dispatchTo("before_paste_handlers", selection);
+        this.dependencies.history.stageSelection();
         // refresh selection after potential changes from `before_paste` handlers
         selection = this.dependencies.selection.getEditableSelection();
         if (!this.delegateTo("paste_overrides", selection, ev.clipboardData)) {
@@ -406,7 +409,7 @@ export class ClipboardPlugin extends Plugin {
     prepareClipboardData(clipboardData) {
         const fragment = parseHTML(this.document, clipboardData);
         this.dependencies.sanitize.sanitize(fragment);
-        const container = this.document.createElement("fake-container");
+        const container = this.document.createElement("div");
         container.append(fragment);
 
         for (const tableElement of container.querySelectorAll("table")) {
@@ -700,19 +703,22 @@ export class ClipboardPlugin extends Plugin {
         const fileTransferItems = getImageFiles(dataTransfer);
         const htmlTransferItem = [...dataTransfer.items].find((item) => item.type === "text/html");
         if (image || fileTransferItems.length || htmlTransferItem) {
+            let dropRange;
             if (this.document.caretPositionFromPoint) {
-                const range = this.document.caretPositionFromPoint(ev.clientX, ev.clientY);
-                this.dependencies.delete.deleteSelection();
-                this.dependencies.selection.setSelection({
-                    anchorNode: range.offsetNode,
-                    anchorOffset: range.offset,
-                });
+                const caretPosition = this.document.caretPositionFromPoint(ev.clientX, ev.clientY);
+                if (caretPosition) {
+                    dropRange = this.document.createRange();
+                    dropRange.setStart(caretPosition.offsetNode, caretPosition.offset);
+                }
             } else if (this.document.caretRangeFromPoint) {
-                const range = this.document.caretRangeFromPoint(ev.clientX, ev.clientY);
+                dropRange = this.document.caretRangeFromPoint(ev.clientX, ev.clientY);
+            }
+
+            if (dropRange) {
                 this.dependencies.delete.deleteSelection();
                 this.dependencies.selection.setSelection({
-                    anchorNode: range.startContainer,
-                    anchorOffset: range.startOffset,
+                    anchorNode: dropRange.startContainer,
+                    anchorOffset: dropRange.startOffset,
                 });
             }
         }

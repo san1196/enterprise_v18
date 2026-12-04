@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-01-22 18:47+0000\n"
+"POT-Creation-Date: 2026-10-24 17:47+0000\n"
 "PO-Revision-Date: 2024-09-25 09:44+0000\n"
 "Last-Translator: Raz Omer Hussein, 2025\n"
 "Language-Team: Kurdish (https://app.transifex.com/odoo/teams/41243/ku/)\n"
@@ -53,13 +53,13 @@ msgstr ""
 #. module: documents_hr_expense
 #. odoo-python
 #: code:addons/documents_hr_expense/models/documents_document.py:0
-msgid ""
-"This action can only be applied on image and pdf not yet linked to an "
-"expense."
+msgid "There are no employee in the company. Please create one."
 msgstr ""
 
 #. module: documents_hr_expense
 #. odoo-python
 #: code:addons/documents_hr_expense/models/documents_document.py:0
-msgid "You must be linked to an employee to create an expense."
+msgid ""
+"This action can only be applied on image and pdf not yet linked to an "
+"expense."
 msgstr ""

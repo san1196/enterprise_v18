@@ -4,7 +4,7 @@
 from odoo import fields, models, _
 from odoo.exceptions import RedirectWarning, UserError
 import odoo.release
-from odoo.tools import SQL, float_is_zero
+from odoo.tools import SQL
 from odoo.tools.float_utils import float_split_str, float_compare
 
 from datetime import datetime
@@ -413,6 +413,7 @@ class SpanishTaxReportCustomHandler(models.AbstractModel):
             raise UserError(_("Reading a non-Spanish TIN as a Spanish TIN."))
         return ''
 
+    # TODO: change name in master
     def _generate_111_115_common_header(self, options, period, year, modelo_number):
         rslt = b''
 
@@ -1371,8 +1372,6 @@ class SpanishMod349TaxReportCustomHandler(models.AbstractModel):
         else:
             domain += [
                 ('move_id.l10n_es_reports_mod349_invoice_type', '!=', False),
-                '|', ('move_id.reversed_entry_id', '=', False),
-                '|', ('move_id.reversed_entry_id.amount_residual', '>', 0), ('move_id.amount_residual', '>', 0)
             ]
         return domain
 
@@ -1384,12 +1383,15 @@ class SpanishMod349TaxReportCustomHandler(models.AbstractModel):
         ]
 
     def _custom_modelo349_common(self, options, current_groupby, key=None, move_type=None):
+        def is_rectification(res_line):
+            # A refund of an invoice of a previous period
+            original_invoice = reversed_moves_dict.get(res_line['reversed_entry_id'])
+            return res_line['move_type'] in ('in_refund', 'out_refund') and bool(original_invoice) and original_invoice.date.strftime('%Y-%m-%d') < options['date']['date_from']
+
         def build_result_dict(query_res_lines, reversed_moves_dict):
             result_dict = {'value': 0}
             if key:
                 # Manage all the lines with specific keys, either refunds and invoices
-                treated_moves = []
-
                 for res_line in query_res_lines:
                     if res_line['move_type'] in ('in_refund', 'out_refund') and res_line['reversed_entry_id']:
                         # If we find a refund, we need the move which is linked to the refund
@@ -1400,16 +1402,9 @@ class SpanishMod349TaxReportCustomHandler(models.AbstractModel):
                             result_dict['value'] -= res_line['amount_untaxed']
 
                         elif move_type == 'refund' and matching_move.date.strftime('%Y-%m-%d') < options['date']['date_from']:
-                            # If the linked move is in a previous period, we need to add to the result the amount_total
-                            # of the linked move minus the sum of it's credit note
-                            # To be sure we don't add a move value twice (in case there is multiple refunds for a same move),
-                            # we add it to a list
-                            # In the case of the file export, we need the amount_total in order to write the rectification lines
-                            if matching_move.id not in treated_moves:
-                                if float_is_zero(matching_move.amount_residual, precision_digits=2) and options.get('export_mode') == 'file':
-                                    result_dict['value'] += matching_move.amount_total
-                                result_dict['value'] += matching_move.amount_total - sum(refund.amount_total for refund in matching_move.reversal_move_ids)
-                                treated_moves.append(matching_move.id)
+                            # If the linked move is in a previous period, the refund is a rectification: the report shows
+                            # the refunded amount, while the file export restates the whole rectified period
+                            result_dict['value'] += res_line['amount_untaxed']
 
                     elif ((res_line['move_type'] in ('in_invoice', 'out_invoice') and move_type == 'invoice') or
                             (res_line['move_type'] in ('in_refund', 'out_refund') and move_type == 'refund')):
@@ -1419,29 +1414,24 @@ class SpanishMod349TaxReportCustomHandler(models.AbstractModel):
             elif current_groupby == 'partner_id':
                 # Compute the sublines for the firsts line (1 & 3)
                 result_dict['value'] = len([line for line in query_res_lines if (line['move_type'] in ('in_refund', 'out_refund') and move_type == 'refund') or (line['move_type'] in ('in_invoice', 'out_invoice') and move_type == 'invoice')])
+            elif move_type == 'refund':
+                # Manage the third line to display the number of rectifications, one per partner, key and rectified period
+                is_trimester = fields.Date.to_date(options['date']['date_from']).month != fields.Date.to_date(options['date']['date_to']).month
+                result_dict['value'] = len({
+                    (res_line['partner_id'], res_line['invoice_type'], self._retrieve_period_and_year(reversed_moves_dict[res_line['reversed_entry_id']].date, trimester=is_trimester))
+                    for res_line in query_res_lines if is_rectification(res_line)
+                })
             else:
-                # Manage the firsts lines (1 & 3) to display the total number of partners
-                partner_ids = set()
-                treated_moves = set()
+                # Manage the first line to display the number of operations, one per partner and key with a positive
+                # balance once corrected in the same period
+                balances = {}
                 for res_line in query_res_lines:
-                    if res_line['move_type'] in ('in_invoice', 'out_invoice') and move_type == 'refund':
-                        matching_move = reversed_moves_dict.get(res_line['move_id'])
-
-                        if matching_move and options['date']['date_from'] <= matching_move.date.strftime('%Y-%m-%d') <= options['date']['date_to']:
-                            # If the linked move invoice date is in the same period as the report, we won't count it in refund operators
-                            treated_moves.add(res_line['move_id'])
-
-                    elif ((res_line['move_type'] in ('in_invoice', 'out_invoice') and move_type == 'invoice') or
-                            (res_line['move_type'] in ('in_refund', 'out_refund') and move_type == 'refund')):
-                        if res_line['partner_id'] in partner_ids or res_line['reversed_entry_id'] in treated_moves:
-                            continue
-                        partner_ids.add(res_line['partner_id'])
-                        if move_type == 'refund':
-                            reversed_move = reversed_moves_dict.get(res_line['reversed_entry_id'])
-                            if reversed_move and reversed_move.date.strftime('%Y-%m-%d') <= options['date']['date_from']:
-                                result_dict['value'] += 1
-                        else:
-                            result_dict['value'] += 1
+                    is_invoice = res_line['move_type'] in ('in_invoice', 'out_invoice')
+                    is_same_period_refund = res_line['reversed_entry_id'] and not is_rectification(res_line) and not is_invoice
+                    if is_invoice or is_same_period_refund:
+                        balance_key = (res_line['partner_id'], res_line['invoice_type'])
+                        balances[balance_key] = balances.get(balance_key, 0) + (res_line['amount_untaxed'] if is_invoice else -res_line['amount_untaxed'])
+                result_dict['value'] = len({(partner_id, key) for (partner_id, key), balance in balances.items() if float_compare(balance, 0, precision_digits=2) > 0})
 
             result_dict['has_sublines'] = float_compare(result_dict['value'], 0, precision_digits=2)
 
@@ -1462,7 +1452,7 @@ class SpanishMod349TaxReportCustomHandler(models.AbstractModel):
                 account_move.l10n_es_reports_mod349_invoice_type AS invoice_type,
                 account_move.move_type AS move_type,
                 account_move.reversed_entry_id AS reversed_entry_id,
-                account_move.partner_id AS partner_id,
+                account_move.commercial_partner_id AS partner_id,
                 account_move.amount_untaxed_signed * (CASE WHEN account_move.move_type IN ('in_invoice', 'out_refund') THEN -1 ELSE 1 END) AS amount_untaxed
             FROM %(tables)s
             JOIN account_move on account_move.id = account_move_line.move_id
@@ -1516,7 +1506,14 @@ class SpanishMod349TaxReportCustomHandler(models.AbstractModel):
         rslt += self._l10n_es_boe_format_number(options, self._retrieve_report_expression(options, 'l10n_es_reports.mod_349_statistics_invoices_partners_count_balance'), length=9)
         rslt += self._l10n_es_boe_format_number(options, self._retrieve_report_expression(options, 'l10n_es_reports.mod_349_statistics_invoices_total_amount_balance'), length=15, in_currency=True, decimal_places=2)
         rslt += self._l10n_es_boe_format_number(options, self._retrieve_report_expression(options, 'l10n_es_reports.mod_349_statistics_refunds_partners_count_balance'), length=9)
-        rslt += self._l10n_es_boe_format_number(options, self._retrieve_report_expression(options, 'l10n_es_reports.mod_349_statistics_refunds_total_amount_balance'), length=15, in_currency=True, decimal_places=2)
+        # The amount of the refund records, not the simplified one of the report
+        rectifications = self._get_modelo349_rectifications(options)
+        rectifications_new_balance = 0
+        for partners in rectifications.values():
+            for periods in partners.values():
+                for rectification in periods.values():
+                    rectifications_new_balance += rectification['new_balance']
+        rslt += self._l10n_es_boe_format_number(options, rectifications_new_balance, length=15, in_currency=True, decimal_places=2)
         rslt += self._l10n_es_boe_format_string(boe_wizard.trimester_2months_report and 'X' or ' ')
         rslt += self._l10n_es_boe_format_string(' ' * 204)
         rslt += self._l10n_es_boe_format_string(' ' * 9)  # TIN of the legal representative, if under 14 years old
@@ -1543,45 +1540,11 @@ class SpanishMod349TaxReportCustomHandler(models.AbstractModel):
 
     def _write_type2_refund_records(self, options, report_data, current_company, mod_349_type, invoice_report_line_xml_id, report_period, report_year):
         line_partner = self.env['res.partner'].browse(self.env['account.report']._get_model_info_from_id(report_data['line_data']['id'])[1])
-        report_date_from = options['date']['date_from']
-        report_date_to = options['date']['date_to']
-
-        matched_moves = []
-        period_dict = {}
-        for refund_invoice in self.env['account.move'].search([
-            ('date', '<=', report_date_to),
-            ('date', '>=', report_date_from),
-            ('move_type', 'in', ['in_refund', 'out_refund']),
-            ('l10n_es_reports_mod349_invoice_type', '=', mod_349_type),
-            ('partner_id', '=', line_partner.id),
-            ('state', '=', 'posted'),
-        ]):
-            original_invoice = refund_invoice.reversed_entry_id
-
-            if not original_invoice:
-                raise UserError(_('Refund Invoice %s was created without a link to the original invoice that was credited, '
-                                  'while we need that information for this report. ', refund_invoice.display_name))
-
-            invoice_period, invoice_year = self._retrieve_period_and_year(original_invoice.date, trimester=report_period[-1] == 'T')
-
-            if original_invoice.date <= datetime.strptime(report_date_to, '%Y-%m-%d').date() and original_invoice.date >= datetime.strptime(report_date_from, '%Y-%m-%d').date():
-                continue
-
-            if f"{invoice_period}{invoice_year}" not in period_dict:
-                period_dict[f"{invoice_period}{invoice_year}"] = {
-                    'old_balance': 0,
-                    'new_balance': 0,
-                }
-
-            if original_invoice.id not in matched_moves:
-                period_dict[f"{invoice_period}{invoice_year}"]['old_balance'] += original_invoice.amount_total
-                period_dict[f"{invoice_period}{invoice_year}"]['new_balance'] += original_invoice.amount_total - sum(refund.amount_total for refund in original_invoice.reversal_move_ids)
-                matched_moves.append(original_invoice.id)
-
         rslt = self._l10n_es_boe_format_string('')
+        refund_records = self._get_modelo349_rectifications(options, partner_ids=line_partner.ids).get(mod_349_type, {}).get(line_partner.id, {})
 
         # Now, we can report the record !
-        for period, line_vals in period_dict.items():
+        for period, line_vals in refund_records.items():
             rslt += self._l10n_es_boe_format_string('2349')
             rslt += self._l10n_es_boe_format_string(report_year, length=4)
             rslt += self._l10n_es_boe_format_string(self._extract_spanish_tin(current_company.partner_id), length=9)
@@ -1598,6 +1561,115 @@ class SpanishMod349TaxReportCustomHandler(models.AbstractModel):
             rslt += b'\r\n'
 
         return rslt
+
+    def _get_modelo349_rectifications(self, options, partner_ids=None):
+        """ Retrieve the mod349 rectifications of the period grouped by operation key, partner and rectified period.
+        The credit notes of invoices of the same period are already subtracted from the operations of the period,
+        only the ones of invoices of a previous period are rectifications. Per partner and key, each previous period
+        rectified by at least one credit note of the report period is restated as a whole, with all the operations
+        made with the operator in that period, and not only the credited invoices:
+          - 'old_balance' is the amount last declared for that period, i.e. its invoices net of the credit notes issued
+            before the report, either declared with that period or by a previous rectification of it
+          - 'new_balance' is the amount of the invoices of that period corrected by all their credit notes issued until
+            the end of the report, including the ones of the intermediate periods
+        e.g. invoices of 500 and 1000 in P1, a credit note of 250 on the first one in P2 and of 400 on the second one in
+        P3: the report of P2 rectifies P1 from 1500 to 1250, the one of P3 from 1250 to 850.
+
+        :param partner_ids: the commercial partners to restrict the rectifications to, all of them if not set
+        """
+        rectifications = {}
+
+        company_ids = self.env['account.report'].browse(options['report_id']).get_report_company_ids(options)
+        report_date_from = fields.Date.to_date(options['date']['date_from'])
+        report_date_to = fields.Date.to_date(options['date']['date_to'])
+        is_trimester = report_date_from.month != report_date_to.month
+
+        # The periods rectified by the credit notes of the period, per key and partner
+        rectified_periods = {}
+        refund_domain = [
+            ('company_id', 'in', company_ids),
+            ('date', '>=', report_date_from),
+            ('date', '<=', report_date_to),
+            ('move_type', 'in', ['in_refund', 'out_refund']),
+            ('l10n_es_reports_mod349_invoice_type', '!=', False),
+            ('l10n_es_reports_mod349_available', '=', True),
+            ('state', '=', 'posted'),
+        ]
+        if partner_ids is not None:
+            refund_domain.append(('commercial_partner_id', 'in', partner_ids))
+        for refund in self.env['account.move'].search(refund_domain):
+            original_invoice = refund.reversed_entry_id
+            if not original_invoice:
+                if options.get('export_mode') == 'file':
+                    raise UserError(_('Refund Invoice %s was created without a link to the original invoice that was credited, '
+                                      'while we need that information for this report. ', refund.display_name))
+                continue
+
+            if original_invoice.date >= report_date_from:
+                continue
+
+            rectified_periods.setdefault((refund.l10n_es_reports_mod349_invoice_type, refund.commercial_partner_id.id), set()).add(
+                self._retrieve_period_and_year(original_invoice.date, trimester=is_trimester)
+            )
+
+        if not rectified_periods:
+            return rectifications
+
+        for (key, partner_id), periods in rectified_periods.items():
+            for invoice_period, invoice_year in periods:
+                rectifications.setdefault(key, {}).setdefault(partner_id, {})[f"{invoice_period}{invoice_year}"] = {'old_balance': 0.0, 'new_balance': 0.0}
+
+        # The invoices of the rectified periods, and their credit notes, summed per period
+        granularity = 'quarter' if is_trimester else 'month'
+        period_dates = [self._convert_period_to_dates(*period) for periods in rectified_periods.values() for period in periods]
+        invoice_domain = [
+            ('company_id', 'in', company_ids),
+            ('date', '>=', min(period_date_from for period_date_from, _period_date_to in period_dates).date()),
+            ('date', '<=', max(period_date_to for _period_date_from, period_date_to in period_dates).date()),
+            ('move_type', 'in', ['in_invoice', 'out_invoice']),
+            ('l10n_es_reports_mod349_invoice_type', 'in', list({key for key, _partner_id in rectified_periods})),
+            ('l10n_es_reports_mod349_available', '=', True),
+            ('commercial_partner_id', 'in', list({partner_id for _key, partner_id in rectified_periods})),
+            ('state', '=', 'posted'),
+        ]
+        Move = self.env['account.move']
+        for partner, key, invoice_period_start, move_type, amount in Move._read_group(
+            invoice_domain,
+            ['commercial_partner_id', 'l10n_es_reports_mod349_invoice_type', f'date:{granularity}', 'move_type'],
+            ['amount_untaxed_signed:sum'],
+        ):
+            invoice_period, invoice_year = self._retrieve_period_and_year(fields.Date.to_date(invoice_period_start), trimester=is_trimester)
+            rectification = rectifications.get(key, {}).get(partner.id, {}).get(f"{invoice_period}{invoice_year}")
+            if rectification is None:
+                continue
+            # Untaxed amount in company currency, positive for the invoices
+            if move_type != 'out_invoice':
+                amount = -amount
+            rectification['old_balance'] += amount
+            rectification['new_balance'] += amount
+
+        for invoice, refund_period_start, move_type, amount in Move._read_group(
+            [
+                ('reversed_entry_id', 'any', invoice_domain),
+                ('move_type', 'in', ['in_refund', 'out_refund']),
+                ('state', '=', 'posted'),
+                ('date', '<=', report_date_to),
+            ],
+            ['reversed_entry_id', f'date:{granularity}', 'move_type'],
+            ['amount_untaxed_signed:sum'],
+        ):
+            invoice_period, invoice_year = self._retrieve_period_and_year(invoice.date, trimester=is_trimester)
+            rectification = rectifications.get(invoice.l10n_es_reports_mod349_invoice_type, {}).get(invoice.commercial_partner_id.id, {}).get(f"{invoice_period}{invoice_year}")
+            if rectification is None:
+                continue
+            # Untaxed amount in company currency, negative for the credit notes
+            if move_type != 'out_refund':
+                amount = -amount
+            # The credit notes issued before the report were already declared, with the period or by a previous rectification
+            if fields.Date.to_date(refund_period_start) < report_date_from:
+                rectification['old_balance'] += amount
+            rectification['new_balance'] += amount
+        return rectifications
 
     def export_boe(self, options):
         period, year = self._get_mod_period_and_year(options)

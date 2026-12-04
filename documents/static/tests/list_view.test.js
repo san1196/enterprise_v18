@@ -3,14 +3,17 @@ import { user } from "@web/core/user";
 import {
     contains,
     defineModels,
+    editSearch,
     mountView,
     onRpc,
     patchWithCleanup,
+    selectFieldDropdownItem,
     serverState,
+    validateSearch,
     webModels,
 } from "@web/../tests/web_test_helpers";
 import { mailModels } from "@mail/../tests/mail_test_helpers";
-import { describe, expect, test } from "@odoo/hoot";
+import { animationFrame, describe, expect, test } from "@odoo/hoot";
 
 import {
     DocumentsModels,
@@ -208,4 +211,89 @@ test("file sharing via link with multiple subfolders", async function () {
     await contains(`.o_data_row .o_field_cell[name="name"]:contains("Folder 4")`).click();
     expect(`.o_search_panel_label[data-tooltip="Folder 4"]`).toHaveCount(1);
     expect.verifySteps(["touch 2"]);
+});
+
+test("edit mode is preserved when interacting with modals or control panel", async function () {
+    onRpc("/documents/touch/<access_token>", () => ({}));
+    const serverData = getDocumentsTestServerData();
+    await makeDocumentsMockEnv({ serverData });
+    await mountView({
+        type: "list",
+        resModel: "documents.document",
+        arch: basicDocumentsListArch,
+        searchViewArch: getEnrichedSearchArch(),
+    });
+
+    // Enter edit mode and open "Search More" modal
+    await contains(".o_data_row:nth-child(1) td.o_list_record_selector").click();
+    expect(".o_data_row_selected").toHaveCount(1);
+    await contains('.o_data_row:nth-child(1) td.o_list_many2one[name="partner_id"]').click();
+    await selectFieldDropdownItem("partner_id", "Search More...");
+    
+    // Clicks inside the modal do not exit edit mode
+    await contains(`.modal-title:contains("Search: Related partner")`).click();
+    await animationFrame();
+    expect(".modal-title").toHaveText("Search: Related partner");
+    expect(".o_data_row_selected").toHaveCount(1);
+    await contains(".modal-footer .btn-secondary").click();
+
+    // Clicks near searchbar exit edit mode
+    await contains(".o_control_panel_breadcrumbs").click();
+    expect(".o_list_button_discard").toHaveCount(0);
+    expect(".o_data_row_selected").toHaveCount(1);
+
+    // Click below the list panel unselects the row
+    await contains(".o_renderer_with_searchpanel").click();
+    expect(".o_data_row_selected").toHaveCount(0);
+});
+
+test("column sort order persists across folder/search but is reset on root changes", async function () {
+    onRpc("/documents/touch/<access_token>", () => ({}));
+
+    let lastOrder;
+    onRpc("web_search_read", ({ kwargs }) => {
+        lastOrder = kwargs.order;
+    });
+    const serverData = getDocumentsTestServerData([
+        { id: 2, type: "folder", name: "Folder 2", owner_id: false },
+        { id: 3, folder_id: 1, name: "b.txt" },
+        { id: 4, folder_id: 1, name: "a.txt" },
+    ]);
+    await makeDocumentsMockEnv({ serverData });
+    await mountView({
+        type: "list",
+        resModel: "documents.document",
+        arch: basicDocumentsListArch,
+        searchViewArch: getEnrichedSearchArch(`<search><field name="name"/></search>`),
+    });
+
+    await contains(`.o_search_panel_label[data-tooltip="Shared with me"] .o_toggle_fold`).click();
+    await contains(`.o_search_panel_label_title:contains("Folder 2")`).click();
+    // Set a specific order by clicking the "Name" column header.
+    await contains("thead th[data-name='name']").click();
+    await animationFrame();
+    const sortedOrder = lastOrder;
+    expect(sortedOrder.startsWith("name ASC")).toBe(true);
+
+    // Switching to a real folder under the same root keeps the chosen order.
+    await contains(`.o_search_panel_label_title:contains("Folder 1")`).click();
+    await animationFrame();
+    expect(lastOrder).toBe(sortedOrder);
+
+    // Entering a search in the search bar keeps the chosen order.
+    await editSearch("a.txt");
+    await validateSearch();
+    await animationFrame();
+    expect(lastOrder).toBe(sortedOrder);
+
+    // Switching to Recent and unfolding a group switches to order defined for "Recent".
+    await contains("span.o_search_panel_label_title:contains('Recent')").click();
+    await contains(".o_group_header:contains('Today')").click();
+    await animationFrame();
+    expect(lastOrder).toBe("is_folder ASC, last_access_date_group DESC, write_date DESC");
+
+    // Coming back to a real folder from Recent resets the order to the root default
+    await contains(`.o_search_panel_label_title:contains("Folder 1")`).click();
+    await animationFrame();
+    expect(lastOrder).toBe("create_date DESC, id DESC");
 });

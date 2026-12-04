@@ -37,7 +37,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-08 17:46+0000\n"
+"POT-Creation-Date: 2026-05-22 17:52+0000\n"
 "PO-Revision-Date: 2026-03-31 10:46+0000\n"
 "Last-Translator: \"Deniz Guvener Unal (degu)\" <degu@odoo.com>\n"
 "Language-Team: Turkish <https://translate.odoo.com/projects/odoo-18/"
@@ -4231,12 +4231,6 @@ msgstr ""
 #. module: documents
 #. odoo-python
 #: code:addons/documents/models/documents_document.py:0
-msgid "You are not allowed to delete all these items."
-msgstr "Bu öğelerin tümünü silme izniniz yok."
-
-#. module: documents
-#. odoo-python
-#: code:addons/documents/models/documents_document.py:0
 msgid "You are not allowed to execute embedded actions."
 msgstr "Gömülü işlemleri çalıştırma yetkiniz yok."
 
@@ -4563,6 +4557,9 @@ msgid ""
 msgstr ""
 "•\n"
 "                                        <b>URL</b>"
+
+#~ msgid "You are not allowed to delete all these items."
+#~ msgstr "Bu öğelerin tümünü silme izniniz yok."
 
 #~ msgid "2025"
 #~ msgstr "2025"

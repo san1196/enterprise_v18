@@ -36,8 +36,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-17 18:46+0000\n"
-"PO-Revision-Date: 2026-04-18 18:31+0000\n"
+"POT-Creation-Date: 2026-05-29 17:48+0000\n"
+"PO-Revision-Date: 2026-10-12 17:33+0000\n"
 "Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Lithuanian <https://translate.odoo.com/projects/odoo-18/"
 "account_reports/lt/>\n"
@@ -48,7 +48,7 @@ msgstr ""
 "Plural-Forms: nplurals=4; plural=(n % 10 == 1 && (n % 100 > 19 || n % 100 < "
 "11) ? 0 : (n % 10 >= 2 && n % 10 <=9) && (n % 100 > 19 || n % 100 < 11) ? 1 "
 ": n % 1 != 0 ? 2: 3);\n"
-"X-Generator: Weblate 5.16.2\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: account_reports
 #. odoo-javascript
@@ -66,7 +66,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/account_reports/models/account_report.py:0
 msgid "%(names)s and %(remaining)s others"
-msgstr ""
+msgstr "%(names)s ir %(remaining)s kiti"
 
 #. module: account_reports
 #. odoo-python
@@ -96,7 +96,7 @@ msgstr "%s nėra skaitmeninė reikšmė"
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/account_report/filters/filters.js:0
 msgid "%s selected"
-msgstr ""
+msgstr "%s pasirinkta"
 
 #. module: account_reports
 #. odoo-python
@@ -420,7 +420,7 @@ msgstr "Veiksmas"
 #. module: account_reports
 #: model:ir.model.fields,field_description:account_reports.field_account_report_file_download_error_wizard__actionable_errors
 msgid "Actionable Errors"
-msgstr ""
+msgstr "Taisytinos klaidos"
 
 #. module: account_reports
 #: model:ir.model.fields,help:account_reports.field_mail_activity_type__category
@@ -778,7 +778,7 @@ msgstr "Banko balansas"
 #. odoo-python
 #: code:addons/account_reports/models/account_generic_tax_report.py:0
 msgid "Balance tax advance payment account"
-msgstr ""
+msgstr "Subalansuokite mokesčių avanso sąskaitą"
 
 #. module: account_reports
 #. odoo-python
@@ -1033,7 +1033,7 @@ msgstr "Keisti užrakinimo datą"
 #. odoo-python
 #: code:addons/account_reports/wizard/account_report_send.py:0
 msgid "Check Partner(s) Email(s)"
-msgstr ""
+msgstr "Patikrinti kontaktų el. pašto adresus"
 
 #. module: account_reports
 #. odoo-javascript
@@ -1183,12 +1183,6 @@ msgstr "Kaštai"
 msgid ""
 "Could not expand term %(term)s while evaluating formula %"
 "(unexpanded_formula)s"
-msgstr ""
-
-#. module: account_reports
-#. odoo-python
-#: code:addons/account_reports/models/account_report.py:0
-msgid "Could not parse account_code formula from token '%s'"
 msgstr ""
 
 #. module: account_reports
@@ -1342,7 +1336,7 @@ msgstr ""
 #. module: account_reports
 #: model:ir.model.fields,field_description:account_reports.field_account_report__custom_handler_model_name
 msgid "Custom Handler Model Name"
-msgstr ""
+msgstr "Pasirinktinio tvarkyklės modelio pavadinimas"
 
 #. module: account_reports
 #. odoo-python
@@ -1640,7 +1634,7 @@ msgstr ""
 msgid ""
 "Editing a manual report line is not allowed when multiple companies are "
 "selected."
-msgstr ""
+msgstr "Redaguoti ataskaitos eilutę neleidžiama, kai pasirinktos kelios įmonės."
 
 #. module: account_reports
 #: model:ir.model.fields,field_description:account_reports.field_account_report_send__checkbox_send_mail
@@ -2813,7 +2807,7 @@ msgstr "Senesni"
 #. odoo-python
 #: code:addons/account_reports/wizard/report_export_wizard.py:0
 msgid "One of the formats chosen can not be exported in the DMS"
-msgstr ""
+msgstr "Vienas iš pasirinktų formatų negali būti eksportuotas į DMS"
 
 #. module: account_reports
 #. odoo-python
@@ -2854,7 +2848,7 @@ msgstr "Pasirinkimai:"
 #. module: account_reports
 #: model:account.report.line,name:account_reports.outstanding
 msgid "Outstanding Receipts/Payments"
-msgstr ""
+msgstr "Neapmokėtos sąskaitos/mokėjimai"
 
 #. module: account_reports
 #. odoo-python
@@ -3065,6 +3059,7 @@ msgstr ""
 #: code:addons/account_reports/wizard/account_report_send.py:0
 msgid "Please select a mail template to send multiple statements."
 msgstr ""
+"Prašome pasirinkti el. pašto šabloną, jei norite išsiųsti kelis pranešimus."
 
 #. module: account_reports
 #. odoo-python
@@ -3073,6 +3068,8 @@ msgid ""
 "Please select the main company and its branches in the company selector to "
 "proceed."
 msgstr ""
+"Norėdami tęsti, įmonės pasirinkimo meniu pasirinkite pagrindinę įmonę ir jos "
+"filialus."
 
 #. module: account_reports
 #. odoo-python
@@ -3559,7 +3556,7 @@ msgstr "Išrašas"
 #. odoo-python
 #: code:addons/account_reports/wizard/account_report_send.py:0
 msgid "Statements are being sent in the background."
-msgstr ""
+msgstr "Teiginiai siunčiami fone."
 
 #. module: account_reports
 #. odoo-javascript
@@ -3870,7 +3867,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/account_report/warnings.xml:0
 msgid "There are"
-msgstr ""
+msgstr "Yra"
 
 #. module: account_reports
 #. odoo-python
@@ -4246,7 +4243,7 @@ msgstr ""
 msgid ""
 "Whether or not we have to make provisions for the selected foreign "
 "currencies."
-msgstr ""
+msgstr "Ar turime numatyti nuostatas dėl pasirinktų užsienio valiutų."
 
 #. module: account_reports
 #. odoo-javascript
@@ -4538,7 +4535,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/bank_reconciliation_report/warnings.xml:0
 msgid "which don't originate from a bank statement nor payment."
-msgstr ""
+msgstr "kurios nėra susijusios su banko išrašu ar mokėjimu."
 
 #. module: account_reports
 #. odoo-javascript

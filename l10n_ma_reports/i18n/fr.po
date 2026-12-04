@@ -2,7 +2,7 @@
 # This file contains the translation of the following modules:
 # * l10n_ma_reports
 #
-# Weblate <noreply-mt-weblate@weblate.org>, 2025.
+# Weblate <noreply-mt-weblate@weblate.org>, 2025, 2026.
 # "Dylan Kiss (dyki)" <dyki@odoo.com>, 2025.
 # "Manon Rondou (ronm)" <ronm@odoo.com>, 2026.
 msgid ""
@@ -10,16 +10,16 @@ msgstr ""
 "Project-Id-Version: Odoo Server 16.1alpha1+e\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-12-29 19:03+0000\n"
-"PO-Revision-Date: 2026-05-16 09:04+0000\n"
-"Last-Translator: \"Manon Rondou (ronm)\" <ronm@odoo.com>\n"
-"Language-Team: French <https://translate.odoo.com/projects/odoo-18-l10n/"
+"PO-Revision-Date: 2026-11-16 16:51+0000\n"
+"Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
+"Language-Team: French <https://translate.odoo.com/projects/odoo-18/"
 "l10n_ma_reports/fr/>\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 5.17\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: l10n_ma_reports
 #: model:account.report.line,name:l10n_ma_reports.account_financial_report_bs_a
@@ -68,7 +68,7 @@ msgstr "Banques (soldes créditeurs)"
 #: model:ir.model.fields.selection,name:l10n_ma_reports.selection__account_payment__l10n_ma_reports_payment_method__5
 #: model:ir.model.fields.selection,name:l10n_ma_reports.selection__account_payment_register__l10n_ma_reports_payment_method__5
 msgid "Bill of Exchange"
-msgstr ""
+msgstr "Lettre de change"
 
 #. module: l10n_ma_reports
 #: model:account.report.line,name:l10n_ma_reports.account_financial_report_bs_p_i_c_bl
@@ -156,6 +156,8 @@ msgstr "Fonds commercial"
 msgid ""
 "Company %s has no VAT number and it is required to generate the XML file."
 msgstr ""
+"La société %s n’a pas de numéro de TVA et celui-ci est requis pour générer "
+"le fichier XML."
 
 #. module: l10n_ma_reports
 #: model:ir.model.fields.selection,name:l10n_ma_reports.selection__account_move__l10n_ma_reports_payment_method__6
@@ -198,7 +200,7 @@ msgstr "Clients et comptes rattachés"
 #: model:ir.model.fields,field_description:l10n_ma_reports.field_res_partner__l10n_ma_customs_vat
 #: model:ir.model.fields,field_description:l10n_ma_reports.field_res_users__l10n_ma_customs_vat
 msgid "Customs Tax ID"
-msgstr ""
+msgstr "ID fiscal des douanes"
 
 #. module: l10n_ma_reports
 #: model:account.report.line,name:l10n_ma_reports.account_financial_report_bs_p_ii_f
@@ -397,7 +399,7 @@ msgstr "Produits intermédiaires et produits résiduels"
 #. odoo-python
 #: code:addons/l10n_ma_reports/models/account_report.py:0
 msgid "Invalid Company/ies"
-msgstr ""
+msgstr "Société(s) non valide(s)"
 
 #. module: l10n_ma_reports
 #. odoo-python
@@ -443,7 +445,7 @@ msgstr "Provisions durables pour risques et charges (D)"
 #. module: l10n_ma_reports
 #: model:ir.model,name:l10n_ma_reports.model_l10n_ma_tax_report_handler
 msgid "Moroccan Tax Report Custom Handler"
-msgstr ""
+msgstr "Gestionnaire personnalisé des déclarations fiscales marocaines"
 
 #. module: l10n_ma_reports
 #: model:account.report.line,name:l10n_ma_reports.account_financial_report_pl_noncur
@@ -644,7 +646,7 @@ msgstr "Payer"
 #: model:ir.model.fields,field_description:l10n_ma_reports.field_account_payment__l10n_ma_reports_payment_method
 #: model:ir.model.fields,field_description:l10n_ma_reports.field_account_payment_register__l10n_ma_reports_payment_method
 msgid "Payment Channel"
-msgstr ""
+msgstr "Canal de paiement"
 
 #. module: l10n_ma_reports
 #: model:ir.model.fields,help:l10n_ma_reports.field_account_bank_statement_line__l10n_ma_reports_payment_method
@@ -655,6 +657,8 @@ msgid ""
 "Payment method for Moroccan EDI. If left empty it will default to \"Other\" "
 "on the EDI declaration."
 msgstr ""
+"Méthode de paiement pour l’EDI marocain. Si laissé vide, \"Autre\" sera "
+"utilisé par défaut dans la déclaration EDI."
 
 #. module: l10n_ma_reports
 #: model:ir.model,name:l10n_ma_reports.model_account_payment
@@ -879,6 +883,9 @@ msgid ""
 "The Customs Tax ID is needed for foreign partners in XML tax report. If left "
 "empty, customs Tax ID 20727020 will be automatically applied."
 msgstr ""
+"L’identifiant fiscal des douanes est requis pour les partenaires étrangers "
+"dans la déclaration fiscale XML. S’il est laissé vide, l’identifiant fiscal "
+"des douanes 20727020 sera appliqué automatiquement."
 
 #. module: l10n_ma_reports
 #. odoo-python
@@ -887,12 +894,16 @@ msgid ""
 "There are partners located in Morocco without any ICE and/or Tax ID "
 "specified. The resulting XML will not contain the associated vendor bills."
 msgstr ""
+"Il existe des partenaires situés au Maroc sans ICE et/ou numéro "
+"d’identification fiscale renseigné. Le XML généré ne contiendra pas les "
+"factures fournisseurs associées."
 
 #. module: l10n_ma_reports
 #. odoo-python
 #: code:addons/l10n_ma_reports/models/account_report.py:0
 msgid "This report only supports monthly and quarterly periods."
 msgstr ""
+"Ce rapport ne prend en charge que les périodes mensuelles et trimestrielles."
 
 #. module: l10n_ma_reports
 #: model:account.report.line,name:l10n_ma_reports.account_financial_report_bs_a_i_total
@@ -1002,4 +1013,4 @@ msgstr "XVI - RÉSULTAT NET (XIV - XV)"
 #. module: l10n_ma_reports
 #: model_terms:ir.ui.view,arch_db:l10n_ma_reports.view_partner_property_form
 msgid "morocco"
-msgstr ""
+msgstr "Maroc"

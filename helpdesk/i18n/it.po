@@ -13,8 +13,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-01 17:46+0000\n"
-"PO-Revision-Date: 2026-05-02 18:23+0000\n"
+"POT-Creation-Date: 2026-10-24 17:45+0000\n"
+"PO-Revision-Date: 2026-10-27 14:34+0000\n"
 "Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Italian <https://translate.odoo.com/projects/odoo-18/helpdesk/"
 "it/>\n"
@@ -24,7 +24,7 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n != 0 && n % 1000000 == "
 "0) ? 1 : 2);\n"
-"X-Generator: Weblate 5.17\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: helpdesk
 #: model:ir.model.fields,field_description:helpdesk.field_helpdesk_ticket__answered_customer_message_count
@@ -140,6 +140,25 @@ msgid ""
 "    </div>\n"
 "        "
 msgstr ""
+"<div>\n"
+"        Gentile <t t-out=\"object.sudo().partner_id.name or 'Madam/"
+"Sir'\">signora/signore</t>,<br/><br/>\n"
+"        desideriamo informarti che abbiamo chiuso il ticket (riferimento <t "
+"t-out=\"object.ticket_ref or ''\">15</t>).\n"
+"        Confidiamo che i servizi forniti abbiano soddisfatto le aspettative "
+"e che abbia trovato una soluzione soddisfacente al problema.<br/><br/>\n"
+"        Tuttavia, in caso di ulteriori domande o commenti, non esitare a "
+"rispondere a questa e-mail per riaprire il ticket. \n"
+"        Il nostro team è sempre a disposizione e saremo lieti di assisterti "
+"per qualsiasi ulteriore dubbio.<br/><br/>\n"
+"        Grazie per aver scelto i nostri servizi e per la collaborazione "
+"durante tutto questo processo. Apprezziamo sinceramente la fiducia e "
+"l'opportunità di aiutarti.<br/><br/>\n"
+"        Cordiali saluti,<br/><br/>\n"
+"        il team <t t-out=\"object.team_id.name or 'Helpdesk'\">Helpdesk</"
+"t> .\n"
+"   </div> \n"
+"        "
 
 #. module: helpdesk
 #: model:mail.template,body_html:helpdesk.rating_ticket_request_email_template
@@ -983,7 +1002,7 @@ msgstr "Numero allegati"
 
 #. module: helpdesk
 #: model:res.groups,name:helpdesk.group_auto_assignment
-msgid "Auto Assigment"
+msgid "Auto Assignment"
 msgstr "Assegnazione automatica"
 
 #. module: helpdesk
@@ -4154,6 +4173,9 @@ msgstr "{{ object.name }}"
 #: model_terms:ir.ui.view,arch_db:helpdesk.team_rating_data
 msgid "{{rating.res_name if t['is_helpdesk_user'] else ''}}"
 msgstr "{{rating.res_name if t['is_helpdesk_user'] else ''}}"
+
+#~ msgid "Auto Assigment"
+#~ msgstr "Assegnazione automatica"
 
 #~ msgid ""
 #~ "<div>\n"

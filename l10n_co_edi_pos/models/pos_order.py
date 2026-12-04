@@ -196,7 +196,7 @@ class PosOrder(models.Model):
                         'address': customer_partner.contact_address_complete,
                         'large_taxpayer': partner.l10n_co_edi_large_taxpayer,
                         'fiscal_regimen_description': partner_fiscal_regimen_value,
-                        'obligation_type_description': partner.l10n_co_edi_obligation_type_ids.description,
+                        'obligation_type_description': ', '.join(partner.l10n_co_edi_obligation_type_ids.mapped('description')),
                         'barcode_src': barcode_src,
                     },
                     'after_footer': {

@@ -11,8 +11,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-13 18:46+0000\n"
-"PO-Revision-Date: 2026-04-11 09:03+0000\n"
+"POT-Creation-Date: 2026-10-24 17:46+0000\n"
+"PO-Revision-Date: 2026-10-27 14:33+0000\n"
 "Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Dutch <https://translate.odoo.com/projects/odoo-18/"
 "account_online_payment/nl/>\n"
@@ -21,7 +21,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.16.2\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: account_online_payment
 #. odoo-python
@@ -140,6 +140,18 @@ msgstr "Teken Betaling"
 
 #. module: account_online_payment
 #. odoo-python
+#: code:addons/account_online_payment/models/account_online_account.py:0
+msgid ""
+"The maximum amount for payments with your bank is %(amount)s.\n"
+"If you want to send your payment(s) through Odoo, please split your batch or "
+"create separate smaller payments."
+msgstr ""
+"Het maximale bedrag voor betalingen via je bank is %(amount)s.\n"
+"Als je betalingen via Odoo wilt versturen, splits dan je batch op of maak "
+"afzonderlijke, kleinere betalingen aan."
+
+#. module: account_online_payment
+#. odoo-python
 #: code:addons/account_online_payment/models/account_batch_payment.py:0
 msgid "This journal needs to be connected to a bank to check its status."
 msgstr ""
@@ -173,3 +185,18 @@ msgstr "XML"
 #: code:addons/account_online_payment/models/account_payment.py:0
 msgid "You cannot modify a payment that has already been sent to the bank."
 msgstr "Je kunt een betaling die al naar de bank is gestuurd niet wijzigen."
+
+#. module: account_online_payment
+#. odoo-python
+#: code:addons/account_online_payment/models/account_online_account.py:0
+msgid ""
+"Your bank allows a maximum of %(limit)s payments per batch.\n"
+"If you want to send your payments through Odoo, please split your batch."
+msgstr ""
+"Je bank staat maximaal %(limit)s betalingen per batch toe.\n"
+"Als je betalingen via Odoo wilt versturen, splits dan je batch op."
+
+#. module: account_online_payment
+#: model:ir.model,name:account_online_payment.model_account_online_account
+msgid "representation of an online bank account"
+msgstr "vertegenwoordiging van een online bankrekening"

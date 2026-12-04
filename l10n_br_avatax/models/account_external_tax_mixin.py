@@ -461,7 +461,8 @@ class AccountExternalTaxMixinL10nBR(models.AbstractModel):
                 ], limit=1, order='create_date desc')
 
                 # all these taxes are archived by default, unarchive when used
-                tax_cache[key].active = True
+                if tax_cache[key] and not tax_cache[key].active:
+                    tax_cache[key].active = True
 
                 if not tax_cache[key]:  # fall back on creating a bare-bones tax
                     tax_cache[key] = self.env['account.tax'].sudo().with_company(doc.company_id).create({
@@ -560,6 +561,7 @@ class AccountExternalTaxMixinL10nBR(models.AbstractModel):
 
         params = {
             'db_uuid': self.env['ir.config_parameter'].sudo().get_param('database.uuid'),
+            # The service is now free, so this is not used to charge anything.
             'account_token': self.env['iap.account'].get(IAP_SERVICE_NAME).account_token,
             'avatax': {
                 'is_production': environment and environment == 'production',

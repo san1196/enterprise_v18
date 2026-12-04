@@ -26,6 +26,7 @@
         ],
         'web.assets_unit_tests': [
             'l10n_it_pos/static/src/app/utils/html_to_xml.js',
+            'l10n_it_pos/static/src/app/overrides/helpers/utils.js',
             'l10n_it_pos/static/tests/unit/**/*',
         ]
     },

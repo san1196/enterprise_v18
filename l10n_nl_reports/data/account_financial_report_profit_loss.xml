@@ -42,7 +42,7 @@
                             </field>
                         </record>
                         <record id="account_financial_report_pnl_cogs" model="account.report.line">
-                            <field name="name">Cost of sales</field>
+                            <field name="name">Cost of goods sold</field>
                             <field name="code">NL_COGS</field>
                             <field name="groupby">account_id</field>
                             <field name="foldable" eval="True"/>
@@ -71,7 +71,7 @@
                     </field>
                     <field name="children_ids">
                         <record id="account_financial_report_pnl_sale" model="account.report.line">
-                            <field name="name">Cost of goods sold</field>
+                            <field name="name">Cost of sales</field>
                             <field name="code">NL_SALE</field>
                             <field name="groupby">account_id</field>
                             <field name="foldable" eval="True"/>

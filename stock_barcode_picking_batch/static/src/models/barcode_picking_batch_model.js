@@ -160,6 +160,10 @@ export default class BarcodePickingBatchModel extends BarcodePickingModel {
         return this.picking.use_create_lots;
     }
 
+    get canScrap() {
+        return Boolean(this.record.picking_ids.length) && super.canScrap;
+    }
+
     displayLineQtyDemand(line) {
         if (this.config.group_lines_by_product && this.getQtyDemand(line) && line.batchParentLine) {
             return true;
@@ -243,7 +247,7 @@ export default class BarcodePickingBatchModel extends BarcodePickingModel {
     }
 
     groupKey(line) {
-        return `${line.picking_id.id}_` + super.groupKey(...arguments);
+        return `${line.picking_id.id}_${line.product_id.id}_${line.location_id.id}_${line.location_dest_id.id}`
     }
 
     lineCannotBeGrouped(line) {
@@ -251,6 +255,10 @@ export default class BarcodePickingBatchModel extends BarcodePickingModel {
             return Boolean(line.lines);
         }
         return super.lineCannotBeGrouped(...arguments);
+    }
+
+    mustGroupSameProductLines() {
+        return this.config.group_lines_by_product;
     }
 
     get needPickings() {
@@ -360,7 +368,8 @@ export default class BarcodePickingBatchModel extends BarcodePickingModel {
     }
 
     _defaultDestLocation() {
-        return this.picking && this.cache.getRecord('stock.location', this.picking.location_dest_id);
+        const picking = this.selectedLine?.picking_id || this.picking;
+        return picking && this.cache.getRecord('stock.location', picking.location_dest_id);
     }
 
     _findLine(barcodeData) {

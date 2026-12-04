@@ -2,14 +2,13 @@ import { Plugin } from "@html_editor/plugin";
 import {
     isColorGradient,
     rgbaToHex,
-    hasColor,
     hasAnyNodesColor,
     TEXT_CLASSES_REGEX,
     BG_CLASSES_REGEX,
     hasTextColorClass,
     computeBackgroundColorForElement,
 } from "@html_editor/utils/color";
-import { fillEmpty, unwrapContents } from "@html_editor/utils/dom";
+import { fillEmpty, removeClass, removeStyle, unwrapContents } from "@html_editor/utils/dom";
 import {
     isEmptyBlock,
     isEmptyTextNode,
@@ -254,7 +253,7 @@ export class ColorPlugin extends Plugin {
             selection = this.dependencies.selection.setSelection(
                 {
                     anchorNode: zws,
-                    anchorOffset: 0,
+                    anchorOffset: 1,
                 },
                 { normalize: false }
             );
@@ -267,7 +266,9 @@ export class ColorPlugin extends Plugin {
                 .getTargetedNodes()
                 .filter(
                     (node) =>
-                        this.dependencies.selection.isNodeEditable(node) && node.nodeName !== "T"
+                        (!isTextNode(node) || this.dependencies.selection.isNodeEditable(node)) &&
+                        node.nodeName !== "T" &&
+                        this.dependencies.selection.areNodeContentsFullySelected(node)
                 );
             if (isEmptyBlock(selection.endContainer)) {
                 targetedNodes.push(selection.endContainer, ...descendants(selection.endContainer));
@@ -290,6 +291,8 @@ export class ColorPlugin extends Plugin {
                 .map((node) => closestElement(node, PROTECTED_QWEB_SELECTOR))
                 .filter(Boolean)
         );
+
+        const nodesToColor = [...selectedNodes, ...targetedFieldNodes];
 
         const getFonts = (selectedNodes) =>
             selectedNodes.flatMap((node) => {
@@ -401,8 +404,12 @@ export class ColorPlugin extends Plugin {
                         font = [];
                     }
                 } else if (
-                    (node.nodeType === Node.TEXT_NODE && !isWhitespace(node) && !isZwnbsp(node)) ||
-                    (node.nodeName === "BR" && isEmptyBlock(node.parentNode)) ||
+                    (color !== "" &&
+                        ((node.nodeType === Node.TEXT_NODE &&
+                            !isWhitespace(node) &&
+                            !isZwnbsp(node)) ||
+                            (node.nodeName === "BR" && isEmptyBlock(node.parentNode)) ||
+                            !this.dependencies.selection.isNodeEditable(node))) ||
                     (node.nodeType === Node.ELEMENT_NODE &&
                         ["inline", "inline-block"].includes(getComputedStyle(node).display) &&
                         !isWhitespace(node.textContent) &&
@@ -440,33 +447,33 @@ export class ColorPlugin extends Plugin {
                         fillEmpty(font);
                     }
                 } else {
-                    font = []; // Ignore non-text or invisible text nodes.
+                    // Ignore non-text or invisible text nodes.
+                    font =
+                        node.nodeType === Node.ELEMENT_NODE &&
+                        node.matches(PROTECTED_QWEB_SELECTOR) &&
+                        this.dependencies.selection.isNodeEditable(node)
+                            ? node
+                            : [];
                 }
                 return font;
             });
 
-        for (const fieldNode of targetedFieldNodes) {
-            this.colorElement(fieldNode, color, mode);
-        }
-
-        let fonts = getFonts(selectedNodes);
+        let fonts = getFonts(nodesToColor);
         // Dirty fix as the previous call could have unconnected elements
         // because of the `splitAroundUntil`. Another call should provide he
         // correct list of fonts.
         if (!fonts.every((font) => font.isConnected)) {
-            fonts = getFonts(selectedNodes);
+            fonts = getFonts(nodesToColor);
         }
 
         // Color the selected <font>s and remove uncolored fonts.
         const fontsSet = new Set(fonts);
         for (const font of fontsSet) {
             this.colorElement(font, color, mode);
-            if (
-                !hasColor(font, "color") &&
-                !hasColor(font, "backgroundColor") &&
-                ["FONT", "SPAN"].includes(font.nodeName) &&
-                (!font.hasAttribute("style") || !color)
-            ) {
+            const attributeNames = font
+                .getAttributeNames()
+                .filter((name) => name !== "data-oe-zws-empty-inline");
+            if (!attributeNames.length) {
                 cursors.update(callbacksForCursorUpdate.unwrap(font));
                 for (const child of [...font.childNodes]) {
                     font.parentNode.insertBefore(child, font);
@@ -498,29 +505,32 @@ export class ColorPlugin extends Plugin {
      * @param {'color'|'backgroundColor'} mode 'color' or 'backgroundColor'
      */
     colorElement(element, color, mode) {
-        const newClassName = element.className
-            .replace(mode === "color" ? TEXT_CLASSES_REGEX : BG_CLASSES_REGEX, "")
-            .replace(/\btext-gradient\b/g, "") // cannot be combined with setting a background
-            .replace(/\s+/, " ");
-        element.className !== newClassName && (element.className = newClassName);
-        element.style["background-image"] = "";
+        const classNamesToRemove = [...element.classList].filter((className) =>
+            (mode === "color" ? TEXT_CLASSES_REGEX : BG_CLASSES_REGEX).test(className)
+        );
+        // cannot be combined with setting a background
+        classNamesToRemove.push("text-gradient");
+        removeClass(element, ...classNamesToRemove);
+        removeStyle(element, "background-image");
         if (mode === "backgroundColor") {
-            element.style["background"] = "";
+            removeStyle(element, "background");
         }
         if (color.startsWith("text") || color.startsWith("bg-")) {
-            element.style[mode] = "";
+            removeStyle(element, mode);
             element.classList.add(color);
         } else if (isColorGradient(color)) {
-            element.style[mode] = "";
+            removeStyle(element, mode);
             if (mode === "color") {
-                element.style["background"] = "";
+                removeStyle(element, "background");
                 element.style["background-image"] = color;
                 element.classList.add("text-gradient");
             } else {
                 element.style["background-image"] = color;
             }
-        } else {
+        } else if (color) {
             element.style[mode] = color;
+        } else {
+            removeStyle(element, mode);
         }
     }
 }

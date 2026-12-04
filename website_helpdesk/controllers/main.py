@@ -6,12 +6,13 @@ from werkzeug.exceptions import NotFound
 from werkzeug.utils import redirect
 
 from odoo import http, _
+from odoo.exceptions import ValidationError
 from odoo.http import request
 from odoo.osv import expression
 
 from odoo.addons.website.controllers import form, main
 from odoo.addons.base.models.ir_qweb_fields import nl2br, nl2br_enclose
-from odoo.tools import html2plaintext
+from odoo.tools import email_normalize, html2plaintext
 
 
 class WebsiteHelpdesk(http.Controller):
@@ -141,6 +142,8 @@ class WebsiteForm(form.WebsiteForm):
     def _handle_website_form(self, model_name, **kwargs):
         email = request.params.get('partner_email')
         if email:
+            if not email_normalize(email, strict=True):
+                raise ValidationError(_("Please enter a valid email address."))
             if request.env.user.email == email:
                 partner = request.env.user.partner_id
             else:
@@ -155,8 +158,9 @@ class WebsiteForm(form.WebsiteForm):
                     'lang': request.lang.code,
                 })
             kwargs.update({'partner_id': partner.id})
-            if not request.env.user._is_internal():
-                kwargs.pop('partner_phone', None)  # disallow partner's phone modification via _inverse_partner_phone
+        if model_name == 'helpdesk.ticket' and not request.env.user._is_internal():
+            kwargs.pop('partner_phone', None)  # disallow partner's phone modification via _inverse_partner_phone
+            kwargs.pop('partner_company_name', None)  # disallow partner's company name modification via the related field
 
         return super(WebsiteForm, self)._handle_website_form(model_name, **kwargs)
 

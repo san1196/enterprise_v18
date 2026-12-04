@@ -5,13 +5,13 @@
 # Translators:
 # Wil Odoo, 2024
 #
-# Weblate <noreply-mt-weblate@weblate.org>, 2025.
+# Weblate <noreply-mt-weblate@weblate.org>, 2025, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-12-29 18:45+0000\n"
-"PO-Revision-Date: 2025-11-17 14:11+0000\n"
+"POT-Creation-Date: 2026-10-24 17:45+0000\n"
+"PO-Revision-Date: 2026-10-27 14:37+0000\n"
 "Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Chinese (Simplified Han script) <https://translate.odoo.com/"
 "projects/odoo-18/delivery_ups_rest/zh_Hans/>\n"
@@ -20,7 +20,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 5.12.2\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: delivery_ups_rest
 #: model:ir.model.fields,field_description:delivery_ups_rest.field_delivery_carrier__ups_bill_my_account
@@ -80,6 +80,20 @@ msgstr "创建一个账户在"
 #: model_terms:ir.ui.view,arch_db:delivery_ups_rest.view_delivery_carrier_form
 msgid "Create an app"
 msgstr "创建一个应用程序"
+
+#. module: delivery_ups_rest
+#. odoo-python
+#: code:addons/delivery_ups_rest/models/ups_request.py:0
+msgid ""
+"Detected a problem when validating delivery %(delivery_name)s. Invoicing "
+"address of the commercial invoice has been defaulted to %(ship_to_partner)s "
+"instead of %(sold_to_partner)s to avoid the following error from UPS: \"The "
+"Sold To party's country code must be the same as the Ship To party's country "
+"code with the exception of Canada and satellite countries.\""
+msgstr ""
+"验证发货 %(delivery_name)s 时检测到问题。为避免 UPS 报出以下错误，商业发票的"
+"开票地址已默认使用 %(ship_to_partner)s，而非 %(sold_to_partner)s：“除加拿大及"
+"卫星国家外，Sold To 方的国家代码必须与 Ship To 方的国家代码一致。”"
 
 #. module: delivery_ups_rest
 #: model_terms:ir.ui.view,arch_db:delivery_ups_rest.view_delivery_carrier_form
@@ -228,8 +242,8 @@ msgstr "收件人"
 #. module: delivery_ups_rest
 #. odoo-python
 #: code:addons/delivery_ups_rest/models/ups_request.py:0
-msgid "Recipient Phone must be at least 10 alphanumeric characters."
-msgstr "收件人电话必须至少为10个字母数字字符。"
+msgid "Recipient Phone must be between 1 and 15 alphanumeric characters."
+msgstr "收件人电话必须为 1 到 15 个字母数字字符。"
 
 #. module: delivery_ups_rest
 #. odoo-python
@@ -285,8 +299,8 @@ msgstr ""
 #. module: delivery_ups_rest
 #. odoo-python
 #: code:addons/delivery_ups_rest/models/ups_request.py:0
-msgid "Shipper Phone must be at least 10 alphanumeric characters."
-msgstr "托运人电话必须至少为10个字母数字字符。"
+msgid "Shipper Phone must be between 1 and 15 alphanumeric characters."
+msgstr "寄件人电话必须为 1 到 15 个字母数字字符。"
 
 #. module: delivery_ups_rest
 #: model:ir.model,name:delivery_ups_rest.model_delivery_carrier
@@ -418,9 +432,19 @@ msgid "UPS Configuration"
 msgstr "UPS配置"
 
 #. module: delivery_ups_rest
+#: model:ir.model.fields.selection,name:delivery_ups_rest.selection__delivery_carrier__ups_default_service_type__74
+msgid "UPS Express Midday"
+msgstr ""
+
+#. module: delivery_ups_rest
 #: model:ir.model.fields.selection,name:delivery_ups_rest.selection__delivery_carrier__ups_default_service_type__03
 msgid "UPS Ground"
 msgstr "UPS 陆运"
+
+#. module: delivery_ups_rest
+#: model:ir.model.fields.selection,name:delivery_ups_rest.selection__delivery_carrier__ups_default_service_type__75
+msgid "UPS Heavy Goods"
+msgstr ""
 
 #. module: delivery_ups_rest
 #: model:ir.model.fields,field_description:delivery_ups_rest.field_delivery_carrier__ups_label_file_type
@@ -468,6 +492,16 @@ msgid "UPS Standard"
 msgstr "UPS 标准"
 
 #. module: delivery_ups_rest
+#: model:ir.model.fields.selection,name:delivery_ups_rest.selection__delivery_carrier__ups_default_service_type__72
+msgid "UPS Worldwide Economy DDP"
+msgstr ""
+
+#. module: delivery_ups_rest
+#: model:ir.model.fields.selection,name:delivery_ups_rest.selection__delivery_carrier__ups_default_service_type__17
+msgid "UPS Worldwide Economy DDU"
+msgstr ""
+
+#. module: delivery_ups_rest
 #: model:ir.model.fields.selection,name:delivery_ups_rest.selection__delivery_carrier__ups_default_service_type__08
 msgid "UPS Worldwide Expedited"
 msgstr "UPS 全球快捷服务"
@@ -481,6 +515,11 @@ msgstr "UPS 全球加急服务"
 #: model:ir.model.fields.selection,name:delivery_ups_rest.selection__delivery_carrier__ups_default_service_type__96
 msgid "UPS Worldwide Express Freight"
 msgstr "UPS 全球快递货运"
+
+#. module: delivery_ups_rest
+#: model:ir.model.fields.selection,name:delivery_ups_rest.selection__delivery_carrier__ups_default_service_type__71
+msgid "UPS Worldwide Express Freight Midday"
+msgstr ""
 
 #. module: delivery_ups_rest
 #: model:ir.model.fields.selection,name:delivery_ups_rest.selection__delivery_carrier__ups_default_service_type__54
@@ -514,8 +553,8 @@ msgstr "UPS 包裹重量单位"
 #. module: delivery_ups_rest
 #. odoo-python
 #: code:addons/delivery_ups_rest/models/ups_request.py:0
-msgid "Warehouse Phone must be at least 10 alphanumeric characters."
-msgstr "仓库电话必须至少有10个字母数字字符。"
+msgid "Warehouse Phone must be between 1 and 15 alphanumeric characters."
+msgstr "仓库电话必须为 1 到 15 个字母数字字符。"
 
 #. module: delivery_ups_rest
 #. odoo-python
@@ -601,6 +640,15 @@ msgstr "ups.com"
 #: model_terms:ir.ui.view,arch_db:delivery_ups_rest.view_delivery_carrier_form
 msgid "you're ready to go!"
 msgstr "您已准备就绪！"
+
+#~ msgid "Recipient Phone must be at least 10 alphanumeric characters."
+#~ msgstr "收件人电话必须至少为10个字母数字字符。"
+
+#~ msgid "Shipper Phone must be at least 10 alphanumeric characters."
+#~ msgstr "托运人电话必须至少为10个字母数字字符。"
+
+#~ msgid "Warehouse Phone must be at least 10 alphanumeric characters."
+#~ msgstr "仓库电话必须至少有10个字母数字字符。"
 
 #~ msgid ""
 #~ "The estimated price cannot be computed because the weight of your product "

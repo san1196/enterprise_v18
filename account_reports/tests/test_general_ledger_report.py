@@ -692,6 +692,135 @@ class TestGeneralLedgerReport(TestAccountReportsCommon, odoo.tests.HttpCase):
             options,
         )
 
+    def test_general_ledger_hierarchy_numerical_value(self):
+        account_a, account_b = self.env['account.account'].create([{
+            'code': '222222',
+            'name': 'Account A',
+        }, {
+            'code': '333333',
+            'name': 'Account B',
+        }])
+
+        self.env['account.move'].create({
+            'move_type': 'entry',
+            'journal_id': self.company_data['default_journal_misc'].id,
+            'date': '2010-01-15',
+            'line_ids': [
+                Command.create({
+                    'debit': 50.0,
+                    'credit': 0.0,
+                    'account_id': account_a.id,
+                }),
+                Command.create({
+                    'debit': 0.0,
+                    'credit': 50.0,
+                    'account_id': account_b.id,
+                }),
+            ],
+        }).action_post()
+
+        report = self.env.ref('account_reports.general_ledger_report')
+        options = self._generate_options(report, '2010-01-01', '2010-01-31')
+        options['hierarchy'] = True
+
+        self.assertLinesValues(
+            self.report._get_lines(options),
+            #   Name                                Debit        Credit       Balance
+            [   0,                                     4,            5,            6],
+            [
+                ('(No Group)',                      50.0,         50.0,          0.0),
+                ('Total',                           50.0,         50.0,          0.0),
+            ],
+            options,
+        )
+
+        currency_2 = self.env['res.currency'].create({
+            'name': "Test Currency",
+            'symbol': 'T',
+        })
+
+        account_a_cur_2, account_b_cur_2 = self.env['account.account'].create([{
+            'code': '444444',
+            'name': 'Account A Currency 2',
+            'currency_id': currency_2.id,
+        }, {
+            'code': '555555',
+            'name': 'Account B Currency 2',
+            'currency_id': currency_2.id,
+        }])
+
+        account_group = self.env['account.group'].create({
+            'name': 'Group',
+            'code_prefix_start': '4',
+            'code_prefix_end': '4',
+        })
+        accounts = (account_a + account_b + account_a_cur_2 + account_b_cur_2)
+        accounts.invalidate_recordset(['group_id'])
+
+        self.env['account.move'].create({
+            'move_type': 'entry',
+            'journal_id': self.company_data['default_journal_misc'].id,
+            'date': '2010-01-15',
+            'line_ids': [
+                Command.create({
+                    'amount_currency': 75.0,
+                    'currency_id': currency_2.id,
+                    'account_id': account_a_cur_2.id,
+                }),
+                Command.create({
+                    'amount_currency': -75.0,
+                    'currency_id': currency_2.id,
+                    'account_id': account_b_cur_2.id,
+                }),
+            ]
+        }).action_post()
+
+        options = self._generate_options(report, '2010-01-01', '2010-01-31')
+        options['hierarchy'] = True
+        self.assertLinesValues(
+            self.report._get_lines(options),
+            #   Name                               Currency        Debit        Credit       Balance
+            [   0,                                      4,            5,            6,            7],
+            [
+                ('4 Group',                          75.0,         75.0,          0.0,          75.0),
+                ('(No Group)',                         '',         50.0,        125.0,         -75.0),
+                ('Total',                              '',        125.0,        125.0,           0.0),
+            ],
+            options,
+            currency_map={4: {'currency': currency_2}},
+        )
+
+        account_group.code_prefix_end = '5'
+        accounts.invalidate_recordset(['group_id'])
+
+        self.assertLinesValues(
+            self.report._get_lines(options),
+            #   Name                               Currency        Debit        Credit       Balance
+            [   0,                                      4,            5,            6,            7],
+            [
+                ('4-5 Group',                         0.0,         75.0,         75.0,           0.0),
+                ('(No Group)',                         '',         50.0,         50.0,           0.0),
+                ('Total',                              '',        125.0,        125.0,           0.0),
+            ],
+            options,
+            currency_map={4: {'currency': currency_2}},
+        )
+
+        account_group.code_prefix_start = '3'
+        accounts.invalidate_recordset(['group_id'])
+
+        self.assertLinesValues(
+            self.report._get_lines(options),
+            #   Name                               Currency        Debit        Credit       Balance
+            [   0,                                      4,            5,            6,            7],
+            [
+                ('3-5 Group',                          '',         75.0,        125.0,        -50.0),
+                ('(No Group)',                         '',         50.0,          0.0,         50.0),
+                ('Total',                              '',        125.0,        125.0,          0.0),
+            ],
+            options,
+        )
+
     def test_general_ledger_same_date_ordering(self):
         self.env.company.account_sale_tax_id = None
         self.env.company.totals_below_sections = False
@@ -733,6 +862,38 @@ class TestGeneralLedgerReport(TestAccountReportsCommon, odoo.tests.HttpCase):
 
         for (line, expected_vals) in zip(lines_list, expected_vals_list):
             self.assertEqual(line.decode('utf-8'), ','.join(expected_vals) + '\n')
+
+    def test_general_ledger_aml_query_account_order(self):
+        receivable_account = self.company_data['default_account_receivable']
+        revenue_account = self.company_data['default_account_revenue']
+        self.env['account.move'].create({
+            'move_type': 'entry',
+            'date': '2010-01-01',
+            'journal_id': self.company_data['default_journal_misc'].id,
+            'line_ids': [
+                Command.create({'account_id': receivable_account.id, 'debit': 100.0}),
+                Command.create({'account_id': revenue_account.id, 'credit': 100.0}),
+            ],
+        }).action_post()
+
+        options = self._generate_options(self.report, '2010-01-01', '2010-01-31')
+        self.report._init_currency_table(options)
+        self.env.flush_all()
+        account_order = [revenue_account.id, receivable_account.id]
+        handler = self.env[self.report.custom_handler_model_name]
+        aml_query, aml_params = handler._get_query_amls(
+            self.report,
+            options,
+            account_order,
+            order_by_account_code=True,
+        )
+        self.env.cr.execute(aml_query, aml_params)
+        result_account_order = list(dict.fromkeys(
+            aml_result['account_id']
+            for aml_result in self.env.cr.dictfetchall()
+        ))
+
+        self.assertEqual(result_account_order, account_order)
 
     def test_general_ledger_export_csv(self):
         move_1 = self.init_invoice('out_invoice', invoice_date='2010-01-01', amounts=[100])
@@ -845,3 +1006,30 @@ class TestGeneralLedgerReport(TestAccountReportsCommon, odoo.tests.HttpCase):
             [      '',                  move.name, '2010-01-01',              '',        '',         '',   '0.00', '100.00', '-100.00'],
             [      '',                    'Total',           '',              '',        '',         '', '100.00', '100.00',    '0.00'],
         ])
+
+    def test_open_gl_from_bs_then_change_date_filter(self):
+        """
+        Test that the 'filter_search_bar' option key is not filtered out when updating the date filter after opening
+        the General Ledger from a balance sheet line
+        """
+
+        # Open Balance Sheet
+        balance_sheet = self.env.ref('account_reports.balance_sheet')
+        bs_options = self._generate_options(balance_sheet, '2017-06-01', '2017-06-01', default_options={'unfold_all': True})
+        lines = balance_sheet._get_lines(bs_options)
+        line = [l for l in lines if l.get('caret_options')][:1]
+        self.assertLinesValues(line, [0, 1], [('121000 Account Receivable', 1000.0)], bs_options)
+
+        # Open General Ledger
+        general_ledger = self.env.ref('account_reports.general_ledger_report')
+        params = {'line_id': line[0]['id']}
+        res = balance_sheet.caret_option_open_general_ledger(bs_options, params)
+        gl_options = res['params']['options']
+
+        # options are updated afterward by the search() in account_reports/static/src/components/account_report/search_bar/search_bar.js
+        gl_options['filter_search_bar'] = '121000'
+
+        # Update the date filter
+        gl_options['date'] = {**gl_options['date'], 'filter': 'this_month'}
+        new_gl_options = general_ledger.with_context(res['context']).get_options(gl_options)
+        self.assertEqual(new_gl_options['filter_search_bar'], '121000', 'the filter_search_bar key should still be present and set in the options')

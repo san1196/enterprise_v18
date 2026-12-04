@@ -8,17 +8,17 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-02-27 19:07+0000\n"
-"PO-Revision-Date: 2026-05-16 09:04+0000\n"
+"POT-Creation-Date: 2026-10-24 18:06+0000\n"
+"PO-Revision-Date: 2026-11-06 17:57+0000\n"
 "Last-Translator: \"Fernanda Alvarez (mfar)\" <mfar@odoo.com>\n"
 "Language-Team: Spanish (Latin America) <https://translate.odoo.com/projects/"
-"odoo-18-l10n/l10n_uy_edi/es_419/>\n"
+"odoo-18/l10n_uy_edi/es_419/>\n"
 "Language: es_419\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.17\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: l10n_uy_edi
 #. odoo-python
@@ -30,7 +30,7 @@ msgid ""
 "Minimum amount = 5000 Uruguayan Indexed Unit (>%(min_amount)s)"
 msgstr ""
 "\n"
-"NOTA: Esto es requerido ya que el e-Ticket excede el monto mínimo.\n"
+"NOTA: Esto es obligatorio, ya que el e-Ticket supera el importe mínimo.\n"
 "Monto mínimo = 5000 Unidades Indexadas Uruguayas (>%(min_amount)s)"
 
 #. module: l10n_uy_edi
@@ -47,16 +47,16 @@ msgid ""
 "4. Open the generated PDF. Get the number on section 'Domicilio Fiscal -> "
 "Número de Local'"
 msgstr ""
-" Este valor es parte del XML al crear el CFE. Si no es configurado "
-"correctamente todos los CFE serán rechazados\n"
-"Para obtener este número puedes seguir los siguientes pasos:\n"
-"1. Ve a la página 'Servicios en linea DGI'.\n"
-"2. Selecciona la opción 'Registro único tributario -> Consulta de datos' "
-"(enlace de menu del lado derecho).\n"
-"3. Selecciona la opción 'Consulta de Datos Registrales -> Consulta de Datos "
-"de Entidades'.\n"
-"4. Abre el PDF generado. Obtén el numero de la sección 'Domicilio Fiscal -> "
-"Número de Local'"
+" Este valor forma parte del XML al crear un CFE. Si no lo configuras de "
+"forma correcta, se rechazarán todos los CFE.\n"
+"Para obtener este número, sigue estos pasos:\n"
+"1. Ve a la página de 'Servicios en línea DGI'\n"
+"2. Selecciona la opción 'Registro Único Tributario -> Consulta de datos' "
+"(enlace del menú del lado derecho)\n"
+"3. Selecciona la opción 'Consulta de datos registrales -> Consulta de datos "
+"de entidades'\n"
+"4. Abre el PDF que se genera. Obtén el número de la sección 'Domicilio "
+"fiscal → Número de local'"
 
 #. module: l10n_uy_edi
 #. odoo-python
@@ -230,7 +230,7 @@ msgstr "Estado CFE"
 #: model:ir.model.fields,field_description:l10n_uy_edi.field_account_move__l10n_uy_edi_cfe_state
 #: model:ir.model.fields,field_description:l10n_uy_edi.field_l10n_uy_edi_document__state
 msgid "CFE Status"
-msgstr "Status CFE"
+msgstr "Estado del CFE"
 
 #. module: l10n_uy_edi
 #. odoo-python
@@ -359,10 +359,11 @@ msgstr "Descuento"
 #. odoo-python
 #: code:addons/l10n_uy_edi/models/account_move.py:0
 msgid ""
-"Discount with Tax %s can only exist if match with regular line with same tax"
+"Discount line '%(line_name)s' must be associated to another line having the "
+"same taxes (%(tax_names)s)."
 msgstr ""
-"El descuento con Impuesto %s solo puede existir si coincide con una línea "
-"regular con el mismo impuesto"
+"La línea de descuento %(line_name)s debe estar asociada a otra línea que "
+"tenga los mismos impuestos (%(tax_names)s)."
 
 #. module: l10n_uy_edi
 #: model:ir.model.fields,field_description:l10n_uy_edi.field_l10n_uy_edi_addenda__display_name
@@ -487,7 +488,7 @@ msgstr "Error procesando la respuesta %(exp_rep)s"
 #. odoo-python
 #: code:addons/l10n_uy_edi/models/account_move_send.py:0
 msgid "Errors occurred while creating the EDI document (CFE):"
-msgstr "Errores ocurridos en la creacion del documento electronico (CFE):"
+msgstr "Errores ocurridos en la creación del documento electrónico (CFE):"
 
 #. module: l10n_uy_edi
 #. odoo-python
@@ -527,7 +528,8 @@ msgstr "Error Fault - %(msg)s"
 #: code:addons/l10n_uy_edi/models/account_move.py:0
 msgid "For e-Ticket and related DN and CN you can only report up to 700 lines"
 msgstr ""
-"Para e-Ticket y ND y NC relacionados solo puedes reportar hasta 700 líneas"
+"Para los e-Tickets y sus notas de débito y crédito relacionadas, solo puedes "
+"reportar hasta 700 líneas"
 
 #. module: l10n_uy_edi
 #. odoo-python
@@ -741,16 +743,16 @@ msgid ""
 "Not valid Currency Rate, need to be greater than 0 to be accepted by DGI (%"
 "(used_rate)s)"
 msgstr ""
-"No es una cotización de moneda válida, necesita ser mayor que 0 para poder "
-"ser aceptada por DGI (%(used_rate)s)"
+"La cotización de la moneda no es válida. Debe ser mayor que 0 para que la "
+"DGI la acepte (%(used_rate)s)"
 
 #. module: l10n_uy_edi
 #. odoo-python
 #: code:addons/l10n_uy_edi/models/account_move.py:0
 msgid "Not valid Uruguayan tax, only VAT taxes are supported (%(taxes_name)s)"
 msgstr ""
-"Impuesto uruguayo no válido. Solo impuestos de iva son soportados (%"
-"(taxes_name)s)"
+"Impuesto uruguayo no válido. Solo se admiten impuestos de IVA (%(taxes_name)"
+"s)"
 
 #. module: l10n_uy_edi
 #. odoo-python
@@ -1007,8 +1009,8 @@ msgid ""
 "(company_name)s):\n"
 "\t- %(errors)s"
 msgstr ""
-"Para crear el comprobante CFE necesario completar la información de tu "
-"empresa (%(company_name)s):\n"
+"Para crear el CFE, primero completa los datos de tu empresa (%(company_name)"
+"s):\n"
 "\t- %(errors)s"
 
 #. module: l10n_uy_edi
@@ -1319,6 +1321,13 @@ msgstr ""
 #: model:ir.model.fields,help:l10n_uy_edi.field_l10n_uy_edi_document__message
 msgid "error details for CFEs in the 'error' state."
 msgstr "Uruguay: detalle de errores de los CFE en estado 'error'"
+
+#~ msgid ""
+#~ "Discount with Tax %s can only exist if match with regular line with same "
+#~ "tax"
+#~ msgstr ""
+#~ "El descuento con Impuesto %s solo puede existir si coincide con una línea "
+#~ "regular con el mismo impuesto"
 
 #~ msgid "Document Number"
 #~ msgstr "Número de documento"

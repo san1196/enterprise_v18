@@ -40,7 +40,6 @@ export default class BarcodePickingModel extends BarcodeModel {
         this.config = data.data.config || {};
 
         super.setData(...arguments);
-        this._useReservation = this.initialState.lines.some(line => !line.picked);
         const { use_create_lots, use_existing_lots } = this.record.picking_type_id || {};
         this.useTrackingNumber = use_create_lots || use_existing_lots;
         if (!this.useScanDestinationLocation) {
@@ -51,6 +50,16 @@ export default class BarcodePickingModel extends BarcodeModel {
         this.scrapViewId = data.data.scrap_view_id;
         this.packageKanbanViewId = data.data.package_view_id;
         this.precision = data.data.precision;
+        if (this._useReservation === undefined) {
+            this._useReservation = this.initialState.lines.some((line) => !line.picked);
+        }
+        if (this._allowExtraProduct === undefined) {
+            this._allowExtraProduct = Boolean(
+                this.config.barcode_allow_extra_product === undefined ||
+                    this.config.barcode_allow_extra_product ||
+                    (!this._useReservation && this.record.state === "draft")
+            );
+        }
     }
 
     askBeforeNewLinesCreation(product) {
@@ -70,16 +79,19 @@ export default class BarcodePickingModel extends BarcodeModel {
             this.needSourceConfirmation[this.location.id][product.id] = false;
             this.notification(message, { type: "danger" });
             return false;
+        } 
+        const productName = (product.code ? `[${product.code}] ` : "") + product.display_name;
+        if (
+            !this._allowExtraProduct &&
+            !this.currentState.lines.some((line) => line.product_id.id === product.id)
+        ) {
+            // No unreserved product can't be added, display a warning.
+            const message = _t(
+                "The product %s should not be picked in this operation.", productName
+            );
+            this.notification(message, { type: "danger" });
+            return false;
         } else if (this.askBeforeNewLinesCreation(product)) {
-            const productName = (product.code ? `[${product.code}] ` : "") + product.display_name;
-            if (!this.config.barcode_allow_extra_product) {
-                // No unreserved product can't be added, display a warning.
-                const message = _t(
-                    "The product %s should not be picked in this operation.", productName
-                );
-                this.notification(message, { type: "danger" });
-                return false;
-            }
             // Unreserved product can be added but a confirmation is needed.
             const uomName = this.cache.getRecord('uom.uom',params.fieldsParams.product_id.uom_id).name;
             if (!this.extraProducts.size) {
@@ -217,7 +229,8 @@ export default class BarcodePickingModel extends BarcodeModel {
     }
 
     groupKey(line) {
-        return super.groupKey(...arguments) + `_${line.location_dest_id.id}`;
+        const key = super.groupKey(...arguments) + `_${line.location_dest_id.id}`;
+        return this.mustGroupSameProductLines() ? key : `${line.move_id}_${key}`;
     }
 
     lineCanBeSelected(line) {
@@ -287,6 +300,10 @@ export default class BarcodePickingModel extends BarcodeModel {
 
     lineIsReserved(line) {
         return !line.picked && line.quantity;
+    }
+
+    mustGroupSameProductLines() {
+        return false;
     }
 
     async updateLine(line, args) {
@@ -658,8 +675,9 @@ export default class BarcodePickingModel extends BarcodeModel {
             this._clearScanData();
             return false;
         }
-        if (!selectedLine.lot_id) {
-            await this.splitLine(selectedLine);
+        const splitLine = selectedLine.lot_id ? null : await this.splitLine(selectedLine);
+        if (splitLine) {
+            splitLine.wasUpdated = false;
         }
         // If the line has no reservation and is grouped with sibling lines,
         // checks if we can assign to it a part of the reservation.
@@ -684,6 +702,7 @@ export default class BarcodePickingModel extends BarcodeModel {
             }
         }
         selectedLine.location_dest_id = this.cache.getRecord('stock.location', id);
+        selectedLine.lastScannedDestination = selectedLine.location_dest_id;
         this._markLineAsDirty(selectedLine);
         this._clearScanData();
         return true;
@@ -709,7 +728,7 @@ export default class BarcodePickingModel extends BarcodeModel {
     }
 
     get displayAddProductButton() {
-        return !this._useReservation || this.config.barcode_allow_extra_product;
+        return this._allowExtraProduct;
     }
 
     get displayCancelButton() {
@@ -941,13 +960,14 @@ export default class BarcodePickingModel extends BarcodeModel {
     }
 
     _needsScanDestinationBeforeValidation() {
-        return (
-            (this.config.restrict_scan_dest_location == "mandatory" ||
-                (this.config.restrict_scan_dest_location == "optional" &&
-                    this.config.barcode_validation_after_dest_location)) &&
-            !this.lastScanned.destLocation &&
-            (this.selectedLine || this.lastScanned.packageId)
-        );
+        if (
+            this.config.restrict_scan_dest_location == "mandatory" ||
+            (this.config.restrict_scan_dest_location == "optional" &&
+                this.config.barcode_validation_after_dest_location)
+        ) {
+            return this.currentState.lines.some((l) => l.wasUpdated && !l.lastScannedDestination);
+        }
+        return false;
     }
 
     async _validate() {
@@ -1090,9 +1110,14 @@ export default class BarcodePickingModel extends BarcodeModel {
             check.message = lot ?
                 _t("Scan a product before scanning a tracking number") :
                 _t("You must scan a product");
-        } else if (this.config.restrict_put_in_pack == 'mandatory' && !(resultPackage || packageType) &&
-                   this.selectedLine && !this.qty_done && !this.selectedLine.result_package_id &&
-                   ((product && product.id != this.selectedLine.product_id.id) || location || destLocation)) { // Package.
+        } else if (
+            this.config.restrict_put_in_pack == "mandatory" &&
+            !(resultPackage || packageType) &&
+            this.selectedLine &&
+            this.selectedLine.qty_done &&
+            !this.selectedLine.result_package_id &&
+            ((product && product.id != this.selectedLine.product_id.id) || location || destLocation)
+        ) { // Package.
             check.message = _t("You must scan a package or put in pack");
         } else if (this.config.restrict_scan_dest_location == 'mandatory' && !this.lastScanned.destLocation) { // Destination Location.
             if (destLocation) {
@@ -1193,6 +1218,7 @@ export default class BarcodePickingModel extends BarcodeModel {
             lot_id: line.lot_id,
             package_id: line.package_id,
             picking_id: line.picking_id,
+            move_id: line.move_id,
             picked: true,
             product_id: line.product_id,
             product_uom_id: line.product_uom_id,
@@ -1385,7 +1411,8 @@ export default class BarcodePickingModel extends BarcodeModel {
     }
 
     _lineIsComplete(line) {
-        let isComplete = line.reserved_uom_qty && line.qty_done >= line.reserved_uom_qty;
+        const isComplete =
+            typeof line.reserved_uom_qty === "number" && line.qty_done >= line.reserved_uom_qty;
         if (line.isPackageLine && !line.reserved_uom_qty && line.qty_done) {
             return true; // For package line, considers an unreserved package as a completed line.
         }
@@ -1648,7 +1675,7 @@ export default class BarcodePickingModel extends BarcodeModel {
         const quants = res.records['stock.quant'];
 
         // Do not allow extra products if they are not allowed
-        if (!this.config.barcode_allow_extra_product) {
+        if (!this._allowExtraProduct) {
             const allowedProductIds = new Set(
                 this.currentState.lines.map((line) => line.product_id.id)
             );

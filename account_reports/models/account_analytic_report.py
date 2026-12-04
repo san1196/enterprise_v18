@@ -117,7 +117,8 @@ class AccountReport(models.AbstractModel):
             return
 
         project_plan, other_plans = self.env['account.analytic.plan']._get_all_plans()
-        analytic_cols = SQL(", ").join(SQL('"account_analytic_line".%s', SQL.identifier(n._column_name())) for n in (project_plan + other_plans))
+        plan_cols = [plan._column_name() for plan in project_plan + other_plans]
+        analytic_cols = SQL(", ").join(SQL.identifier("account_analytic_line", col) for col in plan_cols)
         analytic_distribution_equivalent = SQL('to_jsonb(UNNEST(ARRAY_REMOVE(ARRAY[%s], NULL)))', analytic_cols)
 
         change_equivalence_dict = {
@@ -134,7 +135,7 @@ class AccountReport(models.AbstractModel):
 
         all_stored_aml_fields = {
             field
-            for field, attrs in self.env['account.move.line'].fields_get().items()
+            for field, attrs in self.env['account.move.line'].fields_get(attributes=["type", "store"]).items()
             if attrs['type'] not in ['many2many', 'one2many'] and attrs.get('store')
         }
 
@@ -143,6 +144,9 @@ class AccountReport(models.AbstractModel):
                 change_equivalence_dict[aml_field] = SQL('"account_move_line".%s', SQL.identifier(aml_field))
 
         stored_aml_fields, fields_to_insert = self.env['account.move.line']._prepare_aml_shadowing_for_report(change_equivalence_dict)
+
+        stored_aml_fields = SQL(", ").join([stored_aml_fields, *(SQL.identifier(f"analytic_plan_{col}") for col in plan_cols)])
+        fields_to_insert = SQL(", ").join([fields_to_insert, *(SQL.identifier("account_analytic_line", col) for col in plan_cols)])
 
         query = SQL("""
             CREATE OR REPLACE TEMPORARY VIEW analytic_temp_account_move_line (%(stored_aml_fields)s) AS
@@ -162,6 +166,14 @@ class AccountReport(models.AbstractModel):
 
         # We add the domain filter for analytic_distribution here, as the search is not available
         query = super(AccountReport, context_self)._get_report_query(options, date_scope, domain)
+
+        if options.get('analytic_groupby_option') and options.get('analytic_accounts_list') and not options.get('report_cash_basis'):
+            accounts = self.env['account.analytic.account'].browse(options['analytic_accounts_list'])
+            query.add_where(SQL("(%s)", SQL(" OR ").join(
+                SQL("%s IN %s", SQL.identifier("account_move_line", f"analytic_plan_{plan._column_name()}"), tuple(plan_accounts.ids))
+                for plan, plan_accounts in accounts.grouped('root_plan_id').items()
+            )))
+
         if options.get('analytic_accounts'):
             if 'analytic_accounts_list' in options:
                 # the table will be `analytic_temp_account_move_line` and thus analytic_distribution will be a single ID

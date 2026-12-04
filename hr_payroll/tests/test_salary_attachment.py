@@ -33,6 +33,7 @@ class TestSalaryAttachment(TestPayslipBase):
         payslip.compute_sheet()
         payslip.action_payslip_done()
         payslip.action_payslip_paid()
+        return payslip
 
     def test_attachment_fixed_amount(self):
         attachment = self.env['hr.salary.attachment'].create({
@@ -51,6 +52,30 @@ class TestSalaryAttachment(TestPayslipBase):
         self.assertEqual(attachment.paid_amount, 600)
         self.assertEqual(attachment.remaining_amount, 0)
         self.assertEqual(attachment.state, 'close')
+
+    def test_attachment_payment_cancelled_with_payslip_payment(self):
+        attachment = self.env['hr.salary.attachment'].create({
+            'employee_ids': [self.toto.id],
+            'description': 'Fixed amount',
+            'other_input_type_id': self.attachement_type.id,
+            'date_start': date(self.current_year, 1, 1),
+            'monthly_amount': 100,
+            'total_amount': 200,
+        })
+        first_payslip = self.action_pay_payslip(self.toto)
+        payslip = self.action_pay_payslip(self.toto)
+        self.assertEqual(attachment.paid_amount, 200)
+        self.assertEqual(attachment.state, 'close')
+        payslip.action_payslip_unpaid()
+        self.assertEqual(attachment.paid_amount, 100)
+        self.assertEqual(attachment.state, 'open')
+        payslip.action_payslip_paid()
+        self.assertEqual(attachment.paid_amount, 200)
+        self.assertEqual(attachment.state, 'close')
+        # Both payslips leave the paid state together: each one gives its own deduction back
+        (first_payslip | payslip).action_payslip_unpaid()
+        self.assertEqual(attachment.paid_amount, 0)
+        self.assertEqual(attachment.state, 'open')
 
     def test_attachment_payslip_amount(self):
         attachment = self.env['hr.salary.attachment'].create({

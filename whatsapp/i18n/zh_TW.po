@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-12-29 18:45+0000\n"
+"POT-Creation-Date: 2026-11-20 17:45+0000\n"
 "PO-Revision-Date: 2026-05-15 11:25+0000\n"
 "Last-Translator: \"Tony Ng (ngto)\" <ngto@odoo.com>\n"
 "Language-Team: Chinese (Traditional Han script) <https://translate.odoo.com/"
@@ -354,6 +354,14 @@ msgstr "按鈕"
 #: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template_button__name
 msgid "Button Text"
 msgstr "按鈕文字"
+
+#. module: whatsapp
+#. odoo-python
+#: code:addons/whatsapp/wizard/whatsapp_composer.py:0
+msgid ""
+"Button URL %(input_url)s must start with %(original_url)s, only replace the "
+"placeholder."
+msgstr ""
 
 #. module: whatsapp
 #: model:ir.model.fields,field_description:whatsapp.field_whatsapp_composer__button_dynamic_url_1
@@ -2710,6 +2718,12 @@ msgstr "若範本模型連結至伺服器操作，便不可修改。"
 #: code:addons/whatsapp/models/whatsapp_template.py:0
 msgid "You may only use one header attachment for each template"
 msgstr "每個範本只可使用一個標頭附件"
+
+#. module: whatsapp
+#. odoo-python
+#: code:addons/whatsapp/wizard/whatsapp_composer.py:0
+msgid "You must replace the placeholder in dynamic urls: %(input_url)s"
+msgstr ""
 
 #. module: whatsapp
 #. odoo-python

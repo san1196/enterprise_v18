@@ -27,7 +27,7 @@ from odoo import api, fields, models, http, _, Command
 from odoo.tools import config, email_normalize, format_list, get_lang, is_html_empty, format_date, formataddr, groupby, consteq
 from odoo.exceptions import UserError, ValidationError
 from odoo.tools.misc import hmac
-from odoo.tools.pdf import PdfFileReader, PdfFileWriter, PdfReadError, reshape_text
+from odoo.tools.pdf import PdfFileReader, PdfFileWriter, PdfReadError, reshape_text, NameObject
 
 
 TTFSearchPath.append(os.path.join(config["root_path"], "..", "addons", "web", "static", "fonts", "sign"))
@@ -582,12 +582,13 @@ class SignRequest(models.Model):
         notification_template = 'mail.mail_notification_light'
         if self.env.ref('sign.sign_mail_notification_light', raise_if_not_found=False):
             notification_template = 'sign.sign_mail_notification_light'
-        self.env['sign.request']._message_send_mail(
+        self._message_send_mail(
             body, notification_template,
             {'record_name': self.reference},
             {
                 'model_description': _('Signature'),
-                'company': self.communication_company_id or self.create_uid.company_id
+                'company': self.communication_company_id or self.create_uid.company_id,
+                'partner': partner,
             },
             {'email_from': self.create_uid.email_formatted,
              'author_id': self.create_uid.partner_id.id,
@@ -629,6 +630,16 @@ class SignRequest(models.Model):
         user_date_format, user_time_format = lang.date_format, lang.time_format
 
         return datetime_val.strftime(f"{user_date_format} {user_time_format}")
+
+    def _prepare_certificate_attachment_values(self, pdf_content):
+        """Return the ``ir.attachment`` creation values for the certificate of completion."""
+        return {
+            'name': "Certificate of completion - %s.pdf" % time.strftime('%Y-%m-%d - %H:%M:%S'),
+            'raw': pdf_content,
+            'type': 'binary',
+            'res_model': self._name,
+            'res_id': self.id,
+        }
 
     def _generate_completed_document(self, password=""):
         self.ensure_one()
@@ -746,6 +757,7 @@ class SignRequest(models.Model):
                         lines = value.split('\n')
                         y = (1-item.posY)
                         for line in lines:
+                            line = reshape_text(line)
                             empty_space = width * item.width - can.stringWidth(line, font, font_size)
                             x_shift = 0
                             if item.alignment == 'center':
@@ -753,7 +765,6 @@ class SignRequest(models.Model):
                             elif item.alignment == 'right':
                                 x_shift = empty_space
                             y -= normalFontSize * 0.9
-                            line = reshape_text(line)
                             can.drawString(width * item.posX + x_shift, height * y, line)
                             y -= normalFontSize * 0.1
 
@@ -790,10 +801,26 @@ class SignRequest(models.Model):
             new_pdf = PdfFileWriter()
 
             for p in range(0, old_pdf.getNumPages()):
-                page = old_pdf.getPage(p)
+                old_page = old_pdf.getPage(p)
+                new_pdf.addPage(old_page)
+                page = new_pdf.getPage(-1)
                 page.mergePage(item_pdf.getPage(p))
                 page.compressContentStreams()
-                new_pdf.addPage(page)
+                # Preserve page indirect object identity so internal PDF references remain valid.
+                ref = old_page.indirect_reference if hasattr(old_page, "indirect_reference") else None
+                if ref:
+                    old_pdf.resolved_objects[ref.generation, ref.idnum] = page
+
+            # Copy bookmarks from the original PDF to the new one, if any exist
+            root = old_pdf.trailer.get("/Root")
+            old_outlines_ref = root.get("/Outlines") if root else None
+            if old_outlines_ref:
+                outlines_obj = old_outlines_ref.getObject()
+                copied_outlines = new_pdf._addObject(outlines_obj)
+                new_pdf._root_object.update({
+                    NameObject("/Outlines"): copied_outlines,
+                    NameObject("/PageMode"): NameObject("/UseOutlines")
+                })
 
             if isEncrypted:
                 new_pdf.encrypt(password)
@@ -829,13 +856,7 @@ class SignRequest(models.Model):
             self.ids,
             data={'format_date': format_date, 'company_id': self.communication_company_id}
         )
-        attachment_log = self.env['ir.attachment'].create({
-            'name': "Certificate of completion - %s.pdf" % time.strftime('%Y-%m-%d - %H:%M:%S'),
-            'raw': pdf_content,
-            'type': 'binary',
-            'res_model': self._name,
-            'res_id': self.id,
-        })
+        attachment_log = self.env['ir.attachment'].create(self._prepare_certificate_attachment_values(pdf_content))
         self.completed_document_attachment_ids = [Command.set([attachment.id, attachment_log.id])]
 
     @api.model
@@ -844,6 +865,8 @@ class SignRequest(models.Model):
         default_lang = get_lang(self.env, lang_code=kwargs.get('lang')).code
         lang = kwargs.get('lang', default_lang)
         sign_request = self.with_context(lang=lang)
+        model_description = notif_values.get('model_description')
+        partner = notif_values.get('partner')
 
         # the notif layout wrapping expects a mail.message record, but we don't want
         # to actually create the record
@@ -855,7 +878,19 @@ class SignRequest(models.Model):
             minimal_qcontext=True
         )
         body_html = sign_request.env['mail.render.mixin']._replace_local_links(body_html)
-
+        if partner and len(partner.user_ids) == 1 and partner.user_ids.notification_type == "inbox":
+            self.message_notify(
+                subject=mail_values.get("subject"),
+                body=body,
+                partner_ids=partner.ids,
+                record_name=self.subject,
+                email_layout_xmlid='mail.mail_notification_layout',
+                model_description=model_description,
+                mail_auto_delete=False,
+                attachment_ids=mail_values.get("attachment_ids"),
+                author_id=self.create_uid.partner_id.id,
+                email_from=mail_values.get("email_from"),
+            )
         mail_values['reply_to'] = mail_values.get('email_from')
         mail = sign_request.env['mail.mail'].sudo().create(dict(body_html=body_html, **mail_values))
         if force_send:
@@ -977,6 +1012,9 @@ class SignRequestItem(models.Model):
             if new_sign_user:
                 activity_ids = set(request_items_reassigned.sign_request_id.activity_search(['mail.mail_activity_data_todo'], user_id=new_sign_user.id).mapped('res_id'))
                 request_items_reassigned.sign_request_id.filtered(lambda sr: sr.id not in activity_ids)._schedule_activity(new_sign_user)
+
+        if vals.get('signer_email') and not self.env.user.has_group('sign.group_sign_manager') and self.env.user != self.create_uid:
+            raise UserError(_("You cannot change the email of a signatory"))
 
         res = super(SignRequestItem, self).write(vals)
 

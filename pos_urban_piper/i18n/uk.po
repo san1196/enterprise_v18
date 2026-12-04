@@ -7,12 +7,13 @@
 #
 # Weblate <noreply-mt-weblate@weblate.org>, 2025, 2026.
 # Yana Bystrytska <yana.bystrytska@erp.co.ua>, 2026.
+# Alina Lisnenko <alina.lisnenko@erp.co.ua>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-12-29 18:48+0000\n"
-"PO-Revision-Date: 2026-04-04 18:28+0000\n"
+"POT-Creation-Date: 2026-11-13 17:50+0000\n"
+"PO-Revision-Date: 2026-10-27 14:35+0000\n"
 "Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Ukrainian <https://translate.odoo.com/projects/odoo-18/"
 "pos_urban_piper/uk/>\n"
@@ -20,11 +21,11 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=4; plural=(n % 1 == 0 && n % 10 == 1 && n % 100 != 11 "
-"? 0 : n % 1 == 0 && n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > "
-"14) ? 1 : n % 1 == 0 && (n % 10 ==0 || (n % 10 >=5 && n % 10 <=9) || (n % "
-"100 >=11 && n % 100 <=14 )) ? 2: 3);\n"
-"X-Generator: Weblate 5.16.2\n"
+"Plural-Forms: nplurals=4; plural=(n % 1 == 0 && n % 10 == 1 && n % 100 != "
+"11 ? 0 : n % 1 == 0 && n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % "
+"100 > 14) ? 1 : n % 1 == 0 && (n % 10 ==0 || (n % 10 >=5 && n % 10 <=9) || "
+"(n % 100 >=11 && n % 100 <=14 )) ? 2: 3);\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: pos_urban_piper
 #. odoo-javascript
@@ -57,7 +58,7 @@ msgstr "Прийняти"
 #. module: pos_urban_piper
 #: model:ir.model.fields.selection,name:pos_urban_piper.selection__pos_order__delivery_status__acknowledged
 msgid "Acknowledged"
-msgstr ""
+msgstr "Підтверджено"
 
 #. module: pos_urban_piper
 #. odoo-javascript
@@ -97,6 +98,12 @@ msgstr "Назад"
 #: model:ir.model.fields.selection,name:pos_urban_piper.selection__pos_order__delivery_status__cancelled
 msgid "Cancelled"
 msgstr "Скасовано"
+
+#. module: pos_urban_piper
+#. odoo-python
+#: code:addons/pos_urban_piper/models/pos_urban_piper_request.py:0
+msgid "Cannot reach the server. Please try again later."
+msgstr ""
 
 #. module: pos_urban_piper
 #. odoo-javascript
@@ -341,6 +348,12 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/pos_urban_piper/static/src/point_of_sale_overrirde/override/store/pos_store.js:0
 msgid "Error to send in preparation display."
+msgstr ""
+
+#. module: pos_urban_piper
+#. odoo-python
+#: code:addons/pos_urban_piper/models/pos_urban_piper_request.py:0
+msgid "Failed to parse server response."
 msgstr ""
 
 #. module: pos_urban_piper
@@ -644,7 +657,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/pos_urban_piper/static/src/point_of_sale_overrirde/app/order_info_popup/order_info_popup.js:0
 msgid "Payment Mode"
-msgstr ""
+msgstr "Режим оплати"
 
 #. module: pos_urban_piper
 #: model:ir.model.fields,help:pos_urban_piper.field_pos_config__urbanpiper_payment_methods_ids
@@ -655,7 +668,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/pos_urban_piper/static/src/point_of_sale_overrirde/app/order_info_popup/order_info_popup.js:0
 msgid "Paytm"
-msgstr ""
+msgstr "Paytm"
 
 #. module: pos_urban_piper
 #. odoo-javascript
@@ -828,7 +841,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/pos_urban_piper/static/src/point_of_sale_overrirde/override/store/pos_store.js:0
 msgid "Review Orders"
-msgstr ""
+msgstr "Переглянути замовлення"
 
 #. module: pos_urban_piper
 #. odoo-javascript
@@ -988,7 +1001,7 @@ msgstr ""
 #: code:addons/pos_urban_piper/models/pos_config.py:0
 #: model_terms:ir.ui.view,arch_db:pos_urban_piper.product_template_only_form_view_inherit_pos_urban_piper
 msgid "Urban Piper"
-msgstr ""
+msgstr "Urban Piper"
 
 #. module: pos_urban_piper
 #: model:ir.model.fields,field_description:pos_urban_piper.field_product_urban_piper_status__config_id
@@ -1114,8 +1127,24 @@ msgstr ""
 
 #. module: pos_urban_piper
 #. odoo-python
+#: code:addons/pos_urban_piper/models/pos_payment_method.py:0
+msgid ""
+"You cannot archive this payment method because it is linked to a delivery "
+"provider that is configured in a POS."
+msgstr ""
+
+#. module: pos_urban_piper
+#. odoo-python
 #: code:addons/pos_urban_piper/models/ir_config_parameter.py:0
 msgid "You cannot change the pos_urban_piper.uuid."
+msgstr ""
+
+#. module: pos_urban_piper
+#. odoo-python
+#: code:addons/pos_urban_piper/models/pos_payment_method.py:0
+msgid ""
+"You cannot delete this payment method because it is linked to a delivery "
+"provider that is configured in a POS."
 msgstr ""
 
 #. module: pos_urban_piper

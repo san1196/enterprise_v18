@@ -3,8 +3,10 @@
 
 import ast
 import base64
+import bisect
 import datetime
 import io
+import itertools
 import json
 import logging
 import re
@@ -47,6 +49,18 @@ NUMBER_FIGURE_TYPES = ('float', 'integer', 'monetary', 'percentage')
 LINE_ID_HIERARCHY_DELIMITER = '|'
 
 CURRENCIES_USING_LAKH = {'AFN', 'BDT', 'INR', 'MMK', 'NPR', 'PKR', 'LKR'}
+
+
+class ImageFontProxy:
+    __slots__ = ('__getlength',)
+
+    def __init__(self, font):
+        # getlength is dynamic (can be FreeTypeFont.getlength or ImageFont.getlength),
+        # thus we cannot use normal Proxy which resolves getlength statically
+        self.__getlength = font.getlength
+
+    def getlength(self, text):
+        return self.__getlength(text)
 
 
 class AccountReportAnnotation(models.Model):
@@ -1055,8 +1069,15 @@ class AccountReport(models.Model):
             unfolded = line_id in options.get('unfolded_lines') or options['unfold_all']
             name = account_group.display_name if account_group else _('(No Group)')
             columns = []
-            for column_total, column in zip(column_totals, options['columns']):
-                columns.append(self._build_column_dict(column_total, column, options=options))
+            for col_total, column in zip(column_totals, options['columns']):
+                if isinstance(col_total, tuple):
+                    col_value, currency = col_total
+                else:
+                    col_value = col_total
+                    currency = None
+
+                columns.append(self._build_column_dict(col_value, column, options=options, currency=currency))
+
             return {
                 'id': line_id,
                 'name': name,
@@ -1069,14 +1090,33 @@ class AccountReport(models.Model):
             }
 
         def compute_group_totals(line, group=None):
-            result = []
+            totals = []
+
             for total, column in zip(hierarchy[group]['totals'], line['columns']):
-                value = column.get('no_format')
-                if isinstance(total, float) and isinstance(value, (int, float)):
-                    result.append(total + value)
-                else:
-                    result.append('')
-            return result
+                if not isinstance(column.get('no_format'), (int, float)):
+                    total = None
+
+                if isinstance(total, (int, float)):
+                    total = total + column['no_format']
+                elif isinstance(total, tuple):
+                    if total == (None, None):
+                        # Entering here only on first aggregation
+                        amount = 0.0
+                        currency = column.get('currency')
+                    else:
+                        amount, currency = total
+
+                    if currency != column.get('currency'):
+                        total = None
+                    else:
+                        total = (
+                            amount + column['no_format'],
+                            currency
+                        )
+
+                totals.append(total)
+
+            return totals
 
         def render_lines(account_groups, current_level, parent_line_id, skip_no_group=True):
             to_treat = [(current_level, parent_line_id, group) for group in account_groups.sorted()]
@@ -1123,9 +1163,25 @@ class AccountReport(models.Model):
                 ] + to_treat
 
         def create_hierarchy_dict():
+            def create_totals():
+                totals = []
+
+                for column in options['columns']:
+                    default_value = None
+                    if figure_type := column.get('figure_type'):
+                        if figure_type == 'float':
+                            default_value = 0.0
+                        elif figure_type == 'integer':
+                            default_value = 0
+                        elif figure_type == 'monetary':
+                            default_value = (None, None)
+                    totals.append(default_value)
+
+                return totals
+
             return defaultdict(lambda: {
                 'lines': [],
-                'totals': [('' if column.get('figure_type') == 'string' else 0.0) for column in options['columns']],
+                'totals': create_totals(),
                 'child_groups': self.env['account.group'],
             })
 
@@ -1461,6 +1517,7 @@ class AccountReport(models.Model):
             """
                 JOIN %(currency_table)s
                     ON %(aml_table)s.company_id = account_currency_table.company_id
+                    AND account_currency_table.rate_type = 'current'
                     AND (account_currency_table.period_key = %(period_key)s OR account_currency_table.period_key IS NULL)
             """,
             aml_table=aml_alias,
@@ -1585,7 +1642,7 @@ class AccountReport(models.Model):
     def _init_options_search_bar(self, options, previous_options):
         if self.search_bar:
             options['search_bar'] = True
-            if 'default_filter_accounts' not in self._context and 'filter_search_bar' in previous_options:
+            if 'filter_search_bar' in previous_options:
                 options['filter_search_bar'] = previous_options['filter_search_bar']
 
     ####################################################
@@ -1642,15 +1699,15 @@ class AccountReport(models.Model):
                         },
                         'colspan': 1,
                     })
-                    if len(self.column_ids.filtered(lambda column: column.figure_type == 'monetary')) == 1:
-                        # Add budget percentage column (only if one column in the report)
-                        budget_headers.append({
-                            'name': "%",
-                            'forced_options': {
-                                'budget_percentage': budget['id'],
-                            },
-                            'colspan': 1,
-                        })
+
+                    # Add budget percentage column )
+                    budget_headers.append({
+                        'name': "%",
+                        'forced_options': {
+                            'budget_percentage': budget['id'],
+                        },
+                        'colspan': 1,
+                    })
 
                 column_headers.append(budget_headers)
 
@@ -2630,7 +2687,10 @@ class AccountReport(models.Model):
         # Manage growth comparison
         if options.get('column_percent_comparison') == 'growth':
             for line in lines:
-                first_value, second_value = line['columns'][0]['no_format'], line['columns'][1]['no_format']
+                if options['comparison']['period_order'] == 'descending':
+                    first_value, second_value = line['columns'][0]['no_format'], line['columns'][1]['no_format']
+                else:
+                    first_value, second_value = line['columns'][1]['no_format'], line['columns'][0]['no_format']
 
                 green_on_positive = True
                 model, line_id = self._get_model_info_from_id(line['id'])
@@ -3539,6 +3599,12 @@ class AccountReport(models.Model):
                         )
                     except KeyError:
                         if term in aggregations_terms_to_evaluate:
+                            # If the code is missing from the code map, as it won't be updated, the loop will not finish.
+                            split_subformula = term.split('.')
+                            if len(split_subformula) > 1:
+                                line_code, _expression_label = split_subformula
+                                if not full_codes_map.get(line_code):
+                                    raise UserError(_("Could not expand term %(term)s while evaluating formula %(unexpanded_formula)s", term=term, unexpanded_formula=unexpanded_formula))
                             # Then, the term is probably an aggregation with bounds that still needs to be computed. We need to keep on looping
                             continue
                         else:
@@ -3630,7 +3696,7 @@ class AccountReport(models.Model):
                                     => Result will be unbound_value if it's strictly between the provided bounds. Else, it will
                                        be brought back to the closest bound.
 
-            - round(decimal_places):
+            - round(decimal_places, rounding_method):
                                     => Result will be round(unbound_value, decimal_places)
 
             (where CUR is a currency code, and bound_value* are float amounts in CUR currency)
@@ -3641,8 +3707,23 @@ class AccountReport(models.Model):
         # So an expression can't have bounds and be cross_reports, for simplicity.
         # To do that, just split the expression in two parts.
         if subformula and subformula.startswith('round'):
-            precision_string = re.match(r"round\((?P<precision>\d+)\)", subformula)['precision']
-            return round(unbound_value, int(precision_string))
+            matches = re.match(r"round\((?P<precision>-?\d+)(,\s*(?P<rounding_method>(HALF-UP|HALF-DOWN|HALF-EVEN|UP|DOWN)))?\)", subformula)
+
+            precision_string = int(matches['precision'])
+            rounding_method = (
+                matches['rounding_method']
+                or (column_group_options.get('integer_rounding_enabled') and column_group_options.get('integer_rounding'))
+                or 'HALF-EVEN'
+            )
+            # We support rounding with a negative amount, similarly to how it works with python's round method.
+            # As we also want to support using a rounding method, we will play a bit with the number and round using float_round
+            if precision_string < 0:
+                precision_power = abs(precision_string)
+                unbound_value /= 10 ** precision_power
+                unbound_value = float_round(unbound_value, precision_digits=0, rounding_method=rounding_method)
+                return unbound_value * (10 ** precision_power)
+            else:
+                return float_round(unbound_value, precision_digits=precision_string, rounding_method=rounding_method)
 
         if subformula not in {'cross_report', 'ignore_zero_division'}:
             company_currency = self.env.company.currency_id
@@ -3883,6 +3964,7 @@ class AccountReport(models.Model):
             else:
                 non_batchable_domains_data.append((domain, formula, expressions))
 
+        cache = self.env.cr.cache.setdefault('report_batch_included_ids', {})
         rslt = {}
         for (batch_model, batch_aml_field), batch_domains in chain(batchable_domains_data.items(), (((None, None), [data]) for data in non_batchable_domains_data)):
             aml_domain = batch_domains[0][0] if not batch_model else None  # batch_domains contains only one element if there is not batch_model/batch_aml_field
@@ -3891,14 +3973,24 @@ class AccountReport(models.Model):
             groupby_sql = self.env['account.move.line']._field_to_sql('account_move_line', current_groupby, query) if current_groupby else None
             batch_groupby_sql = self.env['account.move.line']._field_to_sql('account_move_line', batch_aml_field, query) if batch_aml_field else None
 
-            select_count_field = self.env['account.move.line']._field_to_sql('account_move_line', next_groupby.split(',')[0] if next_groupby else 'id', query)
+            next_groupby_field = next_groupby.split(',')[0] if next_groupby else 'id'
+            select_count_field = self.env['account.move.line']._field_to_sql('account_move_line', next_groupby_field, query)
+
+            if (
+                next_groupby_field == 'id'
+                and not options.get('analytic_groupby_option')
+                and not options.get('report_cash_basis')
+            ):
+                count_rows_sql = SQL('COUNT(%s)', select_count_field)
+            else:
+                count_rows_sql = SQL('COUNT(DISTINCT %s)', select_count_field)
 
             tail_query = self._get_engine_query_tail(offset, limit)
             query = SQL(
                 """
                 SELECT
                     COALESCE(SUM(%(balance_select)s), 0.0) AS sum,
-                    COUNT(DISTINCT %(select_count_field)s) AS count_rows
+                    %(count_rows_sql)s AS count_rows
                     %(select_groupby_sql)s
                     %(select_batch_groupby_sql)s
                 FROM %(table_references)s
@@ -3908,7 +4000,7 @@ class AccountReport(models.Model):
                 %(order_by_sql)s
                 %(tail_query)s
                 """,
-                select_count_field=select_count_field,
+                count_rows_sql=count_rows_sql,
                 select_groupby_sql=SQL(', %s AS grouping_key', groupby_sql) if groupby_sql else SQL(),
                 select_batch_groupby_sql=SQL(', %s AS batch_grouping_key', batch_groupby_sql) if batch_groupby_sql else SQL(),
                 table_references=query.from_clause,
@@ -3933,7 +4025,14 @@ class AccountReport(models.Model):
                 total_sum = 0
                 totals_by_grouping_key = {}
 
-                batch_included_ids = self.env[batch_model].search(domain).ids if batch_model else [None]
+                if batch_model:
+                    key = (batch_model, str(domain), self.env.context)
+                    if key not in cache:
+                        cache[key] = self.env[batch_model].search(domain).ids
+                    batch_included_ids = cache[key]
+                else:
+                    batch_included_ids = [None]
+
                 for batch_included_id in batch_included_ids:
                     batch_res = results_by_batch_grouping_key.get(batch_included_id, []) if batch_included_id is not None else all_query_res
 
@@ -4013,74 +4112,71 @@ class AccountReport(models.Model):
         Example 2: '123D\C' will return the balance of accounts starting with '123D' if it's negative, 0 otherwise.
         """
         self._check_groupby_fields((next_groupby.split(',') if next_groupby else []) + ([current_groupby] if current_groupby else []))
+        prefilter = self.env['account.account']._check_company_domain(self.get_report_company_ids(options))
 
+        all_accounts = self.env['account.account'].with_context(active_test=False).search([*prefilter])
+        accounts = []
+
+        for account in all_accounts:
+            account_code = account.code
+            if not account_code:
+                for company in account.company_ids:
+                    account_code = account.with_company(company).code
+                    if account_code:
+                        break
+            accounts.append({
+                'id': account.id,
+                'code': account_code,
+                'tag_ids': account.tag_ids.ids,
+            })
+
+        accounts.sort(key=lambda acc: acc['code'])
+        tags_map = defaultdict(list)
+        for acc in accounts:
+            # If an account has no tags, map it to the pseudo-tag `False` such
+            # that a ref which does not exist matches it, otherwise DK balance
+            # fails in `test_generate_all_export_files`
+            for tag in (acc['tag_ids'] or [False]):
+                tags_map[tag].append(acc)
+
+        accounts_prefix_map = defaultdict(set)
         # Gather the account code prefixes to compute the total from
         prefix_details_by_formula = {}  # in the form {formula: [(1, prefix1), (-1, prefix2)]}
-        prefixes_to_compute = set()
         for formula in formulas_dict:
             prefix_details_by_formula[formula] = []
-            for token in ACCOUNT_CODES_ENGINE_SPLIT_REGEX.split(formula.replace(' ', '')):
-                if token:
-                    token_match = ACCOUNT_CODES_ENGINE_TERM_REGEX.match(token)
+            for token in filter(None, ACCOUNT_CODES_ENGINE_SPLIT_REGEX.split(formula.replace(' ', ''))):
+                token_match = ACCOUNT_CODES_ENGINE_TERM_REGEX.match(token)
 
-                    if not token_match:
-                        raise UserError(_("Invalid token '%(token)s' in account_codes formula '%(formula)s'", token=token, formula=formula))
+                if not token_match:
+                    raise UserError(_("Invalid token '%(token)s' in account_codes formula '%(formula)s'", token=token, formula=formula))
 
-                    parsed_token = token_match.groupdict()
+                multiplicator = -1 if token_match['sign'] == '-' else 1
+                excluded_prefixes_match = token_match['excluded_prefixes']
+                excluded_prefixes = tuple(excluded_prefixes_match.split(',')) if excluded_prefixes_match else ()
+                prefix = token_match['prefix']
 
-                    if not parsed_token:
-                        raise UserError(_("Could not parse account_code formula from token '%s'", token))
+                # We group using both prefix and excluded_prefixes as keys, for the case where two expressions would
+                # include the same prefix, but exlcude different prefixes (example 104\(1041) and 104\(1042))
+                prefix_key = (prefix, *excluded_prefixes)
+                prefix_details_by_formula[formula].append((multiplicator, prefix_key, token_match['balance_character']))
 
-                    multiplicator = -1 if parsed_token['sign'] == '-' else 1
-                    excluded_prefixes_match = token_match['excluded_prefixes']
-                    excluded_prefixes = excluded_prefixes_match.split(',') if excluded_prefixes_match else []
-                    prefix = token_match['prefix']
-
-                    # We group using both prefix and excluded_prefixes as keys, for the case where two expressions would
-                    # include the same prefix, but exlcude different prefixes (example 104\(1041) and 104\(1042))
-                    prefix_key = (prefix, *excluded_prefixes)
-                    prefix_details_by_formula[formula].append((multiplicator, prefix_key, token_match['balance_character']))
-                    prefixes_to_compute.add((prefix, tuple(excluded_prefixes)))
-
-        # Create the subquery for the WITH linking our prefixes with account.account entries
-        all_prefixes_queries: list[SQL] = []
-        prefilter = self.env['account.account']._check_company_domain(self.get_report_company_ids(options))
-        for prefix, excluded_prefixes in prefixes_to_compute:
-            account_domain = [
-                *prefilter,
-            ]
-
-            tag_match = ACCOUNT_CODES_ENGINE_TAG_ID_PREFIX_REGEX.match(prefix)
-
-            if tag_match:
-                if tag_match['ref']:
-                    tag_id = self.env['ir.model.data']._xmlid_to_res_id(tag_match['ref'])
+                if tag := ACCOUNT_CODES_ENGINE_TAG_ID_PREFIX_REGEX.match(prefix):
+                    if tag['ref']:
+                        tag_id = self.env['ir.model.data']._xmlid_to_res_id(tag['ref'])
+                    else:
+                        tag_id = int(tag['id'])
+                    accs = tags_map[tag_id]
                 else:
-                    tag_id = int(tag_match['id'])
+                    idx = bisect.bisect_left(accounts, prefix, key=lambda acc: acc['code'])
+                    accs = itertools.takewhile(
+                        lambda acc: acc['code'].startswith(prefix),
+                        itertools.islice(accounts, idx, None),
+                    )
 
-                account_domain.append(('tag_ids', 'in', [tag_id]))
-            else:
-                account_domain.append(('code', '=like', f'{prefix}%'))
-
-            excluded_prefixes_domains = []
-
-            for excluded_prefix in excluded_prefixes:
-                excluded_prefixes_domains.append([('code', '=like', f'{excluded_prefix}%')])
-
-            if excluded_prefixes_domains:
-                account_domain.append('!')
-                account_domain += osv.expression.OR(excluded_prefixes_domains)
-
-            prefix_query = self.env['account.account']._where_calc(account_domain)
-            all_prefixes_queries.append(prefix_query.select(
-                SQL("%s AS prefix", [prefix, *excluded_prefixes]),
-                SQL("account_account.id AS account_id"),
-            ))
-
-        # Build a map to associate each account with the prefixes it matches
-        accounts_prefix_map = defaultdict(list)
-        for prefix, account_id in self.env.execute_query(SQL(' UNION ALL ').join(all_prefixes_queries)):
-            accounts_prefix_map[account_id].append(tuple(prefix))
+                for account in accs:
+                    if excluded_prefixes and account['code'].startswith(excluded_prefixes):
+                        continue
+                    accounts_prefix_map[account['id']].add(prefix_key)
 
         # Run main query
         query = self._get_report_query(options, date_scope)
@@ -4598,8 +4694,7 @@ class AccountReport(models.Model):
                 'name': _("Journal Items"),
                 'type': 'ir.actions.act_window',
                 'res_model': 'account.move.line',
-                'view_mode': 'list',
-                'views': [(False, 'list')],
+                'view_mode': 'list,pivot,graph,kanban',
             }
 
         action = clean_action(action_dict, env=self.env)
@@ -5767,7 +5862,7 @@ class AccountReport(models.Model):
                     for prefix_subline in prefix_sublines:
                         prefix_expr_label_result = prefix_expression_totals_by_group.setdefault(column_data['column_group_key'], {})
                         prefix_expr_label_result.setdefault(column_data['expression_label'], 0)
-                        prefix_expr_label_result[column_data['expression_label']] += (prefix_subline['columns'][column_index]['no_format'] or 0)
+                        prefix_expr_label_result[column_data['expression_label']] += (prefix_subline['columns'][column_index].get('no_format') or 0)
 
             column_values = []
             for column in options['columns']:
@@ -6209,10 +6304,10 @@ class AccountReport(models.Model):
         for font_type in ('Reg', 'Bol', 'RegIta', 'BolIta'):
             try:
                 lato_path = f'web/static/fonts/lato/Lato-{font_type}-webfont.ttf'
-                fonts[font_type] = ImageFont.truetype(file_path(lato_path), 12)
+                fonts[font_type] = ImageFontProxy(ImageFont.truetype(file_path(lato_path), 12))
             except (OSError, FileNotFoundError):
                 # This won't give great result, but it will work.
-                fonts[font_type] = ImageFont.load_default()
+                fonts[font_type] = ImageFontProxy(ImageFont.load_default())
         return fonts
 
     def _inject_report_into_xlsx_sheet(self, options, workbook, sheet):
@@ -6313,6 +6408,8 @@ class AccountReport(models.Model):
         y_offset = 0
         # 1 and not 0 to leave space for the line name. original_x_offset allows making place for the code column if needed.
         x_offset = original_x_offset + 1
+        annotations_x_offset = 0
+        annotations_header_written = False
 
         # Add headers.
         # For this, iterate in the same way as done in main_table_header template
@@ -6333,6 +6430,7 @@ class AccountReport(models.Model):
             if annotations:
                 annotations_x_offset = x_offset
                 write_cell(sheet, annotations_x_offset, y_offset, 'Annotations', title_format)
+                annotations_header_written = True
                 x_offset += 1
             y_offset += 1
             x_offset = original_x_offset + 1
@@ -6360,6 +6458,13 @@ class AccountReport(models.Model):
 
         if options.get('column_percent_comparison') in ('growth', 'analytic_coverage'):
             write_cell(sheet, x_offset, y_offset, '', title_format, colspan)
+        if annotations and not annotations_header_written:
+            # Fallback: if column_headers is empty the loop above never runs, so
+            # annotations_x_offset was never set. x_offset already points to the
+            # first free column after all data columns — the right spot for Annotations.
+            annotations_x_offset = x_offset
+            write_cell(sheet, annotations_x_offset, y_offset, 'Annotations', title_format)
+
         y_offset += 1
 
         if options.get('order_column'):
@@ -6747,7 +6852,7 @@ class AccountReport(models.Model):
                     other_col_group_key = line_col['column_group_key']
                     other_col_options = options['column_groups'][other_col_group_key]
                     if other_col_options.get('forced_options', {}).get('date') == date_key:
-                        if other_col_options.get('forced_options', {}).get('budget_base') and line_col['figure_type'] == 'monetary':
+                        if other_col_options.get('forced_options', {}).get('budget_base') and line_col['figure_type'] == 'monetary' and line_col['expression_label'] == 'balance':
                             budget_base_col = line_col
                         elif other_col_options.get('forced_options', {}).get('compute_budget') == budget_id:
                             budget_amount_col = line_col
@@ -7351,8 +7456,14 @@ class AccountReportLine(models.Model):
             # Growth comparison column.
             if options.get('column_percent_comparison') == 'growth':
                 compared_expression = self.expression_ids.filtered(lambda expr: expr.label == group_line_dict['columns'][0]['expression_label'])
+
+                if options['comparison']['period_order'] == 'descending':
+                    first_value, second_value = group_line_dict['columns'][0]['no_format'], group_line_dict['columns'][1]['no_format']
+                else:
+                    first_value, second_value = group_line_dict['columns'][1]['no_format'], group_line_dict['columns'][0]['no_format']
+
                 group_line_dict['column_percent_comparison_data'] = self.report_id._compute_column_percent_comparison_data(
-                    options, group_line_dict['columns'][0]['no_format'], group_line_dict['columns'][1]['no_format'], green_on_positive=compared_expression.green_on_positive)
+                    options, first_value, second_value, green_on_positive=compared_expression.green_on_positive)
             # Manage budget comparison
             elif options.get('column_percent_comparison') == 'budget':
                 self.report_id._set_budget_column_comparisons(options, group_line_dict)

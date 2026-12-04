@@ -525,7 +525,7 @@ export class PlanningGanttRenderer extends GanttRenderer {
                 type: "success",
                 className: "planning_notification",
                 buttons: [{
-                    name: 'Undo',
+                    name: _t("Undo"),
                     icon: 'fa-undo',
                     onClick: async () => {
                         // Undo the shift split based on the schedule that was before the split

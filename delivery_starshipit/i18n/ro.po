@@ -12,8 +12,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-02-05 18:46+0000\n"
-"PO-Revision-Date: 2026-02-07 18:31+0000\n"
+"POT-Creation-Date: 2026-10-24 17:45+0000\n"
+"PO-Revision-Date: 2026-10-27 15:38+0000\n"
 "Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Romanian <https://translate.odoo.com/projects/odoo-18/"
 "delivery_starshipit/ro/>\n"
@@ -21,9 +21,9 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=3; plural=n==1 ? 0 : "
-"(n==0 || (n%100 > 0 && n%100 < 20)) ? 1 : 2;\n"
-"X-Generator: Weblate 5.14.3\n"
+"Plural-Forms: nplurals=3; plural=n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < "
+"20)) ? 1 : 2;\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: delivery_starshipit
 #. odoo-python
@@ -496,6 +496,18 @@ msgid "The Shipping Cost is being fetched in the background."
 msgstr "Costul de livrare este preluat în fundal."
 
 #. module: delivery_starshipit
+#. odoo-python
+#: code:addons/delivery_starshipit/models/delivery_carrier.py:0
+msgid ""
+"The address of your company/warehouse is incomplete or wrong (Missing "
+"field(s):  \n"
+" %s)"
+msgstr ""
+"Adresa companiei / depozitului dvs. este incompletă sau greșită (câmp(uri) "
+"lipsă: \n"
+" %s)"
+
+#. module: delivery_starshipit
 #: model:ir.model.fields,help:delivery_starshipit.field_delivery_carrier__starshipit_carrier_code
 msgid ""
 "The carrier on starshipit used by this carrier. The service code belongs to "
@@ -535,6 +547,16 @@ msgid ""
 msgstr ""
 "Secvența %(picking_name)s este prea lungă pentru Starshipit. Vă rugăm să "
 "actualizați secvența pentru a folosi maximum 50 de caractere."
+
+#. module: delivery_starshipit
+#. odoo-python
+#: code:addons/delivery_starshipit/models/delivery_carrier.py:0
+msgid ""
+"The recipient address is incomplete or wrong (Missing field(s):  \n"
+" %s)"
+msgstr ""
+"Adresa destinatarului este incompletă sau greșită (câmp(uri) lipsă:  \n"
+" %s)"
 
 #. module: delivery_starshipit
 #. odoo-python

@@ -15,8 +15,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-08 17:46+0000\n"
-"PO-Revision-Date: 2026-05-06 21:38+0000\n"
+"POT-Creation-Date: 2026-05-22 17:52+0000\n"
+"PO-Revision-Date: 2026-05-27 15:24+0000\n"
 "Last-Translator: Bren Driesen <brdri@odoo.com>\n"
 "Language-Team: Dutch <https://translate.odoo.com/projects/odoo-18/documents/"
 "nl/>\n"
@@ -1936,13 +1936,13 @@ msgstr "Mixin documenten ontkoppelen"
 #. odoo-javascript
 #: code:addons/documents/static/src/components/documents_permission_panel/documents_permission_panel.xml:0
 msgid "Done"
-msgstr "Gereed"
+msgstr "Voltooid"
 
 #. module: documents
 #. odoo-javascript
 #: code:addons/documents/static/src/views/search/documents_search_panel.js:0
 msgid "Done!"
-msgstr "Gereed!"
+msgstr "Voltooid!"
 
 #. module: documents
 #. odoo-javascript
@@ -4111,7 +4111,7 @@ msgstr "Nieuwe versie uploaden"
 #. odoo-python
 #: code:addons/documents/models/documents_document.py:0
 msgid "Upload a file or drag it here"
-msgstr ""
+msgstr "Upload een bestand of sleep het hierheen"
 
 #. module: documents
 #. odoo-python
@@ -4245,12 +4245,6 @@ msgstr "Je mag geen documenten (uit)archiveren."
 msgid "You are not allowed to change ownerships of documents you do not own."
 msgstr ""
 "Je mag de eigendomsrechten van documenten die je niet bezit niet veranderen."
-
-#. module: documents
-#. odoo-python
-#: code:addons/documents/models/documents_document.py:0
-msgid "You are not allowed to delete all these items."
-msgstr "Je mag niet al deze items verwijderen."
 
 #. module: documents
 #. odoo-python
@@ -4589,6 +4583,9 @@ msgid ""
 msgstr ""
 "-\n"
 "                                       <b>URL</b>"
+
+#~ msgid "You are not allowed to delete all these items."
+#~ msgstr "Je mag niet al deze items verwijderen."
 
 #~ msgid "2025"
 #~ msgstr "2025"

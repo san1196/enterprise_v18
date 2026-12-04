@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-12-29 18:48+0000\n"
+"POT-Creation-Date: 2026-11-13 17:50+0000\n"
 "PO-Revision-Date: 2026-04-14 08:19+0000\n"
 "Last-Translator: \"Tony Ng (ngto)\" <ngto@odoo.com>\n"
 "Language-Team: Chinese (Traditional Han script) <https://translate.odoo.com/"
@@ -95,6 +95,12 @@ msgstr "返回"
 #: model:ir.model.fields.selection,name:pos_urban_piper.selection__pos_order__delivery_status__cancelled
 msgid "Cancelled"
 msgstr "已取消"
+
+#. module: pos_urban_piper
+#. odoo-python
+#: code:addons/pos_urban_piper/models/pos_urban_piper_request.py:0
+msgid "Cannot reach the server. Please try again later."
+msgstr ""
 
 #. module: pos_urban_piper
 #. odoo-javascript
@@ -340,6 +346,12 @@ msgstr "更新狀態時，發生錯誤。"
 #: code:addons/pos_urban_piper/static/src/point_of_sale_overrirde/override/store/pos_store.js:0
 msgid "Error to send in preparation display."
 msgstr "要發送至準備顯示屏的錯誤。"
+
+#. module: pos_urban_piper
+#. odoo-python
+#: code:addons/pos_urban_piper/models/pos_urban_piper_request.py:0
+msgid "Failed to parse server response."
+msgstr ""
 
 #. module: pos_urban_piper
 #: model_terms:ir.ui.view,arch_db:pos_urban_piper.res_config_settings_view_form_pos_urban_piper
@@ -1114,9 +1126,25 @@ msgstr "錢包信用卡"
 
 #. module: pos_urban_piper
 #. odoo-python
+#: code:addons/pos_urban_piper/models/pos_payment_method.py:0
+msgid ""
+"You cannot archive this payment method because it is linked to a delivery "
+"provider that is configured in a POS."
+msgstr ""
+
+#. module: pos_urban_piper
+#. odoo-python
 #: code:addons/pos_urban_piper/models/ir_config_parameter.py:0
 msgid "You cannot change the pos_urban_piper.uuid."
 msgstr "你不可更改 pos_urban_piper.uuid。"
+
+#. module: pos_urban_piper
+#. odoo-python
+#: code:addons/pos_urban_piper/models/pos_payment_method.py:0
+msgid ""
+"You cannot delete this payment method because it is linked to a delivery "
+"provider that is configured in a POS."
+msgstr ""
 
 #. module: pos_urban_piper
 #. odoo-python

@@ -6,5 +6,6 @@ class PosPayment(models.Model):
 
     def _create_payment_moves(self, values):
         moves = super()._create_payment_moves(values)
-        moves.no_followup = False
+        for line in moves.line_ids:
+            line.no_followup = False
         return moves

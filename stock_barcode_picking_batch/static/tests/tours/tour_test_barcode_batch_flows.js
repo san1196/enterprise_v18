@@ -1534,6 +1534,10 @@ registry.category("web_tour.tours").add("test_barcode_batch_partial_receipt_leav
             trigger: '.o_barcode_line:contains(product1)',
             run: 'scan product1',
         },
+        {
+            trigger: '.o_barcode_line:contains(picking_receipt_1):contains(product1) .qty-done:contains("1")',
+            run() {},
+        },
         // Scan the product twice for picking_receipt_2
         {
             trigger: '.o_barcode_line:contains(picking_receipt_2):contains(product1)',
@@ -1569,6 +1573,46 @@ registry.category("web_tour.tours").add("test_barcode_batch_GS1_scan_barcode_wit
             trigger: '.o_barcode_line:contains(productserial1)',
             run: 'scan 012345678901234410BATCHSN1',
         },
+        {
+            content: "Ensure transfer is ready to validate",
+            trigger: '.o_validate_page.btn.btn-primary',
+        },
         ...stepUtils.validateBarcodeOperation(),
     ]
+});
+
+registry.category("web_tour.tours").add("test_change_dest_location_multi_pickings", {
+    steps: () => [
+        {
+            content: "Scan first product of batch transfer",
+            trigger: ".o_barcode_line:contains(product1)",
+            run: "scan product1",
+        },
+        {
+            content: "Change destination location of the first product",
+            trigger: ".o_barcode_line:contains(product1)",
+            run: "scan child1",
+        },
+        {
+            content: "Assert the destination location was changed",
+            trigger:
+                '.o_barcode_line:contains(product1) div[title="Destination Location"]:contains("Child 1")',
+        },
+        {
+            content: "Scan second product of batch transfer",
+            trigger: ".o_barcode_line:contains(product2)",
+            run: "scan product2",
+        },
+        {
+            content: "Change destination location of the second product",
+            trigger: ".o_barcode_line:contains(product2)",
+            run: "scan child2",
+        },
+        {
+            content: "Assert the destination location was changed",
+            trigger:
+                '.o_barcode_line:contains(product2) div[title="Destination Location"]:contains("Child 2")',
+        },
+        ...stepUtils.validateBarcodeOperation(),
+    ],
 });

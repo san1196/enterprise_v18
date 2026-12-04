@@ -7,13 +7,14 @@
 # Manon Rondou, 2025
 #
 # Weblate <noreply-mt-weblate@weblate.org>, 2025.
+# Bren Driesen <brdri@odoo.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-12-29 18:45+0000\n"
-"PO-Revision-Date: 2025-11-21 15:47+0000\n"
-"Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
+"POT-Creation-Date: 2026-11-20 17:45+0000\n"
+"PO-Revision-Date: 2026-09-15 12:32+0000\n"
+"Last-Translator: Bren Driesen <brdri@odoo.com>\n"
 "Language-Team: French <https://translate.odoo.com/projects/odoo-18/whatsapp/"
 "fr/>\n"
 "Language: fr\n"
@@ -22,7 +23,7 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : ((n != 0 && n % "
 "1000000 == 0) ? 1 : 2);\n"
-"X-Generator: Weblate 5.12.2\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: whatsapp
 #. odoo-python
@@ -365,6 +366,14 @@ msgstr "Bouton"
 #: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template_button__name
 msgid "Button Text"
 msgstr "Texte du bouton"
+
+#. module: whatsapp
+#. odoo-python
+#: code:addons/whatsapp/wizard/whatsapp_composer.py:0
+msgid ""
+"Button URL %(input_url)s must start with %(original_url)s, only replace the "
+"placeholder."
+msgstr ""
 
 #. module: whatsapp
 #: model:ir.model.fields,field_description:whatsapp.field_whatsapp_composer__button_dynamic_url_1
@@ -1755,7 +1764,7 @@ msgstr "Lire"
 #. module: whatsapp
 #: model_terms:ir.ui.view,arch_db:whatsapp.whatsapp_message_view_search
 msgid "Read Messages"
-msgstr "Lire les messages"
+msgstr "Messages lus"
 
 #. module: whatsapp
 #. odoo-python
@@ -2783,6 +2792,12 @@ msgid "You may only use one header attachment for each template"
 msgstr ""
 "Vous ne pouvez utiliser qu'une seule pièce jointe à l'en-tête pour chaque "
 "modèle"
+
+#. module: whatsapp
+#. odoo-python
+#: code:addons/whatsapp/wizard/whatsapp_composer.py:0
+msgid "You must replace the placeholder in dynamic urls: %(input_url)s"
+msgstr ""
 
 #. module: whatsapp
 #. odoo-python

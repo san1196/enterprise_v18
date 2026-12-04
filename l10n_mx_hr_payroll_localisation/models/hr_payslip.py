@@ -80,7 +80,11 @@ class HrPayslip(models.Model):
 
             if self.struct_id.code == "MX_REGULAR":
                 schedule = self.contract_id.l10n_mx_schedule_pay_temp
-                if schedule == '10_days':
+                if schedule == 'daily':
+                    return relativedelta(days=0)
+                elif schedule == 'weekly':
+                    return relativedelta(days=6)
+                elif schedule == '10_days':
                     return relativedelta(days=9)
                 elif schedule == '14_days':
                     return relativedelta(days=13)
@@ -101,7 +105,9 @@ class HrPayslip(models.Model):
 
             if self.struct_id.code == "MX_REGULAR":
                 schedule = self.contract_id.l10n_mx_schedule_pay_temp
-                if schedule == '14_days':
+                if schedule == 'daily':
+                    return today
+                elif schedule in ('weekly', '14_days'):
                     week_day = today.weekday()
                     return today + relativedelta(days=-week_day)
                 elif schedule == 'bi_weekly':

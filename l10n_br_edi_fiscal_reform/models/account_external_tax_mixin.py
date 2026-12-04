@@ -121,13 +121,15 @@ class AccountExternalTaxMixin(models.AbstractModel):
                 'federalTaxId': partner_shipping_id.vat,
                 'address': {
                     'number': partner_shipping_id.street_number,
-                    'street': partner_shipping_id.street,
+                    'street': partner_shipping_id.street_name,
                     'neighborhood': partner_shipping_id.street2,
                     'zipcode': partner_shipping_id.zip,
                     'cityName': partner_shipping_id.city,
                     'state': partner_shipping_id.state_id.code,
                 }
             })
+            if partner_shipping_id.street_number2:
+                locations['rendered']['address']['complement'] = partner_shipping_id.street_number2
             if self.l10n_br_service_operation_indicator:
                 res['header'].setdefault('services', {})['indOp'] = self.l10n_br_service_operation_indicator
 

@@ -30,6 +30,9 @@ class IntrastatReportCustomHandler(models.AbstractModel):
             'file_export_type': 'XML',
         })
 
+    def _get_ignored_partner_vat_prefix(self):
+        return None if self.env.company.account_fiscal_country_id.code == 'FR' else super()._get_ignored_partner_vat_prefix()
+
     def l10n_fr_intrastat_open_export_wizard(self, options):
         if self.env.company.currency_id.display_name != 'EUR':
             raise UserError(_('The currency of the company must be EUR to generate the XML export'))
@@ -180,7 +183,7 @@ class IntrastatReportCustomHandler(models.AbstractModel):
             missing_required_values['region_code'].append(item['grouping_key'])
 
         if not item['transport_code']:
-            missing_required_values['transport_code'].append(item['move_id'])
+            missing_required_values['transport_code'].append(item['grouping_key'])
 
         # default intrastat use QV OR QN for missing partner VAT code but France does not accept this notation
         if item['system'] == '21' and (not item['partner_vat'] or item['partner_vat'].startswith('QV') or item['partner_vat'].startswith('QN')):
@@ -209,6 +212,7 @@ class IntrastatReportCustomHandler(models.AbstractModel):
                     context={**self.env.context, 'create': False, 'delete': False, 'expand': True},
                     views=[(move_lines_view.id, "list"), (False, 'form')],
                     options=options,
+                    domain=[('id', '=', move_lines.ids)],
                 ),
             }
 
@@ -233,6 +237,7 @@ class IntrastatReportCustomHandler(models.AbstractModel):
                     name=_('Invalid transaction intrastat code entries.'),
                     context={**self.env.context, 'create': False, 'delete': False, 'expand': True},
                     views=[(move_lines_view.id, "list"), (False, 'form')],
+                    domain=[('id', '=', move_lines.ids)],
                 ),
             }
 
@@ -258,6 +263,7 @@ class IntrastatReportCustomHandler(models.AbstractModel):
                     name=_('Invalid transaction intrastat code entries.'),
                     context={**self.env.context, 'create': False, 'delete': False, 'expand': True},
                     views=[(move_lines_view.id, "list"), (False, 'form')],
+                    domain=[('id', '=', move_lines.ids)],
                 ),
             }
 

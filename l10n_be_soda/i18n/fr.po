@@ -2,23 +2,23 @@
 # This file contains the translation of the following modules:
 # * l10n_be_soda
 #
-# Weblate <noreply-mt-weblate@weblate.org>, 2025.
+# Weblate <noreply-mt-weblate@weblate.org>, 2025, 2026.
 # "Manon Rondou (ronm)" <ronm@odoo.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server saas~17.3+e\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-12-29 19:01+0000\n"
-"PO-Revision-Date: 2026-05-16 09:04+0000\n"
-"Last-Translator: \"Manon Rondou (ronm)\" <ronm@odoo.com>\n"
-"Language-Team: French <https://translate.odoo.com/projects/odoo-18-l10n/"
+"PO-Revision-Date: 2026-11-13 15:56+0000\n"
+"Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
+"Language-Team: French <https://translate.odoo.com/projects/odoo-18/"
 "l10n_be_soda/fr/>\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 5.17\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: l10n_be_soda
 #: model_terms:ir.ui.view,arch_db:l10n_be_soda.soda_import_wizard_view_form
@@ -176,7 +176,7 @@ msgstr "Paramètres"
 #. module: l10n_be_soda
 #: model:ir.model.fields,field_description:l10n_be_soda.field_soda_import_wizard__soda_account_mapping_ids
 msgid "Soda Account Mapping"
-msgstr ""
+msgstr "Correspondance des comptes SODA"
 
 #. module: l10n_be_soda
 #: model:ir.model.fields,field_description:l10n_be_soda.field_soda_import_wizard__soda_code_to_name_mapping
@@ -215,6 +215,8 @@ msgid ""
 "The company VAT number found in at least one document doesn't seem to "
 "correspond to this company's VAT number nor company id"
 msgstr ""
+"Le numéro de TVA de la société trouvé dans au moins un document ne semble "
+"pas correspondre au numéro de TVA ni à l’identifiant de cette société"
 
 #. module: l10n_be_soda
 #. odoo-python
@@ -237,6 +239,8 @@ msgid ""
 "The imported document doesn't seem to correspond to this company's VAT "
 "number nor company id"
 msgstr ""
+"Le document importé ne semble pas correspondre au numéro de TVA ni à "
+"l’identifiant de cette société"
 
 #. module: l10n_be_soda
 #. odoo-python

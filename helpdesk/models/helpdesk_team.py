@@ -28,10 +28,11 @@ class HelpdeskTeam(models.Model):
             if stage:
                 default_stages += stage
         if not default_stages:
+            email_template = self.env.ref('helpdesk.new_ticket_request_email_template', raise_if_not_found=False)
             default_stages = self.env['helpdesk.stage'].create({
                 'name': _("New"),
                 'sequence': 0,
-                'template_id': self.env.ref('helpdesk.new_ticket_request_email_template', raise_if_not_found=False).id or None
+                'template_id': email_template and email_template.id,
             })
         return [Command.set(default_stages.ids)]
 
@@ -576,6 +577,14 @@ class HelpdeskTeam(models.Model):
         return {alias.alias_name for alias in existing_aliases}
 
     # ------------------------------------------------------------
+    # Mail Thread
+    # ------------------------------------------------------------
+
+    def message_subscribe(self, partner_ids=None, subtype_ids=None):
+        self.check_access('write')
+        return super().message_subscribe(partner_ids=partner_ids, subtype_ids=subtype_ids)
+
+    # ------------------------------------------------------------
     # Business Methods
     # ------------------------------------------------------------
 
@@ -743,7 +752,10 @@ class HelpdeskTeam(models.Model):
         return action
 
     def action_view_ticket(self):
-        action = self.env["ir.actions.actions"]._for_xml_id("helpdesk.helpdesk_ticket_action_team")
+        action = self.env["ir.actions.actions"].with_context(
+            active_model=self._name,
+            active_id=self.id,
+        )._for_xml_id("helpdesk.helpdesk_ticket_action_team")
         action['display_name'] = self.name
         return action
 

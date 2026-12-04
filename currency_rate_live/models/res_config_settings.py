@@ -150,7 +150,7 @@ CURRENCY_PROVIDER_SELECTION = [
     (['BR'], 'bbr', '[BR] Central Bank of Brazil'),
     (['CA'], 'boc', '[CA] Bank of Canada'),
     (['CH'], 'fta', '[CH] Federal Tax Administration of Switzerland'),
-    (['CL'], 'mindicador', '[CL] Central Bank of Chile via mindicador.cl'),
+    (['CL'], 'mindicador', '[CL] Central Bank of Chile'),
     (['CO'], 'banrepco', '[CO] Bank of the Republic'),
     (['CU'], 'cu', '[CU] Central Bank of Cuba'),
     (['CZ'], 'cnb', '[CZ] Czech National Bank'),
@@ -723,7 +723,7 @@ class ResCompany(models.Model):
         ''' This method is used to update the currencies by using
         BNR service provider. Rates are given against RON
         '''
-        request_url = "https://www.bnr.ro/nbrfxrates.xml"
+        request_url = "https://curs.bnr.ro/nbrfxrates.xml"
         response = requests.get(request_url, timeout=30)
         response.raise_for_status()
 
@@ -816,51 +816,18 @@ class ResCompany(models.Model):
         return result
 
     def _parse_mindicador_data(self, available_currencies):
-        """Parse function for mindicador.cl provider for Chile
-        * Regarding needs of rates in Chile there will be one rate per day, except for UTM index (one per month)
-        * The value of the rate is the "official" rate
-        * The base currency is always CLP but with the inverse 1/rate.
-        * The webservice returns the following currency rates:
-            - EUR
-            - USD (Dolar Observado)
-            - UF (Unidad de Fomento)
-            - UTM (Unidad Tributaria Mensual)
-        """
-        logger = _logger.getChild('mindicador')
-        icp = self.env['ir.config_parameter'].sudo()
-        server_url = icp.get_param('mindicador_api_url')
-        if not server_url:
-            server_url = 'https://mindicador.cl/api'
-            icp.set_param('mindicador_api_url', server_url)
-        foreigns = {
-            "USD": "dolar",
-            "EUR": "euro",
-            "UF": "uf",
-            "UTM": "utm",
-        }
-        timeout = int(icp.get_param('mindicador_api_timeout', 30))
+        """Fetch the CLP value of USD, EUR, UF and UTM published by the Central Bank of Chile."""
+        iap_proxy_url = self.env['ir.config_parameter'].sudo().get_param('currency_rate_live.iap_proxy_url', PROXY_URL)
+        currency_data = iap_jsonrpc(f'{iap_proxy_url}/api/currency_rate/1/get_currency_rates', params={'provider': 'central_bank_chile'})
+        if 'error' in currency_data:
+            raise ValueError(currency_data['error'])
         available_currency_names = available_currencies.mapped('name')
-        logger.debug('mindicador: available currency names: %s', available_currency_names)
-        today_date = fields.Date.context_today(self.with_context(tz='America/Santiago'))
-        rslt = {
-            'CLP': (1.0, fields.Date.to_string(today_date)),
-        }
-        request_date = today_date.strftime('%d-%m-%Y')
-        for index, currency in foreigns.items():
-            if index not in available_currency_names:
-                logger.debug('Index %s not in available currency name', index)
-                continue
-            url = server_url + '/%s/%s' % (currency, request_date)
-            res = requests.get(url, timeout=timeout)
-            res.raise_for_status()
-            if 'html' in res.text:
-                raise ValueError('Should be json')
-            data_json = res.json()
-            if not data_json['serie']:
-                continue
-            date = data_json['serie'][0]['fecha'][:10]
-            rate = data_json['serie'][0]['valor']
-            rslt[index] = (1.0 / rate,  date)
+        today = fields.Date.context_today(self.with_context(tz='America/Santiago'))
+        rslt = {'CLP': (1.0, fields.Date.to_string(today))}
+        for date, rates in currency_data.items():
+            for currency, rate in rates.items():
+                if currency in available_currency_names:
+                    rslt[currency] = (1.0 / float(rate), date)
         return rslt
 
     def _parse_banrepco_data(self, available_currencies):
@@ -886,6 +853,7 @@ class ResCompany(models.Model):
         - USD, AUD, DKK, EUR, GBP, CHF, SEK, CAD, KWD, NOK, SAR,
         - JPY, BGN, RON, RUB, IRR, CNY, PKR, QAR, KRW, AZN, AED
         """
+        # For TCMB, the selling rate is used instead of the average of buying and selling rates.
         server_url = 'https://www.tcmb.gov.tr/kurlar/today.xml'
         available_currency_names = set(available_currencies.mapped('name'))
 
@@ -900,7 +868,7 @@ class ResCompany(models.Model):
         root = etree.fromstring(res.text.encode())
         rate_date = fields.Date.to_string(datetime.datetime.strptime(root.attrib['Date'], '%m/%d/%Y'))
         rslt = {
-            currency.attrib['Kod']: (2 / (float(currency.find('ForexBuying').text) + float(currency.find('ForexSelling').text)), rate_date)
+            currency.attrib['Kod']: (int(currency.find('Unit').text) / float(currency.find('ForexSelling').text), rate_date)
             for currency in root
             if currency.attrib['Kod'] in available_currency_names
         }

@@ -1,34 +1,33 @@
 # Translation of Odoo Server.
 # This file contains the translation of the following modules:
-# 	* theme_cobalt
-# 
+# * theme_cobalt
+#
 # Translators:
 # Tiffany Chang, 2025
-# 
+#
+# Weblate <noreply-mt-weblate@weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-10-07 13:29+0000\n"
-"PO-Revision-Date: 2024-09-25 18:03+0000\n"
-"Last-Translator: Tiffany Chang, 2025\n"
-"Language-Team: Persian (https://app.transifex.com/odoo/teams/41243/fa/)\n"
+"POT-Creation-Date: 2026-06-19 17:38+0000\n"
+"PO-Revision-Date: 2026-08-21 17:09+0000\n"
+"Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
+"Language-Team: Persian <https://translate.odoo.com/projects/odoo-18/"
+"theme_cobalt/fa/>\n"
+"Language: fa\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Language: fa\n"
-"Plural-Forms: nplurals=2; plural=(n > 1);\n"
-
-#. module: theme_cobalt
-#: model_terms:theme.ir.ui.view,arch:theme_cobalt.s_big_number
-msgid "90%"
-msgstr ""
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
+"X-Generator: Weblate 2026.6.1\n"
 
 #. module: theme_cobalt
 #: model_terms:theme.ir.ui.view,arch:theme_cobalt.s_banner
 msgid ""
 "<br/>\n"
-"            Building game-changing digital experiences designed to set your brand apart.\n"
+"            Building game-changing digital experiences designed to set your "
+"brand apart.\n"
 "            <br/>"
 msgstr ""
 
@@ -36,7 +35,8 @@ msgstr ""
 #: model_terms:theme.ir.ui.view,arch:theme_cobalt.s_image_text
 msgid ""
 "<br/>\n"
-"        We create a consistent customer experience through a detailed digital strategy built on precise customer research."
+"        We create a consistent customer experience through a detailed "
+"digital strategy built on precise customer research."
 msgstr ""
 
 #. module: theme_cobalt
@@ -72,8 +72,8 @@ msgstr ""
 #. module: theme_cobalt
 #: model_terms:theme.ir.ui.view,arch:theme_cobalt.s_empowerment
 msgid ""
-"<i class=\"fa fa-fw fa-info-circle o_not-animable\" "
-"role=\"img\"/>  Innovative solutions"
+"<i class=\"fa fa-fw fa-info-circle o_not-animable\" role=\"img\"/"
+">  Innovative solutions"
 msgstr ""
 
 #. module: theme_cobalt
@@ -211,7 +211,7 @@ msgstr ""
 #. module: theme_cobalt
 #: model_terms:theme.ir.ui.view,arch:theme_cobalt.s_key_images
 msgid "Innovation"
-msgstr ""
+msgstr "نوآوری"
 
 #. module: theme_cobalt
 #: model_terms:theme.ir.ui.view,arch:theme_cobalt.s_striped_center_top
@@ -248,8 +248,8 @@ msgstr "اطلاعات بیشتر"
 #. module: theme_cobalt
 #: model_terms:theme.ir.ui.view,arch:theme_cobalt.s_key_benefits
 msgid ""
-"Leverage cutting-edge technologies and innovative approaches that drive your"
-" development projects forward and deliver exceptional results."
+"Leverage cutting-edge technologies and innovative approaches that drive your "
+"development projects forward and deliver exceptional results."
 msgstr ""
 
 #. module: theme_cobalt
@@ -307,7 +307,7 @@ msgstr "پروژه‌ها"
 #. module: theme_cobalt
 #: model_terms:theme.ir.ui.view,arch:theme_cobalt.s_key_images
 msgid "Reliability"
-msgstr ""
+msgstr "قابلیت اطمینان"
 
 #. module: theme_cobalt
 #: model_terms:theme.ir.ui.view,arch:theme_cobalt.s_pricelist_boxed
@@ -324,7 +324,7 @@ msgstr ""
 #. module: theme_cobalt
 #: model_terms:theme.ir.ui.view,arch:theme_cobalt.s_key_images
 msgid "Scalability"
-msgstr ""
+msgstr "مقیاس‌پذیری"
 
 #. module: theme_cobalt
 #: model_terms:theme.ir.ui.view,arch:theme_cobalt.s_pricelist_boxed
@@ -371,8 +371,8 @@ msgstr ""
 #. module: theme_cobalt
 #: model_terms:theme.ir.ui.view,arch:theme_cobalt.s_pricelist_boxed
 msgid ""
-"Strategic online marketing, SEO optimization, and social media management to"
-" boost your brand visibility and customer engagement."
+"Strategic online marketing, SEO optimization, and social media management to "
+"boost your brand visibility and customer engagement."
 msgstr ""
 
 #. module: theme_cobalt

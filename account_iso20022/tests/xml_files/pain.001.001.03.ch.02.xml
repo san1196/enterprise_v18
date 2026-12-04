@@ -26,9 +26,10 @@
       <Dbtr>
         <Nm>Grunnings</Nm>
         <PstlAdr>
+          <PstCd>1997</PstCd>
+          <TwnNm>Little Whinging</TwnNm>
           <Ctry>CH</Ctry>
           <AdrLine>4 Privet Drive</AdrLine>
-          <AdrLine>1997 Little Whinging</AdrLine>
         </PstlAdr>
       </Dbtr>
       <DbtrAcct>
@@ -56,9 +57,10 @@
         <Cdtr>
           <Nm>Easy Clean Lausanne</Nm>
           <PstlAdr>
+            <PstCd>1004</PstCd>
+            <TwnNm>Lausanne</TwnNm>
             <Ctry>CH</Ctry>
-            <AdrLine>Rte de Prilly 18, 1004 Lausanne, Suisse</AdrLine>
-            <AdrLine>1004 Lausanne</AdrLine>
+            <AdrLine>Rte de Prilly 18</AdrLine>
           </PstlAdr>
         </Cdtr>
         <CdtrAcct>
@@ -78,9 +80,10 @@
         <Cdtr>
           <Nm>Easy Clean Lausanne</Nm>
           <PstlAdr>
+            <PstCd>1004</PstCd>
+            <TwnNm>Lausanne</TwnNm>
             <Ctry>CH</Ctry>
-            <AdrLine>Rte de Prilly 18, 1004 Lausanne, Suisse</AdrLine>
-            <AdrLine>1004 Lausanne</AdrLine>
+            <AdrLine>Rte de Prilly 18</AdrLine>
           </PstlAdr>
         </Cdtr>
         <CdtrAcct>

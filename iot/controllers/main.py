@@ -199,7 +199,7 @@ class IoTController(http.Controller):
                             'name': data_device['name'],
                             'identifier': device_identifier,
                             'type': data_device['type'],
-                            'manufacturer': data_device['manufacturer'],
+                            'manufacturer': data_device.get('manufacturer'),
                             'connection': data_device['connection'],
                             'subtype': data_device.get('subtype', ''),
                         })
@@ -241,10 +241,9 @@ class IoTController(http.Controller):
         def finish_request():
             return Response(status=200)
 
+        request_data = request.httprequest.get_data()
         if not self._is_iot_log_enabled():
             return finish_request()
-
-        request_data = request.httprequest.get_data()
         if request_data.endswith(IOT_ELEMENT_SEPARATOR):
             # Do not use rstrip as some characters of the separator might be at the end of the log line
             request_data = request_data[:-len(IOT_ELEMENT_SEPARATOR)]

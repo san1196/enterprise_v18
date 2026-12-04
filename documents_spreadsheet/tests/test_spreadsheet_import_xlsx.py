@@ -1,6 +1,7 @@
 # Part of Odoo. See LICENSE file for full copyright and licensing details.
 
 import base64
+import json
 
 from odoo import http
 from odoo.tests.common import HttpCase, new_test_user
@@ -25,6 +26,9 @@ class SpreadsheetImportXlsx(HttpCase, SpreadsheetTestCommon):
             spreadsheet_id = document_xlsx.clone_xlsx_into_spreadsheet()
             spreadsheet = self.env["documents.document"].browse(spreadsheet_id).exists()
             self.assertTrue(spreadsheet)
+
+        # ensure root rels files are cloned properly
+        self.assertTrue("_rels/.rels" in json.loads(spreadsheet.spreadsheet_data))
 
     def test_import_xlsx_WPS_mimetype(self):
         """Import xlsx"""

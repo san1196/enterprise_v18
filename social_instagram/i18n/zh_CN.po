@@ -11,8 +11,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-13 18:49+0000\n"
-"PO-Revision-Date: 2026-05-09 18:26+0000\n"
+"POT-Creation-Date: 2026-10-24 17:49+0000\n"
+"PO-Revision-Date: 2026-10-27 15:39+0000\n"
 "Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Chinese (Simplified Han script) <https://translate.odoo.com/"
 "projects/odoo-18/social_instagram/zh_Hans/>\n"
@@ -21,7 +21,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 5.17\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: social_instagram
 #: model_terms:ir.ui.view,arch_db:social_instagram.instagram_preview
@@ -44,7 +44,7 @@ msgstr ""
 msgid ""
 "- Check your connection: Your server may be offline or temporarily "
 "unreachable."
-msgstr ""
+msgstr "- 请检查网络连接：您的服务器可能处于离线状态或暂时无法访问。"
 
 #. module: social_instagram
 #. odoo-python
@@ -114,6 +114,12 @@ msgstr "<span class=\"mt-1 fw-bold\">我的Instagram页面</span>"
 #: model:ir.model.fields,field_description:social_instagram.field_social_post_template__instagram_access_token
 msgid "Access Token"
 msgstr "访问令牌"
+
+#. module: social_instagram
+#. odoo-python
+#: code:addons/social_instagram/models/social_live_post.py:0
+msgid "An error occurred while contacting the Instagram API, please try again."
+msgstr "联系 Instagram API 时出错，请重试。"
 
 #. module: social_instagram
 #: model_terms:ir.ui.view,arch_db:social_instagram.res_config_settings_view_form
@@ -297,6 +303,14 @@ msgid "Instagram did not provide a valid access token."
 msgstr "Instagram没有提供一个有效的访问令牌。"
 
 #. module: social_instagram
+#. odoo-python
+#: code:addons/social_instagram/models/social_live_post.py:0
+msgid ""
+"Instagram took too long to process the request. This can happen with large "
+"images, try posting a smaller one."
+msgstr "Instagram 处理请求超时。该问题通常由图片过大导致，请尝试上传尺寸更小的图片。"
+
+#. module: social_instagram
 #. odoo-javascript
 #: code:addons/social_instagram/static/src/xml/social_instagram_templates.xml:0
 msgid "Likes"
@@ -418,13 +432,13 @@ msgstr ""
 #. odoo-python
 #: code:addons/social_instagram/models/social_live_post.py:0
 msgid "The media container expired."
-msgstr ""
+msgstr "媒体容器已过期。"
 
 #. module: social_instagram
 #. odoo-python
 #: code:addons/social_instagram/models/social_live_post.py:0
 msgid "The media container failed to process."
-msgstr ""
+msgstr "媒体容器处理失败。"
 
 #. module: social_instagram
 #. odoo-python
@@ -498,7 +512,7 @@ msgstr "您的图像似乎被破坏了，请尝试重新加载它。"
 #: code:addons/social_instagram/models/social_live_post.py:0
 msgid ""
 "Your media didn't go through. This is usually caused by one of the following:"
-msgstr ""
+msgstr "您的媒体文件未成功上传。这通常由以下原因之一导致："
 
 #. module: social_instagram
 #: model_terms:ir.ui.view,arch_db:social_instagram.instagram_preview

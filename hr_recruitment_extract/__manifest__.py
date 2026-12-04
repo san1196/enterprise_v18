@@ -22,5 +22,8 @@
         'web.assets_backend': [
             'hr_recruitment_extract/static/src/**/*',
         ],
+        'web.assets_unit_tests': [
+            'hr_recruitment_extract/static/tests/**/*',
+        ],
     }
 }

@@ -9,12 +9,13 @@
 # Rasareeyar Lappiam, 2025
 #
 # Weblate <noreply-mt-weblate@weblate.org>, 2025, 2026.
+# Nusara Boonma <nuboo@odoo.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-24 17:39+0000\n"
-"PO-Revision-Date: 2026-04-25 18:00+0000\n"
+"POT-Creation-Date: 2026-10-24 17:38+0000\n"
+"PO-Revision-Date: 2026-11-09 19:31+0000\n"
 "Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Thai <https://translate.odoo.com/projects/odoo-18/spreadsheet/"
 "th/>\n"
@@ -23,7 +24,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 5.17\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -37,25 +38,25 @@ msgstr "สตริง อาจว่างเปล่า หรืออ้�
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "% Running total"
-msgstr ""
+msgstr "% Rยอดรวมสะสม"
 
 #. module: spreadsheet
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "% difference from"
-msgstr ""
+msgstr "% dความแตกต่างจาก"
 
 #. module: spreadsheet
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "% of"
-msgstr ""
+msgstr "% oของ"
 
 #. module: spreadsheet
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "% of column total"
-msgstr ""
+msgstr "% oของยอดรวมคอลัมน์"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -335,7 +336,7 @@ msgstr "2 แถว"
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.xml:0
 msgid "A"
-msgstr ""
+msgstr "A"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -1282,7 +1283,7 @@ msgstr "เฉลี่ย"
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.xml:0
 msgid "Axes"
-msgstr ""
+msgstr "แกน"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -1338,7 +1339,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.xml:0
 msgid "Baseline"
-msgstr ""
+msgstr "ค่าพื้นฐาน"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -1598,6 +1599,13 @@ msgstr "ไม่สามารถซ่อนแถวทั้งหมดข
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Cannot open the link because the linked sheet is hidden."
 msgstr "ไม่สามารถเปิดลิงก์ได้ เนื่องจากชีตที่ลิงก์ถูกซ่อนอยู่"
+
+#. module: spreadsheet
+#. odoo-javascript
+#: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
+msgid ""
+"Cannot perform this action on merged cells. Unmerge the cells and try again."
+msgstr ""
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -2015,7 +2023,7 @@ msgstr "ยืนยัน"
 msgid ""
 "Consider using a dynamic pivot formula: %s. Or re-insert the static pivot "
 "from the Data menu."
-msgstr "ลองใช้สูตรจุดหมุนแบบไดนามิก: %s หรือแทรกจุดหมุนแบบคงที่จากเมนูข้อมูลอีกครั้ง"
+msgstr "ลองใช้สูตร pivot แบบไดนามิก: %s หรือแทรก pivot แบบคงที่จากเมนูข้อมูลอีกครั้ง"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -2362,7 +2370,7 @@ msgstr "การตรวจสอบข้อมูล"
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Data bar"
-msgstr ""
+msgstr "แถบข้อมูล"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -5436,7 +5444,7 @@ msgstr "รูปแบบการทาสี"
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Parser"
-msgstr ""
+msgstr "Parser"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -6645,7 +6653,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Stacked bar chart"
-msgstr ""
+msgstr "แผนภูมิแท่งซ้อนทับ"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -6657,7 +6665,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Stacked line chart"
-msgstr ""
+msgstr "แผนภูมิเส้นซ้อนทับ"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -6772,7 +6780,7 @@ msgstr "ยอดรวมย่อย"
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Subtotals"
-msgstr ""
+msgstr "ยอดรวมย่อย"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -10399,9 +10407,9 @@ msgstr "การดำเนินการนี้ไม่ได้รับ
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid ""
-"This operation is not possible due to a merge. Please remove the merges "
-"first than try again."
-msgstr "ไม่สามารถดำเนินการนี้ได้เนื่องจากการผสานรวม โปรดลบการผสานออกก่อนแล้วลองอีกครั้ง"
+"This operation would cause tables to overlap. Move or remove the conflicting "
+"table and try again."
+msgstr ""
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -11572,7 +11580,7 @@ msgstr "พรุ่งนี้"
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/public_readonly_app/public_readonly.xml:0
 msgid "x"
-msgstr ""
+msgstr "x"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -11585,6 +11593,11 @@ msgstr "เมื่อวาน"
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "zero"
 msgstr ""
+
+#~ msgid ""
+#~ "This operation is not possible due to a merge. Please remove the merges "
+#~ "first than try again."
+#~ msgstr "ไม่สามารถดำเนินการนี้ได้เนื่องจากการผสานรวม โปรดลบการผสานออกก่อนแล้วลองอีกครั้ง"
 
 #~ msgid ""
 #~ "(0) Exact match. \n"

@@ -38,8 +38,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-17 18:46+0000\n"
-"PO-Revision-Date: 2026-05-06 21:39+0000\n"
+"POT-Creation-Date: 2026-05-29 17:48+0000\n"
+"PO-Revision-Date: 2026-11-04 10:39+0000\n"
 "Last-Translator: Saara Hakanen <sahak@odoo.com>\n"
 "Language-Team: Finnish <https://translate.odoo.com/projects/odoo-18/"
 "account_reports/fi/>\n"
@@ -48,7 +48,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.17\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: account_reports
 #. odoo-javascript
@@ -648,7 +648,7 @@ msgstr "Määrät tuhansina"
 #: code:addons/account_reports/static/src/components/account_report/filters/filter_analytic.xml:0
 #: code:addons/account_reports/static/src/components/account_report/filters/filter_analytic_groupby.xml:0
 msgid "Analytic"
-msgstr "Analyyttinen"
+msgstr "Laskennallinen"
 
 #. module: account_reports
 #: model:ir.model.fields,field_description:account_reports.field_account_analytic_line__analytic_coverage
@@ -1217,12 +1217,6 @@ msgid ""
 "(unexpanded_formula)s"
 msgstr ""
 "Termiä %(term)s ei voitu laajentaa kaavaa %(unexpanded_formula)s arvioitaessa"
-
-#. module: account_reports
-#. odoo-python
-#: code:addons/account_reports/models/account_report.py:0
-msgid "Could not parse account_code formula from token '%s'"
-msgstr "Account_code-kaavaa ei voitu jäsentää tunnistekoodista '%s'"
 
 #. module: account_reports
 #. odoo-javascript
@@ -2914,7 +2908,7 @@ msgstr "Liikevoitto (tai -tappio)"
 #: model_terms:ir.ui.view,arch_db:account_reports.account_report_expression_form
 #: model_terms:ir.ui.view,arch_db:account_reports.account_report_form
 msgid "Options"
-msgstr "Valinnat"
+msgstr "Vaihtoehdot"
 
 #. module: account_reports
 #: model_terms:ir.ui.view,arch_db:account_reports.pdf_export_filter_extra_options_template
@@ -3273,7 +3267,7 @@ msgstr "Tuote"
 #. odoo-javascript
 #: code:addons/account_reports/static/src/components/deferred_reports/groupby.xml:0
 msgid "Product Category"
-msgstr "Tuoteryhmä"
+msgstr "Tuotekategoria"
 
 #. module: account_reports
 #: model:account.report,name:account_reports.profit_and_loss
@@ -4696,3 +4690,6 @@ msgstr ""
 #: code:addons/account_reports/static/src/components/multicurrency_revaluation_report/warnings.xml:0
 msgid "⇒ Reset to Odoo’s Rate"
 msgstr "⇒ Palauta Odoon kurssiin"
+
+#~ msgid "Could not parse account_code formula from token '%s'"
+#~ msgstr "Account_code-kaavaa ei voitu jäsentää tunnistekoodista '%s'"

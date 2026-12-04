@@ -41,15 +41,17 @@
 # Luka Carević <luka@uvid.hr>, 2025
 # Ivica Dimjašević, 2025
 # Alen Komljen <alen@uvid.hr>, 2025, 2026.
-# Karlo Mikešić <karlo@uvid.hr>, 2025.
-# Ana Matulin <ana@uvid.hr>, 2025.
+# Karlo Mikešić <karlo@uvid.hr>, 2025, 2026.
+# Ana Matulin <ana@uvid.hr>, 2025, 2026.
 # Weblate <noreply-mt-weblate@weblate.org>, 2025, 2026.
+# Josipa Zovko <josipa@uvid.hr>, 2026.
+# Vladimir Vrgoč <vladimir@uvid.hr>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-24 17:38+0000\n"
-"PO-Revision-Date: 2026-04-18 13:58+0000\n"
+"POT-Creation-Date: 2026-10-24 17:37+0000\n"
+"PO-Revision-Date: 2026-10-27 10:33+0000\n"
 "Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Croatian <https://translate.odoo.com/projects/odoo-18/account/"
 "hr/>\n"
@@ -59,7 +61,7 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
-"X-Generator: Weblate 5.16.2\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: account
 #: model:ir.model.fields,help:account.field_account_journal__type
@@ -167,7 +169,7 @@ msgstr "%(action)s za dnevnik %(journal)s"
 #. odoo-python
 #: code:addons/account/models/product.py:0
 msgid "%(amount)s Excl. Taxes"
-msgstr "%s Bez poreza"
+msgstr "%(amount)s Bez poreza"
 
 #. module: account
 #. odoo-python
@@ -499,6 +501,9 @@ msgid ""
 "                        <span>Please make sure that this is a wanted "
 "behavior.</span>"
 msgstr ""
+"<br/>\n"
+"                        <span>Molimo provjerite je li ovo željeno ponašanje."
+"</span>"
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.report_invoice_document
@@ -917,14 +922,14 @@ msgid "<span class=\"o_stat_text\">Invoiced</span>"
 msgstr "<span class=\"o_stat_text\">Izrađeni računi</span>"
 
 #. module: account
-#: model_terms:ir.ui.view,arch_db:account.view_account_journal_form
-msgid "<span class=\"o_stat_text\">Journal Entries</span>"
-msgstr "<span class=\"o_stat_text\">Stavke dnevnika</span>"
-
-#. module: account
 #: model_terms:ir.ui.view,arch_db:account.view_account_payment_form
 msgid "<span class=\"o_stat_text\">Journal Entry</span>"
 msgstr "<span class=\"o_stat_text\">Stavka dnevnika</span>"
+
+#. module: account
+#: model_terms:ir.ui.view,arch_db:account.view_account_journal_form
+msgid "<span class=\"o_stat_text\">Journal Items</span>"
+msgstr "<span class=\"o_stat_text\">Stavke dnevnika</span>"
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.view_move_form
@@ -1796,6 +1801,11 @@ msgid "Account Mapping"
 msgstr "Mapiranje konta"
 
 #. module: account
+#: model:ir.model.fields,field_description:account.field_account_tax__account_move_line_ids
+msgid "Account Move Line"
+msgstr "Stavka temeljnice"
+
+#. module: account
 #: model:ir.model,name:account.model_account_move_reversal
 msgid "Account Move Reversal"
 msgstr "Povrat knjiženja"
@@ -1865,6 +1875,11 @@ msgstr "Konto potraživanja (PoS)"
 #: model:ir.model.fields,field_description:account.field_account_move_line__is_account_reconcile
 msgid "Account Reconcile"
 msgstr "Uparivanje računa"
+
+#. module: account
+#: model:ir.model.fields,field_description:account.field_account_tax__account_reconcile_model_line_ids
+msgid "Account Reconcile Model Line"
+msgstr ""
 
 #. module: account
 #: model:ir.model.fields,field_description:account.field_account_move_line__account_root_id
@@ -3568,7 +3583,7 @@ msgstr "Bankovna transkacija"
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.view_account_reconcile_model_form
 msgid "Bank Transactions Conditions"
-msgstr ""
+msgstr "Uvjeti bankovnih transakcija"
 
 #. module: account
 #: model:ir.model.fields,help:account.field_res_config_settings__account_journal_suspense_account_id
@@ -4924,7 +4939,7 @@ msgstr "Protustavke"
 #. module: account
 #: model:ir.model.fields,field_description:account.field_account_reconcile_model__counterpart_type
 msgid "Counterpart Type"
-msgstr ""
+msgstr "Vrsta protustavke"
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.view_account_reconcile_model_search
@@ -6237,7 +6252,7 @@ msgstr "Konto razlika"
 #: model:ir.model.fields,help:account.field_account_reconcile_model__allow_payment_tolerance
 #: model:ir.model.fields,help:account.field_account_reconcile_model_line__allow_payment_tolerance
 msgid "Difference accepted in case of underpayment."
-msgstr ""
+msgstr "Prihvaćena razlika u slučaju nedovoljne uplate."
 
 #. module: account
 #: model:ir.model,name:account.model_digest_digest
@@ -7754,7 +7769,7 @@ msgstr "S konta potraživanja koja su trgovačka"
 #. module: account
 #: model:ir.model.fields.selection,name:account.selection__account_reconcile_model_line__amount_type__regex
 msgid "From label"
-msgstr "Oznaka od"
+msgstr "Prema oznaci"
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.view_account_analytic_line_filter_inherit_account
@@ -9225,14 +9240,14 @@ msgstr "Računi čije stavke dnevnika su uparene s ovim plaćanjima."
 #: code:addons/account/models/chart_template.py:0
 #: model:account.reconcile.model,name:account.1_reconcile_partial_underpaid
 msgid "Invoices/Bills Partial Match if Underpaid"
-msgstr ""
+msgstr "Djelomično usklađivanje računa u slučaju nedovoljne uplate"
 
 #. module: account
 #. odoo-python
 #: code:addons/account/models/chart_template.py:0
 #: model:account.reconcile.model,name:account.1_reconcile_perfect_match
 msgid "Invoices/Bills Perfect Match"
-msgstr ""
+msgstr "Potpuno podudaranje računa"
 
 #. module: account
 #: model:ir.ui.menu,name:account.account_invoicing_menu
@@ -10120,6 +10135,7 @@ msgid "Looks great!"
 msgstr "Izgleda odlično!"
 
 #. module: account
+#: model:ir.model.fields.selection,name:account.selection__account_analytic_line__analytic_profitability__loss
 #: model_terms:ir.ui.view,arch_db:account.res_config_settings_view_form
 msgid "Loss"
 msgstr "Gubitak"
@@ -10399,12 +10415,12 @@ msgstr "Broj zatvaranja"
 #. module: account
 #: model:ir.model.fields,field_description:account.field_account_reconcile_model__matching_order
 msgid "Matching Order"
-msgstr ""
+msgstr "Redoslijed usklađivanja"
 
 #. module: account
 #: model:ir.model.fields,field_description:account.field_account_reconcile_model__match_partner_category_ids
 msgid "Matching categories"
-msgstr ""
+msgstr "Odabrane kategorije"
 
 #. module: account
 #: model:ir.model.fields,help:account.field_account_move_line__matching_number
@@ -10418,7 +10434,7 @@ msgstr ""
 #. module: account
 #: model:ir.model.fields,field_description:account.field_account_reconcile_model__match_partner_ids
 msgid "Matching partners"
-msgstr ""
+msgstr "Partneri za usklađivanje"
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.view_account_reconcile_model_search
@@ -11205,6 +11221,8 @@ msgid ""
 "Number of months in the past to consider entries from when applying this "
 "model."
 msgstr ""
+"Broj mjeseci unatrag iz kojih će se uzimati stavke u obzir prilikom primjene "
+"ovog modela."
 
 #. module: account
 #: model:ir.model.fields,field_description:account.field_account_report_external_value__value
@@ -11338,6 +11356,12 @@ msgstr "Jedna ili više stavaka traže analitičku distribuciju od 100%."
 #: model:ir.ui.menu,name:account.root_payment_menu
 msgid "Online Payments"
 msgstr "Online plaćanja"
+
+#. module: account
+#. odoo-python
+#: code:addons/account/models/partner.py:0
+msgid "Only Accounting managers can create foreign taxes."
+msgstr ""
 
 #. module: account
 #: model:ir.model.fields,field_description:account.field_account_report__only_tax_exigible
@@ -11669,6 +11693,7 @@ msgid ""
 msgstr ""
 
 #. module: account
+#: model_terms:ir.ui.view,arch_db:account.view_account_analytic_line_filter_inherit_account
 #: model_terms:ir.ui.view,arch_db:account.view_account_move_line_filter
 msgid "P&L Accounts"
 msgstr "RDG konta"
@@ -12306,7 +12331,7 @@ msgstr "Postotak svakog retka na kojem se izvodi akcija."
 #. module: account
 #: model:ir.model.fields.selection,name:account.selection__account_reconcile_model_line__amount_type__percentage_st_line
 msgid "Percentage of statement line"
-msgstr "Postotak stavke izvoda"
+msgstr "Postotak stavke bankovnog izvoda"
 
 #. module: account
 #. odoo-python
@@ -12623,6 +12648,7 @@ msgstr "Kategorije proizvoda"
 #: model:ir.model,name:account.model_product_category
 #: model:ir.model.fields,field_description:account.field_account_analytic_applicability__product_categ_id
 #: model:ir.model.fields,field_description:account.field_account_analytic_distribution_model__product_categ_id
+#: model:ir.model.fields,field_description:account.field_account_analytic_line__product_category
 #: model:ir.model.fields,field_description:account.field_account_invoice_report__product_categ_id
 #: model:ir.model.fields,field_description:account.field_account_move_line__product_category_id
 #: model_terms:ir.ui.view,arch_db:account.view_account_invoice_report_search
@@ -12677,6 +12703,11 @@ msgid "Profit Account"
 msgstr "Konto dobiti"
 
 #. module: account
+#: model:ir.model.fields,field_description:account.field_account_analytic_line__analytic_profitability
+msgid "Profitability"
+msgstr "Profitabilnost"
+
+#. module: account
 #: model:ir.model.fields,field_description:account.field_res_partner__property_inbound_payment_method_line_id
 #: model:ir.model.fields,field_description:account.field_res_users__property_inbound_payment_method_line_id
 msgid "Property Inbound Payment Method Line"
@@ -12707,6 +12738,7 @@ msgstr "Datum zaključavanja nabave"
 
 #. module: account
 #: model:ir.model.fields,field_description:account.field_res_config_settings__group_show_purchase_receipts
+#: model:ir.model.fields.selection,name:account.selection__account_invoice_report__move_type__in_receipt
 #: model:ir.model.fields.selection,name:account.selection__account_move__move_type__in_receipt
 #: model:res.groups,name:account.group_purchase_receipts
 msgid "Purchase Receipt"
@@ -13237,7 +13269,7 @@ msgstr "Odgovorna osoba"
 #: model:ir.model.fields,help:account.field_account_reconcile_model__match_same_currency
 msgid ""
 "Restrict to propositions having the same currency as the statement line."
-msgstr ""
+msgstr "Prikaži samo prijedloge s istom valutom kao stavka izvoda."
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.report_hash_integrity
@@ -13248,6 +13280,7 @@ msgstr "Ograničeno"
 #. odoo-python
 #: code:addons/account/wizard/accrued_orders.py:0
 #: model:ir.model.fields,field_description:account.field_digest_digest__kpi_account_total_revenue
+#: model:ir.model.fields.selection,name:account.selection__account_analytic_line__analytic_profitability__revenue
 #: model:ir.model.fields.selection,name:account.selection__account_automatic_entry_wizard__account_type__income
 msgid "Revenue"
 msgstr "Prihod"
@@ -13434,12 +13467,12 @@ msgstr "Strategija zaokruživanja"
 #. module: account
 #: model:ir.model.fields.selection,name:account.selection__account_reconcile_model__rule_type__invoice_matching
 msgid "Rule to match invoices/bills"
-msgstr ""
+msgstr "Pravilo za usklađivanje računa"
 
 #. module: account
 #: model:ir.model.fields.selection,name:account.selection__account_reconcile_model__rule_type__writeoff_suggestion
 msgid "Rule to suggest counterpart entry"
-msgstr ""
+msgstr "Pravilo za predlaganje protustavke"
 
 #. module: account
 #: model:ir.model,name:account.model_account_reconcile_model_line
@@ -13535,6 +13568,7 @@ msgid "Sales Lock Date"
 msgstr "Datum zaključavanja prodaje"
 
 #. module: account
+#: model:ir.model.fields.selection,name:account.selection__account_invoice_report__move_type__out_receipt
 #: model:ir.model.fields.selection,name:account.selection__account_move__move_type__out_receipt
 msgid "Sales Receipt"
 msgstr "Vaučer prodaje"
@@ -13664,7 +13698,7 @@ msgstr "Traži stavke glavne knjige"
 #. module: account
 #: model:ir.model.fields,field_description:account.field_account_reconcile_model__past_months_limit
 msgid "Search Months Limit"
-msgstr ""
+msgstr "Maksimalno razdoblje pretraživanja (mjeseci)"
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.view_account_move_filter
@@ -13698,17 +13732,23 @@ msgstr "Pretražite proizvod "
 #: model:ir.model.fields,help:account.field_account_reconcile_model__match_text_location_label
 msgid "Search in the Statement's Label to find the Invoice/Payment's reference"
 msgstr ""
+"Pretraži oznaku stavke izvoda kako bi se pronašla referenca računa ili "
+"plaćanja."
 
 #. module: account
 #: model:ir.model.fields,help:account.field_account_reconcile_model__match_text_location_note
 msgid "Search in the Statement's Note to find the Invoice/Payment's reference"
 msgstr ""
+"Pretraži napomenu stavke izvoda kako bi se pronašla referenca računa ili "
+"plaćanja"
 
 #. module: account
 #: model:ir.model.fields,help:account.field_account_reconcile_model__match_text_location_reference
 msgid ""
 "Search in the Statement's Reference to find the Invoice/Payment's reference"
 msgstr ""
+"Pretraži referencu stavke izvoda kako bi se pronašla referenca računa ili "
+"plaćanja"
 
 #. module: account
 #: model:ir.model.fields.selection,name:account.selection__account_merge_wizard_line__display_type__line_section
@@ -15854,6 +15894,8 @@ msgid ""
 "The reconciliation model will only be applied to the selected customer/"
 "vendor categories."
 msgstr ""
+"Model usklađivanja primjenjivat će se samo na odabrane kategorije kupaca/"
+"dobavljača."
 
 #. module: account
 #: model:ir.model.fields,help:account.field_account_reconcile_model__match_partner_ids
@@ -15871,12 +15913,22 @@ msgid ""
 "        * Amount Paid: Only applied when paying an amount.\n"
 "        * Amount Paid/Received: Applied in both cases."
 msgstr ""
+"**Model usklađivanja primjenjivat će se samo na odabranu vrstu "
+"transakcije:**\n"
+"\n"
+"* **Primljeni iznos:** Primjenjuje se samo kada se prima uplata.\n"
+"\n"
+"* **Plaćeni iznos:** Primjenjuje se samo kada se vrši isplata.\n"
+"\n"
+"* **Plaćeni/primljeni iznos:** Primjenjuje se u oba slučaja."
 
 #. module: account
 #: model:ir.model.fields,help:account.field_account_reconcile_model__match_partner
 msgid ""
 "The reconciliation model will only be applied when a customer/vendor is set."
 msgstr ""
+"Model usklađivanja primjenjivat će se samo kada je postavljen kupac ili "
+"dobavljač."
 
 #. module: account
 #: model:ir.model.fields,help:account.field_account_reconcile_model__match_amount
@@ -15884,6 +15936,8 @@ msgid ""
 "The reconciliation model will only be applied when the amount being lower "
 "than, greater than or between specified amount(s)."
 msgstr ""
+"Model usklađivanja primjenjivat će se samo ako je iznos manji od, veći od "
+"ili unutar zadanog raspona iznosa."
 
 #. module: account
 #: model:ir.model.fields,help:account.field_account_reconcile_model__match_label
@@ -15894,6 +15948,14 @@ msgid ""
 "        * Not Contains: Negation of \"Contains\".\n"
 "        * Match Regex: Define your own regular expression."
 msgstr ""
+"**Model usklađivanja primjenjivat će se samo kada oznaka:**\n"
+"\n"
+"* **Sadrži:** Oznaka prijedloga mora sadržavati ovaj tekst (neovisno o "
+"velikim i malim slovima).\n"
+"\n"
+"* **Ne sadrži:** Negacija uvjeta **„Sadrži”**.\n"
+"\n"
+"* **Odgovara regularnom izrazu:** Definirajte vlastiti regularni izraz."
 
 #. module: account
 #: model:ir.model.fields,help:account.field_account_reconcile_model__match_note
@@ -15904,6 +15966,14 @@ msgid ""
 "        * Not Contains: Negation of \"Contains\".\n"
 "        * Match Regex: Define your own regular expression."
 msgstr ""
+"**Model usklađivanja primjenjivat će se samo kada napomena:**\n"
+"\n"
+"* **Sadrži:** Napomena prijedloga mora sadržavati ovaj tekst (neovisno o "
+"velikim i malim slovima).\n"
+"\n"
+"* **Ne sadrži:** Negacija uvjeta **„Sadrži”**.\n"
+"\n"
+"* **Odgovara regularnom izrazu:** Definirajte vlastiti regularni izraz."
 
 #. module: account
 #: model:ir.model.fields,help:account.field_account_reconcile_model__match_transaction_type
@@ -15914,6 +15984,14 @@ msgid ""
 "        * Not Contains: Negation of \"Contains\".\n"
 "        * Match Regex: Define your own regular expression."
 msgstr ""
+"**Model usklađivanja primjenjivat će se samo kada vrsta transakcije:**\n"
+"\n"
+"* **Sadrži:** Vrsta transakcije prijedloga mora sadržavati ovaj tekst "
+"(neovisno o velikim i malim slovima).\n"
+"\n"
+"* **Ne sadrži:** Negacija uvjeta **„Sadrži”**.\n"
+"\n"
+"* **Odgovara regularnom izrazu:** Definirajte vlastiti regularni izraz."
 
 #. module: account
 #: model:ir.model.fields,help:account.field_account_reconcile_model__match_journal_ids
@@ -16510,6 +16588,8 @@ msgid ""
 "This matching rule is used when the user is not certain of all the "
 "information of the counterpart."
 msgstr ""
+"Ovo pravilo usklađivanja koristi se kada korisnik nema sve informacije o "
+"protustavci."
 
 #. module: account
 #. odoo-python
@@ -17050,6 +17130,11 @@ msgid ""
 "Unable to create a statement due to missing transactions. You may want to "
 "reorder the transactions before proceeding."
 msgstr ""
+
+#. module: account
+#: model:ir.model.fields.selection,name:account.selection__account_analytic_line__analytic_profitability__uncategorized
+msgid "Uncategorized"
+msgstr "Nije kategorizirano"
 
 #. module: account
 #. odoo-python
@@ -17930,8 +18015,8 @@ msgid ""
 "You can not archive a journal containing draft journal entries.\n"
 "\n"
 "To proceed:\n"
-"1/ click on the top-right button 'Journal Entries' from this journal form\n"
-"2/ then filter on 'Draft' entries\n"
+"1/ go to Accounting > Accounting > Journal Entries\n"
+"2/ filter on this journal and on 'Unposted' entries\n"
 "3/ select them all and post or delete them through the action menu"
 msgstr ""
 
@@ -19206,6 +19291,9 @@ msgid ""
 msgstr ""
 "{{ object.company_id.name }} potvrda plaćanja (Ref {{ object.name or 'n/"
 "a' }})"
+
+#~ msgid "<span class=\"o_stat_text\">Journal Entries</span>"
+#~ msgstr "<span class=\"o_stat_text\">Stavke dnevnika</span>"
 
 #~ msgid "Restrict the use of taxes to a type of product."
 #~ msgstr "Ograniči upotrebu poreza samo na proizvode."

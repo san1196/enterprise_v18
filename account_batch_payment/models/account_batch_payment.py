@@ -77,7 +77,6 @@ class AccountBatchPayment(models.Model):
                 ('is_sent', '=', False),
                 ('payment_method_id', '=', batch.payment_method_id.id),
                 ('journal_id', '=', batch.journal_id.id),
-                ('payment_type', '=', batch.batch_type),
                 ('amount', '!=', 0),
             ])
 

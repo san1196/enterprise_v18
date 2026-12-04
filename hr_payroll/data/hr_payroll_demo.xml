@@ -234,6 +234,7 @@
             <field name="round_days_type">DOWN</field>
         </record>
 
+       <data noupdate="1">
         <function model="hr.employee" name="generate_work_entries">
             <value model="hr.employee" eval="obj().search([]).ids"/>
             <value eval="(DateTime.today() + relativedelta(day=1, months=-1))"/>
@@ -413,5 +414,5 @@
         <function model="hr.payslip.run" name="action_paid">
             <value model="hr.payslip.run" eval="[ref('hr_payslip_batch_month_2')]"/>
         </function>
-
+    </data>
 </odoo>

@@ -7,6 +7,7 @@ import base64
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
 from odoo.tests import tagged
 from odoo.tools import file_open
+from odoo.exceptions import UserError
 
 
 @tagged('post_install_l10n', 'post_install', '-at_install')
@@ -227,8 +228,8 @@ class TestCodaFile(AccountTestInvoicingCommon):
         })
         journals = journal_eur | journal_usd
 
-        # with self.assertRaisesRegex(ValueError, r"Expected singleton"):
-        #     journals._parse_bank_statement_file(coda_attachment)
+        with self.assertRaisesRegex(UserError, r"Cannot find in which journal import this statement. Please manually select a journal."):
+            journals._parse_bank_statement_file(coda_attachment)
 
         currency, __, __ = journals.with_context(ignore_statements=True)._parse_bank_statement_file(coda_attachment)
         self.assertEqual(currency, "EUR")

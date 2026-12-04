@@ -14,8 +14,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-17 18:46+0000\n"
-"PO-Revision-Date: 2026-05-13 14:39+0000\n"
+"POT-Creation-Date: 2026-05-29 17:48+0000\n"
+"PO-Revision-Date: 2026-11-13 13:49+0000\n"
 "Last-Translator: \"Noemi Pla Garcia (nopl)\" <nopl@odoo.com>\n"
 "Language-Team: Spanish <https://translate.odoo.com/projects/odoo-18/"
 "account_reports/es/>\n"
@@ -25,7 +25,7 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n != 0 && n % 1000000 == "
 "0) ? 1 : 2);\n"
-"X-Generator: Weblate 5.17\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: account_reports
 #. odoo-javascript
@@ -92,8 +92,8 @@ msgid ""
 "'View Bank Statement' caret option is only available for report lines "
 "targeting bank statements."
 msgstr ""
-"La opción \"Ver extracto bancario\" solo está disponible en las líneas de "
-"informe que tienen como objetivo los extractos bancarios."
+"La opción «Ver extracto bancario» solo está disponible en las líneas de "
+"informe vinculadas a extractos bancarios."
 
 #. module: account_reports
 #. odoo-python
@@ -221,8 +221,7 @@ msgstr "<span role=\"separator\">Conciliación</span>"
 #. module: account_reports
 #: model_terms:ir.ui.view,arch_db:account_reports.view_account_report_file_download_error_wizard_form
 msgid "<span>One or more error(s) occurred during file generation:</span>"
-msgstr ""
-"<span>Ocurrieron uno o más errores durante la creación del archivo:</span>"
+msgstr "<span>Se ha producido uno o más errores al generar el archivo:</span>"
 
 #. module: account_reports
 #: model:ir.model.constraint,message:account_reports.constraint_account_report_horizontal_group_name_uniq
@@ -233,7 +232,8 @@ msgstr "Ya existe un grupo horizontal con el mismo nombre."
 #. odoo-javascript
 #: code:addons/account_reports/static/src/widgets/account_report_x2many/account_report_x2many.js:0
 msgid "A line with a 'Group By' value cannot have children."
-msgstr "Una línea con un valor \"Agrupar por\" no puede tener líneas hijas."
+msgstr ""
+"Una línea con un valor de «Agrupar por» no puede tener elementos secundarios."
 
 #. module: account_reports
 #. odoo-python
@@ -242,8 +242,8 @@ msgid ""
 "A tax unit can only be created between companies sharing the same main "
 "currency."
 msgstr ""
-"Solo se puede crear una unidad tributaria entre empresas que compartan la "
-"misma moneda principal."
+"Solo se puede crear una unidad fiscal entre empresas que compartan la misma "
+"moneda principal."
 
 #. module: account_reports
 #. odoo-python
@@ -337,7 +337,7 @@ msgstr "Mostrar informes de cuenta por ajuste de la compañía"
 #: model:ir.model.fields,field_description:account_reports.field_res_partner__account_represented_company_ids
 #: model:ir.model.fields,field_description:account_reports.field_res_users__account_represented_company_ids
 msgid "Account Represented Company"
-msgstr "Empresa representada en la cuenta"
+msgstr "Empresa representada a efectos contables"
 
 #. module: account_reports
 #: model:ir.model.fields,field_description:account_reports.field_res_company__account_revaluation_journal_id
@@ -835,7 +835,7 @@ msgstr "Banco:"
 #: code:addons/account_reports/static/src/components/journal_report/line/line.xml:0
 #: model_terms:ir.ui.view,arch_db:account_reports.pdf_journal_report_taxes_summary
 msgid "Base Amount"
-msgstr "Importe base"
+msgstr "Base imponible"
 
 #. module: account_reports
 #. odoo-javascript
@@ -1047,7 +1047,7 @@ msgstr "Cambiar fecha de bloqueo"
 #. odoo-python
 #: code:addons/account_reports/wizard/account_report_send.py:0
 msgid "Check Partner(s) Email(s)"
-msgstr "Verificar correo(s) electrónico(s) de contacto(s)"
+msgstr "Verificar correos electrónicos de los contactos"
 
 #. module: account_reports
 #. odoo-javascript
@@ -1126,7 +1126,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/account_reports/models/account_report.py:0
 msgid "Company Currency"
-msgstr "Moneda de la compañía"
+msgstr "Moneda de la empresa"
 
 #. module: account_reports
 #. odoo-javascript
@@ -1203,12 +1203,6 @@ msgid ""
 msgstr ""
 "No se pudo expandir el término %(term)s al evaluar la fórmula %"
 "(unexpanded_formula)s"
-
-#. module: account_reports
-#. odoo-python
-#: code:addons/account_reports/models/account_report.py:0
-msgid "Could not parse account_code formula from token '%s'"
-msgstr "No se pudo analizar la fórmula account_code del token '%s'"
 
 #. module: account_reports
 #. odoo-javascript
@@ -1405,7 +1399,7 @@ msgstr "La fecha no puede estar vacía"
 #. module: account_reports
 #: model:ir.model.fields,help:account_reports.field_account_report_annotation__date
 msgid "Date considered as annotated by the annotation."
-msgstr "Fecha considerada como anotada por la anotación"
+msgstr "Fecha considerada como anotada según la anotación."
 
 #. module: account_reports
 #. odoo-javascript
@@ -1877,7 +1871,7 @@ msgid ""
 "used in a groupby expression."
 msgstr ""
 "El campo %s de account.move.line no se puede buscar, por lo que no se puede "
-"utilizar en una expresión de agrupar por"
+"utilizar en una expresión de agrupación (groupby)."
 
 #. module: account_reports
 #. odoo-python
@@ -2258,7 +2252,7 @@ msgstr "Provisión de ingresos para %s"
 #. odoo-python
 #: code:addons/account_reports/models/bank_reconciliation_report.py:0
 msgid "Inconsistent Statements"
-msgstr "Extractos de cuenta inconsistentes"
+msgstr "Extractos incoherentes"
 
 #. module: account_reports
 #. odoo-python
@@ -2476,7 +2470,7 @@ msgstr "PASIVOS + CAPITAL"
 #: code:addons/account_reports/wizard/multicurrency_revaluation.py:0
 #: model:account.report.column,name:account_reports.bank_reconciliation_report_label
 msgid "Label"
-msgstr "Descripción"
+msgstr "Etiqueta"
 
 #. module: account_reports
 #: model:ir.model.fields,field_description:account_reports.field_account_report_send__mail_lang
@@ -3410,7 +3404,7 @@ msgstr "Restablecer a estándar"
 #. module: account_reports
 #: model:account.report.line,name:account_reports.account_financial_retained_earnings0
 msgid "Retained Earnings"
-msgstr "Ganancias acumuladas"
+msgstr "Resultados de ejercicios anteriores"
 
 #. module: account_reports
 #: model:account.report.line,name:account_reports.account_financial_report_executivesummary_return_investment0
@@ -3584,7 +3578,7 @@ msgstr "Algunos"
 #: code:addons/account_reports/static/src/components/tax_report/warnings.xml:0
 msgid "Some journal items appear to point to obsolete report lines."
 msgstr ""
-"Algunos apuntes contables parecen indicar líneas obsoletas en los informes"
+"Algunos apuntes contables parecen indicar líneas obsoletas en los informes."
 
 #. module: account_reports
 #. odoo-javascript
@@ -3765,7 +3759,7 @@ msgstr "Informe de impuestos listo"
 #: model:ir.actions.client,name:account_reports.action_account_report_gt
 #: model:ir.ui.menu,name:account_reports.menu_action_account_report_gt
 msgid "Tax Return"
-msgstr "Devolución de impuestos"
+msgstr "Declaración de impuestos"
 
 #. module: account_reports
 #: model_terms:ir.ui.view,arch_db:account_reports.res_config_settings_view_form
@@ -4208,8 +4202,8 @@ msgid ""
 "Trying to dispatch an action on a report not compatible with the provided "
 "options."
 msgstr ""
-"Está tratando de realizar una acción en un informe que no es compatible con "
-"las opciones dadas."
+"Se está intentando ejecutar una acción en un informe que no es compatible "
+"con las opciones proporcionadas."
 
 #. module: account_reports
 #. odoo-python
@@ -4729,3 +4723,6 @@ msgstr ""
 #: code:addons/account_reports/static/src/components/multicurrency_revaluation_report/warnings.xml:0
 msgid "⇒ Reset to Odoo’s Rate"
 msgstr "⇒ Restablecer a la tasa de Odoo"
+
+#~ msgid "Could not parse account_code formula from token '%s'"
+#~ msgstr "No se pudo analizar la fórmula account_code del token '%s'"

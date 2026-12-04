@@ -37,3 +37,15 @@ class TestInterCompanyRulesCommonSOPO(TestInterCompanyRulesCommon):
             'country_id': cls.env.ref('base.us').id,
             'company_id': cls.company_b.id,
         })
+
+        analytic_plan = cls.env['account.analytic.plan'].create({'name': 'Inter Company Plan'})
+        cls.analytic_account_shared = cls.env['account.analytic.account'].create({
+            'name': 'Shared Account',
+            'plan_id': analytic_plan.id,
+            'company_id': False,
+        })
+        cls.analytic_account_company_a = cls.env['account.analytic.account'].create({
+            'name': 'Company A Account',
+            'plan_id': analytic_plan.id,
+            'company_id': cls.company_a.id,
+        })

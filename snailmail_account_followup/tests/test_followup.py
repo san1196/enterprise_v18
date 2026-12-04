@@ -2,7 +2,7 @@ from freezegun import freeze_time
 from unittest import mock
 
 from odoo import Command
-from odoo.tests import tagged
+from odoo.tests import Form, tagged
 from odoo.tools import file_open
 
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
@@ -144,3 +144,63 @@ class TestSnailmailAccountFollowup(AccountTestInvoicingCommon):
             'partner_id': self.partner_a.id,
         }
         self.assertEqual({key: options[key] for key in expected_options}, expected_options)
+
+    def _send_reminder_by_post(self):
+        """ Open the reminder wizard like the web client does, send it by post, and
+        return the stamps it showed when opened, once saved by the Send button, and
+        the number of letters actually sent.
+        """
+        self.env['account_followup.followup.line'].create({
+            'company_id': self.company_data['company'].id,
+            'name': 'First Reminder',
+            'delay': 15,
+            'send_email': False,
+            'send_letter': True,
+        })
+        self.env['account.move'].create({
+            'move_type': 'out_invoice',
+            'invoice_date': '2016-01-01',
+            'invoice_date_due': '2016-01-01',
+            'date': '2016-01-01',
+            'partner_id': self.partner_a.id,
+            'invoice_line_ids': [Command.create({
+                'quantity': 1,
+                'price_unit': 500,
+            })]
+        }).action_post()
+
+        wizard_form = Form(self.env['account_followup.manual_reminder'].with_context(
+            active_model='res.partner',
+            active_ids=self.partner_a.ids,
+        ))
+        wizard_form.email = False
+        wizard_form.snailmail = True
+        stamps_shown_on_open = wizard_form.snailmail_cost
+        wizard = wizard_form.save()
+        stamps_shown_on_send = wizard.snailmail_cost
+
+        letters_before = self.env['snailmail.letter'].search_count([])
+        with freeze_time('2022-01-10'), self._mock_generate_report_pdf({}), self._mock_iap_jsonrpc_credit_error(), mock.patch.object(self.env.cr, 'commit', lambda *args, **kwargs: None):
+            wizard.process_followup()
+        letters_sent = self.env['snailmail.letter'].search_count([]) - letters_before
+        return stamps_shown_on_open, stamps_shown_on_send, letters_sent
+
+    def test_manual_reminder_stamps_shown_match_letters_sent(self):
+        """ Each letter costs one stamp, so the stamps shown in the wizard, when it opens
+        and once the Send button has saved it, must be the number of letters sent.
+        """
+        self.assertEqual(self._send_reminder_by_post(), (1, 1, 1))
+
+    def test_manual_reminder_stamps_shown_with_followup_contacts(self):
+        """ A letter is sent to each follow-up contact, and none to the partner itself. """
+        self.env['res.partner'].create([{
+            'name': name,
+            'type': 'followup',
+            'parent_id': self.partner_a.id,
+            'street': '270 rte d\'Arlon',
+            'city': 'Strassen',
+            'zip': '8010',
+            'country_id': self.env.ref('base.lu').id,
+        } for name in ('Follow-up Contact 1', 'Follow-up Contact 2')])
+
+        self.assertEqual(self._send_reminder_by_post(), (2, 2, 2))

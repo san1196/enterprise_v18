@@ -34,7 +34,7 @@
                             <field name="birthday"/>
                             <field name="gender"/>
                             <field name="lang" string="Language"/>
-                            <field name="certificate" string="Study Level"/>
+                            <field name="certificate" string="Study Level" widget="filterable_selection" options="{'whitelisted_values': ['universityBachelor', 'universityMaster', 'higherEducationMaster', 'higherEducationBachelor', 'higherVocEducation', 'higherVocEducationMaster', 'higherVocEducationBachelor', 'teacherCertificate', 'universityEntranceCertificate', 'vocEducationCompl', 'enterpriseEducation', 'mandatorySchoolOnly', 'doctorate']}"/>
                             <field name="bank_account_id" context="{'default_partner_id': work_contact_id}" options="{'no_quick_create': True}" readonly="not id"/>
                             <field name="l10n_ch_agricole_company" invisible="1"/>
                             <field name="l10n_ch_relationship_ceo" invisible="not l10n_ch_agricole_company"/>

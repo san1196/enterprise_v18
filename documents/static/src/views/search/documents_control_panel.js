@@ -396,6 +396,7 @@ export class DocumentsControlPanel extends ControlPanel {
 
     get canDuplicateSelection() {
         return (
+            this.documentService.userIsInternal &&
             this.currentFolderId !== "TRASH" &&
             this.documentService.isEditable(
                 this.env.searchModel.getFolderById(this.currentFolderId)

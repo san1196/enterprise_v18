@@ -19,14 +19,21 @@ class TestSEPACreditTransferCommon(AccountTestInvoicingCommon):
         cls.partner_a.name = cls.env['account.journal']._sepa_sanitize_communication(cls.partner_a.name)
         cls.partner_b.name = cls.env['account.journal']._sepa_sanitize_communication(cls.partner_b.name)
 
-        # A country is required for sepa transfer
-        cls.partner_a.country_id = cls.env.ref('base.us')
-        cls.partner_b.country_id = cls.env.ref('base.us')
+        # A country and city is required for sepa transfer
+        cls.partner_a.write({
+            'country_id': cls.env.ref('base.us').id,
+            'city': "Partner A's city",
+        })
+        cls.partner_b.write({
+            'country_id': cls.env.ref('base.us').id,
+            'city': "Partner B's city",
+        })
 
         cls.company_data['company'].write({
             'country_id': cls.env.ref('base.be').id,
             'vat': 'BE0477472701',
-            'currency_id': cls.env.ref('base.EUR').id
+            'currency_id': cls.env.ref('base.EUR').id,
+            'city': 'Company city',
         })
 
         # Create an IBAN bank account and its journal
@@ -164,6 +171,39 @@ class TestSEPACreditTransfer(TestSEPACreditTransferCommon):
         self.assertEqual(street, "icekthN")
         self.assertIn("Wynand + Olivier", InstrId, "'&' should be replaced with '+' in InstrId")
 
+    def test_sepa_ampersand_in_partner_name(self):
+        """
+        '&' in partner name must be preserved as '&amp;' in the XML output (<Nm> field).
+        '&' in reference/identifier fields (InstrId, Ustrd) must be replaced with '+'.
+        """
+        self.partner_a.name = "test & test GMBH"
+        self.partner_a.bank_ids.acc_holder_name = "test & test GMBH"
+        self.partner_a.city = "City"
+        self.partner_a.country_id = self.env.ref('base.be')
+
+        payment = self.createPayment(self.partner_a, 500, memo="Invoice & Order")
+        payment.action_post()
+
+        self.bank_journal.bank_id.bic = "BBRUBEBB"
+        self.bank_journal.sepa_pain_version = 'pain.001.001.03'
+        batch = self.env['account.batch.payment'].create({
+            'journal_id': self.bank_journal.id,
+            'payment_ids': [(4, payment.id, None)],
+            'payment_method_id': self.sepa_ct_method.id,
+            'batch_type': 'outbound',
+        })
+        batch.validate_batch()
+
+        ct_doc = etree.fromstring(base64.b64decode(batch.export_file))
+        namespaces = {'ns': 'urn:iso:std:iso:20022:tech:xsd:pain.001.001.03'}
+        name = ct_doc.findtext('.//ns:Cdtr/ns:Nm', namespaces=namespaces)
+        ustrd = ct_doc.findtext('.//ns:Ustrd', namespaces=namespaces)
+        instr_id = ct_doc.findtext('.//ns:InstrId', namespaces=namespaces)
+
+        self.assertEqual(name, "test & test GMBH", "'&' in <Nm> must be preserved (XML-escaped to &amp; by lxml)")
+        self.assertEqual(ustrd, "Invoice + Order", "'&' in <Ustrd> must be replaced with '+'")
+        self.assertTrue(instr_id.endswith("-Invoice + Order"), "'&' in <InstrId> must be replaced with '+'")
+
     def _check_structured_reference(self, country_code, payment):
         if country_code == 'ch':
             payment.partner_bank_id.sudo().allow_out_payment = False
@@ -216,6 +256,37 @@ class TestSEPACreditTransfer(TestSEPACreditTransferCommon):
         payment = self.createPayment(self.partner_a, 500, '000000000000000000000012371')
         self._check_structured_reference('ch', payment)
 
+    def test_ch_qr_iban_journal_reference_with_special_chars_is_sanitized(self):
+        """
+        Test that the reference is sanitized when generating a
+        QR-IBAN SEPA credit transfer.
+        """
+        self.bank_journal.bank_account_id.allow_out_payment = False
+        self.bank_journal.bank_acc_number = 'CH59 3007 6011 6238 5295 7'
+        self.partner_a.country_id = self.env.ref('base.ch')
+        ch_bank_account = self.env['res.partner.bank'].create({
+            'acc_number': 'CH59 3007 6011 6238 5295 7',
+            'partner_id': self.partner_a.id,
+            'allow_out_payment': True,
+        })
+
+        payment = self.createPayment(self.partner_a, 500, '°°°REF123°°°')
+        payment.partner_bank_id = ch_bank_account
+        payment.action_post()
+
+        batch = self.env['account.batch.payment'].create({
+            'journal_id': self.bank_journal.id,
+            'payment_ids': [Command.link(payment.id)],
+            'payment_method_id': self.sepa_ct_method.id,
+            'batch_type': 'outbound',
+        })
+        batch.validate_batch()
+
+        namespaces = {'ns': 'urn:iso:std:iso:20022:tech:xsd:pain.001.001.09'}
+        ct_doc = etree.fromstring(base64.b64decode(batch.export_file))
+        strd = ct_doc.findtext('.//ns:Strd/ns:CdtrRefInf/ns:Ref', namespaces=namespaces)
+        self.assertEqual('000000000000000...REF123...', strd)
+
     def test_structured_reference_fi(self):
         self.partner_a.country_id = self.env.ref('base.fi')
         payment = self.createPayment(self.partner_a, 500, '2023000098')
@@ -225,6 +296,27 @@ class TestSEPACreditTransfer(TestSEPACreditTransferCommon):
         self.partner_a.country_id = self.env.ref('base.no')
         payment = self.createPayment(self.partner_a, 500, '1234567897')
         self._check_structured_reference('no', payment)
+
+    def test_sepa_northern_ireland_country_code(self):
+        """ 'XI' (Northern Ireland) is not an ISO 3166 country code: the postal address must use 'GB' """
+        northern_ireland = self.env['res.country'].search([('code', '=', 'XI')]) or self.env['res.country'].create({
+            'name': 'Northern Ireland',
+            'code': 'XI',
+        })
+        self.partner_a.write({'city': 'Belfast', 'country_id': northern_ireland.id})
+        payment = self.createPayment(self.partner_a, 500)
+        payment.action_post()
+        batch = self.env['account.batch.payment'].create({
+            'journal_id': self.bank_journal.id,
+            'payment_ids': [Command.link(payment.id)],
+            'payment_method_id': self.sepa_ct_method.id,
+            'batch_type': 'outbound',
+        })
+        batch.validate_batch()
+
+        ct_doc = etree.fromstring(base64.b64decode(batch.export_file))
+        namespaces = {'ns': 'urn:iso:std:iso:20022:tech:xsd:pain.001.001.09'}
+        self.assertEqual(ct_doc.findtext('.//ns:Cdtr/ns:PstlAdr/ns:Ctry', namespaces=namespaces), 'GB')
 
     def test_sepa_trust_check_partner_bank_selection(self):
         """Test untrusted partner bank account warning mechanism in the payment registration wizard."""
@@ -289,6 +381,7 @@ class TestSEPACreditTransfer(TestSEPACreditTransferCommon):
 class TestSEPACreditTransferXmlValidity(TestSEPACreditTransferCommon):
     @test_xsd(path='account_iso20022/schemas/pain.001.001.03.xsd')
     def test_standard_sepa(self):
+        self.bank_journal.sepa_pain_version = 'pain.001.001.03'
         sct_docs = []
         for bic in ["BBRUBEBB", False]:
             payment_1 = self.createPayment(self.partner_a, 500)

@@ -172,7 +172,7 @@ class HrPayslip(models.Model):
                 continue
             payslip.l10n_au_salary_sacrifice_other = payslip.contract_id.l10n_au_salary_sacrifice_other
 
-    @api.depends("employee_id")
+    @api.depends("employee_id.l10n_au_income_stream_type")
     def _compute_income_stream_type(self):
         for payslip in self:
             payslip.l10n_au_income_stream_type = payslip.employee_id.l10n_au_income_stream_type
@@ -342,6 +342,7 @@ class HrPayslip(models.Model):
         self.env.add_to_compute(self._fields['l10n_au_extra_compulsory_super'], self)
         self.env.add_to_compute(self._fields['l10n_au_salary_sacrifice_superannuation'], self)
         self.env.add_to_compute(self._fields['l10n_au_salary_sacrifice_other'], self)
+        self.env.add_to_compute(self._fields['l10n_au_income_stream_type'], self)
         return super().compute_sheet()
 
     def action_refresh_from_work_entries(self):
@@ -455,7 +456,7 @@ class HrPayslip(models.Model):
         and use it for the computation.
 
         :param amount: The amount paid in the period.
-        :param period: The pay schedule in use (weekly, fortnightly or monthly)
+        :param period: The pay schedule in use (weekly, bi-weekly or monthly)
         :return: the weekly earnings subject to withholding
         """
         if period == "monthly" and round(amount % 1, 2) == 0.33:
@@ -479,7 +480,7 @@ class HrPayslip(models.Model):
         Compute the withholding amount for the given period.
 
         :param period_earning: The gross earning (after allowances subjects to withholding)
-        :param period: The type of pay schedule (weekly, fortnightly, or monthly)
+        :param period: The type of pay schedule (weekly, bi-weekly, or monthly)
         :param coefficients: The scale that should be applied to this employee. It will depend on their schedule.
         """
         self.ensure_one()
@@ -1037,9 +1038,9 @@ class HrPayslip(models.Model):
                         raise ValidationError(_("In order to process this payslip, a birth date should be set on the private information tab of the employee's form view."))
                     # if age less than 18, use underage
                     if relativedelta(date.today(), employee.birthday).years < 18:
-                        if self.contract_id.schedule_pay not in ["weekly", "fortnightly", "monthly"]:
+                        if self.contract_id.schedule_pay not in ["weekly", "bi-weekly", "monthly"]:
                             raise ValidationError(_("The pay schedule for this employee is not supported for underage actors."))
-                        return rates["promotional"]["underage"][self.contract_id.schedule_pay]
+                        return rates["promotional"]["underage"].get(self.contract_id.schedule_pay, 0)
                     # if age greater than 18
                     tfn_status = 'tfn' if employee.l10n_au_tfn_declaration != "000000000" else 'no-tfn'
                     return rates["promotional"][tfn_status]

@@ -7,8 +7,8 @@
 # Erwin van der Ploeg <erwin@odooexperts.nl>, 2025
 # Manon Rondou, 2025
 # Wil Odoo, 2025
-# "Manon Rondou (ronm)" <ronm@odoo.com>, 2025.
-# "Dylan Kiss (dyki)" <dyki@odoo.com>, 2025.
+# "Manon Rondou (ronm)" <ronm@odoo.com>, 2025, 2026.
+# "Dylan Kiss (dyki)" <dyki@odoo.com>, 2025, 2026.
 # Bren Driesen <brdri@odoo.com>, 2025, 2026.
 # Weblate <noreply-mt-weblate@weblate.org>, 2026.
 msgid ""
@@ -16,7 +16,7 @@ msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-04-10 18:37+0000\n"
-"PO-Revision-Date: 2026-05-09 09:08+0000\n"
+"PO-Revision-Date: 2026-10-21 13:17+0000\n"
 "Last-Translator: Bren Driesen <brdri@odoo.com>\n"
 "Language-Team: Dutch <https://translate.odoo.com/projects/odoo-18/stock/nl/>"
 "\n"
@@ -25,7 +25,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.17\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: stock
 #. odoo-python
@@ -72,9 +72,9 @@ msgid ""
 "measure."
 msgstr ""
 "\n"
-"Het aantal gereed voor het product %(product)s komt niet overeen met de "
+"Het aantal voltooid voor het product %(product)s komt niet overeen met de "
 "afrondingsprecisie gedefinieerd op de maateenheid %(unit)s.\n"
-"Wijzig het aantal gereed of de afrondingsprecisie van je maateenheid."
+"Wijzig het aantal voltooid of de afrondingsprecisie van je maateenheid."
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_picking__state
@@ -110,7 +110,7 @@ msgstr ""
 "gereserveerd.\n"
 "(b) Het verzendbeleid is \"Wanneer alle producten beschikbaar zijn\": alle "
 "producten zijn gereserveerd.\n"
-" * Gereed: de overdracht is verwerkt.\n"
+" * Voltooid: de overdracht is verwerkt.\n"
 " * Geannuleerd: de overdracht is geannuleerd."
 
 #. module: stock
@@ -370,7 +370,7 @@ msgstr ""
 "* In afwachting van beschikbaarheid: De voorraadverplaatsing is bevestigd, "
 "maar het product kan niet worden gereserveerd.\n"
 "* Beschikbaar: Het product van de voorraadverplaatsing is gereserveerd.\n"
-"* Gereed: Het product is verplaatst en de verplaatsing is bevestigd."
+"* Voltooid: Het product is verplaatst en de verplaatsing is bevestigd."
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_location__usage
@@ -399,8 +399,8 @@ msgstr ""
 "* Weergave: Virtuele locatie welke gebruikt wordt om ​​een hiërarchische "
 "structuur te maken voor je magazijn, deze bevat de onderliggende locaties en "
 "kan zelf geen producten bevatten                       \n"
-"* Interne locatie: Fysieke locaties in je eigen "
-"magazijnen                       \n"
+"* Interne locatie: Fysieke locaties in je eigen magazijnen"
+"                       \n"
 "* Klant locatie: Virtuele locatie die de plaats van bestemming aangeeft voor "
 "de producten die naar je klanten verzonden worden\n"
 "* Voorraadtelling: Virtuele locatie die dient als tegenhanger voor "
@@ -578,8 +578,8 @@ msgid ""
 msgstr ""
 "<div style=\"margin: 0px; padding: 0px;\">\n"
 "    <p style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
-"        Hallo <t t-out=\"object.partner_id.name or ''\">Brandon Freeman</t>,"
-"<br/><br/>\n"
+"        Hallo <t t-out=\"object.partner_id.name or ''\">Brandon Freeman</t>"
+",<br/><br/>\n"
 "        Goed nieuws! Je bestelling is verzonden.\n"
 "        <t t-if=\"hasattr(object, 'carrier_tracking_ref') and "
 "object.carrier_tracking_ref\">\n"
@@ -589,8 +589,8 @@ msgstr ""
 "                <t t-set=\"multiple_carrier_tracking\" t-"
 "value=\"object.get_multiple_carrier_tracking()\"/>\n"
 "                <t t-if=\"multiple_carrier_tracking\">\n"
-"                    <t t-foreach=\"multiple_carrier_tracking\" t-"
-"as=\"line\">\n"
+"                    <t t-foreach=\"multiple_carrier_tracking\" t-as=\"line\">"
+"\n"
 "                        <br/><a t-att-href=\"line[1]\" target=\"_blank\" t-"
 "out=\"line[0] or ''\"/>\n"
 "                    </t>\n"
@@ -707,7 +707,7 @@ msgstr "<span class=\"o_stat_text\">Min:</span>"
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.view_picking_form
 msgid "<span class=\"o_stat_text\">Moves</span>"
-msgstr "<span class=\"o_stat_text\">Boekingen</span>"
+msgstr "<span class=\"o_stat_text\">Verplaatsingen</span>"
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.view_picking_form
@@ -834,8 +834,8 @@ msgid ""
 "strong>"
 msgstr ""
 "<strong>Als gevolg van enkele voorraadverplaatsingen tussen je initiële "
-"update van het aantal en nu, is het verschil in aantal niet meer consistent."
-"</strong>"
+"update van het aantal en nu, is het verschil in aantal niet meer "
+"consistent.</strong>"
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.report_picking
@@ -1815,7 +1815,7 @@ msgid ""
 "Changing the Lot/Serial number for move lines with different products is not "
 "allowed."
 msgstr ""
-"Je kunt het partij/serienummer niet wijzigen voor boekingsregels met "
+"Je kunt het partij-/serienummer niet wijzigen voor verplaatsingsregels met "
 "verschillende producten."
 
 #. module: stock
@@ -2572,7 +2572,7 @@ msgstr "Klantpartijen"
 #: model_terms:ir.ui.view,arch_db:stock.report_delivery_document
 #: model_terms:ir.ui.view,arch_db:stock.report_picking
 msgid "Customizable Desk"
-msgstr "Verstelbaar bureau"
+msgstr "Personaliseerbaar bureau"
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.view_location_form
@@ -2809,7 +2809,7 @@ msgid ""
 "quotations or confirmed manufacturing orders to resupply your stock."
 msgstr ""
 "Definieer een minimumvoorraadregel zodat Odoo automatisch offerteaanvragen "
-"of bevestigde productieorders aanmakt om je voorraad te herbevoorraden."
+"of bevestigde productieorders aanmaakt om je voorraad te herbevoorraden."
 
 #. module: stock
 #: model_terms:ir.actions.act_window,help:stock.action_warehouse_form
@@ -3006,7 +3006,7 @@ msgstr "Demo-adres en naam"
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.report_reception_body
 msgid "Demo Display Name"
-msgstr "Weergavenaam demo"
+msgstr "Schermnaam demo"
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.report_lot_label
@@ -3330,7 +3330,7 @@ msgstr "Documentatie"
 #: model_terms:ir.ui.view,arch_db:stock.stock_move_line_view_search
 #: model_terms:ir.ui.view,arch_db:stock.view_move_search
 msgid "Done"
-msgstr "Gereed"
+msgstr "Voltooid"
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.view_move_line_form
@@ -4351,8 +4351,7 @@ msgstr ""
 #: model:ir.model.fields,help:stock.field_stock_picking__picking_type_entire_packs
 #: model:ir.model.fields,help:stock.field_stock_picking_type__show_entire_packs
 msgid "If ticked, you will be able to select entire packages to move"
-msgstr ""
-"Indien aangevinkt kun je hele verpakkingen selecteren om te verplaatsen"
+msgstr "Indien aangevinkt kun je hele verpakkingen selecteren om te verplaatsen"
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_rule__active
@@ -5139,8 +5138,7 @@ msgstr "Lengte maateenheid label"
 #: model:ir.model.fields,help:stock.field_stock_quant__company_id
 #: model:ir.model.fields,help:stock.field_stock_quant_relocate__company_id
 msgid "Let this field empty if this location is shared between companies"
-msgstr ""
-"Laat dit veld leeg als de locatie gedeeld wordt door meerdere bedrijven"
+msgstr "Laat dit veld leeg als de locatie gedeeld wordt door meerdere bedrijven"
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.view_move_form
@@ -5604,7 +5602,7 @@ msgstr "Verplaats volledige verpakkingen"
 #: model:ir.model.fields,field_description:stock.field_stock_package_destination__move_line_ids
 #: model:ir.model.fields,field_description:stock.field_stock_package_level__move_line_ids
 msgid "Move Line"
-msgstr "Boekingsregel"
+msgstr "Verplaatsingsregel"
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.view_move_line_form
@@ -7025,7 +7023,7 @@ msgstr "Productcategorie"
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.report_reception_report_label
 msgid "Product Display Name"
-msgstr "Weergavenaam van product"
+msgstr "Schermnaam van product"
 
 #. module: stock
 #: model:ir.actions.report,name:stock.label_product_product
@@ -8471,15 +8469,15 @@ msgstr "Verkoop- en inkoopproducten in verschillende maateenheden"
 msgid ""
 "Send an automatic confirmation SMS Text Message when Delivery Orders are done"
 msgstr ""
-"Stuur een automatische bevestiging per SMS-bericht als de leveringen gereed "
-"zijn"
+"Stuur een automatische bevestiging per SMS-bericht als de leveringen "
+"voltooid zijn"
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.res_config_settings_view_form
 msgid "Send an automatic confirmation email when Delivery Orders are done"
 msgstr ""
-"Verzend een automatische bevestiging per e-mail wanneer leveringen gereed "
-"zijn"
+"Verzend een automatische bevestiging per e-mail wanneer leveringsorders "
+"voltooid zijn"
 
 #. module: stock
 #: model:ir.actions.act_window,name:stock.action_lead_mass_mail
@@ -8531,7 +8529,7 @@ msgstr "Volgorde %(code)s"
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_stock_picking_type__sequence_code
 msgid "Sequence Prefix"
-msgstr "Reeks voorvoegsel"
+msgstr "Reeksvoorvoegsel"
 
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_stock_move__lot_ids
@@ -8574,7 +8572,7 @@ msgstr ""
 "Serienummer (%(serial_number)s) bevindt zich niet in %(source_location)s, "
 "maar bevindt zich in locatie(s): %(other_locations)s.\n"
 "\n"
-"De basislocatie voor deze boeking wordt gewijzigd naar %"
+"De basislocatie voor deze verplaatsing wordt gewijzigd naar %"
 "(recommended_location)s"
 
 #. module: stock
@@ -9614,9 +9612,9 @@ msgid ""
 "rounding precision defined on the unit of measure \"%(unit)s\". Please "
 "change the quantity done or the rounding precision of your unit of measure."
 msgstr ""
-"Het aantal gereed voor het product \"%(product)s\" komt niet overeen met de "
-"afrondingsprecisie gedefinieerd op de maateenheid \"%(unit)s\". Wijzig het "
-"aantal gereed van de afrondingsprecisie van je maateenheid."
+"Het aantal voltooid voor het product \"%(product)s\" komt niet overeen met "
+"de afrondingsprecisie gedefinieerd op de maateenheid \"%(unit)s\". Wijzig "
+"het aantal voltooid van de afrondingsprecisie van je maateenheid."
 
 #. module: stock
 #. odoo-python
@@ -11107,8 +11105,8 @@ msgid ""
 "When the picking is not done this allows changing the initial demand. When "
 "the picking is done this allows changing the done quantities."
 msgstr ""
-"Wanneer een levering nog niet gereed is geeft je dit de mogelijkheid om de "
-"initiële aanvraag te wijzigen. Wanneer een levering gereed is geeft je dit "
+"Wanneer een levering nog niet voltooid is geeft je dit de mogelijkheid om de "
+"initiële aanvraag te wijzigen. Wanneer een levering voltooid is geeft je dit "
 "de mogelijkheid om de geregistreerde hoeveelheid te wijzigen."
 
 #. module: stock
@@ -11445,7 +11443,7 @@ msgid ""
 "You cannot cancel a stock move that has been set to 'Done'. Create a return "
 "in order to reverse the moves which took place."
 msgstr ""
-"Je kunt een voorraadverplaatsing die is ingesteld op 'Gereed' niet "
+"Je kunt een voorraadverplaatsing die is ingesteld op 'Voltooid' niet "
 "annuleren. Maak een terugkeer om de zetten die plaatsvonden terug te draaien."
 
 #. module: stock
@@ -11470,7 +11468,7 @@ msgstr ""
 msgid "You cannot change the UoM for a stock move that has been set to 'Done'."
 msgstr ""
 "Je kunt de maateenheid niet wijzigen voor een voorraadverplaatsing die is "
-"ingesteld op 'Gereed'."
+"ingesteld op 'Voltooid'."
 
 #. module: stock
 #. odoo-python
@@ -11509,8 +11507,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/stock/models/stock_scrap.py:0
 msgid "You cannot delete a scrap which is done."
-msgstr ""
-"Het is niet mogelijk een afkeuring te verwijderen welke al verwerkt is."
+msgstr "Het is niet mogelijk een afkeuring te verwijderen welke al verwerkt is."
 
 #. module: stock
 #. odoo-python
@@ -11599,8 +11596,8 @@ msgstr ""
 #: code:addons/stock/models/stock_move.py:0
 msgid "You cannot split a stock move that has been set to 'Done' or 'Cancel'."
 msgstr ""
-"Je kunt een voorraadverplaatsing die ingesteld is op 'Gereed' of 'Annuleren' "
-"niet splitsen."
+"Je kunt een voorraadverplaatsing die ingesteld is op 'Voltooid' of "
+"'Annuleren' niet splitsen."
 
 #. module: stock
 #. odoo-python
@@ -11617,8 +11614,8 @@ msgstr ""
 #: code:addons/stock/models/stock_move.py:0
 msgid "You cannot unreserve a stock move that has been set to 'Done'."
 msgstr ""
-"Het is niet mogelijk om van een voorraadverplaatsing de reservering ongedaan "
-"te maken welke in de 'Gereed' fase is."
+"Je kunt de reservering van een voorraadverplaatsing in de fase 'voltooid' "
+"niet ongedaan maken."
 
 #. module: stock
 #. odoo-python
@@ -11648,8 +11645,8 @@ msgid ""
 "You can’t validate an empty transfer. Please add some products to move "
 "before proceeding."
 msgstr ""
-"Je kunt een lege overboeking niet bevestigen. Voeg enkele producten toe om "
-"te verplaatsen voordat je doorgaat."
+"Je kunt een lege transfer niet bevestigen. Voeg enkele producten toe om te "
+"verplaatsen voordat je doorgaat."
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.view_backorder_confirmation
@@ -11692,7 +11689,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/stock/wizard/stock_picking_return.py:0
 msgid "You may only return Done pickings."
-msgstr "Je kunt alleen pickings die gereed zijn retourneren."
+msgstr "Je kunt alleen pickings die voltooid zijn retourneren."
 
 #. module: stock
 #. odoo-python

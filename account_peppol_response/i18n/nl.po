@@ -8,9 +8,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-10 18:38+0000\n"
-"PO-Revision-Date: 2026-04-16 08:40+0000\n"
-"Last-Translator: Bren Driesen <brdri@odoo.com>\n"
+"POT-Creation-Date: 2026-10-24 17:37+0000\n"
+"PO-Revision-Date: 2026-10-28 00:33+0000\n"
+"Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Dutch <https://translate.odoo.com/projects/odoo-18/"
 "account_peppol_response/nl/>\n"
 "Language: nl\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.16.2\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: account_peppol_response
 #: model_terms:ir.ui.view,arch_db:account_peppol_response.account_peppol_rejection_wizard_view_form
@@ -29,8 +29,18 @@ msgstr "<span>Deze informatie wordt samen met je antwoord verzonden.</span>"
 #. odoo-python
 #: code:addons/account_peppol_response/models/account_edi_proxy_user.py:0
 msgid ""
-"A Peppol response was sent to the Peppol Access Point declaring you "
-"%(status)s this document."
+"A Peppol response declaring you %(status)s this document could not be sent "
+"to the Peppol Access Point."
+msgstr ""
+"Een Peppol-reactie waarin staat dat je dit document hebt %(status)s kon niet "
+"worden verzonden naar het Peppol Access Point."
+
+#. module: account_peppol_response
+#. odoo-python
+#: code:addons/account_peppol_response/models/account_edi_proxy_user.py:0
+msgid ""
+"A Peppol response was sent to the Peppol Access Point declaring you %"
+"(status)s this document."
 msgstr ""
 "Er is een Peppol-antwoord verzonden naar het Peppol Access Point waarin "
 "wordt verklaard dat je dit document hebt %(status)s."
@@ -54,8 +64,8 @@ msgstr "Acties om voor te stellen"
 #. odoo-python
 #: code:addons/account_peppol_response/models/account_edi_proxy_user.py:0
 msgid ""
-"An error occurred while responding to this invoice's expeditor.%(br)sStatus:"
-" %(status)s - %(error)s"
+"An error occurred while responding to this invoice's expeditor.%(br)sStatus: "
+"%(status)s - %(error)s"
 msgstr ""
 "Er is een fout opgetreden bij het antwoorden op de verzender van deze "
 "factuur.%(br)sStatus: %(status)s - %(error)s"
@@ -133,7 +143,7 @@ msgstr "Omschrijving"
 #: model:ir.model.fields,field_description:account_peppol_response.field_account_peppol_rejection_wizard__display_name
 #: model:ir.model.fields,field_description:account_peppol_response.field_account_peppol_response__display_name
 msgid "Display Name"
-msgstr "Weergavenaam"
+msgstr "Schermnaam"
 
 #. module: account_peppol_response
 #: model_terms:ir.ui.view,arch_db:account_peppol_response.res_partner_form_account_peppol_response
@@ -143,7 +153,7 @@ msgstr "Ondersteunt geen factuur-antwoorden"
 #. module: account_peppol_response
 #: model:ir.model.fields.selection,name:account_peppol_response.selection__account_peppol_response__peppol_state__done
 msgid "Done"
-msgstr "Gereed"
+msgstr "Voltooid"
 
 #. module: account_peppol_response
 #: model:ir.model.fields.selection,name:account_peppol_response.selection__account_peppol_response__peppol_state__error

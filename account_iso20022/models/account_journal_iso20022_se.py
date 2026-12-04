@@ -7,7 +7,7 @@ SCHEM_NAME_PER_BANK_BIC = {
         'CUST': {'NDEASESS'},
     },
     'dbtr': {
-        'BANK': {'NDEASESS'},
+        'BANK': {'NDEASESS', 'SWEDSESS'},
         'CUST': {},
     },
 }
@@ -54,7 +54,7 @@ class AccountJournal(models.Model):
 
     def get_postal_address(self, partner_id, payment_method_code):
         if payment_method_code == 'iso20022_se':
-            pstl_addr_list = [address for address in partner_id._get_all_addr() if address['country']]
+            pstl_addr_list = [address for address in partner_id._get_all_addr() if address['country'] and address['city']]
             if not pstl_addr_list:
                 return None
             for addr_dict in pstl_addr_list:

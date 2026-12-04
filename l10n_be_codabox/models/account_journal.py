@@ -110,14 +110,18 @@ class AccountJournal(models.Model):
             if iban not in ibans:
                 ibans[iban] = last_date
             else:
-                ibans[iban] = min(ibans[iban], last_date)
+                ibans[iban] = max(ibans[iban], last_date)
         lock_date = max(company.user_fiscalyear_lock_date, company.user_hard_lock_date)
-        date_from = max(min(ibans.values()) if ibans else date_one_year_ago, fields.Date.to_string(lock_date))
         statement_ids_all = []
         skipped_bank_accounts = set()
         session = requests.Session()
-        codas = self._l10n_be_codabox_fetch_transactions_from_iap(session, company, "codas", date_from, ibans)
-
+        codas = []
+        if ibans:
+            for iban, last_date in ibans.items():
+                date_from = max(last_date, fields.Date.to_string(lock_date))
+                codas.extend(self._l10n_be_codabox_fetch_transactions_from_iap(session, company, "codas", date_from, (iban,)))
+        else:
+            codas.extend(self._l10n_be_codabox_fetch_transactions_from_iap(session, company, "codas", date_one_year_ago, {}))
         journal_stats = defaultdict(lambda: {
             "count": 0,
             "dates": [],

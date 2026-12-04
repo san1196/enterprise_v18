@@ -7,13 +7,14 @@
 # Matthew Ajayi <matthewoluwasegun315@gmail.com>, 2024
 # Aleš Pipan, 2025
 # Jan Zorko <jan.zorko@implex.si>, 2026.
+# Weblate <noreply-mt-weblate@weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-12-29 18:45+0000\n"
-"PO-Revision-Date: 2026-04-29 18:48+0000\n"
-"Last-Translator: Jan Zorko <jan.zorko@implex.si>\n"
+"POT-Creation-Date: 2026-10-24 17:46+0000\n"
+"PO-Revision-Date: 2026-10-27 16:10+0000\n"
+"Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Slovenian <https://translate.odoo.com/projects/odoo-18/"
 "account_asset/sl/>\n"
 "Language: sl\n"
@@ -22,7 +23,7 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=4; plural=n%100==1 ? 0 : n%100==2 ? 1 : n%100==3 || "
 "n%100==4 ? 2 : 3;\n"
-"X-Generator: Weblate 5.17\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: account_asset
 #: model:ir.model.fields,field_description:account_asset.field_account_asset__total_depreciation_entries_count
@@ -1585,7 +1586,7 @@ msgstr "Nastavi kot osnutek"
 #. module: account_asset
 #: model_terms:ir.ui.view,arch_db:account_asset.view_account_asset_form
 msgid "Set to Running"
-msgstr "Nastavljeno na tek"
+msgstr "Nastavi nazaj v tek"
 
 #. module: account_asset
 #: model_terms:ir.ui.view,arch_db:account_asset.view_account_asset_search
@@ -1664,8 +1665,8 @@ msgid ""
 "(move_count)s cancelled %(word)s:"
 msgstr ""
 "Konto %(exp_acc)s je bil kreditiran s strani %(exp_delta)s, medtem ko je bil "
-"konto %(dep_acc)s bremenjen s strani%(dep_delta)s. To ustreza z %(move_count)"
-"s preklicanimi %(word)s:"
+"konto %(dep_acc)s bremenjen s strani%(dep_delta)s. To ustreza z %"
+"(move_count)s preklicanimi %(word)s:"
 
 #. module: account_asset
 #: model:ir.model.fields,help:account_asset.field_account_asset__method_period
@@ -1701,6 +1702,12 @@ msgid ""
 "The disposal invoice is needed in order to generate the closing journal "
 "entry."
 msgstr "Za izdelavo zaključnega dnevnika je potreben račun za prodajo."
+
+#. module: account_asset
+#. odoo-javascript
+#: code:addons/account_asset/static/src/components/depreciation_schedule/warnings.xml:0
+msgid "The fixed asset account differs from the account on the bill. Click"
+msgstr "Konto osnovnega sredstva se razlikuje od konta na računu. Kliknite"
 
 #. module: account_asset
 #: model:ir.model.fields,help:account_asset.field_account_asset__method_number
@@ -1982,6 +1989,12 @@ msgstr "pridobi"
 #: code:addons/account_asset/wizard/asset_modify.py:0
 msgid "gain/loss"
 msgstr "dobiček/izguba"
+
+#. module: account_asset
+#. odoo-javascript
+#: code:addons/account_asset/static/src/components/depreciation_schedule/warnings.xml:0
+msgid "here"
+msgstr "tukaj"
 
 #. module: account_asset
 #. odoo-python

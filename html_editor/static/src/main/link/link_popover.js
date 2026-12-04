@@ -1,9 +1,19 @@
 import { session } from "@web/session";
 import { _t } from "@web/core/l10n/translation";
-import { Component, useState, onMounted, useRef } from "@odoo/owl";
-import { useAutofocus, useService } from "@web/core/utils/hooks";
+import { Component, useState, onMounted, onWillUnmount, useRef, useEffect } from "@odoo/owl";
+import { useService } from "@web/core/utils/hooks";
 import { browser } from "@web/core/browser/browser";
 import { cleanZWChars, deduceURLfromText } from "./utils";
+import { isAbsoluteURLInCurrentDomain } from "@html_editor/utils/url";
+
+function useContentChange(el, callback) {
+    onMounted(() => {
+        el.addEventListener("keyup", callback);
+    });
+    onWillUnmount(() => {
+        el.removeEventListener("keyup", callback);
+    });
+}
 
 export class LinkPopover extends Component {
     static template = "html_editor.linkPopover";
@@ -53,6 +63,10 @@ export class LinkPopover extends Component {
         this.notificationService = useService("notification");
         this.uploadService = useService("uploadLocalFiles");
 
+        this.linkPreviewTarget =
+            this.props.linkEl.hash?.length && isAbsoluteURLInCurrentDomain(this.props.linkEl.href)
+                ? "_self"
+                : "_blank";
         this.state = useState({
             editing: this.props.LinkPopoverState.editing,
             url: this.props.linkEl.href || "",
@@ -82,14 +96,22 @@ export class LinkPopover extends Component {
         });
 
         this.editingWrapper = useRef("editing-wrapper");
-        useAutofocus({
-            refName: this.state.isImage || this.state.label !== "" ? "url" : "label",
-            mobile: true,
-        });
+        this.inputRef = useRef(this.state.isImage || this.state.label !== "" ? "url" : "label");
+        useEffect(
+            (el) => {
+                if (el) {
+                    el.focus();
+                }
+            },
+            () => [this.inputRef.el]
+        );
         onMounted(() => {
             if (!this.state.editing) {
                 this.loadAsyncLinkPreview();
             }
+        });
+        useContentChange(this.props.linkEl, () => {
+            this.state.urlTitle = this.props.linkEl.textContent;
         });
     }
     initButtonStyle(className) {
@@ -197,9 +219,9 @@ export class LinkPopover extends Component {
             return;
         }
         if (this.isAttachmentUrl()) {
-            const { name, mimetype } = await this.props.getAttachmentMetadata(this.state.url);
+            const { mimetype } = await this.props.getAttachmentMetadata(this.state.url);
             this.resetPreview();
-            this.state.urlTitle = name;
+            this.state.urlTitle = this.props.linkEl.textContent;
             this.state.previewIcon = { type: "mimetype", value: mimetype };
             return;
         }

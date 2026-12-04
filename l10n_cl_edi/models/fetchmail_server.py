@@ -141,9 +141,13 @@ class FetchmailServer(models.Model):
                 _logger.info('Attachment %s has been discarded! Origin type: %s' % (attachment.fname, origin_type))
                 continue
             company = self._get_dte_recipient_company(xml_content, origin_type)
-            if not company or not self._is_dte_enabled_company(company):
-                _logger.info('Attachment %s has been discarded! It is not a valid company (id: %s)' % (
-                    attachment.fname, company.id))
+            if not company:
+                _logger.info('Attachment %s has been discarded! No matching company has been found',
+                    attachment.fname)
+                continue
+            if not self._is_dte_enabled_company(company):
+                _logger.info('Attachment %s has been discarded! It is not a valid company (id: %s)',
+                    attachment.fname, company.id)
                 continue
             self._process_attachment_content(format_content, attachment.fname, from_address, origin_type, company.id)
 
@@ -170,13 +174,18 @@ class FetchmailServer(models.Model):
         status = xml_content.findtext('IDENTIFICACION/ESTADO')
         error_status = xml_content.findtext('REVISIONENVIO/REVISIONDTE/ESTADO')
         if error_status is not None:
-            msg = _('Incoming SII DTE result:<br/> '
-                    '<li><b>ESTADO</b>: %(status)s</li>'
-                    '<li><b>REVISIONDTE/ESTADO</b>: %(error_status)s</li>'
-                    '<li><b>REVISIONDTE/DETALLE</b>: %(details)s</li>',
-                      status=status, error_status=error_status, details=xml_content.findtext('REVISIONENVIO/REVISIONDTE/DETALLE'))
+            msg = _(
+                "Incoming SII DTE result: %s",
+                Markup("<br/>")
+                + Markup("<li><b>ESTADO</b>: %s</li>") % status
+                + Markup("<li><b>REVISIONDTE/ESTADO</b>: %s</li>") % error_status
+                + Markup("<li><b>REVISIONDTE/DETALLE</b>: %s</li>") % xml_content.findtext('REVISIONENVIO/REVISIONDTE/DETALLE'),
+            )
         else:
-            msg = _('Incoming SII DTE result:<br/><li><b>ESTADO</b>: %s</li>', status)
+            msg = _(
+                "Incoming SII DTE result: %s",
+                Markup("<br/><li><b>ESTADO</b>: %s</li>") % status,
+            )
         for move in moves:
             move.message_post(body=msg)
 
@@ -219,7 +228,7 @@ class FetchmailServer(models.Model):
                 origin_type, 'claimed')
             move.write({'l10n_cl_dte_acceptation_status': status})
             move.with_context(no_new_invoice=True).message_post(
-                body=_('DTE reception status established as <b>%s</b> by incoming email', status),
+                body=_("DTE reception status established as %s by incoming email", Markup("<b>%s</b>") % status),
                 attachments=[(att_name, att_content)])
 
     def _check_document_number_exists(self, partner_id, document_number, document_type, company_id):
@@ -256,7 +265,11 @@ class FetchmailServer(models.Model):
         for dte_xml in xml_content.xpath('//ns0:DTE', namespaces=XML_NAMESPACES):
             document_number = self._get_document_number(dte_xml)
             document_type_code = self._get_document_type_from_xml(dte_xml)
-            xml_total_amount = float(dte_xml.findtext('.//ns0:MntTotal', namespaces=XML_NAMESPACES))
+            xml_total_amount = float(
+                dte_xml.findtext('.//ns0:Moneda', namespaces=XML_NAMESPACES)
+                and dte_xml.findtext('.//ns0:MntTotOtrMnda', namespaces=XML_NAMESPACES)
+                or dte_xml.findtext('.//ns0:MntTotal', namespaces=XML_NAMESPACES)
+            )
             document_type = self.env['l10n_latam.document.type'].search(
                 [('code', '=', document_type_code), ('country_id.code', '=', 'CL')], limit=1)
             if not document_type:
@@ -538,9 +551,12 @@ class FetchmailServer(models.Model):
             ('l10n_cl_sii_code', 'in', tax_codes)
         ])
 
+    def _l10n_cl_dte_has_other_currency(self, dte_xml):
+        return dte_xml.find('.//ns0:Encabezado/ns0:OtraMoneda', namespaces=XML_NAMESPACES) is not None
+
     def _get_dte_currency(self, dte_xml):
-        currency_name = dte_xml.findtext('.//ns0:Moneda', namespaces=XML_NAMESPACES)
-        if currency_name is None:  # If the currency of the DTE is CLP then the tag doesn't exist
+        currency_name = self._l10n_cl_dte_has_other_currency(dte_xml) and dte_xml.findtext('.//ns0:Moneda', namespaces=XML_NAMESPACES)
+        if not currency_name:  # If the currency of the DTE is CLP then the tag doesn't exist
             currency_name = 'CLP'
         return self.env['res.currency'].with_context(active_test=False).search([('name', '=', currency_name)])
 
@@ -606,7 +622,8 @@ class FetchmailServer(models.Model):
             # this happens whenever QtyItem is not present in the invoice.
             # See http://www.sii.cl/factura_electronica/formato_dte.pdf row 38 of tag table.
             qty1 = quantity or 1
-            price_unit = float(dte_line.findtext('.//ns0:MontoItem', default=0, namespaces=XML_NAMESPACES)) / qty1
+            xpath_price_unit = './/ns0:MontoItemOtrMnda' if self._l10n_cl_dte_has_other_currency(dte_xml) else './/ns0:MontoItem'
+            price_unit = float(dte_line.findtext(xpath_price_unit, default=0, namespaces=XML_NAMESPACES)) / qty1
             # See http://www.sii.cl/factura_electronica/formato_dte.pdf,
             # where MontoItem is defined as (price_unit * quantity ) - discount + surcharge
             # The amount present in "MontoItem" contains

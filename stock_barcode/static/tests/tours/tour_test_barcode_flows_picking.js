@@ -232,50 +232,76 @@ registry.category("web_tour.tours").add('test_internal_picking_from_scratch', { 
     }
 ]});
 
-registry.category("web_tour.tours").add('test_internal_picking_from_scratch_with_package', {  steps: () => [
-    // Creates a first internal transfert (Section 1 -> Section 2).
-    { trigger: '.o_stock_barcode_main_menu', run: 'scan WHINT' },
-    // Scans product1 and put it in P00001, then do the same for product2.
-    { trigger: '.o_barcode_client_action', run: 'scan product1' },
-    { trigger: '.o_barcode_line.o_selected', run: 'scan P00001' },
-    // Scans the destination.
-    { trigger: '.o_barcode_line .result-package', run: 'scan LOC-01-02-00' },
-    { trigger: '.o_barcode_line:not(.o_selected)', run: 'scan product2' },
-    { trigger: '.o_barcode_line[data-barcode="product2"].o_selected', run: 'scan P00001' },
-    { // Scans the destination.
-        trigger: '.o_barcode_line[data-barcode="product2"] .result-package', run: 'scan LOC-01-02-00',
-    },
-    { // Validates the internal picking.
-        trigger: '.o_barcode_line[data-barcode="product2"] .o_line_destination_location',
-        run: 'scan OBTVALI',
-    },
-    {
-        trigger: '.o_notification_bar.bg-success',
-        run: "click",
-    },
-    {
-        trigger: '.o_notification button.o_notification_close',
-        run: "click",
-    },
-
-    // Creates a second internal transfert (WH/Stock -> WH/Stock).
-    { trigger: '.o_stock_barcode_main_menu', run: 'scan WHINT' },
-    { trigger: '.o_barcode_client_action', run: () => helper.assertLinesCount(0) },
-    // Scans a package with some quants and checks lines was created for its content.
-    { trigger: '.o_barcode_client_action', run: 'scan P00002' },
-    {
-        trigger: '.o_barcode_line[data-barcode="product1"] + .o_barcode_line[data-barcode="product2"]',
-        run: () => {
-            helper.assertLinesCount(2);
-            helper.assertLineQty(0, "1");
-            helper.assertLineQty(1, "2");
+registry.category("web_tour.tours").add("test_internal_picking_from_scratch_with_package", {
+    steps: () => [
+        // Creates a first internal transfert (Stock -> Section 2).
+        { trigger: ".o_stock_barcode_main_menu", run: "scan WHINT" },
+        // Scans product1 and put it in P00001, then do the same for product2.
+        { trigger: ".o_barcode_client_action", run: "scan product1" },
+        { trigger: ".o_barcode_line.o_selected", run: "scan P00001" },
+        { trigger: ".o_barcode_line:contains(P00001)", run: "scan product2" },
+        { trigger: ".o_barcode_line[data-barcode='product2'].o_selected", run: "scan P00001" },
+        {
+            content: "Scans the destination",
+            trigger: ".o_barcode_line[data-barcode='product2'] .result-package",
+            run: "scan LOC-01-02-00",
         },
-    },
-    // Scans the destination location and validate the transfert.
-    { trigger: '.o_barcode_line.o_selected + .o_barcode_line.o_selected', run: 'scan LOC-01-02-00' },
-    { trigger: '.o_barcode_line:not(.o_selected)', run: 'scan OBTVALI' },
-    { trigger: '.o_notification_bar.bg-success'},
-]});
+        {
+            content: "Validates the internal transfer",
+            trigger: ".o_barcode_line[data-barcode='product2'] .o_line_destination_location",
+            run: "scan OBTVALI",
+        },
+        {
+            trigger: ".o_notification_bar.bg-success",
+            run: "click",
+        },
+        {
+            trigger: ".o_notification button.o_notification_close",
+            run: "click",
+        },
+        // Creates a second internal transfert (WH/Stock -> WH/Stock).
+        { trigger: ".o_stock_barcode_main_menu", run: "scan WHINT" },
+        { trigger: ".o_barcode_client_action", run: () => helper.assertLinesCount(0) },
+        // Scans a package with some quants and checks lines was created for its content.
+        { trigger: ".o_barcode_client_action", run: "scan P00002" },
+        {
+            trigger:
+                ".o_barcode_line[data-barcode='product1'] + .o_barcode_line[data-barcode='product2']",
+            run: () => {
+                helper.assertLinesCount(2);
+                helper.assertLineQty(0, "1");
+                helper.assertLineQty(1, "2");
+            },
+        },
+        { trigger: ".o_barcode_client_action", run: "scan product1" },
+        {
+            trigger:
+                ".o_barcode_line[data-barcode=product1] + .o_barcode_line[data-barcode=product2] + .o_barcode_line[data-barcode=product1]",
+            run: () => {
+                const [line1, line2, line3] = helper.getLines();
+                helper.assert(line1.querySelector(".package").innerText, "P00002");
+                helper.assert(line2.querySelector(".package").innerText, "P00002");
+                helper.assert(line3.querySelector(".package"), null);
+            },
+        },
+        { trigger: ".o_barcode_client_action", run: "scan 76543210" },
+        { trigger: ".o_barcode_line:contains('Battle Droid')", run: "scan productlot1" },
+        {
+            content: "Check that the owner was prefilled when unambiguous",
+            trigger: ".o_barcode_line[data-barcode=productlot1]",
+            run: () => {
+                const [line1, line2, line3, line4, line5] = helper.getLines();
+                helper.assert(line1.querySelector(".o_line_owner"), null);
+                helper.assert(line2.querySelector(".o_line_owner"), null);
+                helper.assert(line3.querySelector(".o_line_owner"), null);
+                helper.assert(line4.querySelector(".o_line_owner").innerText, "Azure Interior");
+                helper.assert(line5.querySelector(".o_line_owner"), null);
+            },
+        },
+        { trigger: ".o_barcode_client_action", run: "scan LOC-01-02-00" },
+        ...stepUtils.validateBarcodeOperation(),
+    ],
+});
 
 registry.category("web_tour.tours").add("test_internal_pack_in_same_package", {
     steps: () => [
@@ -402,7 +428,7 @@ registry.category("web_tour.tours").add('test_internal_picking_reserved_1', { st
         trigger: '.o_barcode_location_group:first-child .o_barcode_line.o_selected',
         run: function() {
             helper.assertLinesCount(4);
-            helper.assertScanMessage('scan_product_or_dest');
+            helper.assertScanMessage('scan_dest');
             helper.assertValidateVisible(true);
             helper.assertValidateIsHighlighted(false);
             helper.assertValidateEnabled(true);
@@ -3828,36 +3854,55 @@ registry.category("web_tour.tours").add('test_highlight_packs', { steps: () => [
     {
         trigger: '.o_barcode_client_action',
         run: function () {
-            helper.assertLinesCount(1);
-            helper.assertScanMessage('scan_product_or_package');
-            helper.assertValidateVisible(true);
-            helper.assertValidateIsHighlighted(false);
-            helper.assertValidateEnabled(true);
-            helper.assertLineIsHighlighted(0, false);
-
-        },
-    },
-
-    {
-        trigger: '.o_barcode_client_action',
-        run: 'scan PACK002',
-    },
-
-    {
-        trigger: '.o_barcode_client_action:contains("PACK002")',
-        run: "click",
-    },
-
-    {
-        trigger: '.o_barcode_client_action',
-        run: function () {
             helper.assertLinesCount(2);
             helper.assertScanMessage('scan_product_or_package');
             helper.assertValidateVisible(true);
             helper.assertValidateIsHighlighted(false);
             helper.assertValidateEnabled(true);
-            const packageLine = document.querySelector('.o_barcode_line[data-package="PACK002"]');
-            helper.assertLineIsHighlighted(packageLine, true);
+            helper.assertLineIsHighlighted(0, false);
+        },
+    },
+    // Check barcode line is correctly unselected when package line is selected and vice versa.
+    { trigger: '.o_barcode_line[data-barcode="product3"]', run: "click" },
+    {
+        trigger: '.o_barcode_line[data-barcode="product3"].o_selected',
+        run: () => {
+            helper.assertLineIsHighlighted(helper.getLine({ barcode: "product3"}));
+            helper.assertLineIsHighlighted(helper.getLine({ package: "PACK001"}), false);
+        },
+    },
+    { trigger: '.o_barcode_line[data-package="PACK001"]', run: "click" },
+    {
+        trigger: '.o_barcode_line[data-package="PACK001"].o_selected',
+        run: () => {
+            helper.assertLineIsHighlighted(helper.getLine({ barcode: "product3"}), false);
+            helper.assertLineIsHighlighted(helper.getLine({ package: "PACK001"}));
+        },
+    },
+    { trigger: '.o_barcode_line[data-barcode="product3"]', run: "click" },
+    {
+        trigger: '.o_barcode_line[data-barcode="product3"].o_selected',
+        run: () => {
+            helper.assertLineIsHighlighted(helper.getLine({ barcode: "product3"}));
+            helper.assertLineIsHighlighted(helper.getLine({ package: "PACK001"}), false);
+        },
+    },
+
+        // Scan another package and check the right package line is selected.
+    {
+        trigger: '.o_barcode_client_action',
+        run: 'scan PACK002',
+    },
+    {
+        trigger: '.o_barcode_line[data-package="PACK002"]',
+        run: function () {
+            helper.assertLinesCount(3);
+            helper.assertScanMessage('scan_product_or_package');
+            helper.assertValidateVisible(true);
+            helper.assertValidateIsHighlighted(false);
+            helper.assertValidateEnabled(true);
+            helper.assertLineIsHighlighted(helper.getLine({ package: "PACK001"}), false);
+            helper.assertLineIsHighlighted(helper.getLine({ package: "PACK002"}));
         },
     },
     {
@@ -4085,6 +4130,27 @@ registry.category("web_tour.tours").add('test_put_in_pack_new_lines', { steps: (
     },
 ]});
 
+registry.category("web_tour.tours").add('test_put_in_pack_two_moves_same_product', { steps: () => [
+    {
+        trigger: '.o_barcode_line',
+        run: function() {
+            helper.assertLinesCount(2);
+            helper.assertLineProduct(0, "product1");
+            helper.assertLineQty(0, "0/2");
+            helper.assertLineProduct(1, "product1");
+            helper.assertLineQty(1, "0/3");
+        },
+    },
+    // Pack one unit per scan. After each pack the packed line drops down and the other move's line
+    // rises to the top, so scans alternate between the two moves: a split remainder is created while
+    // the other move is still incomplete and must stay on its own move instead of being stolen.
+    ...Array.from({ length: 5 }, (_, i) => [
+        { trigger: '.o_barcode_client_action', run: 'scan product1' },
+        { trigger: '.o_barcode_client_action', run: 'scan OBTPACK' },
+        { trigger: `.o_barcode_line:contains("PACK000100${i}")` },
+    ]).flat(),
+]});
+
 registry.category("web_tour.tours").add('test_picking_owner_scan_package', { steps: () => [
     {
         trigger: '.o_stock_barcode_main_menu',
@@ -4126,7 +4192,7 @@ registry.category("web_tour.tours").add('test_receipt_delete_button', { steps: (
     },
     // ensure receipt's original move CANNOT be deleted
     {
-        trigger: '.o_barcode_line:nth-child(2) .o_edit',
+        trigger: '.o_barcode_line[data-barcode="product1"] .o_edit',
         run: "click",
     },
     {
@@ -4653,19 +4719,39 @@ registry.category("web_tour.tours").add('test_avoid_useless_line_creation', { st
     ...stepUtils.discardBarcodeForm(),
 ]});
 
+const checkForbiddenToScanNotReserved = [
+    {
+        content: 'The "Add Product" button should not be displayed',
+        trigger: ".o_barcode_control:not(:has(.o_add_line))",
+    },
+    {
+        content: "Try to scan a not-reserved product",
+        trigger: ".o_barcode_line",
+        run: "scan product2",
+    },
+    {
+        content: "Display a warning",
+        trigger: '.o_notification_bar.bg-danger',
+        run: function() {
+            helper.assertErrorMessage("The product product2 should not be picked in this operation.");
+        },
+    },
+    {
+        trigger: ".o_notification_close",
+        run: "click",
+    },
+];
+
 registry.category("web_tour.tours").add('test_setting_barcode_allow_extra_product', { steps: () => [
     // Scans the delivery to open it.
     { trigger: '.o_stock_barcode_main_menu', run: 'scan delivery_test' },
     // Scans the reserved product.
     { trigger: '.o_barcode_line', run: 'scan product1' },
-    // Try to scan a not-reserved product -> Display a warning.
-    { trigger: '.o_barcode_line.o_selected.o_line_completed', run: 'scan product2' },
-    {
-        trigger: '.o_notification_bar.bg-danger',
-        run: function() {
-            helper.assertErrorMessage("The product product2 should not be picked in this operation.");
-        }
-    },
+    ...checkForbiddenToScanNotReserved,
+    // Checks that exiting and re-entering the delivery still prevents the scanning of unreserved products
+    { trigger: ".o_exit", run: "click" },
+    { trigger: ".o_stock_barcode_main_menu", run: "scan delivery_test" },
+    ...checkForbiddenToScanNotReserved,
     // Valid the delivery, then create another one. Checks any product can be scanned regardless the delivery type config.
     { trigger: '.o_barcode_client_action', run: 'scan OBTVALI' },
     { trigger: '.o_stock_barcode_main_menu', run: 'scan WHOUT' },
@@ -4978,6 +5064,9 @@ registry.category("web_tour.tours").add('test_split_line_on_destination_scan', {
             helper.assertLineQty(2, "0/4");
         }
     },
+    // The split line wasn't processed, so it doesn't need a destination to validate.
+    { trigger: '.o_validate_page', run: "click" },
+    { trigger: '.modal-content.o_barcode_backorder_dialog .btn-secondary', run: "click" },
     // Scan 1x product2 then scan WH/Stock as the destination.
     { trigger: '.o_barcode_line', run: "scan LOC-01-01-00" },
     { trigger: '.o_scan_message.o_scan_product', run: "scan product2" },
@@ -6013,31 +6102,14 @@ registry.category("web_tour.tours").add("test_select_with_same_product_and_lot",
         {
             trigger: '.o_barcode_client_action',
             run: () => {
-                helper.assertLinesCount(1);
+                helper.assertLinesCount(2);
                 helper.assertValidateVisible(true);
                 helper.assertValidateEnabled(true);
             }
         },
-        // Unfold grouped lines
+        // Select the second line
         {
-            trigger: '.o_line_button.o_toggle_sublines',
-            run: 'click',
-        },
-        {
-            trigger: '.o_sublines .o_barcode_line',
-            run: () => {
-                const sublines = document.querySelectorAll('.o_sublines .o_barcode_line');
-                helper.assert(sublines.length, 2, 'it should have 2 sublines');
-            }
-        },
-        // Scan source location
-        {
-            trigger: '.o_barcode_client_action',
-            run: 'scan LOC-01-00-00'
-        },
-        // Select the second sub-line
-        {
-            trigger: '.o_sublines .o_barcode_line:last-child',
+            trigger: '.o_barcode_line:last-child',
             run: 'click',
         },
         // Scan the lot 2 times
@@ -6046,37 +6118,20 @@ registry.category("web_tour.tours").add("test_select_with_same_product_and_lot",
             run: 'scan lot_xyz',
         },
         {
-            trigger: '.o_barcode_scanner_qty .qty-done:contains("1")',
-            run() {},
-        },
-        {
-            trigger: '.o_barcode_client_action',
+            trigger: '.o_barcode_line.o_selected .o_barcode_scanner_qty .qty-done:contains("1")',
             run: 'scan lot_xyz',
         },
         {
-            trigger: '.o_barcode_scanner_qty .qty-done:contains("2")',
-            run() {},
-        },
-        {
-            trigger: '.o_barcode_lines',
+            trigger: '.o_barcode_line.o_selected .o_barcode_scanner_qty .qty-done:contains("2")',
             run: () => {
-                const line1 = document.querySelector('.o_sublines .o_barcode_line:first-child');
-                const line2 = document.querySelector('.o_sublines .o_barcode_line:last-child');
-                helper.assert(line1.querySelector(
-                    '.o_barcode_scanner_qty .qty-done').innerText,
-                    '0',
-                    'No product should be scanned for the first line'
-                );
-                helper.assert(
-                    line2.querySelector('.o_barcode_scanner_qty .qty-done').innerText,
-                    '2',
-                    '2 products should be scanned for the second line'
-                );
+                const [line1, line2] = helper.getLines();
+                helper.assertLineQty(line1, "0/2", "No product should be scanned for the first line");
+                helper.assertLineQty(line2, "2/2", "2 units should be scanned for the second line");
             },
         },
-        // Select the first sub-line
+        // Select the first line
         {
-            trigger: '.o_sublines .o_barcode_line:first-child',
+            trigger: '.o_barcode_line:first-child',
             run: 'click',
         },
         // Scan the lot 2 times
@@ -6085,28 +6140,15 @@ registry.category("web_tour.tours").add("test_select_with_same_product_and_lot",
             run: 'scan lot_xyz',
         },
         {
-            trigger: '.o_barcode_scanner_qty .qty-done:contains("3")',
-            run() {},
-        },
-        {
-            trigger: '.o_barcode_client_action',
+            trigger: '.o_barcode_line.o_selected .o_barcode_scanner_qty .qty-done:contains("1")',
             run: 'scan lot_xyz',
         },
         {
-            trigger: '.o_barcode_scanner_qty .qty-done:contains("4")',
-            run() {},
-        },
-        {
-            trigger: '.o_barcode_line.o_line_completed',
+            trigger: '.o_barcode_line.o_selected .o_barcode_scanner_qty .qty-done:contains("2")',
             run: () => {
-                // Main line should be completed
-                helper.assertLinesCount(1);
-                // Both sub-lines should be completed
-                helper.assert(
-                    document.querySelectorAll('.o_sublines .o_barcode_line.o_line_completed').length,
-                    2,
-                    'Both sublines should be completed'
-                );
+                helper.assertLinesCount(2);
+                const completedLines = helper.getLines({ completed: true });
+                helper.assert(completedLines.length, 2, "Both sublines should be completed");
             },
         },
     ]
@@ -6203,6 +6245,45 @@ registry.category("web_tour.tours").add("test_no_validate_no_dest_package", {
         run: () => {
             helper.assertErrorMessage("Destination location must be scanned");
         },
+    },
+    {
+        trigger: ".o_notification_close",
+        run: "click",
+    },
+    // Add an additional line, delete it and then check we still can't validate the operation.
+    {
+        trigger: ".o_barcode_client_action",
+        run: "scan product1"
+    },
+    {
+        trigger: ".o_barcode_line[data-barcode='product1'] .o_delete_line",
+        run: "click",
+    },
+    {
+        trigger: ".btn.o_validate_page",
+        run: "click",
+    },
+    {
+        trigger: ".o_notification_bar.bg-danger",
+        run: () => {
+            helper.assertErrorMessage("Destination location must be scanned");
+        },
+    },
+    // Finally, scan a destination and thus check we can validate the operation.
+    {
+        trigger: ".o_barcode_line",
+        run: "click",
+    },
+    {
+        trigger: ".o_barcode_line.o_selected",
+        run: "scan LOC-01-02-00",
+    },
+    {
+        trigger: ".btn.o_validate_page.btn-primary",
+        run: "click",
+    },
+    {
+        trigger: ".o_stock_barcode_list_kanban_view",
     },
 ]});
 

@@ -14,7 +14,7 @@ msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-04-17 18:46+0000\n"
-"PO-Revision-Date: 2026-02-27 05:16+0000\n"
+"PO-Revision-Date: 2026-11-06 12:39+0000\n"
 "Last-Translator: \"Noemi Pla Garcia (nopl)\" <nopl@odoo.com>\n"
 "Language-Team: Spanish <https://translate.odoo.com/projects/odoo-18/"
 "account_batch_payment/es/>\n"
@@ -24,7 +24,7 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n != 0 && n % 1000000 == "
 "0) ? 1 : 2);\n"
-"X-Generator: Weblate 5.14.3\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: account_batch_payment
 #: model_terms:ir.ui.view,arch_db:account_batch_payment.view_account_move_kanban
@@ -80,7 +80,7 @@ msgstr "Actividades"
 #. module: account_batch_payment
 #: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_payment__activity_exception_decoration
 msgid "Activity Exception Decoration"
-msgstr "Decoración de Actividad de Excepción"
+msgstr "Indicador de excepción de actividad"
 
 #. module: account_batch_payment
 #: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_payment__activity_state
@@ -96,9 +96,7 @@ msgstr "Icono de tipo de actividad"
 #. odoo-python
 #: code:addons/account_batch_payment/models/account_batch_payment.py:0
 msgid "All payments in the batch must share the same payment method."
-msgstr ""
-"Todos los pagos dentro del pago por lotes deben tener el mismo método de "
-"pago."
+msgstr "Todos los pagos del lote deben compartir el mismo método de pago."
 
 #. module: account_batch_payment
 #: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_payment__amount
@@ -156,7 +154,7 @@ msgstr "Contenido del pago por lotes"
 #: model:account.payment.method,name:account_batch_payment.account_payment_method_batch_deposit
 #: model_terms:ir.ui.view,arch_db:account_batch_payment.account_journal_dashboard_kanban_view_inherited
 msgid "Batch Deposit"
-msgstr "Depósito por lotes"
+msgstr "Ingreso por lote"
 
 #. module: account_batch_payment
 #: model:ir.model,name:account_batch_payment.model_report_account_batch_payment_print_batch_payment
@@ -239,7 +237,7 @@ msgstr "Compañía"
 #. module: account_batch_payment
 #: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_payment__company_currency_id
 msgid "Company Currency"
-msgstr "Moneda de la compañía"
+msgstr "Moneda de la empresa"
 
 #. module: account_batch_payment
 #: model:ir.model.fields,help:account_batch_payment.field_account_batch_payment__company_id
@@ -342,7 +340,7 @@ msgstr "Excluir pagos"
 #. module: account_batch_payment
 #: model:ir.model.fields,help:account_batch_payment.field_account_batch_payment__export_file
 msgid "Export file related to this batch"
-msgstr "Exporta un archivo relacionado con este pago por lotes."
+msgstr "Archivo de exportación asociado a este lote"
 
 #. module: account_batch_payment
 #: model:ir.model.fields,field_description:account_batch_payment.field_account_batch_payment__export_file
@@ -888,8 +886,8 @@ msgid ""
 "Whether or not this batch payment should display the 'Generate File' button "
 "instead of 'Print' in form view."
 msgstr ""
-"Si este pago por lotes debería mostrar el botón de \"Generar archivo\" en "
-"lugar de \"Imprimir\" al verlo como formulario o no."
+"Si este pago por lote debería mostrar el botón de «Generar archivo» en vez "
+"de «Imprimir» en la vista de formulario."
 
 #. module: account_batch_payment
 #. odoo-python
@@ -925,7 +923,7 @@ msgstr ""
 #. module: account_batch_payment
 #: model_terms:ir.ui.view,arch_db:account_batch_payment.view_batch_payment_form
 msgid "these partners"
-msgstr "estos partners"
+msgstr "estos contactos"
 
 #~ msgid "ABC Holder Name"
 #~ msgstr "Nombre del titular de ABC"

@@ -24,13 +24,13 @@
 # Asta Kasinskaitė, 2024
 # Jonas Zinkevicius <jozi@odoo.com>, 2025
 # Wil Odoo, 2025
-# Weblate <noreply-mt-weblate@weblate.org>, 2025.
+# Weblate <noreply-mt-weblate@weblate.org>, 2025, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-08 17:46+0000\n"
-"PO-Revision-Date: 2025-11-17 14:14+0000\n"
+"POT-Creation-Date: 2026-05-22 17:52+0000\n"
+"PO-Revision-Date: 2026-10-28 10:49+0000\n"
 "Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Lithuanian <https://translate.odoo.com/projects/odoo-18/"
 "documents/lt/>\n"
@@ -39,9 +39,9 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=4; plural=(n % 10 == 1 && (n % 100 > 19 || n % 100 < "
-"11) ? 0 : (n % 10 >= 2 && n % 10 <=9) && (n % 100 > 19 || n % 100 < 11) ? "
-"1 : n % 1 != 0 ? 2: 3);\n"
-"X-Generator: Weblate 5.12.2\n"
+"11) ? 0 : (n % 10 >= 2 && n % 10 <=9) && (n % 100 > 19 || n % 100 < 11) ? 1 "
+": n % 1 != 0 ? 2: 3);\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: documents
 #. odoo-javascript
@@ -187,7 +187,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/documents/static/src/js/tours/documents.js:0
 msgid "<b>Select</b> this page to continue."
-msgstr ""
+msgstr "<b>Pasirinkite „</b> “ šiame puslapyje, kad galėtumėte tęsti."
 
 #. module: documents
 #: model_terms:ir.ui.view,arch_db:documents.public_page_layout
@@ -700,7 +700,7 @@ msgstr "Reikalingas veiksmas"
 #. odoo-javascript
 #: code:addons/documents/static/src/views/cog_menu/documents_cog_menu_pin_actions.xml:0
 msgid "Actions on Select"
-msgstr ""
+msgstr "Veiksmai, atliekami pasirinkus"
 
 #. module: documents
 #: model:ir.model.fields,field_description:documents.field_documents_document__active
@@ -1007,7 +1007,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/documents/static/src/owl/components/pdf_manager/pdf_manager.js:0
 msgid "Are you sure that you want to delete the selected page(s)"
-msgstr ""
+msgstr "Ar tikrai norite ištrinti pasirinktą (-us) puslapį (-ius)"
 
 #. module: documents
 #. odoo-javascript
@@ -1114,6 +1114,8 @@ msgid ""
 "Can configure folders, manage access rights, and oversee all documents "
 "within their areas."
 msgstr ""
+"Gali konfigūruoti aplankus, valdyti prieigos teises ir prižiūrėti visus "
+"dokumentus savo srityse."
 
 #. module: documents
 #: model:res.groups,comment:documents.group_documents_user
@@ -1389,7 +1391,7 @@ msgstr "Trinti"
 #. odoo-javascript
 #: code:addons/documents/static/src/owl/components/pdf_manager/pdf_manager.js:0
 msgid "Delete focused or selected pages"
-msgstr ""
+msgstr "Ištrinti pažymėtus arba pasirinktus puslapius"
 
 #. module: documents
 #. odoo-javascript
@@ -1616,7 +1618,7 @@ msgstr "Atlikta"
 #. odoo-javascript
 #: code:addons/documents/static/src/views/search/documents_search_panel.js:0
 msgid "Done!"
-msgstr ""
+msgstr "Atlikta"
 
 #. module: documents
 #. odoo-javascript
@@ -1723,7 +1725,7 @@ msgstr "El. Pašto CC"
 #. module: documents
 #: model:ir.model.fields,help:documents.field_documents_document__alias_domain
 msgid "Email domain e.g. 'example.com' in 'odoo@example.com'"
-msgstr ""
+msgstr "El. pašto domenas, pvz., „example.com“ adresu „odoo@example.com“"
 
 #. module: documents
 #: model:ir.actions.act_window,name:documents.mail_alias_action
@@ -1742,7 +1744,7 @@ msgstr "Klaida"
 #. odoo-javascript
 #: code:addons/documents/static/src/owl/components/pdf_manager/pdf_manager.js:0
 msgid "Escape Preview/Deselect/Exit"
-msgstr ""
+msgstr "Uždaryti peržiūrą / Atšaukti pasirinkimą / Išeiti"
 
 #. module: documents
 #. odoo-javascript
@@ -2494,7 +2496,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/documents/static/src/views/documents_model_mixin.js:0
 msgid "Name cannot be empty."
-msgstr ""
+msgstr "Vardas negali būti tuščias."
 
 #. module: documents
 #. odoo-javascript
@@ -2544,7 +2546,7 @@ msgstr "Kito veiksmo tipas"
 #. odoo-javascript
 #: code:addons/documents/static/src/components/documents_details_panel/documents_details_panel.xml:0
 msgid "No activity"
-msgstr ""
+msgstr "Nėra veiklos"
 
 #. module: documents
 #: model_terms:ir.actions.act_window,help:documents.mail_activity_type_action_document
@@ -2998,7 +3000,7 @@ msgstr "Veiklos užklausa"
 #. module: documents
 #: model_terms:ir.ui.view,arch_db:documents.documents_request_form_view
 msgid "Request To"
-msgstr ""
+msgstr "Prašymas"
 
 #. module: documents
 #. odoo-javascript
@@ -3136,50 +3138,50 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/documents/static/src/views/helper/documents_action_helper.js:0
 msgid "Select a folder to upload a document"
-msgstr ""
+msgstr "Pasirinkite aplanką, į kurį norite įkelti dokumentą"
 
 #. module: documents
 #. odoo-javascript
 #: code:addons/documents/static/src/views/kanban/documents_kanban_renderer.js:0
 #: code:addons/documents/static/src/views/list/documents_list_renderer.js:0
 msgid "Select all"
-msgstr ""
+msgstr "Pažymėti viską"
 
 #. module: documents
 #. odoo-javascript
 #: code:addons/documents/static/src/owl/components/pdf_manager/pdf_manager.js:0
 msgid "Select focused page"
-msgstr ""
+msgstr "Pasirinkite konkretų puslapį"
 
 #. module: documents
 #. odoo-javascript
 #: code:addons/documents/static/src/owl/components/pdf_manager/pdf_manager.js:0
 msgid "Select next page"
-msgstr ""
+msgstr "Pasirinkite kitą puslapį"
 
 #. module: documents
 #. odoo-javascript
 #: code:addons/documents/static/src/owl/components/pdf_manager/pdf_manager.js:0
 msgid "Select next pages of the group"
-msgstr ""
+msgstr "Pasirinkite kitas grupės puslapius"
 
 #. module: documents
 #. odoo-javascript
 #: code:addons/documents/static/src/owl/components/pdf_manager/pdf_manager.js:0
 msgid "Select previous page"
-msgstr ""
+msgstr "Pasirinkite ankstesnį puslapį"
 
 #. module: documents
 #. odoo-javascript
 #: code:addons/documents/static/src/owl/components/pdf_manager/pdf_manager.js:0
 msgid "Select previous pages of the group"
-msgstr ""
+msgstr "Pasirinkite ankstesnius grupės puslapius"
 
 #. module: documents
 #. odoo-javascript
 #: code:addons/documents/static/src/owl/components/pdf_manager/pdf_manager.js:0
 msgid "Select/Deselect all pages"
-msgstr ""
+msgstr "Pažymėti/atžymėti visus puslapius"
 
 #. module: documents
 #. odoo-javascript
@@ -3254,7 +3256,7 @@ msgstr "Dalintis"
 #. odoo-javascript
 #: code:addons/documents/static/src/components/documents_permission_panel/documents_permission_panel.js:0
 msgid "Share: %(documentName)s"
-msgstr ""
+msgstr "Dalintis: %(documentName)s"
 
 #. module: documents
 #. odoo-javascript
@@ -3348,7 +3350,7 @@ msgstr ""
 #: code:addons/documents/static/src/owl/components/pdf_manager/pdf_manager.js:0
 #: code:addons/documents/static/src/owl/components/pdf_manager/pdf_manager.xml:0
 msgid "Split selected pages"
-msgstr ""
+msgstr "Atskirti pasirinktus puslapius"
 
 #. module: documents
 #: model_terms:ir.ui.view,arch_db:documents.document_view_search
@@ -3404,7 +3406,7 @@ msgstr "Žymos pavadinimas"
 #. module: documents
 #: model:ir.model.constraint,message:documents.constraint_documents_tag_tag_name_unique
 msgid "Tag name already used"
-msgstr ""
+msgstr "Žymės pavadinimas jau naudojamas"
 
 #. module: documents
 #. odoo-javascript
@@ -3836,7 +3838,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/documents/static/src/components/documents_permission_panel/documents_partner_access.xml:0
 msgid "You"
-msgstr ""
+msgstr "Jūs"
 
 #. module: documents
 #. odoo-python
@@ -3848,12 +3850,6 @@ msgstr ""
 #. odoo-python
 #: code:addons/documents/models/documents_document.py:0
 msgid "You are not allowed to change ownerships of documents you do not own."
-msgstr ""
-
-#. module: documents
-#. odoo-python
-#: code:addons/documents/models/documents_document.py:0
-msgid "You are not allowed to delete all these items."
 msgstr ""
 
 #. module: documents

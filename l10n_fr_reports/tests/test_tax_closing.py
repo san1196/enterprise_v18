@@ -526,6 +526,86 @@ class TestFrenchTaxClosing(TestAccountReportsCommon):
             ('activity_type_id', '=', self.env.ref('account_reports.mail_activity_type_tax_report_error').id),
         ]).ensure_one()
 
+    def test_activity_created_on_tax_report_error_multi_company(self):
+        """ The aim of this test is to verify that an activity is created when the
+            VAT EDI submission is in an error state in a multi-company setup.
+        """
+        self.env.registry.enter_test_mode(self.cr)
+        self.addCleanup(self.env.registry.leave_test_mode)
+
+        def mock_success_iap_jsonrpc(*args, **kwargs):
+            return {
+                'responseType': 'SUCCESS',
+                'response': {
+                    'errorResponse': False,
+                    'successfullResponse': {
+                        'depositId': 123,
+                    },
+                },
+                'xml_content': '',
+            }
+
+        def mock_failure_iap_jsonrpc(*args, **kwargs):
+            return {
+                'responseType': 'SUCCESS',
+                'response': {
+                    'errorResponse': False,
+                    'successfullResponse': {
+                        'interchanges': {'interchange': [{
+                            'declarationIds': {'declarationId': [1]},
+                            'statesHistory': {'stateHistory': [{
+                                'name': 'history',
+                                'label': 'history',
+                                'isError': True,
+                                'isFinal': True,
+                                'stateDetailsHistory': False,
+                            }]},
+                        }]},
+                    },
+                },
+            }
+
+        company_1 = self.company_data['company']
+        company_2 = self.company_data_2['company']
+        company_2.write({
+            'siret': '10693937400216',
+            'street': 'Rue Mouffetard',
+            'street2': '2',
+            'zip': '75005',
+            'city': 'Paris',
+        })
+        for company in [company_1, company_2]:
+            self.env.user.company_id = company
+            options = self._generate_options(
+                self.report,
+                date_from='2024-05-01',
+                date_to='2024-05-31',
+            )
+
+            with patch.object(self.env.registry['account.move'], '_get_vat_report_attachments', return_value=[]):
+                may_closing_entry = self.report_handler._get_periodic_vat_entries(options)
+                may_closing_entry._post()
+
+            send_vat_wizard = self.env['l10n_fr_reports.send.vat.report'].create({
+                'date_from': '2024-05-01',
+                'date_to': '2024-05-31',
+                'report_id': self.report.id,
+                'test_interchange': True,
+            })
+
+            with patch.object(iap_tools, 'iap_jsonrpc', side_effect=mock_success_iap_jsonrpc):
+                send_vat_wizard.send_vat_return()
+
+            with patch.object(iap_tools, 'iap_jsonrpc', side_effect=mock_failure_iap_jsonrpc):
+                self.env['account.report.async.export'].button_process_report()
+
+            activity = self.env['mail.activity'].search([
+                ('res_id', '=', may_closing_entry.id),
+                ('activity_type_id', '=', self.env.ref('account_reports.mail_activity_type_tax_report_error').id),
+            ])
+            activity.ensure_one()
+            self.assertEqual(activity.user_id.id, self.uid)
+
     def test_fr_send_edi_vat_values_with_carryover_reimbursements(self):
         """ The aim of this test is to verify carryover reimboursement move
             in correctly created when we have an unclaimed tax amount carried to the
@@ -615,3 +695,35 @@ class TestFrenchTaxClosing(TestAccountReportsCommon):
             {'account_id': self.tax_20_g_purchase.tax_group_id.tax_receivable_account_id.id, 'balance': -6600.00},
             {'account_id': self.env['account.chart.template'].ref('pcg_44583').id, 'balance': 6600.00},
         ])
+
+    def test_fr_negative_gross_vat_in_totals(self):
+        """ The aim of this test is to verify that when a tax rate nets
+            negative over the period (a credit note without any sale at that
+            rate), its boxes are displayed as 0 and its VAT is reported in
+            box 21 instead, so that it still reduces the VAT due.
+        """
+        tax_10_g_sale = self.env['account.chart.template'].ref('tva_intermediaire')
+        self.env['account.move'].create([
+            self._get_move_create_data(
+                move_data={'move_type': 'out_invoice', 'journal_id': self.company_data['default_journal_sale'].id},
+                line_data={'price_unit': 2000, 'tax_ids': [Command.link(self.tax_20_g_sale.id)]}
+            ),
+            self._get_move_create_data(
+                move_data={'move_type': 'out_refund', 'journal_id': self.company_data['default_journal_sale'].id},
+                line_data={'price_unit': 1000, 'tax_ids': [Command.link(tax_10_g_sale.id)]}
+            ),
+            self._get_move_create_data(
+                move_data={'move_type': 'in_invoice'},
+                line_data={'price_unit': 1000, 'tax_ids': [Command.link(self.tax_20_g_purchase.id)]}
+            ),
+        ])._post()
+
+        options = self._generate_options(self.report, date_from='2024-04-01', date_to='2024-04-30')
+        balances = {}
+        for line in self.report._get_lines(options):
+            report_line = self.env['account.report.line'].browse(self.report._get_res_id_from_line_id(line['id'], 'account.report.line'))
+            balances[report_line.code] = line['columns'][0]['no_format']
+        self.assertEqual(
+            [balances[code] for code in ('box_A1', 'box_08_taxe', 'box_9B_base', 'box_9B_taxe', 'box_16', 'box_20', 'box_21', 'box_23', 'box_25', 'box_TD')],
+            [1000.0, 400.0, 0.0, 0.0, 400.0, 200.0, 100.0, 300.0, 0.0, 100.0],
+        )

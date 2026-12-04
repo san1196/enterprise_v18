@@ -13,8 +13,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-10 18:47+0000\n"
-"PO-Revision-Date: 2026-05-06 21:39+0000\n"
+"POT-Creation-Date: 2026-10-24 17:45+0000\n"
+"PO-Revision-Date: 2026-10-28 08:33+0000\n"
 "Last-Translator: Bren Driesen <brdri@odoo.com>\n"
 "Language-Team: Dutch <https://translate.odoo.com/projects/odoo-18/sign/nl/>\n"
 "Language: nl\n"
@@ -22,7 +22,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.17\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: sign
 #: model:ir.model.fields,field_description:sign.field_res_partner__signature_count
@@ -438,7 +438,7 @@ msgid ""
 "automatically mark as done when a document is uploaded"
 msgstr ""
 "Acties kunnen specifiek gedrag doen afgaan zoals het openen van de kalender "
-"weergave of automatisch als gereed markeren wanneer een bestand geüpload is"
+"weergave of automatisch als voltooid markeren wanneer een bestand geüpload is"
 
 #. module: sign
 #: model:ir.model.fields,field_description:sign.field_sign_request__active
@@ -940,7 +940,7 @@ msgstr "Ondertekenlabels maken"
 #. module: sign
 #: model_terms:ir.ui.view,arch_db:sign.sign_request_view_tree
 msgid "Create date"
-msgstr "Datum aanmaken"
+msgstr "Aanmaakdatum"
 
 #. module: sign
 #: model:ir.model.fields,field_description:sign.field_sign_duplicate_template_pdf__create_uid
@@ -2255,7 +2255,7 @@ msgstr "Odoo Ondertekenen"
 #. module: sign
 #: model_terms:ir.ui.view,arch_db:sign.green_savings_report
 msgid "One can weighs 15 g"
-msgstr "Een blik weegt 15 g"
+msgstr "Een blikje weegt 15 g"
 
 #. module: sign
 #: model_terms:ir.ui.view,arch_db:sign.green_savings_report
@@ -3607,11 +3607,11 @@ msgid ""
 "number of contacts in copy if the sign request is signed) = total of pages. "
 "We assume that one page weights 0.005 kilograms."
 msgstr ""
-"Het totaal van de pagina's die je hebt opgeslagen, is gebaseerd op: het "
-"aantal verzonden ondertekenverzoeken x aantal pagina's in het document x "
-"(aantal contacten dat moet ondertekenen + aantal contacten in kopie als het "
-"ondertekenverzoek is ondertekend) = totaal aantal pagina's. We gaan ervan "
-"uit dat één pagina 0,005 kilogram weegt."
+"Het totaal aantal bespaarde vellen is gebaseerd op: het aantal verzonden "
+"handtekeningverzoeken x aantal vellen in het document x (aantal contacten "
+"dat moet ondertekenen + aantal contacten in kopie als het "
+"handtekeningverzoek is ondertekend) = totaal aantal vellen. We gaan ervan "
+"uit dat één vel 0,005 kilogram weegt."
 
 #. module: sign
 #. odoo-python
@@ -4160,6 +4160,12 @@ msgstr ""
 #. module: sign
 #. odoo-python
 #: code:addons/sign/models/sign_request.py:0
+msgid "You cannot change the email of a signatory"
+msgstr "Je kunt het e-mailadres van een ondertekenaar niet wijzigen"
+
+#. module: sign
+#. odoo-python
+#: code:addons/sign/models/sign_request.py:0
 msgid "You cannot reassign this signatory"
 msgstr "Je kunt deze ondertekenaar niet opnieuw toewijzen"
 
@@ -4571,7 +4577,7 @@ msgstr "bomen"
 #. module: sign
 #: model_terms:ir.ui.view,arch_db:sign.green_savings_report
 msgid "we've got a list of consumption for 1000 kg of paper usage."
-msgstr "we hebben een verbruikslijst voor 1000 kg papierverbruik."
+msgstr "hebben we een verbruikslijst voor 1000 kg papierverbruik."
 
 #. module: sign
 #: model_terms:ir.ui.view,arch_db:sign.sign_template_mail_not_enough_credits

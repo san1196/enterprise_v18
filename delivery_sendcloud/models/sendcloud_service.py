@@ -119,7 +119,7 @@ class SendCloud:
         }
         res = self._send_request('parcels', 'post', data, params=parameters)
         res_parcels = res.get('parcels')
-        if not res_parcels:
+        if not res_parcels or res.get('failed_parcels'):
             error_message = res['failed_parcels'][0].get('errors', False)
             raise UserError(_("Something went wrong, parcel not returned from Sendcloud:\n %s'.", error_message))
         return res_parcels
@@ -320,7 +320,7 @@ class SendCloud:
         return list(parcel_items.values())
 
     def _get_house_number(self, address):
-        house_number = re.search(r"(\d+(?:[-\/]?\d+)* ?[a-zA-Z]?\d*)(?![a-zA-Z])", address)
+        house_number = re.search(r"(\d+(?:[-\/.]?\d+)* ?[a-zA-Z]?\d*)(?![a-zA-Z])", address)
         if house_number:
             return house_number.group()
         return ' '
@@ -362,6 +362,9 @@ class SendCloud:
 
     def _prepare_parcel(self, picking, sender_id, is_return):
         # Pre-checks
+        if picking._should_generate_commercial_invoice():
+            if prod_missing_hs := [line.product_id.name for line in picking.move_line_ids if not line.product_id.hs_code]:
+                raise UserError(_("Missing HS code for product %s.", ", ".join(prod_missing_hs)))
         carrier_id = picking.carrier_id
         delivery_packages = carrier_id._get_packages_from_picking(picking, carrier_id.sendcloud_default_package_type_id) # If nothing to return -> Error
         if any(not pkg.weight for pkg in delivery_packages):
@@ -413,11 +416,9 @@ class SendCloud:
 
         total_value = 0.0
         if picking.sale_id:
-            total_value = sum(line.price_reduce_taxinc * line.product_uom_qty for line in
-                picking.sale_id.order_line.filtered(
-                    lambda l: l.product_id.type == 'consu' and not l.display_type
-                )
-            )
+            total_value = sum(line.price_total for line in picking.sale_id.order_line.filtered(
+                lambda line: line.product_id.type == 'consu' and not line.display_type
+            ))
         else:
             total_value = sum([line.product_id.lst_price * line.product_qty for line in picking.move_ids])
         total_value = float_repr(total_value, 2)

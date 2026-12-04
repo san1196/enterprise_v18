@@ -2,15 +2,15 @@
 # This file contains the translation of the following modules:
 # * l10n_ro_saft
 #
-# Weblate <noreply-mt-weblate@weblate.org>, 2025.
+# Weblate <noreply-mt-weblate@weblate.org>, 2025, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 17.2alpha1+e\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-02-20 19:04+0000\n"
-"PO-Revision-Date: 2025-11-07 22:23+0000\n"
+"PO-Revision-Date: 2026-11-01 17:33+0000\n"
 "Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
-"Language-Team: Romanian <https://translate.odoo.com/projects/odoo-18-l10n/"
+"Language-Team: Romanian <https://translate.odoo.com/projects/odoo-18/"
 "l10n_ro_saft/ro/>\n"
 "Language: ro\n"
 "MIME-Version: 1.0\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=3; plural=n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < "
 "20)) ? 1 : 2;\n"
-"X-Generator: Weblate 5.12.2\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: l10n_ro_saft
 #: model:l10n_ro_saft.account.asset.category,description:l10n_ro_saft.l10n_ro_saft_1_3_10_2
@@ -1145,6 +1145,9 @@ msgid ""
 "asset category\" invisible=\"not "
 "l10n_ro_saft_account_asset_category_warning\"/>"
 msgstr ""
+"<span class=\"fa fa-exclamation-triangle\" style=\"color: orange;\" "
+"title=\"Durata amortizării depășește limitele delimitate de categoria de "
+"active\" invisible=\"not l10n_ro_saft_account_asset_category_warning\"/>"
 
 #. module: l10n_ro_saft
 #: model:ir.model.fields,help:l10n_ro_saft.field_account_tax__l10n_ro_saft_tax_type_id
@@ -1411,12 +1414,12 @@ msgstr "Lacuri artificiale de acumulare"
 #. module: l10n_ro_saft
 #: model:ir.model.fields,field_description:l10n_ro_saft.field_account_asset__l10n_ro_saft_account_asset_category_id
 msgid "Asset Category"
-msgstr ""
+msgstr "Categorie active"
 
 #. module: l10n_ro_saft
 #: model:ir.model,name:l10n_ro_saft.model_l10n_ro_saft_account_asset_category
 msgid "Asset categories for Romania's saft"
-msgstr ""
+msgstr "Categorii de active pentru SAF-T România"
 
 #. module: l10n_ro_saft
 #: model:ir.model,name:l10n_ro_saft.model_account_asset
@@ -2115,7 +2118,7 @@ msgstr ""
 #. module: l10n_ro_saft
 #: model:ir.model,name:l10n_ro_saft.model_account_tax
 msgid "ETA tax codes mixin"
-msgstr ""
+msgstr "Mixin pentru codurile fiscale ETA"
 
 #. module: l10n_ro_saft
 #: model:l10n_ro_saft.account.asset.category,description:l10n_ro_saft.l10n_ro_saft_2_2_9
@@ -3442,19 +3445,19 @@ msgstr "Impozit pe veniturile din dobanzi"
 #. odoo-python
 #: code:addons/l10n_ro_saft/models/account_general_ledger.py:0
 msgid "Invalid Company/ies"
-msgstr ""
+msgstr "Companie/companii invalidă/e"
 
 #. module: l10n_ro_saft
 #. odoo-python
 #: code:addons/l10n_ro_saft/models/account_general_ledger.py:0
 msgid "Invalid Partner(s)"
-msgstr ""
+msgstr "Partener(i) invalid"
 
 #. module: l10n_ro_saft
 #. odoo-python
 #: code:addons/l10n_ro_saft/models/account_general_ledger.py:0
 msgid "Invalid Product(s)"
-msgstr ""
+msgstr "Produs(e) invalid(e)"
 
 #. module: l10n_ro_saft
 #: model_terms:ir.ui.view,arch_db:l10n_ro_saft.view_move_form_l10n_ro
@@ -4371,7 +4374,7 @@ msgstr ""
 #. module: l10n_ro_saft
 #: model:ir.model.fields,field_description:l10n_ro_saft.field_l10n_ro_saft_account_asset_category__depreciation_max
 msgid "Maximum Depreciation"
-msgstr ""
+msgstr "Amortizare maximă"
 
 #. module: l10n_ro_saft
 #: model:l10n_ro_saft.account.asset.category,description:l10n_ro_saft.l10n_ro_saft_2_3_5_1
@@ -4456,7 +4459,7 @@ msgstr "Puturi de mina, galerii, planuri inclinate si rampe de put."
 #. module: l10n_ro_saft
 #: model:ir.model.fields,field_description:l10n_ro_saft.field_l10n_ro_saft_account_asset_category__depreciation_min
 msgid "Minimum Depreciation"
-msgstr ""
+msgstr "Amortizare minimă"
 
 #. module: l10n_ro_saft
 #: model:l10n_ro_saft.account.asset.category,description:l10n_ro_saft.l10n_ro_saft_1_1_7
@@ -4472,7 +4475,7 @@ msgstr "Redevente miniere"
 #. odoo-python
 #: code:addons/l10n_ro_saft/models/account_general_ledger.py:0
 msgid "Missing category on assets"
-msgstr ""
+msgstr "Categorie lipsă pentru active"
 
 #. module: l10n_ro_saft
 #: model:l10n_ro_saft.tax.type,description:l10n_ro_saft.l10n_ro_saft_tax_type_301
@@ -4518,6 +4521,8 @@ msgid ""
 "NORMA39: leasing and financial companies using the IFRS CoA according to ASF "
 "Reg. no. 39/2015"
 msgstr ""
+"NORMA39: societățile de leasing și financiare care utilizează IFRS CoA în "
+"conformitate cu ASF Reg. nr. 39/2015"
 
 #. module: l10n_ro_saft
 #: model:l10n_ro_saft.tax.type,description:l10n_ro_saft.l10n_ro_saft_tax_type_710
@@ -4923,19 +4928,19 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_ro_saft/models/account_general_ledger.py:0
 msgid "Partners should have a country"
-msgstr ""
+msgstr "Partenerii ar trebui să aibă setată o țară"
 
 #. module: l10n_ro_saft
 #. odoo-python
 #: code:addons/l10n_ro_saft/models/account_general_ledger.py:0
 msgid "Partners should have their city."
-msgstr ""
+msgstr "Partenerii ar trebui să aibă setată un oraș."
 
 #. module: l10n_ro_saft
 #. odoo-python
 #: code:addons/l10n_ro_saft/models/account_general_ledger.py:0
 msgid "Partners' VAT prefix should correspond to their country."
-msgstr ""
+msgstr "Prefixul TVA al partenerilor trebuie să corespundă cu țara lor."
 
 #. module: l10n_ro_saft
 #: model:l10n_ro_saft.tax.type,description:l10n_ro_saft.l10n_ro_saft_tax_type_810
@@ -5090,7 +5095,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_ro_saft/models/account_general_ledger.py:0
 msgid "Please set the company Tax Accounting Basis."
-msgstr ""
+msgstr "Vă rugăm să setați baza de calcul a impozitului pe profit al companiei."
 
 #. module: l10n_ro_saft
 #: model:l10n_ro_saft.account.asset.category,description:l10n_ro_saft.l10n_ro_saft_2_3_3_8
@@ -5106,7 +5111,7 @@ msgstr ""
 #. module: l10n_ro_saft
 #: model:ir.model,name:l10n_ro_saft.model_account_general_ledger_report_handler
 msgid "Polish JPK KR PD Custom Handler"
-msgstr ""
+msgstr "Polish JPK KR PD Instrument Personalizare"
 
 #. module: l10n_ro_saft
 #: model:l10n_ro_saft.account.asset.category,description:l10n_ro_saft.l10n_ro_saft_1_1_13
@@ -5132,7 +5137,7 @@ msgstr "Accesorii de productie."
 #. odoo-python
 #: code:addons/l10n_ro_saft/models/account_general_ledger.py:0
 msgid "Products with no commodity code"
-msgstr ""
+msgstr "Produse fără cod vamal"
 
 #. module: l10n_ro_saft
 #: model:l10n_ro_saft.tax.type,description:l10n_ro_saft.l10n_ro_saft_tax_type_701
@@ -5349,13 +5354,13 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_ro_saft/models/account_general_ledger.py:0
 msgid "SAF-T (D406 Asset Declaration)"
-msgstr ""
+msgstr "SAF-T (Declarația D406 pentru mijloace fixe)"
 
 #. module: l10n_ro_saft
 #. odoo-python
 #: code:addons/l10n_ro_saft/models/account_general_ledger.py:0
 msgid "SAF-T (D406 Declaration)"
-msgstr ""
+msgstr "SAF-T (Declarația D406)"
 
 #. module: l10n_ro_saft
 #: model:l10n_ro_saft.account.asset.category,description:l10n_ro_saft.l10n_ro_saft_2_3_3_5
@@ -5372,7 +5377,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_ro_saft/models/account_general_ledger.py:0
 msgid "Set asset categories"
-msgstr ""
+msgstr "Setați categoriile de mijloace fixe"
 
 #. module: l10n_ro_saft
 #. odoo-python
@@ -5562,12 +5567,13 @@ msgstr "Contributia de solidaritate"
 msgid ""
 "Some partners have invalid VAT numbers. Example of a valid VAT: RO18547290"
 msgstr ""
+"Unii parteneri au coduri TVA invalide. Exemplu de cod TVA valid: RO18547290"
 
 #. module: l10n_ro_saft
 #. odoo-python
 #: code:addons/l10n_ro_saft/models/account_general_ledger.py:0
 msgid "Some partners have missing VAT numbers."
-msgstr ""
+msgstr "Unii parteneri nu au cod TVA completat."
 
 #. module: l10n_ro_saft
 #. odoo-python
@@ -5576,6 +5582,8 @@ msgid ""
 "Some partners have missing or invalid CUI numbers in `Company Registry`. "
 "Example of a valid CUI: 18547290"
 msgstr ""
+"Unii parteneri au CUI lipsă sau invalid în câmpul „Registrul Comerțului”. "
+"Exemplu de CUI valid: 18547290"
 
 #. module: l10n_ro_saft
 #. odoo-python
@@ -5583,12 +5591,13 @@ msgstr ""
 msgid ""
 "Some products have duplicated `Internal Reference`, please make them unique."
 msgstr ""
+"Unele produse au „Referință internă” duplicată; vă rugăm să le faceți unice."
 
 #. module: l10n_ro_saft
 #. odoo-python
 #: code:addons/l10n_ro_saft/models/account_general_ledger.py:0
 msgid "Some products have no `Internal Reference`."
-msgstr ""
+msgstr "Unele produse nu au completată „Referința internă”."
 
 #. module: l10n_ro_saft
 #. odoo-python
@@ -5597,6 +5606,8 @@ msgid ""
 "Some taxes are missing the \"Romanian SAF-T Tax Type\" and/or \"Romanian SAF-"
 "T Tax Code\" field(s)."
 msgstr ""
+"Unele taxe nu au completate câmpurile „Tip taxă SAF-T România” și/sau „Cod "
+"taxă SAF-T România”."
 
 #. module: l10n_ro_saft
 #: model:l10n_ro_saft.tax.type,description:l10n_ro_saft.l10n_ro_saft_tax_type_538
@@ -6003,7 +6014,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_ro_saft/models/account_general_ledger.py:0
 msgid "Taxes missing Tax Type or Tax Code (RO)"
-msgstr ""
+msgstr "Taxe fără Tip Taxă sau Cod Taxă (RO)"
 
 #. module: l10n_ro_saft
 #: model:l10n_ro_saft.account.asset.category,description:l10n_ro_saft.l10n_ro_saft_3_2_2
@@ -6029,7 +6040,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_ro_saft/models/account_general_ledger.py:0
 msgid "The Intrastat code isn't set on some products."
-msgstr ""
+msgstr "Codul Intrastat nu este setat pentru unele produse."
 
 #. module: l10n_ro_saft
 #. odoo-python
@@ -6038,6 +6049,8 @@ msgid ""
 "The SAF-T Asset Declaration cannot be generated if the currency of the "
 "company is not RON"
 msgstr ""
+"Declarația SAF-T pentru mijloace fixe nu poate fi generată dacă moneda "
+"companiei nu este RON"
 
 #. module: l10n_ro_saft
 #. odoo-python
@@ -6057,12 +6070,12 @@ msgstr ""
 #. module: l10n_ro_saft
 #: model:ir.model.constraint,message:l10n_ro_saft.constraint_l10n_ro_saft_account_asset_category_code_unique
 msgid "The code of the asset category must be unique !"
-msgstr ""
+msgstr "Codul categoriei de mijloace fixe trebuie să fie unic!"
 
 #. module: l10n_ro_saft
 #: model:ir.model.constraint,message:l10n_ro_saft.constraint_l10n_ro_saft_tax_type_code_unique
 msgid "The code of the tax type must be unique !"
-msgstr ""
+msgstr "Codul tipului de taxă trebuie să fie unic!"
 
 #. module: l10n_ro_saft
 #: model:l10n_ro_saft.tax.type,description:l10n_ro_saft.l10n_ro_saft_tax_type_472
@@ -6143,7 +6156,7 @@ msgstr "Centrale termoelectrice si nuclearo-electrice, in afara de:"
 #. odoo-python
 #: code:addons/l10n_ro_saft/models/account_general_ledger.py:0
 msgid "These partners are missing a name:"
-msgstr ""
+msgstr "Acestor parteneri le lipsește numele:"
 
 #. module: l10n_ro_saft
 #: model:l10n_ro_saft.account.asset.category,description:l10n_ro_saft.l10n_ro_saft_2_1_22_8
@@ -6288,7 +6301,7 @@ msgstr "Taxa pe valoarea adaugata"
 #. odoo-python
 #: code:addons/l10n_ro_saft/models/account_general_ledger.py:0
 msgid "View Company/ies"
-msgstr ""
+msgstr "Vezi compania/companiile"
 
 #. module: l10n_ro_saft
 #. odoo-python
@@ -6300,19 +6313,19 @@ msgstr "Vedeți Partenerii"
 #. odoo-python
 #: code:addons/l10n_ro_saft/models/account_general_ledger.py:0
 msgid "View Product(s)"
-msgstr ""
+msgstr "Vezi produsul/produsele"
 
 #. module: l10n_ro_saft
 #. odoo-python
 #: code:addons/l10n_ro_saft/models/account_general_ledger.py:0
 msgid "View Settings"
-msgstr ""
+msgstr "Vezi setările"
 
 #. module: l10n_ro_saft
 #. odoo-python
 #: code:addons/l10n_ro_saft/models/account_general_ledger.py:0
 msgid "View Taxes"
-msgstr ""
+msgstr "Vezi taxele"
 
 #. module: l10n_ro_saft
 #: model:l10n_ro_saft.account.asset.category,description:l10n_ro_saft.l10n_ro_saft_2_4_2_3
@@ -6322,7 +6335,7 @@ msgstr "Plantatii de nuci"
 #. module: l10n_ro_saft
 #: model:ir.model.fields,field_description:l10n_ro_saft.field_account_asset__l10n_ro_saft_account_asset_category_warning
 msgid "Warning on account asset category"
-msgstr ""
+msgstr "Avertizare privind categoria de mijloace fixe"
 
 #. module: l10n_ro_saft
 #: model:l10n_ro_saft.account.asset.category,description:l10n_ro_saft.l10n_ro_saft_2_2_3_1

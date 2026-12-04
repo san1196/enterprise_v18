@@ -13,8 +13,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-12-29 18:45+0000\n"
-"PO-Revision-Date: 2026-04-29 19:08+0000\n"
+"POT-Creation-Date: 2026-11-20 17:45+0000\n"
+"PO-Revision-Date: 2026-07-27 17:11+0000\n"
 "Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Hindi <https://translate.odoo.com/projects/odoo-18/whatsapp/"
 "hi/>\n"
@@ -23,7 +23,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Weblate 5.17\n"
+"X-Generator: Weblate 2026.6.1\n"
 
 #. module: whatsapp
 #. odoo-python
@@ -179,7 +179,7 @@ msgstr ""
 #. module: whatsapp
 #: model:ir.model.fields,field_description:whatsapp.field_whatsapp_account__allowed_company_ids
 msgid "Allowed Company"
-msgstr ""
+msgstr "ऐसी कंपनी जिसे अनुमति मिली है"
 
 #. module: whatsapp
 #: model_terms:ir.ui.view,arch_db:whatsapp.whatsapp_account_view_form
@@ -189,12 +189,12 @@ msgstr ""
 #. module: whatsapp
 #: model:ir.model.fields,field_description:whatsapp.field_whatsapp_account__app_uid
 msgid "App ID"
-msgstr ""
+msgstr "ऐप आईडी"
 
 #. module: whatsapp
 #: model:ir.model.fields,field_description:whatsapp.field_whatsapp_account__app_secret
 msgid "App Secret"
-msgstr ""
+msgstr "ऐप सीक्रेट"
 
 #. module: whatsapp
 #: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template__model_id
@@ -265,7 +265,7 @@ msgstr ""
 #. module: whatsapp
 #: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__template_type__authentication
 msgid "Authentication"
-msgstr ""
+msgstr "ऑथेंटिकेशन"
 
 #. module: whatsapp
 #: model:ir.model.fields,help:whatsapp.field_whatsapp_template__template_type
@@ -277,10 +277,10 @@ msgid ""
 "Utility - Messages about a specific transaction, account, order or customer "
 "request."
 msgstr ""
-"प्रमाणीकरण - वह वन-टाइम पासवर्ड (OTP) जिसका उपयोग आपके ग्राहक लेन-देन या लॉगिन को प्रमाणित करने के लि"
-"ए करते हैं.\n"
-"मार्केटिंग - आपके बिज़नेस, प्रोडक्ट्स या सेवाओं के बारे में प्रमोशन या जानकारी. या कोई भी मैसेज जो यूटिलिटी या प्रमाणी"
-"करण नहीं है.\n"
+"प्रमाणीकरण - वह वन-टाइम पासवर्ड (OTP) जिसका उपयोग आपके ग्राहक लेन-देन या लॉगिन को "
+"प्रमाणित करने के लिए करते हैं.\n"
+"मार्केटिंग - आपके बिज़नेस, प्रोडक्ट्स या सेवाओं के बारे में प्रमोशन या जानकारी. या कोई भी "
+"मैसेज जो यूटिलिटी या प्रमाणीकरण नहीं है.\n"
 "यूटिलिटी - किसी खास लेन-देन, खाते, ऑर्डर या ग्राहक के अनुरोध से जुड़े मैसेज।"
 
 #. module: whatsapp
@@ -345,6 +345,14 @@ msgstr "बटन"
 #. module: whatsapp
 #: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template_button__name
 msgid "Button Text"
+msgstr "बटन टेक्स्ट"
+
+#. module: whatsapp
+#. odoo-python
+#: code:addons/whatsapp/wizard/whatsapp_composer.py:0
+msgid ""
+"Button URL %(input_url)s must start with %(original_url)s, only replace the "
+"placeholder."
 msgstr ""
 
 #. module: whatsapp
@@ -788,7 +796,7 @@ msgstr "मेल नहीं भेजे जाने की वजह"
 #. module: whatsapp
 #: model:ir.model.fields,field_description:whatsapp.field_whatsapp_message__failure_type
 msgid "Failure Type"
-msgstr ""
+msgstr "किस वजह से गड़बड़ी हुई"
 
 #. module: whatsapp
 #: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template_variable__field_name
@@ -798,7 +806,7 @@ msgstr "फ़ील्ड"
 #. module: whatsapp
 #: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template_variable__field_type__field
 msgid "Field of Model"
-msgstr ""
+msgstr "मॉडल की फ़ील्ड"
 
 #. module: whatsapp
 #. odoo-python
@@ -1575,7 +1583,7 @@ msgstr ""
 #. module: whatsapp
 #: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__status__paused
 msgid "Paused"
-msgstr ""
+msgstr "रुक गया"
 
 #. module: whatsapp
 #: model:ir.model.fields.selection,name:whatsapp.selection__whatsapp_template__status__pending
@@ -1769,7 +1777,7 @@ msgstr "रिपोर्ट करें"
 #. module: whatsapp
 #: model_terms:ir.ui.view,arch_db:whatsapp.whatsapp_template_view_form
 msgid "Reset to draft"
-msgstr ""
+msgstr "ड्रॉफ़्ट के लिए रीसेट करें"
 
 #. module: whatsapp
 #: model:ir.model.fields,field_description:whatsapp.field_whatsapp_message__parent_id
@@ -1800,7 +1808,7 @@ msgstr "एसएमएस डिलीवरी में गड़बड़ी
 #. module: whatsapp
 #: model:ir.model.fields,field_description:whatsapp.field_whatsapp_template_variable__demo_value
 msgid "Sample Value"
-msgstr ""
+msgstr "सैंपल वैल्यू"
 
 #. module: whatsapp
 #. odoo-javascript
@@ -1823,7 +1831,7 @@ msgstr "मैसेज भेजें"
 #: model:ir.model.fields.selection,name:whatsapp.selection__ir_actions_server__state__whatsapp
 #: model_terms:ir.ui.view,arch_db:whatsapp.whatsapp_composer_view_form
 msgid "Send WhatsApp"
-msgstr ""
+msgstr "Send WhatsApp"
 
 #. module: whatsapp
 #. odoo-javascript
@@ -2331,7 +2339,8 @@ msgstr ""
 "'comment': यूजर इनपुट द्वारा जनरेट किया गया, जैसे डिस्कस या कंपोज़र के माध्यम से\n"
 "'email_outgoing': मेलिंग के ज़रिए जनरेट किया गया\n"
 "'notification': सिस्टम के ज़रिए जनरेट किया गया, जैसे- ट्रैकिंग मैसेज\n"
-"'auto_comment': ऑटोमैटिक सूचना प्रणाली के ज़रिए जनरेट किया गया, जैसे कि कन्फर्मेशन या रसीद का मैसेज\n"
+"'auto_comment': ऑटोमैटिक सूचना प्रणाली के ज़रिए जनरेट किया गया, जैसे कि कन्फर्मेशन या "
+"रसीद का मैसेज\n"
 "'user_notification': खास रिसीवर के लिए जनरेट किया गया"
 
 #. module: whatsapp
@@ -2687,6 +2696,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/whatsapp/models/whatsapp_template.py:0
 msgid "You may only use one header attachment for each template"
+msgstr ""
+
+#. module: whatsapp
+#. odoo-python
+#: code:addons/whatsapp/wizard/whatsapp_composer.py:0
+msgid "You must replace the placeholder in dynamic urls: %(input_url)s"
 msgstr ""
 
 #. module: whatsapp

@@ -1,6 +1,7 @@
 # Part of Odoo. See LICENSE file for full copyright and licensing details.
 
 from odoo import Command
+from odoo.tools import mute_logger
 from odoo.tests import Form, tagged
 from odoo.addons.stock_barcode.tests.test_barcode_client_action import TestBarcodeClientAction
 
@@ -53,6 +54,8 @@ class TestMRPBarcodeClientAction(TestBarcodeClientAction):
     def test_barcode_production_process(self):
         """Create a manufacturing order in the backend and process it
             in the barcode app.
+            Additionally, scrapping the final product of the done MO should
+            take it from the MO's finished product location.
         """
         self.env['stock.quant'].create({
             'quantity': 4,
@@ -63,6 +66,7 @@ class TestMRPBarcodeClientAction(TestBarcodeClientAction):
         mo = self.env['mrp.production'].create({
             'product_id': self.final_product.id,
             'product_qty': 1,
+            'location_dest_id': self.shelf1.id,
             'move_raw_ids': [(0, 0, {
                 'product_id': self.component01.id,
                 'product_uom_qty': 2
@@ -79,7 +83,7 @@ class TestMRPBarcodeClientAction(TestBarcodeClientAction):
         url = f'/odoo/{mo.id}/action-stock_barcode_mrp.stock_barcode_mo_client_action'
         self.start_tour(url, 'test_scrap_done_mo', login='admin')
         self.assertRecordValues(mo.scrap_ids, [
-            {'product_id': self.final_product.id, 'scrap_qty': 1, 'state': 'done'},
+            {'product_id': self.final_product.id, 'scrap_qty': 1, 'location_id': self.shelf1.id, 'state': 'done'},
         ])
 
     def test_barcode_production_create(self):
@@ -327,6 +331,10 @@ class TestMRPBarcodeClientAction(TestBarcodeClientAction):
 
         url = f'/odoo/{mo.id}/action-stock_barcode_mrp.stock_barcode_mo_client_action?debug=assets'
         self.start_tour(url, 'test_mo_scrap_digipad_view', login='admin', timeout=180)
+
+        # Run same test without existing MO
+        url = '/odoo/action-stock_barcode_mrp.stock_barcode_mo_client_action'
+        self.start_tour(url, 'test_mo_scrap_digipad_view', login='admin')
 
     def test_barcode_production_components_reservation_state(self):
         """ When components are unreserved, they should not be visible in the
@@ -876,6 +884,7 @@ class TestMRPBarcodeClientAction(TestBarcodeClientAction):
         self.start_tour(url, 'test_add_product_with_different_uom', login='admin')
         self.assertEqual(mo.state, "done")
 
+    @mute_logger('odoo.http')
     def test_not_allowing_component_lot_creation(self):
         """
         Check that you can not assign nonexistent lots to components of an MO

@@ -2,22 +2,22 @@
 # This file contains the translation of the following modules:
 # * l10n_in_hr_payroll
 #
-# Weblate <noreply-mt-weblate@weblate.org>, 2025.
+# Weblate <noreply-mt-weblate@weblate.org>, 2025, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-04-10 19:08+0000\n"
-"PO-Revision-Date: 2025-11-07 22:23+0000\n"
+"PO-Revision-Date: 2026-11-07 17:33+0000\n"
 "Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
-"Language-Team: Hindi <https://translate.odoo.com/projects/odoo-18-l10n/"
+"Language-Team: Hindi <https://translate.odoo.com/projects/odoo-18/"
 "l10n_in_hr_payroll/hi/>\n"
 "Language: hi\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n==0 || n==1);\n"
-"X-Generator: Weblate 5.12.2\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: l10n_in_hr_payroll
 #. odoo-python
@@ -121,7 +121,7 @@ msgstr ""
 #. module: l10n_in_hr_payroll
 #: model_terms:ir.ui.view,arch_db:l10n_in_hr_payroll.l10n_in_hr_payroll_salary_statement_view_form
 msgid "<span class=\"o_stat_text\">Eligible Employees</span>"
-msgstr ""
+msgstr "<span class=\"o_stat_text\">योग्य कर्मचारी</span>"
 
 #. module: l10n_in_hr_payroll
 #: model_terms:hr.job,job_details:l10n_in_hr_payroll.l10n_in_job_developer
@@ -144,7 +144,7 @@ msgstr "<span class=\"text-muted small\">जवाब देने में ल
 #. module: l10n_in_hr_payroll
 #: model_terms:ir.ui.view,arch_db:l10n_in_hr_payroll.report_payslip_details
 msgid "<strong class=\"me-2\">Working Schedule:</strong>"
-msgstr ""
+msgstr "<strong class=\"me-2\">काम का शेड्यूल:</strong>"
 
 #. module: l10n_in_hr_payroll
 #: model_terms:ir.ui.view,arch_db:l10n_in_hr_payroll.report_hryearlysalary
@@ -309,7 +309,7 @@ msgstr ""
 #. module: l10n_in_hr_payroll
 #: model_terms:ir.ui.view,arch_db:l10n_in_hr_payroll.hr_contract_form_in_inherit
 msgid "Allowance"
-msgstr ""
+msgstr "भत्ता"
 
 #. module: l10n_in_hr_payroll
 #: model:ir.model.fields,help:l10n_in_hr_payroll.field_hr_contract__l10n_in_tds
@@ -385,12 +385,12 @@ msgstr ""
 #. module: l10n_in_hr_payroll
 #: model:hr.salary.rule,name:l10n_in_hr_payroll.l10n_in_hr_salary_rule_assig_salary
 msgid "Assignment of Salary"
-msgstr ""
+msgstr "सैलरी का असाइनमेंट"
 
 #. module: l10n_in_hr_payroll
 #: model:hr.salary.rule,name:l10n_in_hr_payroll.l10n_in_hr_salary_rule_attach_salary
 msgid "Attachment of Salary"
-msgstr ""
+msgstr "सैलरी का अटैचमेंट"
 
 #. module: l10n_in_hr_payroll
 #: model:ir.model.fields.selection,name:l10n_in_hr_payroll.selection__l10n_in_hr_payroll_epf_report__month__8
@@ -430,12 +430,12 @@ msgstr "बैंक की जानकारी"
 #. module: l10n_in_hr_payroll
 #: model_terms:ir.ui.view,arch_db:l10n_in_hr_payroll.report_salary_statement
 msgid "Basic Salary"
-msgstr ""
+msgstr "बेसिक सैलरी"
 
 #. module: l10n_in_hr_payroll
 #: model:hr.salary.rule,name:l10n_in_hr_payroll.l10n_in_hr_salary_rule_bonus
 msgid "Bonus"
-msgstr ""
+msgstr "बोनस;"
 
 #. module: l10n_in_hr_payroll
 #: model:hr.salary.rule,name:l10n_in_hr_payroll.hr_salary_rule_journals
@@ -672,12 +672,12 @@ msgstr "दिसंबर"
 #. module: l10n_in_hr_payroll
 #: model:ir.model.fields,field_description:l10n_in_hr_payroll.field_l10n_in_hr_payroll_salary_statement__line_ids
 msgid "Declarations"
-msgstr ""
+msgstr "डिक्लेरेशन"
 
 #. module: l10n_in_hr_payroll
 #: model_terms:ir.ui.view,arch_db:l10n_in_hr_payroll.hr_contract_form_in_inherit
 msgid "Deduction"
-msgstr ""
+msgstr "कटौती"
 
 #. module: l10n_in_hr_payroll
 #: model:hr.salary.rule,name:l10n_in_hr_payroll.hr_payslip_rule_cgti
@@ -754,7 +754,7 @@ msgstr "डिस्प्ले का नाम"
 #. module: l10n_in_hr_payroll
 #: model:ir.model.fields,field_description:l10n_in_hr_payroll.field_l10n_in_hr_payroll_salary_statement__documents_count
 msgid "Documents Count"
-msgstr ""
+msgstr "दस्तावेज़ की संख्या"
 
 #. module: l10n_in_hr_payroll
 #: model:ir.model.fields,field_description:l10n_in_hr_payroll.field_l10n_in_hr_payroll_salary_statement__documents_enabled
@@ -806,7 +806,7 @@ msgstr ""
 #: model:ir.actions.act_window,name:l10n_in_hr_payroll.l10n_in_hr_epf_report_action
 #: model:ir.ui.menu,name:l10n_in_hr_payroll.l10n_in_hr_epf_report_menu
 msgid "EPF Report"
-msgstr ""
+msgstr "ईपीएफ़ रिपोर्ट"
 
 #. module: l10n_in_hr_payroll
 #: model:ir.model.fields,field_description:l10n_in_hr_payroll.field_hr_contract__l10n_in_esic_amount
@@ -999,7 +999,7 @@ msgstr "अनुभवी डेवलपर"
 #. module: l10n_in_hr_payroll
 #: model:ir.model.fields,field_description:l10n_in_hr_payroll.field_hr_payroll_payment_report_wizard__export_format
 msgid "Export Format"
-msgstr ""
+msgstr "फ़ॉर्मैट एक्सपोर्ट करें"
 
 #. module: l10n_in_hr_payroll
 #. odoo-python
@@ -1048,7 +1048,7 @@ msgstr ""
 #. module: l10n_in_hr_payroll
 #: model_terms:ir.ui.view,arch_db:l10n_in_hr_payroll.report_hryearlysalary
 msgid "From Date"
-msgstr ""
+msgstr "तारीख से"
 
 #. module: l10n_in_hr_payroll
 #: model_terms:hr.job,website_description:l10n_in_hr_payroll.l10n_in_job_developer
@@ -1106,7 +1106,7 @@ msgstr ""
 #. module: l10n_in_hr_payroll
 #: model:ir.model,name:l10n_in_hr_payroll.model_hr_payroll_payment_report_wizard
 msgid "HR Payroll Payment Report Wizard"
-msgstr ""
+msgstr "एचआर पेरोल पेमेंट रिपोर्ट विज़ॉर्ड"
 
 #. module: l10n_in_hr_payroll
 #: model:ir.model.fields,help:l10n_in_hr_payroll.field_hr_contract__l10n_in_house_rent_allowance_metro_nonmetro
@@ -1149,7 +1149,7 @@ msgstr ""
 #: model:hr.salary.rule,name:l10n_in_hr_payroll.hr_salary_rule_houserentallowancemetro_nonmetro
 #: model:hr.salary.rule,name:l10n_in_hr_payroll.l10n_in_hr_salary_rule_hra
 msgid "House Rent Allowance"
-msgstr ""
+msgstr "मकान किराया भत्ता"
 
 #. module: l10n_in_hr_payroll
 #: model:ir.model.fields,field_description:l10n_in_hr_payroll.field_hr_contract__l10n_in_house_rent_allowance_metro_nonmetro
@@ -1392,7 +1392,7 @@ msgstr "महीना"
 #. module: l10n_in_hr_payroll
 #: model_terms:ir.ui.view,arch_db:l10n_in_hr_payroll.report_salary_statement
 msgid "Monthly Amount"
-msgstr ""
+msgstr "महीने के हिसाब से राशि"
 
 #. module: l10n_in_hr_payroll
 #: model:ir.model.fields,field_description:l10n_in_hr_payroll.field_l10n_in_tds_computation_wizard__net_monthly
@@ -1485,7 +1485,7 @@ msgstr ""
 #. module: l10n_in_hr_payroll
 #: model:ir.model.fields,field_description:l10n_in_hr_payroll.field_l10n_in_hr_payroll_salary_statement__pdf_error
 msgid "PDF Error Message"
-msgstr ""
+msgstr "पीडीएफ़ में गड़बड़ी का मैसेज"
 
 #. module: l10n_in_hr_payroll
 #: model_terms:ir.ui.view,arch_db:l10n_in_hr_payroll.report_salary_statement
@@ -1512,7 +1512,7 @@ msgstr ""
 #. module: l10n_in_hr_payroll
 #: model:ir.model,name:l10n_in_hr_payroll.model_hr_payslip
 msgid "Pay Slip"
-msgstr ""
+msgstr "सैलरी स्लिप"
 
 #. module: l10n_in_hr_payroll
 #: model:ir.actions.report,name:l10n_in_hr_payroll.payslip_details_report
@@ -1554,12 +1554,12 @@ msgstr ""
 #. module: l10n_in_hr_payroll
 #: model:ir.model.fields,field_description:l10n_in_hr_payroll.field_l10n_in_tds_computation_wizard__payslip_id
 msgid "Payslip"
-msgstr ""
+msgstr "पेस्लिप"
 
 #. module: l10n_in_hr_payroll
 #: model:ir.model,name:l10n_in_hr_payroll.model_hr_payslip_run
 msgid "Payslip Batches"
-msgstr ""
+msgstr "पेस्लिप बैच"
 
 #. module: l10n_in_hr_payroll
 #: model_terms:hr.salary.rule,note:l10n_in_hr_payroll.hr_payroll_rule_child1
@@ -1595,7 +1595,7 @@ msgstr "व्यक्तिगत विकास"
 #. module: l10n_in_hr_payroll
 #: model_terms:ir.ui.view,arch_db:l10n_in_hr_payroll.hr_employee_view_form_in_inherit
 msgid "Personal Information"
-msgstr ""
+msgstr "निजी जानकारी"
 
 #. module: l10n_in_hr_payroll
 #: model_terms:hr.job,website_description:l10n_in_hr_payroll.l10n_in_job_developer
@@ -1614,7 +1614,7 @@ msgstr ""
 #. module: l10n_in_hr_payroll
 #: model_terms:ir.ui.view,arch_db:l10n_in_hr_payroll.l10n_in_hr_payroll_salary_statement_view_form
 msgid "Populate"
-msgstr ""
+msgstr "भरें"
 
 #. module: l10n_in_hr_payroll
 #: model_terms:ir.ui.view,arch_db:l10n_in_hr_payroll.view_yearly_salary_detail
@@ -1635,12 +1635,12 @@ msgstr ""
 #: model:hr.salary.rule,name:l10n_in_hr_payroll.hr_payslip_line_worker_professional_tax
 #: model:hr.salary.rule,name:l10n_in_hr_payroll.l10n_in_hr_salary_rule_pt
 msgid "Professional Tax"
-msgstr ""
+msgstr "प्रोफ़ेशनल टैक्स"
 
 #. module: l10n_in_hr_payroll
 #: model:ir.model.fields,field_description:l10n_in_hr_payroll.field_hr_contract__l10n_in_provident_fund
 msgid "Provident Fund"
-msgstr ""
+msgstr "प्रोविडेंट फ़ंड"
 
 #. module: l10n_in_hr_payroll
 #: model:hr.salary.rule,name:l10n_in_hr_payroll.l10n_in_hr_salary_rule_pf
@@ -1736,13 +1736,13 @@ msgstr ""
 #: model:ir.ui.menu,name:l10n_in_hr_payroll.menu_salary_register
 #: model_terms:ir.ui.view,arch_db:l10n_in_hr_payroll.view_salary_register
 msgid "Salary Register"
-msgstr ""
+msgstr "सैलरी रजिस्टर"
 
 #. module: l10n_in_hr_payroll
 #. odoo-python
 #: code:addons/l10n_in_hr_payroll/models/hr_payslip.py:0
 msgid "Salary Slip"
-msgstr ""
+msgstr "सैलरी स्लिप"
 
 #. module: l10n_in_hr_payroll
 #: model:ir.actions.report,name:l10n_in_hr_payroll.action_report_salary_statement
@@ -1761,7 +1761,7 @@ msgstr ""
 #: model:ir.model,name:l10n_in_hr_payroll.model_l10n_in_hr_payroll_salary_statement
 #: model:ir.ui.menu,name:l10n_in_hr_payroll.menu_l10n_in_hr_payroll_salary_statement
 msgid "Salary Statement Report"
-msgstr ""
+msgstr "सैलरी स्टेटमेंट रिपोर्ट"
 
 #. module: l10n_in_hr_payroll
 #: model_terms:ir.ui.view,arch_db:l10n_in_hr_payroll.report_salary_statement
@@ -1772,7 +1772,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_in_hr_payroll.field_salary_register_wizard__struct_id
 #: model_terms:ir.ui.view,arch_db:l10n_in_hr_payroll.view_salary_register
 msgid "Salary Structure"
-msgstr ""
+msgstr "सैलरी स्ट्रक्चर"
 
 #. module: l10n_in_hr_payroll
 #: model:ir.model.fields.selection,name:l10n_in_hr_payroll.selection__l10n_in_hr_payroll_epf_report__month__9
@@ -1783,7 +1783,7 @@ msgstr "सितंबर"
 #. module: l10n_in_hr_payroll
 #: model_terms:ir.ui.view,arch_db:l10n_in_hr_payroll.report_salary_statement
 msgid "Software Developer"
-msgstr ""
+msgstr "सॉफ़्टवेयर डेवलपर"
 
 #. module: l10n_in_hr_payroll
 #: model_terms:hr.salary.rule,note:l10n_in_hr_payroll.hr_salary_rule_journals
@@ -1948,6 +1948,8 @@ msgid ""
 "The net amount will be recovered from the first positive remuneration "
 "established after this."
 msgstr ""
+"कुल रकम कर्मचारी को भविष्य में मिलने वाले पहले सकारात्मक भुगतान (सैलरी, बोनस वगैरह) से "
+"काट ली जाएगी।"
 
 #. module: l10n_in_hr_payroll
 #: model:ir.model.constraint,message:l10n_in_hr_payroll.constraint_hr_employee_unique_l10n_in_esic_number
@@ -2012,12 +2014,12 @@ msgstr ""
 #. module: l10n_in_hr_payroll
 #: model_terms:ir.ui.view,arch_db:l10n_in_hr_payroll.report_hryearlysalary
 msgid "To Date"
-msgstr ""
+msgstr "तारीख तक"
 
 #. module: l10n_in_hr_payroll
 #: model_terms:ir.ui.view,arch_db:l10n_in_hr_payroll.l10n_in_to_pay
 msgid "To pay on"
-msgstr ""
+msgstr "भुगतान करने की तारीख"
 
 #. module: l10n_in_hr_payroll
 #: model_terms:ir.ui.view,arch_db:l10n_in_hr_payroll.report_payrolladvice
@@ -2155,7 +2157,7 @@ msgstr ""
 #: model:ir.actions.report,name:l10n_in_hr_payroll.action_report_hryearlysalary
 #: model:ir.ui.menu,name:l10n_in_hr_payroll.menu_yearly_salary_detail
 msgid "Yearly Salary by Employee"
-msgstr ""
+msgstr "कर्मचारी द्वारा वार्षिक सैलरी"
 
 #. module: l10n_in_hr_payroll
 #. odoo-python

@@ -14,8 +14,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-17 18:46+0000\n"
-"PO-Revision-Date: 2026-04-29 20:00+0000\n"
+"POT-Creation-Date: 2026-05-29 17:48+0000\n"
+"PO-Revision-Date: 2026-05-26 09:05+0000\n"
 "Last-Translator: \"Marianna Ciofani (cima)\" <cima@odoo.com>\n"
 "Language-Team: Italian <https://translate.odoo.com/projects/odoo-18/"
 "account_reports/it/>\n"
@@ -1205,12 +1205,6 @@ msgid ""
 msgstr ""
 "Impossibile estendere il termine %(term)s durante la valutazione della "
 "formula %(unexpanded_formula)s"
-
-#. module: account_reports
-#. odoo-python
-#: code:addons/account_reports/models/account_report.py:0
-msgid "Could not parse account_code formula from token '%s'"
-msgstr "Impossibile analizzare la formula account_code dal token \"%s\""
 
 #. module: account_reports
 #. odoo-javascript
@@ -3422,7 +3416,7 @@ msgstr "Utili non distribuiti"
 #. module: account_reports
 #: model:account.report.line,name:account_reports.account_financial_report_executivesummary_return_investment0
 msgid "Return on investments (net profit / assets)"
-msgstr "Ritorno sull'investimento (utile netto / attività)"
+msgstr "Ritorno sull'investimento (utile netto/attività)"
 
 #. module: account_reports
 #: model:account.report.line,name:account_reports.account_financial_report_executivesummary_income0
@@ -4739,3 +4733,6 @@ msgstr ""
 #: code:addons/account_reports/static/src/components/multicurrency_revaluation_report/warnings.xml:0
 msgid "⇒ Reset to Odoo’s Rate"
 msgstr "⇒ Ripristina tasso di Odoo"
+
+#~ msgid "Could not parse account_code formula from token '%s'"
+#~ msgstr "Impossibile analizzare la formula account_code dal token \"%s\""

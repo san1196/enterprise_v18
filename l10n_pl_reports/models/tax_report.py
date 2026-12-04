@@ -112,6 +112,8 @@ class PolishTaxReportCustomHandler(models.AbstractModel):
 
         has_ksef_number_field = 'l10n_pl_edi_number' in self.env['account.move']._fields
         ksef_number_sql = SQL('"account_move_line__move_id".l10n_pl_edi_number') if has_ksef_number_field else SQL('NULL')
+        has_ksef_offline_field = 'l10n_pl_edi_offline_prepared_at' in self.env['account.move']._fields
+        ksef_offline_sql = SQL('"account_move_line__move_id".l10n_pl_edi_offline_prepared_at IS NOT NULL') if has_ksef_offline_field else SQL('FALSE')
 
         return SQL(
                 r"""
@@ -178,8 +180,10 @@ class PolishTaxReportCustomHandler(models.AbstractModel):
                    country.code AS country_code,
                    partn.complete_name AS partner_complete_name,
                    "account_move_line__move_id".name AS move_name,
+                   "account_move_line__move_id".ref AS reference,
                    "account_move_line__move_id".id AS move_id,
                     %(ksef_number_sql)s AS ksef_number,
+                    %(ksef_offline_sql)s AS ksef_offline,
                    min(partial_reconcile_date.invoice_date_due) AS reversed_move_date_due,
                    -- If the first payment/delivery arrives before the invoice date else null
                    NULLIF(
@@ -216,15 +220,18 @@ class PolishTaxReportCustomHandler(models.AbstractModel):
                 i_42_tags_ids=i_42_tags_ids,
                 i_63_tags_ids=i_63_tags_ids,
                 ksef_number_sql=ksef_number_sql,
+                ksef_offline_sql=ksef_offline_sql,
                 additional_select_list=additional_select_list or SQL(),
                 additional_joined_table=additional_joined_table or SQL(),
             )
 
     @api.model
     def _l10n_pl_get_ksef_reference(self, move_data):
-        """Return JPK V3 KSeF reference value: number or legal fallback designation."""
+        """Return JPK V3 KSeF reference value: number, or legal fallback designation (OFF, DI or BFK)."""
         if move_data.get('ksef_number'):
             return move_data['ksef_number']
+        if move_data.get('ksef_offline'):
+            return 'OFF'
         if move_data.get('move_type') == 'entry':
             return 'DI'
         return 'BFK'

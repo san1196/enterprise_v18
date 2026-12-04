@@ -186,7 +186,7 @@ class CustomerPortal(portal.CustomerPortal):
         if not ticket_sudo.team_id.allow_portal_ticket_closing:
             raise UserError(_("The team does not allow ticket closing through portal"))
 
-        if not ticket_sudo.closed_by_partner and request.httprequest.method == 'GET':
+        if not ticket_sudo.closed_by_partner and request.httprequest.method == 'POST':
             closing_stage = ticket_sudo.team_id._get_closing_stage()
             if ticket_sudo.stage_id != closing_stage:
                 ticket_sudo.write({'stage_id': closing_stage[0].id, 'closed_by_partner': True})
@@ -194,5 +194,6 @@ class CustomerPortal(portal.CustomerPortal):
                 ticket_sudo.write({'closed_by_partner': True})
             body = _('Ticket closed by the customer')
             ticket_sudo.with_context(mail_create_nosubscribe=True).message_post(body=body, message_type='comment', subtype_xmlid='mail.mt_note')
+            return request.redirect('/my/ticket/%s/%s?ticket_closed=1' % (ticket_id, access_token or ''))
 
-        return request.redirect('/my/ticket/%s/%s?ticket_closed=1' % (ticket_id, access_token or ''))
+        return request.redirect('/my/ticket/%s/%s' % (ticket_id, access_token or ''))

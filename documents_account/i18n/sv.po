@@ -15,13 +15,14 @@
 # Johannes Myrlander <johannes.myrlander@ucsonedo.se>, 2025.
 # Weblate <noreply-mt-weblate@weblate.org>, 2026.
 # Mikael Akerberg <mikael.akerberg@mariaakerberg.com>, 2026.
+# Hanna Kharraziha <hakha@odoo.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-03-06 18:48+0000\n"
-"PO-Revision-Date: 2026-03-07 14:16+0000\n"
-"Last-Translator: Mikael Akerberg <mikael.akerberg@mariaakerberg.com>\n"
+"PO-Revision-Date: 2026-11-19 13:34+0000\n"
+"Last-Translator: Hanna Kharraziha <hakha@odoo.com>\n"
 "Language-Team: Swedish <https://translate.odoo.com/projects/odoo-18/"
 "documents_account/sv/>\n"
 "Language: sv\n"
@@ -29,21 +30,20 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.16.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: documents_account
 #. odoo-javascript
 #: code:addons/documents_account/static/src/js/tour.js:0
 msgid "<b>Deselect this page</b> as we plan to process all bills first."
 msgstr ""
-"<b>Avmarkera den här sidan</b> eftersom vi planerar att behandla alla "
-"fakturor först."
+"<b>Avmarkera den här sidan</b> eftersom vi vill behandla alla fakturor först."
 
 #. module: documents_account
 #. odoo-javascript
 #: code:addons/documents_account/static/src/js/tour.js:0
 msgid "<b>Select</b> this page to continue."
-msgstr "<b>Välj</b> denna sida för att fortsätta."
+msgstr "<b>Välj</b> den här sidan för att fortsätta."
 
 #. module: documents_account
 #: model_terms:ir.ui.view,arch_db:documents_account.account_move_view_form
@@ -69,13 +69,13 @@ msgstr "Bokföringsrapport"
 #: model:ir.model.fields,field_description:documents_account.field_documents_account_folder_setting__company_account_folder_id
 #: model:ir.model.fields,field_description:documents_account.field_res_company__account_folder_id
 msgid "Accounting Workspace"
-msgstr "Arbetsområde Bokföring"
+msgstr "Arbetsyta för Bokföring"
 
 #. module: documents_account
 #. odoo-javascript
 #: code:addons/documents_account/static/src/js/tour.js:0
 msgid "Action"
-msgstr "Åtgärder"
+msgstr "Åtgärd"
 
 #. module: documents_account
 #. odoo-javascript
@@ -90,7 +90,7 @@ msgid ""
 "As this PDF contains multiple documents, let's split and process in bulk."
 msgstr ""
 "Eftersom den här PDF-filen innehåller flera dokument kan vi dela upp den och "
-"behandla den i stor skala."
+"behandla dem i en omgång."
 
 #. module: documents_account
 #: model:ir.model,name:documents_account.model_ir_attachment
@@ -117,7 +117,7 @@ msgstr "Klicka på ett kort för att <b>välja dokumentet</b>."
 #. odoo-javascript
 #: code:addons/documents_account/static/src/js/tour.js:0
 msgid "Click on a thumbnail to <b>preview the document</b>."
-msgstr "Klicka på en miniatyrbild för att <b>förhandsgranska dokumentet</b>."
+msgstr "Klicka på en miniatyrbild för att <b>förhandsvisa dokumentet</b>."
 
 #. module: documents_account
 #. odoo-javascript
@@ -126,8 +126,8 @@ msgid ""
 "Click on the <b>page separator</b>: we don't want to split these two pages "
 "as they belong to the same document."
 msgstr ""
-"Klicka på <b>sidseparatorn</b>: vi vill inte dela upp de här två sidorna "
-"eftersom de hör till samma dokument."
+"Klicka på <b>sidindelaren</b>: vi vill inte dela upp de här två sidorna "
+"eftersom de tillhör samma dokument."
 
 #. module: documents_account
 #. odoo-javascript
@@ -166,7 +166,7 @@ msgstr "Kopiera till Dokument"
 #: model:ir.actions.server,name:documents_account.ir_actions_server_create_credit_note
 #: model:ir.actions.server,name:documents_account.ir_actions_server_create_credit_note_code
 msgid "Create Customer Credit Note"
-msgstr "Skapa Kundkreditnota"
+msgstr "Skapa kreditfaktura till kund"
 
 #. module: documents_account
 #: model:ir.actions.server,name:documents_account.ir_actions_server_create_customer_invoice
@@ -180,7 +180,7 @@ msgstr "Skapa kundfaktura"
 #: model:ir.actions.server,name:documents_account.ir_actions_server_create_misc_entry
 #: model:ir.actions.server,name:documents_account.ir_actions_server_create_misc_entry_code
 msgid "Create Misc Entry"
-msgstr "Skapa övriga poster"
+msgstr "Skapa diverse verifikation"
 
 #. module: documents_account
 #. odoo-javascript
@@ -193,20 +193,19 @@ msgstr "Skapa Leverantörsfaktura"
 #. module: documents_account
 #: model:ir.actions.server,name:documents_account.ir_actions_server_create_vendor_receipt
 msgid "Create Vendor Receipt"
-msgstr "Skapa Leverantörskvitto"
+msgstr "Skapa leverantörskvitto"
 
 #. module: documents_account
 #: model:ir.actions.server,name:documents_account.ir_actions_server_create_vendor_refund
 #: model:ir.actions.server,name:documents_account.ir_actions_server_create_vendor_refund_code
 msgid "Create Vendor Refund"
-msgstr "Skapa Leverantörsåterbetalning"
+msgstr "Skapa återbetalning till leverantör"
 
 #. module: documents_account
 #. odoo-javascript
 #: code:addons/documents_account/static/src/js/tour.js:0
 msgid "Create a new document for the remaining page, it will be handled later."
-msgstr ""
-"Skapa ett nytt dokument för den återstående sidan, det hanteras senare."
+msgstr "Skapa ett nytt dokument för den återstående sidan, den hanteras senare."
 
 #. module: documents_account
 #: model:ir.model.fields,field_description:documents_account.field_documents_account_folder_setting__create_uid
@@ -222,7 +221,7 @@ msgstr "Skapad den"
 #. odoo-python
 #: code:addons/documents_account/models/documents_document.py:0
 msgid "Customer Credit Notes"
-msgstr "Kreditfakturor"
+msgstr "Kreditfakturor till kunder"
 
 #. module: documents_account
 #. odoo-python
@@ -243,34 +242,34 @@ msgstr "Dokument"
 #. module: documents_account
 #: model:ir.model.fields,field_description:documents_account.field_res_company__documents_account_settings
 msgid "Documents Account Settings"
-msgstr "Dokument Kontoinställningar"
+msgstr "Inställningar för bokföringsdokument"
 
 #. module: documents_account
 #. odoo-python
 #: code:addons/documents_account/models/account_report.py:0
 msgid "Export"
-msgstr "Export"
+msgstr "Exportera"
 
 #. module: documents_account
 #: model:ir.model,name:documents_account.model_account_reports_export_wizard_format
 msgid "Export format for accounting's reports"
-msgstr "Exportformat för redovisningsrapporter"
+msgstr "Exportformat för bokföringsrapporter"
 
 #. module: documents_account
 #: model:ir.model,name:documents_account.model_account_reports_export_wizard
 msgid "Export wizard for accounting's reports"
-msgstr "Exportguide för redovisningsrapporter"
+msgstr "Verktygsguide för att exportera bokföringsrapporter"
 
 #. module: documents_account
 #. odoo-javascript
 #: code:addons/documents_account/static/src/js/tour.js:0
 msgid "Finance"
-msgstr "Finans"
+msgstr "Ekonomi"
 
 #. module: documents_account
 #: model:mail.activity.type,name:documents_account.mail_documents_activity_data_fs
 msgid "Financial Statement"
-msgstr "Finansiell redogörelse"
+msgstr "Ekonomiskt rapport"
 
 #. module: documents_account
 #: model:ir.model.fields,field_description:documents_account.field_account_reports_export_wizard__folder_id
@@ -298,7 +297,7 @@ msgstr "Genererade dokument"
 #: model:ir.model.fields,field_description:documents_account.field_account_bank_statement_line__has_documents
 #: model:ir.model.fields,field_description:documents_account.field_account_move__has_documents
 msgid "Has Documents"
-msgstr "Har Dokument"
+msgstr "Har dokument"
 
 #. module: documents_account
 #: model:ir.model.fields,field_description:documents_account.field_documents_document__has_embedded_pdf
@@ -325,7 +324,7 @@ msgstr "Journal"
 #. module: documents_account
 #: model:ir.model,name:documents_account.model_account_move
 msgid "Journal Entry"
-msgstr "Verifikat"
+msgstr "Verifikation"
 
 #. module: documents_account
 #: model:ir.model,name:documents_account.model_documents_account_folder_setting
@@ -335,7 +334,7 @@ msgstr "Inställningar för journaler och mappar"
 #. module: documents_account
 #: model_terms:ir.ui.view,arch_db:documents_account.res_config_settings_view_form
 msgid "Journals"
-msgstr "Verifikat"
+msgstr "Journaler"
 
 #. module: documents_account
 #: model:ir.actions.act_window,name:documents_account.action_folder_settings_installer
@@ -359,21 +358,20 @@ msgid ""
 "Let's process documents in this folder.<br/> <i>Tip: Use Tags to filter "
 "documents and structure your process.</i>"
 msgstr ""
-"Låt oss bearbeta dokumenten i den här mappen.<br/> <i>Tips: Använd taggar "
-"för att filtrera dokument och strukturera din process.</i>"
+"Vi behandlar dokumenten i den här mappen.<br/><i>Tips: Använd taggar för att "
+"filtrera dokument och strukturera din process.</i>"
 
 #. module: documents_account
 #. odoo-javascript
 #: code:addons/documents_account/static/src/js/tour.js:0
 msgid "Let's process these bills: turn them into vendor bills."
-msgstr ""
-"Låt oss bearbeta dessa räkningar: förvandla dem till leverantörsräkningar."
+msgstr "Låt oss behandla dessa fakturor: omvandla dem till leverantörsfakturor."
 
 #. module: documents_account
 #. odoo-javascript
 #: code:addons/documents_account/static/src/js/tour.js:0
 msgid "Let's process this document now."
-msgstr "Låt oss bearbeta det här dokumentet nu."
+msgstr "Nu kan vi behandla dokumentet."
 
 #. module: documents_account
 #. odoo-javascript
@@ -382,8 +380,8 @@ msgid ""
 "Let's tag this mail as Finance<br/> <i>Tips: actions can be tailored to your "
 "process, according to the folder.</i>"
 msgstr ""
-"Låt oss märka det här mejlet som Ekonomi<br/> <i>Tips: åtgärderna kan "
-"anpassas efter din process, beroende på mappen.</i>"
+"Vi lägger till taggen Ekonomi<br/><i>Tips: åtgärder kan skräddarsys efter "
+"din egen process, för varje enskild mapp.</i>"
 
 #. module: documents_account
 #. odoo-javascript
@@ -395,13 +393,13 @@ msgstr "Öppna åtgärdsmenyn"
 #: model:ir.model.fields,field_description:documents_account.field_account_bank_statement_line__suspense_statement_line_id
 #: model:ir.model.fields,field_description:documents_account.field_account_move__suspense_statement_line_id
 msgid "Request document from a bank statement line"
-msgstr "Begär dokument från en rad i bankutdraget"
+msgstr "Begär dokument från en rad i ett kontoutdrag"
 
 #. module: documents_account
 #. odoo-javascript
 #: code:addons/documents_account/static/src/js/tour.js:0
 msgid "Send To Finance"
-msgstr "Skicka till Ekonomi"
+msgstr "Skicka till finanser"
 
 #. module: documents_account
 #. odoo-javascript
@@ -413,7 +411,7 @@ msgstr "Dela PDF"
 #: model:ir.model.fields,field_description:documents_account.field_account_reports_export_wizard__tag_ids
 #: model:ir.model.fields,field_description:documents_account.field_documents_account_folder_setting__tag_ids
 msgid "Tags"
-msgstr "Etiketter"
+msgstr "Taggar"
 
 #. module: documents_account
 #: model:mail.activity.type,name:documents_account.mail_documents_activity_data_vat
@@ -423,13 +421,13 @@ msgstr "Skattedeklaration"
 #. module: documents_account
 #: model_terms:ir.ui.view,arch_db:documents_account.view_account_move_form_inherit_documents_account
 msgid "This invoice has been initiated by a bank transaction."
-msgstr "Denna faktura har initierats av en banktransaktion."
+msgstr "Fakturan har initierats av en banktransaktion."
 
 #. module: documents_account
 #. odoo-javascript
 #: code:addons/documents_account/static/src/js/tour.js:0
 msgid "This should be processed as a misc entry."
-msgstr "Detta bör behandlas som en övrig post."
+msgstr "Det bör behandlas som en diverse verifikation."
 
 #. module: documents_account
 #. odoo-python
@@ -447,21 +445,20 @@ msgstr "Leverantörskvitton"
 #. odoo-python
 #: code:addons/documents_account/models/documents_document.py:0
 msgid "Vendor Refunds"
-msgstr "Leverantörsåterbetalningar"
+msgstr "Återbetalningar till/från leverantörer"
 
 #. module: documents_account
 #. odoo-javascript
 #: code:addons/documents_account/static/src/js/tour.js:0
 msgid ""
 "Want to become a <b>paperless company</b>? Let's discover Odoo Documents."
-msgstr ""
-"Vill ni bli ett <b>papperslöst företag</b>? Låt oss upptäcka Odoo Documents."
+msgstr "Vill ni bli ett <b>papperslöst företag</b>? Upptäck Odoo Dokument."
 
 #. module: documents_account
 #: model:ir.model.fields,field_description:documents_account.field_documents_account_folder_setting__folder_id
 #: model_terms:ir.ui.view,arch_db:documents_account.res_config_settings_view_form
 msgid "Workspace"
-msgstr "Arbetsområde"
+msgstr "Arbetsyta"
 
 #. module: documents_account
 #: model_terms:web_tour.tour,rainbow_man_message:documents_account.documents_account_tour
@@ -469,24 +466,24 @@ msgid ""
 "Wow... 6 documents processed in a few seconds, You're good.<br>The tour is "
 "complete. Try uploading your own documents now."
 msgstr ""
-"Wow... 6 dokument bearbetade på några sekunder, du är duktig. <br>Rundturen "
-"är klar. Prova att ladda upp dina egna dokument nu."
+"Wow... 6 dokument behandlades på ett par sekunder, du är snabb!<br> "
+"Introduktionen är klar. Prova på att ladda upp dina egna dokument."
 
 #. module: documents_account
 #. odoo-python
 #: code:addons/documents_account/models/documents_document.py:0
 msgid "You can not create account move on folder."
-msgstr "Du kan inte skapa en kontoflytt i mappen."
+msgstr "Det är inte möjligt att skapa en verifikation i en mapp."
 
 #. module: documents_account
 #: model:ir.model.fields,field_description:documents_account.field_res_config_settings__account_folder_id
 msgid "account default folder"
-msgstr "konto standardmapp"
+msgstr "standardmapp för konto"
 
 #. module: documents_account
 #: model_terms:ir.ui.view,arch_db:documents_account.view_account_move_form_inherit_documents_account
 msgid "to mark this invoice as paid."
-msgstr "för att markera denna faktura som betald."
+msgstr "för att markera fakturan som betald."
 
 #~ msgid "Invoices"
 #~ msgstr "Fakturor"

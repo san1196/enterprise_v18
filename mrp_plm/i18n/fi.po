@@ -31,12 +31,13 @@
 # Ossi Mantylahti <ossi.mantylahti@obs-solutions.fi>, 2025
 # Jarmo Kortetjärvi <jarmo.kortetjarvi@gmail.com>, 2025
 # Saara Hakanen <sahak@odoo.com>, 2026.
+# Weblate <noreply-mt-weblate@weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-04-10 18:47+0000\n"
-"PO-Revision-Date: 2026-05-15 16:24+0000\n"
+"PO-Revision-Date: 2026-11-10 14:34+0000\n"
 "Last-Translator: Saara Hakanen <sahak@odoo.com>\n"
 "Language-Team: Finnish <https://translate.odoo.com/projects/odoo-18/mrp_plm/"
 "fi/>\n"
@@ -45,7 +46,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.17\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: mrp_plm
 #: model:ir.model.fields,field_description:mrp_plm.field_mrp_eco__document_count
@@ -87,11 +88,11 @@ msgid ""
 "                    </p>"
 msgstr ""
 "<p class=\"o_view_nocontent_smiling_face\">\n"
-"                        Lataa ECO:n (Engineering Change Order) tiedostoja, "
-"joita käytetään tuotteeseen myöhemmin\n"
+"                        Lataa tiedostoja tekniseen muutostilaukseesi, joita "
+"käytetään tuotteeseen myöhemmin\n"
 "                    </p><p>\n"
 "                        Käytä tätä toimintoa minkä tahansa tiedostojen, "
-"kuten piirustusten tai eritelmien, tallentamiseen.\n"
+"kuten piirustusten tai määritelmien tallentamiseksi.\n"
 "                    </p>"
 
 #. module: mrp_plm
@@ -179,7 +180,7 @@ msgstr "Alias"
 #. module: mrp_plm
 #: model:ir.model.fields,field_description:mrp_plm.field_mrp_eco_type__alias_contact
 msgid "Alias Contact Security"
-msgstr "Aliaksen kontaktien tietoturva"
+msgstr "Alias-yhteystiedon suojaus"
 
 #. module: mrp_plm
 #: model:ir.model.fields,field_description:mrp_plm.field_mrp_eco_type__alias_domain_id
@@ -369,12 +370,12 @@ msgstr "Erän määrän muutos"
 #. module: mrp_plm
 #: model:ir.model,name:mrp_plm.model_mrp_bom
 msgid "Bill of Material"
-msgstr "Osaluettelo"
+msgstr "Materiaaliluettelo"
 
 #. module: mrp_plm
 #: model:ir.model,name:mrp_plm.model_mrp_bom_line
 msgid "Bill of Material Line"
-msgstr "Osaluettelon rivi"
+msgstr "Materiaaliluettelon rivi"
 
 #. module: mrp_plm
 #. odoo-python
@@ -384,7 +385,7 @@ msgstr "Osaluettelon rivi"
 #: model:ir.ui.menu,name:mrp_plm.menu_mrp_plm_boms
 #: model_terms:ir.ui.view,arch_db:mrp_plm.mrp_eco_search
 msgid "Bill of Materials"
-msgstr "Osaluettelo"
+msgstr "Materiaaliluettelo"
 
 #. module: mrp_plm
 #: model_terms:ir.actions.act_window,help:mrp_plm.mrp_bom_action_kanban
@@ -393,10 +394,11 @@ msgid ""
 "              used to make a finished product; through a manufacturing\n"
 "              order or a pack of products."
 msgstr ""
-"Osaluettelon avulla voit määritellä luettelon tarvittavista komponenteista\n"
-"              joita käytetään lopputuotteen valmistamiseen; valmistuksen "
-"kautta\n"
-"              tilauksen tai tuotepaketin avulla."
+"Materiaaliluettelon avulla voit koota luettelon tarvittavista "
+"komponenteista,\n"
+"              joita tarvitaan lopputuotteen valmistamiseen; "
+"tuotantotilauksessa\n"
+"              tai tuotepaketissa."
 
 #. module: mrp_plm
 #. odoo-python
@@ -492,7 +494,7 @@ msgstr "Muutoshistoria"
 #. module: mrp_plm
 #: model_terms:ir.ui.view,arch_db:mrp_plm.mrp_eco_view_form
 msgid "Changes made in previous eco"
-msgstr "Edelliseen ECO:on (Engineering Change Order) tehdyt muutokset"
+msgstr "Edelliseen tekniseen muutostilaukseen tehdyt muutokset"
 
 #. module: mrp_plm
 #: model_terms:ir.ui.view,arch_db:mrp_plm.mrp_eco_view_form
@@ -578,13 +580,13 @@ msgstr "Luo ECO"
 #. module: mrp_plm
 #: model_terms:ir.actions.act_window,help:mrp_plm.mrp_eco_stage_action
 msgid "Create a new ECO stage"
-msgstr "Luo uusi ECO (Engineering Change Order) -vaihe"
+msgstr "Luo uusi vaihe tekniselle muutostilaukselle"
 
 #. module: mrp_plm
 #: model_terms:ir.actions.act_window,help:mrp_plm.mrp_eco_type_action_dashboard
 #: model_terms:ir.actions.act_window,help:mrp_plm.mrp_eco_type_action_form
 msgid "Create a new ECO type"
-msgstr "Luo uusi ECO (Engineering Change Order) -tyyppi"
+msgstr "Luo uudentyyppinen tekninen muutostilaus"
 
 #. module: mrp_plm
 #: model:ir.model.fields,field_description:mrp_plm.field_mrp_eco__create_uid
@@ -693,7 +695,7 @@ msgstr "Valmis"
 #. module: mrp_plm
 #: model:ir.model.fields,field_description:mrp_plm.field_mrp_eco_approval__eco_id
 msgid "ECO"
-msgstr "ECO (Engineering Change Order)"
+msgstr "Tekninen muutostilaus (ECO)"
 
 #. module: mrp_plm
 #: model_terms:ir.ui.view,arch_db:mrp_plm.mrp_eco_view_graph
@@ -775,9 +777,7 @@ msgstr "ECO-tyypit"
 #. module: mrp_plm
 #: model_terms:ir.actions.act_window,help:mrp_plm.mrp_eco_stage_action
 msgid "ECO stages give the different stages for the Engineering Change Orders"
-msgstr ""
-"ECO (Engineering Change Order) -vaiheet antavat suunnittelun muutostilausten "
-"eri vaiheet"
+msgstr "ECO-vaiheet määrittävät teknisten muutostilausten eri vaiheet"
 
 #. module: mrp_plm
 #: model:ir.model.fields,field_description:mrp_plm.field_mrp_bom__eco_ids
@@ -805,7 +805,7 @@ msgstr "ECO(t)"
 #: model_terms:ir.ui.view,arch_db:mrp_plm.product_template_view_form_inherit_plm
 #: model_terms:ir.ui.view,arch_db:mrp_plm.report_mrp_bom_inherit_mrp_plm
 msgid "ECOs"
-msgstr "ECOt"
+msgstr "Tekniset muutostilaukset (ECO)"
 
 #. module: mrp_plm
 #. odoo-python
@@ -899,7 +899,7 @@ msgstr "Lisätiedot"
 #. module: mrp_plm
 #: model_terms:ir.ui.view,arch_db:mrp_plm.mrp_eco_search
 msgid "Filters"
-msgstr "Suotimet"
+msgstr "Suodattimet"
 
 #. module: mrp_plm
 #: model:ir.model.fields,field_description:mrp_plm.field_mrp_eco_stage__final_stage
@@ -1523,7 +1523,7 @@ msgstr "Edellinen teknisen muutospyynnön (ECO) komponentin muutokset"
 #. module: mrp_plm
 #: model:ir.model.fields,field_description:mrp_plm.field_mrp_eco_bom_change__old_uom_id
 msgid "Previous Product UoM"
-msgstr "Edellinen tuoteen mittayksikkö"
+msgstr "Edellinen tuotteen mittayksikkö"
 
 #. module: mrp_plm
 #: model:ir.model.fields,field_description:mrp_plm.field_mrp_eco_bom_change__old_product_qty
@@ -1562,12 +1562,12 @@ msgstr "Vain tuote"
 #. module: mrp_plm
 #: model:ir.model,name:mrp_plm.model_product_product
 msgid "Product Variant"
-msgstr "Tuotevariaatio"
+msgstr "Tuotevariantti"
 
 #. module: mrp_plm
 #: model_terms:ir.ui.view,arch_db:mrp_plm.mrp_eco_view_form
 msgid "Production"
-msgstr "Valmistus"
+msgstr "Tuotanto"
 
 #. module: mrp_plm
 #: model:ir.model.fields,field_description:mrp_plm.field_mrp_bom__active
@@ -1602,7 +1602,7 @@ msgstr "Arviointi"
 #: model:mrp.eco.stage,legend_done:mrp_plm.ecostage_progress
 #: model:mrp.eco.stage,legend_done:mrp_plm.ecostage_validated
 msgid "Ready"
-msgstr "Valmis siirrettäväksi"
+msgstr "Valmis"
 
 #. module: mrp_plm
 #: model:ir.model.fields,field_description:mrp_plm.field_mrp_eco_bom_change__rebase_id
@@ -1825,7 +1825,7 @@ msgstr ""
 #. module: mrp_plm
 #: model:ir.model.fields,field_description:mrp_plm.field_mrp_eco_approval__approval_template_id
 msgid "Template"
-msgstr "Malli"
+msgstr "Mallipohja"
 
 #. module: mrp_plm
 #: model:res.groups,comment:mrp_plm.group_plm_manager
@@ -1939,7 +1939,7 @@ msgstr "Käyttäjät"
 #. module: mrp_plm
 #: model_terms:ir.ui.view,arch_db:mrp_plm.mrp_eco_view_form
 msgid "V"
-msgstr ""
+msgstr "V"
 
 #. module: mrp_plm
 #: model:mrp.eco.stage,name:mrp_plm.ecostage_bom_update_validated

@@ -29,6 +29,16 @@ class TestUblCiiCommonChorusPro(TestUblCiiCommon):
 class TestUblCiiFRCommonChorusPro(TestUblCiiCommonChorusPro, TestUblCiiFRCommon):
 
     @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        # TestUblCiiFRCommon sets a 9957 identifier (based on the VAT),
+        # but Chorus Pro expects french suppliers to be identified by their siret
+        cls.env.company.partner_id.write({
+            'peppol_eas': '0009',
+            'peppol_endpoint': '40678483500521'
+        })
+
+    @classmethod
     def _create_company(cls, **create_values):
         create_values.setdefault('siret', '40678483500521')
         return super()._create_company(**create_values)

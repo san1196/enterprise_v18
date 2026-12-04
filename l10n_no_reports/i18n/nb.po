@@ -2,23 +2,23 @@
 # This file contains the translation of the following modules:
 # * l10n_no_reports
 #
-# Weblate <noreply-mt-weblate@weblate.org>, 2025.
+# Weblate <noreply-mt-weblate@weblate.org>, 2025, 2026.
 # "Dylan Kiss (dyki)" <dyki@odoo.com>, 2025.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 15.0+e\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-05-15 18:18+0000\n"
-"PO-Revision-Date: 2025-11-08 12:41+0000\n"
-"Last-Translator: \"Dylan Kiss (dyki)\" <dyki@odoo.com>\n"
-"Language-Team: Norwegian Bokmål <https://translate.odoo.com/projects/odoo-18-"
-"l10n/l10n_no_reports/nb_NO/>\n"
+"PO-Revision-Date: 2026-11-14 17:33+0000\n"
+"Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
+"Language-Team: Norwegian Bokmål <https://translate.odoo.com/projects/odoo-18/"
+"l10n_no_reports/nb_NO/>\n"
 "Language: nb\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.12.2\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: l10n_no_reports
 #: model:account.report.line,name:l10n_no_reports.account_financial_report_NO_active_FA
@@ -84,7 +84,7 @@ msgstr "Materialkostnader"
 #. module: l10n_no_reports
 #: model:account.report.line,name:l10n_no_reports.account_financial_report_NO_passive_current_year_earnings
 msgid "Current year's profit / loss"
-msgstr ""
+msgstr "Årets overskudd/underskudd"
 
 #. module: l10n_no_reports
 #: model:account.report.line,name:l10n_no_reports.account_financial_report_NO_liabilities
@@ -119,7 +119,7 @@ msgstr "Avskrivninger"
 #. module: l10n_no_reports
 #: model:account.report.line,name:l10n_no_reports.account_financial_report_NO_derivatives
 msgid "Derivatives"
-msgstr ""
+msgstr "Derivater"
 
 #. module: l10n_no_reports
 #: model:account.report.line,name:l10n_no_reports.account_financial_report_NO_active_RD
@@ -294,12 +294,12 @@ msgstr ""
 #. module: l10n_no_reports
 #: model:ir.model,name:l10n_no_reports.model_l10n_no_tax_report_handler
 msgid "Norvegian Tax Report Custom Handler"
-msgstr ""
+msgstr "Norsk skatterapport tilpasset håndterer"
 
 #. module: l10n_no_reports
 #: model_terms:ir.ui.view,arch_db:l10n_no_reports.no_evat_template
 msgid "Odoo SA"
-msgstr ""
+msgstr "Odoo SA"
 
 #. module: l10n_no_reports
 #: model:account.report.line,name:l10n_no_reports.account_financial_report_NO_operating_costs
@@ -410,7 +410,7 @@ msgstr "Personlig utgift"
 #. module: l10n_no_reports
 #: model:account.report.line,name:l10n_no_reports.account_financial_report_NO_passive_previous_year_earnings
 msgid "Previous years' profit / loss"
-msgstr ""
+msgstr "Tidligere års overskudd/underskudd"
 
 #. module: l10n_no_reports
 #: model:account.report,name:l10n_no_reports.account_financial_report_NO_profitandloss

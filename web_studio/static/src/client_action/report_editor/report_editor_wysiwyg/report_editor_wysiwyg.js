@@ -547,7 +547,8 @@ export class ReportEditorWysiwyg extends Component {
         let availableQwebVariables =
             (nodeOeContext && JSON.parse(nodeOeContext.getAttribute("oe-context"))) || {};
 
-        const isEditingFooterHeader = !!closestElement(element, ".header,.footer");
+        const viewName = closestElement(element, "[ws-view-id]")?.getAttribute("t-name");
+        const isEditingFooterHeader = !!closestElement(element, ".header,.footer") || !!viewName?.startsWith("web.");
         let initialQwebVar;
         if (isEditingFooterHeader) {
             const companyVars = Object.entries(availableQwebVariables).filter(

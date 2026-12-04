@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-17 18:46+0000\n"
+"POT-Creation-Date: 2026-05-29 17:48+0000\n"
 "PO-Revision-Date: 2026-04-29 18:54+0000\n"
 "Last-Translator: \"Larissa Manderfeld (lman)\" <lman@odoo.com>\n"
 "Language-Team: German <https://translate.odoo.com/projects/odoo-18/"
@@ -1201,12 +1201,6 @@ msgid ""
 msgstr ""
 "Begriff %(term)s konnte bei der Auswertung der Formel %(unexpanded_formula)s "
 "nicht erweitert werden"
-
-#. module: account_reports
-#. odoo-python
-#: code:addons/account_reports/models/account_report.py:0
-msgid "Could not parse account_code formula from token '%s'"
-msgstr "Formel account_code konnte nicht von Token „%s“ geparst werden."
 
 #. module: account_reports
 #. odoo-javascript
@@ -4735,3 +4729,6 @@ msgstr ""
 #: code:addons/account_reports/static/src/components/multicurrency_revaluation_report/warnings.xml:0
 msgid "⇒ Reset to Odoo’s Rate"
 msgstr "⇒ Zurücksetzen auf Odoos Kurs"
+
+#~ msgid "Could not parse account_code formula from token '%s'"
+#~ msgstr "Formel account_code konnte nicht von Token „%s“ geparst werden."

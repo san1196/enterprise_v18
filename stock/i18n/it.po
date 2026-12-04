@@ -14,8 +14,8 @@ msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-04-10 18:37+0000\n"
-"PO-Revision-Date: 2026-04-24 07:53+0000\n"
-"Last-Translator: \"Marianna Ciofani (cima)\" <cima@odoo.com>\n"
+"PO-Revision-Date: 2026-10-20 13:54+0000\n"
+"Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Italian <https://translate.odoo.com/projects/odoo-18/stock/"
 "it/>\n"
 "Language: it\n"
@@ -24,7 +24,7 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n != 0 && n % 1000000 == "
 "0) ? 1 : 2);\n"
-"X-Generator: Weblate 5.17\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: stock
 #. odoo-python
@@ -211,8 +211,8 @@ msgid ""
 "%(product_name)s --> Product UoM is %(product_uom)s (%"
 "(product_uom_category)s) - Move UoM is %(move_uom)s (%(move_uom_category)s)"
 msgstr ""
-"%(product_name)s --> UDM prodotto %(product_uom)s (%(product_uom_category)s) "
-"- UDM movimento %(move_uom)s (%(move_uom_category)s)"
+"%(product_name)s --> UDM prodotto %(product_uom)s (%(product_uom_category)"
+"s) - UDM movimento %(move_uom)s (%(move_uom_category)s)"
 
 #. module: stock
 #. odoo-python
@@ -578,8 +578,8 @@ msgid ""
 msgstr ""
 "<div style=\"margin: 0px; padding: 0px;\">\n"
 "    <p style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
-"        Ciao <t t-out=\"object.partner_id.name or ''\">Brandon Freeman</t>,"
-"<br/><br/>\n"
+"        Ciao <t t-out=\"object.partner_id.name or ''\">Brandon Freeman</t>"
+",<br/><br/>\n"
 "        siamo felici di dirti che il tuo ordine è stato spedito.\n"
 "        <t t-if=\"hasattr(object, 'carrier_tracking_ref') and "
 "object.carrier_tracking_ref\">\n"
@@ -589,8 +589,8 @@ msgstr ""
 "                <t t-set=\"multiple_carrier_tracking\" t-"
 "value=\"object.get_multiple_carrier_tracking()\"/>\n"
 "                <t t-if=\"multiple_carrier_tracking\">\n"
-"                    <t t-foreach=\"multiple_carrier_tracking\" t-"
-"as=\"line\">\n"
+"                    <t t-foreach=\"multiple_carrier_tracking\" t-as=\"line\">"
+"\n"
 "                        <br/><a t-att-href=\"line[1]\" target=\"_blank\" t-"
 "out=\"line[0] or ''\"/>\n"
 "                    </t>\n"
@@ -606,8 +606,8 @@ msgstr ""
 "            </strong>\n"
 "        </t>\n"
 "        <br/><br/>\n"
-"        Trovi il tuo ordine di consegna in allegato per maggiori dettagli."
-"<br/><br/>\n"
+"        Trovi il tuo ordine di consegna in allegato per maggiori "
+"dettagli.<br/><br/>\n"
 "        Grazie,\n"
 "        <t t-if=\"user.signature\" data-o-mail-quote-container=\"1\">\n"
 "            <br/>\n"
@@ -717,7 +717,7 @@ msgstr "<span class=\"o_stat_text\">Trasferimento successivo</span>"
 #: model_terms:ir.ui.view,arch_db:stock.product_form_view_procurement_button
 #: model_terms:ir.ui.view,arch_db:stock.product_template_form_view_procurement_button
 msgid "<span class=\"o_stat_text\">On Hand</span>"
-msgstr "<span class=\"o_stat_text\">A disposizione</span>"
+msgstr "<span class=\"o_stat_text\">Giacenza fisica</span>"
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.view_picking_form
@@ -771,7 +771,7 @@ msgstr "<span>OBTRETU</span>"
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.product_view_kanban_catalog
 msgid "<span>On Hand: </span>"
-msgstr "<span>A disposizione: </span>"
+msgstr "<span>Giacenza fisica: </span>"
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.report_package_barcode_small
@@ -2479,8 +2479,8 @@ msgid ""
 "increased, 'picked' status has updated, or move line is done."
 msgstr ""
 "Data di creazione di questa riga di spostamento fino a quando non viene "
-"aggiornata a causa di: aumento della quantità, aggiornamento dello stato "
-"“prelevato” o fine della riga di movimento."
+"aggiornata a causa di: aumento della quantità, aggiornamento dello stato “"
+"prelevato” o fine della riga di movimento."
 
 #. module: stock
 #. odoo-python
@@ -2671,8 +2671,7 @@ msgstr "Data in cui il trasferimento è stato elaborato o annullato."
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_location__next_inventory_date
 msgid "Date for next planned inventory based on cyclic schedule."
-msgstr ""
-"Data del prossimo inventario pianificato in base al calendario ciclico."
+msgstr "Data del prossimo inventario pianificato in base al calendario ciclico."
 
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_stock_picking__date_done
@@ -2797,8 +2796,7 @@ msgstr "Percorso predefinito da seguire in uscita"
 #: model:ir.model.fields,help:stock.field_stock_storage_category_capacity__product_uom_id
 #: model:ir.model.fields,help:stock.field_stock_warehouse_orderpoint__product_uom
 msgid "Default unit of measure used for all stock operations."
-msgstr ""
-"Unità di misura predefinita usata per tutte le operazioni di magazzino."
+msgstr "Unità di misura predefinita usata per tutte le operazioni di magazzino."
 
 #. module: stock
 #: model:ir.model.fields.selection,name:stock.selection__stock_move__procure_method__make_to_stock
@@ -4705,7 +4703,7 @@ msgstr "Gestione inventario"
 #. odoo-javascript
 #: code:addons/stock/static/src/stock_forecasted/forecasted_details.xml:0
 msgid "Inventory On Hand"
-msgstr "Inventario a disposizione"
+msgstr "Giacenza fisica magazzino"
 
 #. module: stock
 #: model:ir.actions.act_window,name:stock.stock_picking_type_action
@@ -5787,7 +5785,7 @@ msgstr "Nuovo movimento: %(product)s"
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_stock_change_product_qty__new_quantity
 msgid "New Quantity on Hand"
-msgstr "Nuova quantità a disposizione"
+msgstr "Nuova quantità giacenza fisica"
 
 #. module: stock
 #: model:ir.actions.act_window,name:stock.action_picking_form
@@ -5864,7 +5862,7 @@ msgstr "Nessun messaggio"
 #. odoo-python
 #: code:addons/stock/models/stock_quant.py:0
 msgid "No Stock On Hand"
-msgstr "Nessuna giacenza a disposizione"
+msgstr "Nessuna giacenza fisica"
 
 #. module: stock
 #. odoo-javascript
@@ -6109,19 +6107,19 @@ msgstr "Sedia da ufficio"
 #: model_terms:ir.ui.view,arch_db:stock.view_stock_product_tree
 #: model_terms:ir.ui.view,arch_db:stock.view_stock_quant_tree_simple
 msgid "On Hand"
-msgstr "A disposizione"
+msgstr "Giacenza fisica"
 
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_stock_lot__product_qty
 #: model_terms:ir.ui.view,arch_db:stock.view_stock_quant_tree_editable
 #: model_terms:ir.ui.view,arch_db:stock.view_stock_quant_tree_inventory_editable
 msgid "On Hand Quantity"
-msgstr "Quantità a disposizione"
+msgstr "Quantità giacenza fisica"
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.report_inventory
 msgid "On hand Quantity"
-msgstr "Quantità a disposizione"
+msgstr "Quantità giacenza fisica"
 
 #. module: stock
 #: model:ir.model.fields,help:stock.field_stock_quant__available_quantity
@@ -6135,7 +6133,7 @@ msgstr ""
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.product_template_kanban_stock_view
 msgid "On hand:"
-msgstr "A disposizione:"
+msgstr "Giacenza fisica:"
 
 #. module: stock
 #: model:ir.model.fields.selection,name:stock.selection__lot_label_layout__label_quantity__lots
@@ -6584,7 +6582,7 @@ msgstr "Tipologie di collo"
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_stock_quant_package__package_use
 msgid "Package Use"
-msgstr "Utilizzo del collo"
+msgstr "Utilizzo collo"
 
 #. module: stock
 #. odoo-python
@@ -7456,7 +7454,7 @@ msgstr "Multiplo quantità"
 #: model:ir.model.fields,field_description:stock.field_product_template__qty_available
 #: model_terms:ir.ui.view,arch_db:stock.view_stock_quant_form_editable
 msgid "Quantity On Hand"
-msgstr "Quantità a disposizione"
+msgstr "Quantità giacenza fisica"
 
 #. module: stock
 #. odoo-javascript
@@ -8568,8 +8566,8 @@ msgid ""
 "\n"
 "Please correct this to prevent inconsistent data."
 msgstr ""
-"Il numero seriale (%(serial_number)s) non è localizzato in %"
-"(source_location)s ma in: %(other_locations)s.\n"
+"Il numero seriale (%(serial_number)s) non è localizzato in %(source_location)"
+"s ma in: %(other_locations)s.\n"
 "\n"
 "Correggi il problema per evitare dati non coerenti."
 
@@ -8665,7 +8663,7 @@ msgstr "Imposta a 0"
 #. module: stock
 #: model:ir.actions.server,name:stock.action_view_set_quants_tree
 msgid "Set to quantity on hand"
-msgstr "Imposta su quantità a disposizione"
+msgstr "Imposta su quantità giacenza fisica"
 
 #. module: stock
 #: model:ir.actions.act_window,name:stock.action_stock_config_settings
@@ -11737,8 +11735,7 @@ msgstr "È necessario fornire un numero di lotto/serie per i prodotti %s."
 #. module: stock
 #: model_terms:res.company,invoice_terms_html:stock.res_company_1
 msgid "You should update this document to reflect your T&amp;C."
-msgstr ""
-"Aggiorni questo documento per riflettere le vostre Condizioni Generali."
+msgstr "Aggiorni questo documento per riflettere le vostre Condizioni Generali."
 
 #. module: stock
 #. odoo-python

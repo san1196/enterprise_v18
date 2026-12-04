@@ -1,6 +1,7 @@
 from datetime import timedelta
 from freezegun import freeze_time
-from psycopg2.errors import ForeignKeyViolation
+from psycopg2 import IntegrityError
+from psycopg2.errors import ForeignKeyViolation, RestrictViolation
 
 from odoo.addons.documents_sign.tests.test_documents import TestCaseDocumentsBridgeSign
 from odoo.tools import mute_logger
@@ -50,5 +51,7 @@ class TestSignedDocument(TestCaseDocumentsBridgeSign):
         """
         self.assertFalse(self.signed_document_pdf.active)
 
-        with (self.assertRaises(ForeignKeyViolation), self.cr.savepoint(), mute_logger("odoo.sql_db")):
+        # PostgreSQL 18 raises RestrictViolation instead of ForeignKeyViolation for ON DELETE RESTRICT
+        with (self.assertRaises(IntegrityError) as cm, self.cr.savepoint(), mute_logger("odoo.sql_db")):
             self.signed_document_pdf.unlink()
+        self.assertIsInstance(cm.exception, (ForeignKeyViolation, RestrictViolation))

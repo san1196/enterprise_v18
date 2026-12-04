@@ -12,9 +12,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-10 18:52+0000\n"
-"PO-Revision-Date: 2026-04-15 11:34+0000\n"
-"Last-Translator: \"Larissa Manderfeld (lman)\" <lman@odoo.com>\n"
+"POT-Creation-Date: 2026-10-24 17:49+0000\n"
+"PO-Revision-Date: 2026-10-27 17:33+0000\n"
+"Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: German <https://translate.odoo.com/projects/odoo-18/"
 "social_twitter/de/>\n"
 "Language: de\n"
@@ -22,7 +22,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.16.2\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: social_twitter
 #. odoo-python
@@ -259,16 +259,6 @@ msgid "Likes"
 msgstr "Likes"
 
 #. module: social_twitter
-#. odoo-python
-#: code:addons/social_twitter/models/social_stream.py:0
-msgid ""
-"Looks like you've made too many requests. Please wait a few minutes before "
-"giving it another try."
-msgstr ""
-"Sieht so aus, als hätten Sie zu viele Anfragen gestellt. Bitte warten Sie "
-"ein paar Minuten, bevor Sie es erneut versuchen."
-
-#. module: social_twitter
 #: model:ir.model.fields,field_description:social_twitter.field_social_media__media_type
 msgid "Media Type"
 msgstr "Medientyp"
@@ -359,6 +349,12 @@ msgstr ""
 "abgerufen werden"
 
 #. module: social_twitter
+#. odoo-javascript
+#: code:addons/social_twitter/static/src/xml/social_twitter_templates.xml:0
+msgid "Reply"
+msgstr "Antworten"
+
+#. module: social_twitter
 #: model_terms:ir.ui.view,arch_db:social_twitter.social_stream_post_view_kanban
 msgid "Repost"
 msgstr "Reposts"
@@ -430,16 +426,6 @@ msgstr "Beitrag aus Social-Media-Stream"
 #: model:ir.model,name:social_twitter.model_social_twitter_account
 msgid "Social X Account"
 msgstr "Social-Media-Konto bei X"
-
-#. module: social_twitter
-#. odoo-python
-#: code:addons/social_twitter/models/social_stream.py:0
-msgid ""
-"The keyword you've typed in does not look valid. Please try again with other "
-"words."
-msgstr ""
-"Der von Ihnen eingegebene Suchbegriff ist nicht gültig. Bitte versuchen Sie "
-"es noch einmal mit anderen Wörtern."
 
 #. module: social_twitter
 #. odoo-python
@@ -696,6 +682,26 @@ msgstr "X-Beitrags-ID"
 
 #. module: social_twitter
 #. odoo-python
+#: code:addons/social_twitter/models/social_stream.py:0
+msgid ""
+"X: Looks like you've made too many requests. Please wait a few minutes "
+"before giving it another try."
+msgstr ""
+"X: Sie scheinen zu viele Anfragen gestellt zu haben. Bitte warten Sie ein "
+"paar Minuten, bevor Sie es erneut versuchen."
+
+#. module: social_twitter
+#. odoo-python
+#: code:addons/social_twitter/models/social_stream.py:0
+msgid ""
+"X: The keyword you've typed in does not look valid. Please try again with "
+"other words."
+msgstr ""
+"X: Das von Ihnen eingegebene Schlagwort scheint ungültig zu sein. Bitte "
+"versuchen Sie es erneut mit anderen Wörtern."
+
+#. module: social_twitter
+#. odoo-python
 #: code:addons/social_twitter/models/social_stream_post.py:0
 msgid "You are not authenticated"
 msgstr "Sie sind nicht authentifiziert"
@@ -718,6 +724,16 @@ msgstr ""
 "bitte sicher, dass Sie ihm folgen, bevor Sie es erneut versuchen."
 
 #. module: social_twitter
+#. odoo-javascript
+#: code:addons/social_twitter/static/src/xml/social_twitter_templates.xml:0
+msgid ""
+"You cannot reply from an external service because this post doesn't mention "
+"or quote your account."
+msgstr ""
+"Sie können nicht über einen externen Dienst antworten, da dieser Beitrag Ihr "
+"Konto weder erwähnt noch zitiert."
+
+#. module: social_twitter
 #. odoo-python
 #: code:addons/social_twitter/models/social_media.py:0
 msgid "You don't have an active subscription. Please buy one here: %s"
@@ -736,3 +752,17 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:social_twitter.social_stream_view_form
 msgid "e.g. #odoo"
 msgstr "z. B. #odoo"
+
+#~ msgid ""
+#~ "Looks like you've made too many requests. Please wait a few minutes "
+#~ "before giving it another try."
+#~ msgstr ""
+#~ "Sieht so aus, als hätten Sie zu viele Anfragen gestellt. Bitte warten Sie "
+#~ "ein paar Minuten, bevor Sie es erneut versuchen."
+
+#~ msgid ""
+#~ "The keyword you've typed in does not look valid. Please try again with "
+#~ "other words."
+#~ msgstr ""
+#~ "Der von Ihnen eingegebene Suchbegriff ist nicht gültig. Bitte versuchen "
+#~ "Sie es noch einmal mit anderen Wörtern."

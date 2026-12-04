@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+import codecs
 import csv
 import itertools
 import zipfile
@@ -41,6 +42,57 @@ class TestDatevCSV(AccountTestInvoicingCommon):
             ('company_id', '=', cls.company_data['company'].id),
         ], limit=1)
 
+    def _setup_three_currency_test(self, date='2020-12-01'):
+        usd = self.setup_other_currency('USD', rates=[(date, 50)])
+        aed = self.setup_other_currency('AED', rates=[(date, 30)])
+        bank_journal = self.env['account.journal'].create({
+            'name': 'Three Currency Bank',
+            'code': '3CUR',
+            'type': 'bank',
+            'currency_id': aed.id,
+            'company_id': self.company_data['company'].id,
+        })
+
+        return {
+            'usd': usd,
+            'aed': aed,
+            'bank_journal': bank_journal,
+            'bank_account': bank_journal.default_account_id,
+            'ar_account': self.company_data['default_account_receivable'],
+            'ap_account': self.company_data['default_account_payable'],
+        }
+
+    def _create_three_currency_transaction(self, journal_id, amount, invoice_values, date='2020-12-01'):
+        st_line = self.env['account.bank.statement.line'].create({
+            'journal_id': journal_id['bank_journal'].id,
+            'date': date,
+            'amount': amount,
+            'payment_ref': 'Three currency test',
+            'partner_id': self.partner_a.id,
+        })
+        wizard = self.env['bank.rec.widget'].with_context(default_st_line_id=st_line.id).new({})
+        for values in invoice_values:
+            invoice = self._create_invoice_one_line(
+                move_type=values['move_type'],
+                currency_id=values['currency_id'],
+                invoice_date=date,
+                price_unit=values['price_unit'],
+                tax_ids=[],
+                post=True,
+            )
+            arap_line = invoice.line_ids.filtered(
+                lambda line: line.account_id.account_type in (
+                    'asset_receivable',
+                    'liability_payable',
+                )
+            )
+            wizard._action_add_new_amls(arap_line)
+
+        self.assertRecordValues(wizard, [{'state': 'valid'}])
+        wizard._action_validate()
+
+        return st_line.move_id
+
     def test_datev_in_invoice(self):
         report = self.env.ref('account_reports.general_ledger_report')
         options = report.get_options({})
@@ -63,13 +115,13 @@ class TestDatevCSV(AccountTestInvoicingCommon):
                     'tax_ids': [(6, 0, self.tax_19.ids)],
                 }),
                 (0, None, {
-                    'name': 'Line Number 2',
+                    'name': 'The line name will be used for "Buchungstext". It should be trimmed to 60 characters',
                     'price_unit': 100,
                     'account_id': self.account_3400.id,
-                    'tax_ids': [(6, 0, self.tax_19.ids)],
+                    'tax_ids': [],
                 }),
                 (0, None, {
-                    'name': 'Line Number 3',
+                    'name': '"Buchungstext" should\nnot contain new line',
                     'price_unit': 100,
                     'account_id': self.account_4980.id,
                     'tax_ids': [(6, 0, self.tax_19.ids)],
@@ -80,17 +132,17 @@ class TestDatevCSV(AccountTestInvoicingCommon):
         move.line_ids.flush_recordset()
 
         zf = zipfile.ZipFile(BytesIO(self.env[report.custom_handler_model_name].l10n_de_datev_export_to_zip(options)['file_content']), 'r')
-        f = TextIOWrapper(zf.open('EXTF_accounting_entries.csv'), "utf-8")
+        f = TextIOWrapper(zf.open('EXTF_accounting_entries.csv'), "utf-8-sig")
         reader = csv.reader(f, delimiter=';', quotechar='"', quoting=2)
         data = [[x[0], x[1], x[2], x[6], x[7], x[8], x[9], x[10], x[13]] for x in reader][2:]
         self.addCleanup(zf.close)
         self.assertEqual(3, len(data), "csv should have 3 lines")
         self.assertIn(['119,00', 'S', 'EUR', '34000000', str(move.partner_id.id + 700000000),
                        self.tax_19.l10n_de_datev_code, '112', move.name, move.invoice_line_ids[0].name], data)
-        self.assertIn(['119,00', 'S', 'EUR', '34000000', str(move.partner_id.id + 700000000),
-                       self.tax_19.l10n_de_datev_code, '112', move.name, move.invoice_line_ids[1].name], data)
+        self.assertIn(['100,00', 'S', 'EUR', '34000000', str(move.partner_id.id + 700000000),
+                       '', '112', move.name, move.invoice_line_ids[1].name[:60]], data)
         self.assertIn(['119,00', 'S', 'EUR', '49800000', str(move.partner_id.id + 700000000),
-                       self.tax_19.l10n_de_datev_code, '112', move.name, move.invoice_line_ids[2].name], data)
+                       self.tax_19.l10n_de_datev_code, '112', move.name, '"Buchungstext" should not contain new line'], data)
 
     def test_datev_out_invoice(self):
         report = self.env.ref('account_reports.general_ledger_report')
@@ -116,7 +168,7 @@ class TestDatevCSV(AccountTestInvoicingCommon):
         move.line_ids.flush_recordset()
 
         zf = zipfile.ZipFile(BytesIO(self.env[report.custom_handler_model_name].l10n_de_datev_export_to_zip(options)['file_content']), 'r')
-        f = TextIOWrapper(zf.open('EXTF_accounting_entries.csv'), "utf-8")
+        f = TextIOWrapper(zf.open('EXTF_accounting_entries.csv'), "utf-8-sig")
         reader = csv.reader(f, delimiter=';', quotechar='"', quoting=2)
         data = [[x[0], x[1], x[2], x[6], x[7], x[8], x[9], x[10], x[13]] for x in reader][2:]
         self.addCleanup(zf.close)
@@ -156,7 +208,7 @@ class TestDatevCSV(AccountTestInvoicingCommon):
         move.line_ids.flush_recordset()
 
         zf = zipfile.ZipFile(BytesIO(self.env[report.custom_handler_model_name].l10n_de_datev_export_to_zip(options)['file_content']), 'r')
-        f = TextIOWrapper(zf.open('EXTF_accounting_entries.csv'), "utf-8")
+        f = TextIOWrapper(zf.open('EXTF_accounting_entries.csv'), "utf-8-sig")
         reader = csv.reader(f, delimiter=';', quotechar='"', quoting=2)
         data = [[x[0], x[1], x[2], x[6], x[7], x[9], x[10], x[13]] for x in reader][2:]
         self.addCleanup(zf.close)
@@ -194,7 +246,7 @@ class TestDatevCSV(AccountTestInvoicingCommon):
         debit_account_code = str(pay.payment_method_line_id.payment_account_id.code).ljust(8, '0')
 
         zf = zipfile.ZipFile(BytesIO(self.env[report.custom_handler_model_name].l10n_de_datev_export_to_zip(options)['file_content']), 'r')
-        f = TextIOWrapper(zf.open('EXTF_accounting_entries.csv'), "utf-8")
+        f = TextIOWrapper(zf.open('EXTF_accounting_entries.csv'), "utf-8-sig")
         reader = csv.reader(f, delimiter=';', quotechar='"', quoting=2)
         data = [[x[0], x[1], x[2], x[6], x[7], x[8], x[9], x[10], x[13]] for x in reader][2:]
         self.addCleanup(zf.close)
@@ -238,7 +290,7 @@ class TestDatevCSV(AccountTestInvoicingCommon):
 
         zf = zipfile.ZipFile(BytesIO(self.env[report.custom_handler_model_name].l10n_de_datev_export_to_zip(options)['file_content']), 'r')
         self.addCleanup(zf.close)
-        f = TextIOWrapper(zf.open('EXTF_accounting_entries.csv'), "utf-8")
+        f = TextIOWrapper(zf.open('EXTF_accounting_entries.csv'), "utf-8-sig")
         reader = csv.reader(f, delimiter=';', quotechar='"', quoting=2)
         data = [[x[0], x[1], x[2], x[6], x[7], x[8], x[9], x[10], x[13]] for x in reader][2:]
         self.assertEqual(2, len(data), "csv should have 2 lines")
@@ -278,7 +330,7 @@ class TestDatevCSV(AccountTestInvoicingCommon):
 
         credit_account_code = str(pay.payment_method_line_id.payment_account_id.code).ljust(8, '0')
         zf = zipfile.ZipFile(BytesIO(self.env[report.custom_handler_model_name].l10n_de_datev_export_to_zip(options)['file_content']), 'r')
-        f = TextIOWrapper(zf.open('EXTF_accounting_entries.csv'), "utf-8")
+        f = TextIOWrapper(zf.open('EXTF_accounting_entries.csv'), "utf-8-sig")
         reader = csv.reader(f, delimiter=';', quotechar='"', quoting=2)
         data = [[x[0], x[1], x[2], x[6], x[7], x[8], x[9], x[10], x[13]] for x in reader][2:]
         self.addCleanup(zf.close)
@@ -314,7 +366,7 @@ class TestDatevCSV(AccountTestInvoicingCommon):
 
         zf = zipfile.ZipFile(BytesIO(self.env[report.custom_handler_model_name].l10n_de_datev_export_to_zip(options)['file_content']), 'r')
         self.addCleanup(zf.close)
-        f = TextIOWrapper(zf.open('EXTF_accounting_entries.csv'), "utf-8")
+        f = TextIOWrapper(zf.open('EXTF_accounting_entries.csv'), "utf-8-sig")
         reader = csv.reader(f, delimiter=';', quotechar='"', quoting=2)
         data = [[x[0], x[1], x[2], x[6], x[7], x[9], x[10], x[13]] for x in reader][2:]
         self.assertIn(['100,00', 'H', 'EUR', suspense_account_code, bank_account_code, '101',
@@ -364,7 +416,7 @@ class TestDatevCSV(AccountTestInvoicingCommon):
         self.env.flush_all()
         file_dict = self.env[report.custom_handler_model_name].l10n_de_datev_export_to_zip(options)
         zf = zipfile.ZipFile(BytesIO(file_dict['file_content']), 'r')
-        f = TextIOWrapper(zf.open('EXTF_accounting_entries.csv'), "utf-8")
+        f = TextIOWrapper(zf.open('EXTF_accounting_entries.csv'), "utf-8-sig")
         reader = csv.reader(f, delimiter=';', quotechar='"', quoting=2)
         data = [[x[0], x[1], x[2], x[6], x[7], x[9], x[10], x[13]] for x in reader][2:]
         self.addCleanup(zf.close)
@@ -423,7 +475,7 @@ class TestDatevCSV(AccountTestInvoicingCommon):
         move.line_ids.flush_recordset()
 
         zf = zipfile.ZipFile(BytesIO(self.env[report.custom_handler_model_name].l10n_de_datev_export_to_zip(options)['file_content']), 'r')
-        f = TextIOWrapper(zf.open('EXTF_accounting_entries.csv'), "utf-8")
+        f = TextIOWrapper(zf.open('EXTF_accounting_entries.csv'), "utf-8-sig")
         reader = csv.reader(f, delimiter=';', quotechar='"', quoting=2)
         data = [[x[0], x[1], x[2], x[6], x[7], x[8], x[9], x[10], x[13]] for x in reader][2:]
         self.addCleanup(zf.close)
@@ -488,7 +540,7 @@ class TestDatevCSV(AccountTestInvoicingCommon):
         move.action_post()
 
         zf = zipfile.ZipFile(BytesIO(self.env[report.custom_handler_model_name].l10n_de_datev_export_to_zip(options)['file_content']), 'r')
-        f = TextIOWrapper(zf.open('EXTF_accounting_entries.csv'), "utf-8")
+        f = TextIOWrapper(zf.open('EXTF_accounting_entries.csv'), "utf-8-sig")
         reader = csv.reader(f, delimiter=';', quotechar='"', quoting=2)
         data = [[x[0], x[1], x[2], x[6], x[7], x[9], x[10], x[13]] for x in reader][2:]
         self.addCleanup(zf.close)
@@ -523,7 +575,7 @@ class TestDatevCSV(AccountTestInvoicingCommon):
         self.env.flush_all()
         zf = zipfile.ZipFile(BytesIO(self.env[report.custom_handler_model_name].l10n_de_datev_export_to_zip(options)['file_content']), 'r')
         self.addCleanup(zf.close)
-        f = TextIOWrapper(zf.open('EXTF_accounting_entries.csv'), "utf-8")
+        f = TextIOWrapper(zf.open('EXTF_accounting_entries.csv'), "utf-8-sig")
         reader = csv.reader(f, delimiter=';', quotechar='"', quoting=2)
         data = list(reader)
         self.assertEqual(7, len(data), "csv should have 5 (+2 header) lines")
@@ -545,7 +597,10 @@ class TestDatevCSV(AccountTestInvoicingCommon):
             {'name': 'partner6', 'vat': '1234567890'},
             {'name': 'partner7', 'vat': 'NL000099998B57'},
             {'name': 'partner8', 'vat': '/'},
-            {'name': 'partner9', 'vat': '12AAAAA1234AAZA'}
+            {'name': 'partner9', 'vat': '12AAAAA1234AAZA'},
+            {'name': 'partner10', 'vat': 'EL123456783'},
+            {'name': 'partner11', 'vat': 'EL123456783', 'country_id': self.ref('base.gr')},
+            {'name': 'partner12', 'vat': 'BE0897223670', 'country_id': self.ref('base.ch')},
         ]
         partners = self.env['res.partner'].create(partners_list)
 
@@ -566,25 +621,43 @@ class TestDatevCSV(AccountTestInvoicingCommon):
         move.action_post()
 
         with zipfile.ZipFile(BytesIO(self.env[report.custom_handler_model_name].l10n_de_datev_export_to_zip(options)['file_content']), 'r') as zf, \
-                TextIOWrapper(zf.open('EXTF_customer_accounts.csv'), 'utf-8') as f:
+                TextIOWrapper(zf.open('EXTF_customer_accounts.csv'), 'utf-8-sig') as f:
             reader = csv.reader(f, delimiter=';', quotechar='"', quoting=2)
             # first 2 rows are just headers and needn't be validated
             # first 2 columns are 'account' and 'name' and they are irrelevant to this test
-            data = [row[2:10] for row in itertools.islice(reader, 2, None)]
+            # column 19 'land' required for non DE
+            # column 99 'Tax ID number' to store non eu country code
+            data = [row[2:10] + [row[19]] for row in itertools.islice(reader, 2, None)]
             self.assertEqual(
                 data,
                 [
-                    ["", "partner1", "", "", "1", "", "BE", "0897223670"],
-                    ["", "partner2", "", "", "1", "", "", ""],
-                    ["", "partner3", "", "", "1", "", "US", "12345671"],
-                    ["", "partner4", "", "", "1", "", "", ""],
-                    ["", "partner5", "", "", "1", "", "", "NA"],
-                    ["", "partner6", "", "", "1", "", "", "1234567890"],
-                    ["", "partner7", "", "", "1", "", "NL", "000099998B57"],
-                    ["", "partner8", "", "", "1", "", "", "/"],
-                    ["", "partner9", "", "", "1", "", "", "12AAAAA1234AAZA"],
+                    ["", "partner1", "", "", "1", "", "BE", "0897223670", "BE"],
+                    ["", "partner2", "", "", "1", "", "", "", ""],
+                    ["", "partner3", "", "", "1", "", "", "", "US"],
+                    ["", "partner4", "", "", "1", "", "", "", ""],
+                    ["", "partner5", "", "", "1", "", "", "", ""],
+                    ["", "partner6", "", "", "1", "", "", "", ""],
+                    ["", "partner7", "", "", "1", "", "NL", "000099998B57", "NL"],
+                    ["", "partner8", "", "", "1", "", "", "", ""],
+                    ["", "partner9", "", "", "1", "", "", "", ""],
+                    ["", "partner10", "", "", "1", "", "EL", "123456783", "GR"],
+                    ["", "partner11", "", "", "1", "", "EL", "123456783", "GR"],
+                    ["", "partner12", "", "", "1", "", "BE", "0897223670", "CH"],
                 ],
             )
+
+    def test_datev_csv_utf8_bom(self):
+        report = self.env.ref('account_reports.general_ledger_report')
+        options = report.get_options({})
+        options['date'].update({
+            'date_from': '2020-01-01',
+            'date_to': '2020-12-31',
+        })
+        self._create_invoice_one_line(price_unit=100, invoice_date='2020-12-01', post=True)
+
+        with zipfile.ZipFile(BytesIO(self.env[report.custom_handler_model_name].l10n_de_datev_export_to_zip(options)['file_content']), 'r') as zf:
+            for file_name in ('EXTF_accounting_entries.csv', 'EXTF_customer_accounts.csv', 'EXTF_vendor_accounts.csv'):
+                self.assertTrue(zf.read(file_name).startswith(codecs.BOM_UTF8), file_name)
 
     def test_datev_out_invoice_payment_epd_rounding(self):
         ''' Test epd rounding error correction is applied also when exporting
@@ -645,8 +718,9 @@ class TestDatevCSV(AccountTestInvoicingCommon):
         f = StringIO(self.env[report.custom_handler_model_name]._l10n_de_datev_get_csv(options, moves))
         reader = csv.reader(f, delimiter=';', quotechar='"', quoting=2)
         data = [[x[0], x[1], x[2], x[6], x[7], x[8], x[9], x[10], x[13]] for x in reader][2:]
-        self.assertIn(['18,14', 'S', 'EUR', '21300000', debit_account_code, self.tax_19.l10n_de_datev_code, '312', pay.name, pay.move_id.line_ids[2].name], data)
-        self.assertIn(['2,13', 'S', 'EUR', '21300000', debit_account_code, self.tax_7.l10n_de_datev_code, '312', pay.name, pay.move_id.line_ids[2].name], data)
+        epd_loss_account_code = str(self.env.company.account_journal_early_pay_discount_loss_account_id.code).ljust(8, '0')
+        self.assertIn(['18,14', 'S', 'EUR', epd_loss_account_code, debit_account_code, self.tax_19.l10n_de_datev_code, '312', pay.name, pay.move_id.line_ids[2].name], data)
+        self.assertIn(['2,13', 'S', 'EUR', epd_loss_account_code, debit_account_code, self.tax_7.l10n_de_datev_code, '312', pay.name, pay.move_id.line_ids[2].name], data)
 
     def test_datev_out_bank_payment_epd_rounding(self):
         report = self.env.ref('account_reports.general_ledger_report')
@@ -720,7 +794,8 @@ class TestDatevCSV(AccountTestInvoicingCommon):
         f = StringIO(self.env[report.custom_handler_model_name]._l10n_de_datev_get_csv(options, payment_move))
         reader = csv.reader(f, delimiter=';', quotechar='"', quoting=2)
         data = [[x[0], x[1], x[2], x[6], x[7], x[8], x[9], x[10], x[13]] for x in reader][2:]
-        self.assertIn(['5,67', 'H', 'EUR', '26700000', '12010000', self.tax_19.l10n_de_datev_code, '212', payment_move.name, "Early Payment Discount"], data)
+        epd_gain_account_code = str(self.env.company.account_journal_early_pay_discount_gain_account_id.code).ljust(8, '0')
+        self.assertIn(['5,67', 'H', 'EUR', epd_gain_account_code, '12010000', self.tax_19.l10n_de_datev_code, '212', payment_move.name, "Early Payment Discount"], data)
 
     @freeze_time('2021-01-02 18:00')
     def test_datev_out_invoice_with_attch(self):
@@ -1173,7 +1248,7 @@ class TestDatevCSV(AccountTestInvoicingCommon):
         data = [[x[0], x[1], x[2], x[3], x[4], x[5], x[6], x[7], x[8], x[9], x[10], x[13]] for x in reader][2:]
         self.assertIn(['100,00', 'H', 'XYZ', '0,9091', '90,91', 'EUR', str(move.partner_id.id + 100000000), '12030000',
                        '', '1601', payment_move.name, payment_move.line_ids[0].name], data)
-        self.assertIn(['0,00', 'H', 'XYZ', '1,0', '9,09', 'EUR', str(move.partner_id.id + 100000000), '21500000',
+        self.assertIn(['9,09', 'H', 'EUR', '', '', '', str(move.partner_id.id + 100000000), '21500000',
                       '', '3101', exchange_move.name, exchange_move.line_ids[0].name], data)
 
     def test_datev_out_invoice_in_foreign_currency_with_exchange_gain(self):
@@ -1229,7 +1304,7 @@ class TestDatevCSV(AccountTestInvoicingCommon):
         data = [[x[0], x[1], x[2], x[3], x[4], x[5], x[6], x[7], x[8], x[9], x[10], x[13]] for x in reader][2:]
         self.assertIn(['100,00', 'H', 'XYZ', '2,0', '200,00', 'EUR', str(move.partner_id.id + 100000000), '12030000',
                        '', '1601', payment_move.name, payment_move.line_ids[0].name], data)
-        self.assertIn(['0,00', 'S', 'XYZ', '1,0', '100,00', 'EUR', str(move.partner_id.id + 100000000), '26600000',
+        self.assertIn(['100,00', 'S', 'EUR', '', '', '', str(move.partner_id.id + 100000000), '26600000',
                       '', '3101', exchange_move.name, exchange_move.line_ids[0].name], data)
 
     def test_datev_in_invoice_tax_with_multiple_repartition_lines(self):
@@ -1281,5 +1356,120 @@ class TestDatevCSV(AccountTestInvoicingCommon):
         reader = csv.reader(f, delimiter=';', quotechar='"', quoting=2)
         data = [[x[0], x[1], x[2], x[6], x[7], x[8]] for x in reader][2:]
         self.assertEqual([
-            ['103,33', 'S', 'for', '34000000', str(move.partner_id.id + 700000000), ''],
+            ['110,00', 'S', 'for', '34000000', str(move.partner_id.id + 700000000), ''],
         ], data)
+
+    def test_datev_three_currency_basic(self):
+        """
+        Tests 3-currency export with one foreign AR line.
+
+        Bank [AED] → AR [USD] → Company Currency [EUR]
+        """
+        report = self.env.ref('account_reports.general_ledger_report')
+        options = report.get_options(previous_options={'date': {
+            'date_from': '2020-01-01',
+            'date_to': '2020-12-31',
+        }})
+        setup = self._setup_three_currency_test()
+        move = self._create_three_currency_transaction(
+            setup,
+            amount=3000.0,
+            invoice_values=[{
+                'move_type': 'out_invoice',
+                'currency_id': setup['usd'].id,
+                'price_unit': 5000.0,
+            }],
+        )
+        f = StringIO(self.env[report.custom_handler_model_name]._l10n_de_datev_get_csv(options, move))
+        reader = csv.reader(f, delimiter=';', quotechar='"', quoting=2)
+        data = [
+            [x[0], x[1], x[2], x[4], x[5], x[7]]
+            for x in list(reader)[2:]
+        ]
+
+        self.assertEqual(len(data), 2)
+        self.assertIn(['3000,00', 'S', 'AED', '100,00', 'EUR', '13600000'], data)
+        self.assertIn(['5000,00', 'H', 'USD', '100,00', 'EUR', '13600000'], data)
+
+    def test_datev_two_currency_bank_in_company_currency(self):
+        """
+        Test that a foreign invoice paid from a bank journal in company currency
+        is exported on a single line, without the clearing account.
+        """
+        report = self.env.ref('account_reports.general_ledger_report')
+        options = report.get_options(previous_options={'date': {
+            'date_from': '2020-01-01',
+            'date_to': '2020-12-31',
+        }})
+        usd = self.setup_other_currency('USD', rates=[('2020-12-01', 50)])
+        move = self._create_three_currency_transaction(
+            {'bank_journal': self.company_data['default_journal_bank']},
+            amount=100.0,
+            invoice_values=[{
+                'move_type': 'out_invoice',
+                'currency_id': usd.id,
+                'price_unit': 5000.0,
+            }],
+        )
+        f = StringIO(self.env[report.custom_handler_model_name]._l10n_de_datev_get_csv(options, move))
+        reader = csv.reader(f, delimiter=';', quotechar='"', quoting=2)
+        data = [
+            [x[0], x[1], x[2], x[4], x[5], x[6], x[7]]
+            for x in list(reader)[2:]
+        ]
+
+        bank_code = self.company_data['default_journal_bank'].default_account_id.code.ljust(8, '0')
+        self.assertEqual(data, [
+            ['5000,00', 'H', 'USD', '100,00', 'EUR', str(self.partner_a.id + 100000000), bank_code],
+        ])
+
+    def test_datev_three_currency_multiple_lines(self):
+        """
+        Tests multiple lines with mixed 2/3-currency handling.
+
+        One bank transaction:
+            -4,500 AED = -150 EUR
+
+        Reconciled against:
+            2,500 USD = 50 EUR
+            2,500 USD = 50 EUR
+            1,500 AED = 50 EUR
+        """
+        report = self.env.ref('account_reports.general_ledger_report')
+        options = report.get_options(previous_options={'date': {
+            'date_from': '2020-01-01',
+            'date_to': '2020-12-31',
+        }})
+        setup = self._setup_three_currency_test()
+        move = self._create_three_currency_transaction(
+            setup,
+            amount=-4500.0,
+            invoice_values=[
+                {
+                    'move_type': 'in_invoice',
+                    'currency_id': setup['usd'].id,
+                    'price_unit': 2500.0,
+                },
+                {
+                    'move_type': 'in_invoice',
+                    'currency_id': setup['usd'].id,
+                    'price_unit': 2500.0,
+                },
+                {
+                    'move_type': 'in_invoice',
+                    'currency_id': setup['aed'].id,
+                    'price_unit': 1500.0,
+                },
+            ],
+        )
+        f = StringIO(self.env[report.custom_handler_model_name]._l10n_de_datev_get_csv(options, move))
+        reader = csv.reader(f, delimiter=';', quotechar='"', quoting=2)
+        data = [
+            [x[0], x[1], x[2], x[4], x[5], x[7]]
+            for x in list(reader)[2:]
+        ]
+
+        self.assertEqual(len(data), 4)
+        self.assertEqual(data.count(['4500,00', 'H', 'AED', '100,00', 'EUR', '13600000']), 1)
+        self.assertEqual(data.count(['2500,00', 'S', 'USD', '50,00', 'EUR', '13600000']), 2)
+        self.assertEqual(data.count(['1500,00', 'S', 'AED', '50,00', 'EUR', '12060000']), 1)

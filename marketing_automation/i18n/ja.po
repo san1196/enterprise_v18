@@ -6,14 +6,14 @@
 # Wil Odoo, 2024
 # Junko Augias, 2025
 #
-# Weblate <noreply-mt-weblate@weblate.org>, 2025.
+# Weblate <noreply-mt-weblate@weblate.org>, 2025, 2026.
 # "Junko Augias (juau)" <juau@odoo.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-12-29 18:45+0000\n"
-"PO-Revision-Date: 2026-04-29 19:55+0000\n"
+"POT-Creation-Date: 2026-10-24 17:45+0000\n"
+"PO-Revision-Date: 2026-11-26 07:33+0000\n"
 "Last-Translator: \"Junko Augias (juau)\" <juau@odoo.com>\n"
 "Language-Team: Japanese <https://translate.odoo.com/projects/odoo-18/"
 "marketing_automation/ja/>\n"
@@ -22,17 +22,17 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 5.17\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: marketing_automation
 #: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_summary_template
 msgid "\" <strong>bounced</strong>,"
-msgstr "\" <strong>不達</strong>、"
+msgstr "」<strong>不達</strong>、"
 
 #. module: marketing_automation
 #: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_summary_template
 msgid "\" did <strong>not receive a reply</strong>,"
-msgstr "\" <strong>返信を受信しなかった</strong>、"
+msgstr "\" <strong>返信受信なし</strong>、"
 
 #. module: marketing_automation
 #: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_summary_template
@@ -82,7 +82,7 @@ msgstr "# テスト参加者"
 #. module: marketing_automation
 #: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_summary_template
 msgid "<br/>This activity will be"
-msgstr "<br/>この活動は"
+msgstr "<br/>この活動を"
 
 #. module: marketing_automation
 #: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_participant_view_form
@@ -126,7 +126,7 @@ msgstr "<i class=\"fa fa-envelope-open-o\"/> 開封後"
 #. module: marketing_automation
 #: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form
 msgid "<i class=\"fa fa-exclamation-circle\"/> Bounced after"
-msgstr "<i class=\"fa fa-exclamation-circle\"/> 不達後"
+msgstr "<i class=\"fa fa-exclamation-circle\"/>次の時間後に不達："
 
 #. module: marketing_automation
 #: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form
@@ -343,7 +343,7 @@ msgstr "リストに追加"
 #. module: marketing_automation
 #: model_terms:ir.ui.view,arch_db:marketing_automation.mailing_mailing_view_form_marketing_activity
 msgid "Advanced"
-msgstr "高度"
+msgstr "高度な設定"
 
 #. module: marketing_automation
 #. odoo-python
@@ -738,6 +738,12 @@ msgstr "エラーメッセージ"
 #: code:addons/marketing_automation/models/marketing_activity.py:0
 msgid "Error! You can't create recursive hierarchy of Activity."
 msgstr "エラー！活動の再帰階層を作成できません。"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_activity.py:0
+msgid "Error! You can't modify the hierarchy of an active Activity."
+msgstr "エラー！稼働中の活動の階層を変更することはできません。"
 
 #. module: marketing_automation
 #. odoo-python
@@ -1238,6 +1244,16 @@ msgid "Offer free catalog"
 msgstr "無料カタログを提供"
 
 #. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/mailing_mailing.py:0
+msgid ""
+"Oops! You can't retry sending emails from inside a Marketing Automation "
+"campaign."
+msgstr ""
+"おっと!マーケティングオートメーションキャンペーン内からは、メールの送信を再試"
+"行することはできません。"
+
+#. module: marketing_automation
 #: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form
 msgid "Opened"
 msgstr "開封"
@@ -1625,7 +1641,7 @@ msgstr "0から始める"
 #: model:ir.model.fields,field_description:marketing_automation.field_marketing_trace__state
 #: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_participant_view_search
 msgid "State"
-msgstr "都道府県・州"
+msgstr "ステータス"
 
 #. module: marketing_automation
 #: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_participant_view_form
@@ -1706,7 +1722,7 @@ msgstr "テンプレート"
 #. module: marketing_automation
 #: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_participant_view_form
 msgid "Test"
-msgstr "インポートテスト"
+msgstr "テスト"
 
 #. module: marketing_automation
 #: model:ir.model.fields,field_description:marketing_automation.field_marketing_participant__is_test
@@ -1722,6 +1738,12 @@ msgstr "トレースをテスト"
 #: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_view_form
 msgid "Tests"
 msgstr "テスト"
+
+#. module: marketing_automation
+#. odoo-python
+#: code:addons/marketing_automation/models/marketing_campaign.py:0
+msgid "The filter domain is using unauthorized fields."
+msgstr ""
 
 #. module: marketing_automation
 #. odoo-python
@@ -1952,12 +1974,12 @@ msgstr ""
 #. module: marketing_automation
 #: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_summary_template
 msgid "after the <strong>Mailing</strong> sent by the Activity \""
-msgstr "以下の活動により送信された<strong>メーリング</strong>後: \""
+msgstr "<strong>メーリング</strong>送信後 (活動\""
 
 #. module: marketing_automation
 #: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_summary_template
 msgid "after the <strong>beginning of the workflow</strong>,<br/>the"
-msgstr " <strong>ワークフローの始め</strong>の後、<br/>"
+msgstr "<strong>ワークフロー開始</strong>後、<br/>"
 
 #. module: marketing_automation
 #: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_summary_template
@@ -1965,8 +1987,8 @@ msgid ""
 "after the Participant <strong>clicked</strong>,<br/>on any link included in "
 "the <strong>Mailing</strong> sent by the Activity \""
 msgstr ""
-"参加者が <strong>クリックした</strong>後、<br/>以下の活動によって送信された"
-"<strong>メーリング</strong> に含まれるリンク全て: \""
+"参加者が<strong>クリック</strong>後：<br/><strong>メーリング</strong> に含ま"
+"れるいずれかのリンク (送信元の活動 \""
 
 #. module: marketing_automation
 #: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_summary_template
@@ -1983,13 +2005,12 @@ msgid ""
 "after the Participant <strong>replied</strong> to the <strong>Mailing</"
 "strong> sent by the Activity \""
 msgstr ""
-"参加者が次に <strong>回答</strong>した後: 以下の活動によって送信された"
-"<strong>メーリング</strong>:  \""
+"参加者が<strong>返信</strong>後: <strong>メーリング</strong> (送信元の活動\""
 
 #. module: marketing_automation
 #: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_summary_template
 msgid "after the execution of the Activity \""
-msgstr "以下の活動の実行後: \""
+msgstr "活動実行後: \""
 
 #. module: marketing_automation
 #: model:ir.model.fields.selection,name:marketing_automation.selection__marketing_activity__trigger_type__activity
@@ -2004,7 +2025,7 @@ msgstr "ワークフローの開始"
 #. module: marketing_automation
 #: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_summary_template
 msgid "cancelled, if"
-msgstr "されます、以下の場合:"
+msgstr "キャンセル。条件:"
 
 #. module: marketing_automation
 #: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_campaign_test_view_form
@@ -2024,15 +2045,13 @@ msgstr "例: Eコマース提案プラン"
 #. module: marketing_automation
 #: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_summary_template
 msgid "have passed since the scheduled date."
-msgstr "予定日を過ぎた"
+msgstr "予定日から経過。"
 
 #. module: marketing_automation
 #: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_summary_template
 msgid ""
 "if no link included in the <strong>Mailing</strong> sent by the Activity \""
-msgstr ""
-"以下の活動によって送信された <strong>メーリング</strong> にリンクが含まれない"
-"場合:  \""
+msgstr "リンクが<strong>メーリング</strong> に含まれない場合(送信元の活動 \""
 
 #. module: marketing_automation
 #: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_summary_template
@@ -2062,4 +2081,4 @@ msgstr "テスト参加者を作成します"
 #. module: marketing_automation
 #: model_terms:ir.ui.view,arch_db:marketing_automation.marketing_activity_summary_template
 msgid "will be"
-msgstr "は取消"
+msgstr "を"

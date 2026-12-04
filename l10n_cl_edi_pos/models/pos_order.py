@@ -61,7 +61,7 @@ class PosOrder(models.Model):
                     'l10n_cl_reference_doc_type_id': reversed_move_id.l10n_latam_document_type_id.id,
                     'reference_doc_code': reference_doc_code,
                     'reason': 'Anulación NC por aceptación con reparo (' + reversed_move_id.l10n_latam_document_number + ')',
-                    'date': move.date,
+                    'date': reversed_move_id.invoice_date,
                 })
         return move
 

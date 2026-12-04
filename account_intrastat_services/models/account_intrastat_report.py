@@ -9,6 +9,9 @@ class AccountIntrastatServicesReportHandler(models.AbstractModel):
     _inherit = 'account.intrastat.report.handler'
     _description = 'Intrastat Services Report Custom Handler'
 
+    def _get_ignored_partner_vat_prefix(self):
+        return None
+
     def _get_intrastat_report_query(self, report, options, current_groupby, query_params=None, offset=None, limit=None, warnings=None, order_by=True):
         query_params = {
             **(query_params or {}),

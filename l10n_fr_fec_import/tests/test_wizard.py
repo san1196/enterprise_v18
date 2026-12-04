@@ -515,12 +515,15 @@ class AccountTestFecImport(AccountTestInvoicingCommon):
         """
 
         self.env['res.lang']._activate_lang('fr_FR')
-        self.env['account.account'].search([('name', '=', 'Subscribed capital - uncalled')]).unlink()
+        self.env['account.chart.template']._load_translations(companies=self.env.company)
         self._attach_file_to_wizard(test_content, self.wizard)
         self.wizard._import_files(['account.account', 'account.journal', 'res.partner', 'account.move'])
-        account = self.env['account.account'].search([('name', '=', 'Capital')]).with_context(lang="fr_FR")
 
-        self.assertEqual(account.name, 'Capital souscrit - non appelé')
+        fec_account = self.env['account.account'].search([('name', '=', 'Capital')]).with_context(lang="fr_FR")
+        self.assertEqual(fec_account.name, 'Capital')
+
+        standard_account = self.env['account.account'].search([('name', '=', 'Subscribed capital - uncalled'), ('company_ids', 'in', self.env.company.id)]).with_context(lang="fr_FR")
+        self.assertEqual(standard_account.name, 'Capital souscrit - non appelé')
 
     def test_currency_rounding_with_decimal_values(self):
         """

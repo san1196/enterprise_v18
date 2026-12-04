@@ -5,7 +5,7 @@
 # Translators:
 # Martin Trigaux, 2024
 # Wil Odoo, 2025
-# Alina Lisnenko <alina.lisnenko@erp.co.ua>, 2025
+# Alina Lisnenko <alina.lisnenko@erp.co.ua>, 2025, 2026.
 # Weblate <noreply-mt-weblate@weblate.org>, 2025, 2026.
 # Yana Bystrytska <yana.bystrytska@erp.co.ua>, 2026.
 # Odoo Translation Bot <c3p@odoo.com>, 2026.
@@ -13,8 +13,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-24 17:38+0000\n"
-"PO-Revision-Date: 2026-04-25 18:00+0000\n"
+"POT-Creation-Date: 2026-07-31 17:39+0000\n"
+"PO-Revision-Date: 2026-11-11 18:33+0000\n"
 "Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Ukrainian <https://translate.odoo.com/projects/odoo-18/"
 "website/uk/>\n"
@@ -26,7 +26,7 @@ msgstr ""
 "? 0 : n % 1 == 0 && n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > "
 "14) ? 1 : n % 1 == 0 && (n % 10 ==0 || (n % 10 >=5 && n % 10 <=9) || (n % "
 "100 >=11 && n % 100 <=14 )) ? 2: 3);\n"
-"X-Generator: Weblate 5.17\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: website
 #. odoo-javascript
@@ -731,8 +731,8 @@ msgid ""
 "<i class=\"fa fa-1x fa-fw fa-envelope me-2\"/"
 "><span>info@yourcompany.example.com</span>"
 msgstr ""
-"<i class=\"fa fa-1x fa-fw fa-envelope me-2\"/"
-"><span>info@yourcompany.example.com</span>"
+"<i class=\"fa fa-1x fa-fw fa-envelope me-2\"/><span>"
+"info@yourcompany.example.com</span>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.template_footer_call_to_action
@@ -970,8 +970,8 @@ msgid ""
 "<i class=\"fa fa-phone fa-fw me-2\"/><span class=\"o_force_ltr\">+1 "
 "555-555-5556</span>"
 msgstr ""
-"<i class=\"fa fa-phone fa-fw me-2\"/><span class=\"o_force_ltr\">+1 "
-"555-555-5556</span>"
+"<i class=\"fa fa-phone fa-fw me-2\"/><span class=\"o_force_ltr\">+1 555-555-"
+"5556</span>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_comparisons
@@ -1154,8 +1154,8 @@ msgstr ""
 "                        Онлайн повернення протягом 30 днів\n"
 "                    </small>\n"
 "                    <small class=\"d-flex align-items-center\">\n"
-"                        <i class=\"fa fa-1x fa-fw fa-truck fa-stack me-1\"/"
-">\n"
+"                        <i class=\"fa fa-1x fa-fw fa-truck fa-stack me-1\"/>"
+"\n"
 "                        Стандартна доставка\n"
 "                    </small>"
 
@@ -2368,7 +2368,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/website/static/src/xml/website.editor.xml:0
 msgid "Add a Custom Font"
-msgstr ""
+msgstr "Додати власний шрифт"
 
 #. module: website
 #. odoo-javascript
@@ -3120,7 +3120,7 @@ msgstr "Сумки"
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_product_list
 msgid "Balanced"
-msgstr ""
+msgstr "Збалансований"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.snippets
@@ -4096,7 +4096,7 @@ msgstr "Колір"
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_map_options
 msgid "Color Filter"
-msgstr ""
+msgstr "Кольоровий фільтр"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.snippet_options
@@ -4297,7 +4297,7 @@ msgstr ""
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.snippets
 msgid "Contact Info"
-msgstr ""
+msgstr "Контактна інформація"
 
 #. module: website
 #. odoo-python
@@ -4743,7 +4743,7 @@ msgstr ""
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.snippets
 msgid "Custom Inner Content"
-msgstr ""
+msgstr "Власний внутрішній вміст"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.snippet_options
@@ -5039,8 +5039,8 @@ msgid ""
 "message. Click on the picture to change its <em>rounded corner</em> style."
 msgstr ""
 "Видаліть вищезгадане зображення або замініть його малюнком, який ілюструє "
-"ваше повідомлення. Натисніть на зображення, щоби змінити його стиль "
-"<em>заокруглення кутів</em>."
+"ваше повідомлення. Натисніть на зображення, щоби змінити його стиль <em>"
+"заокруглення кутів</em>."
 
 #. module: website
 #. odoo-javascript
@@ -7086,6 +7086,14 @@ msgid "Google Maps API Key"
 msgstr "Ключ API Google Maps"
 
 #. module: website
+#. odoo-javascript
+#: code:addons/website/static/src/js/editor/snippets.editor.js:0
+msgid ""
+"Google Maps configuration has changed. Please reload the page for changes to "
+"take effect."
+msgstr ""
+
+#. module: website
 #: model:ir.model.fields,field_description:website.field_res_config_settings__has_google_search_console
 #: model:ir.model.fields,field_description:website.field_website__google_search_console
 msgid "Google Search Console"
@@ -7688,8 +7696,7 @@ msgstr ""
 #. module: website
 #: model:ir.model.fields,help:website.field_website__specific_user_account
 msgid "If True, new accounts will be associated to the current website"
-msgstr ""
-"Якщо Вірно, нові облікові записи будуть пов’язані з поточним веб-сайтом"
+msgstr "Якщо Вірно, нові облікові записи будуть пов’язані з поточним веб-сайтом"
 
 #. module: website
 #: model:ir.model.fields,help:website.field_website_configurator_feature__menu_sequence
@@ -7701,8 +7708,8 @@ msgstr "Якщо встановлено, для цієї функції буде
 msgid ""
 "If set, add the menu as a second level menu, as a child of \"Company\" menu."
 msgstr ""
-"Якщо встановлено, додайте меню як меню другого рівня, як дочірнє меню "
-"«Компанія»."
+"Якщо встановлено, додайте меню як меню другого рівня, як дочірнє меню «"
+"Компанія»."
 
 #. module: website
 #: model:ir.model.fields,help:website.field_res_config_settings__social_default_image
@@ -9372,8 +9379,7 @@ msgstr "Відео медіа"
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_three_columns_menu
 msgid "Mediterranean buffet of starters, main dishes and desserts"
-msgstr ""
-"Середземноморський шведський стіл із закусок, основних страв і десертів"
+msgstr "Середземноморський шведський стіл із закусок, основних страв і десертів"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_alert_options
@@ -11159,8 +11165,8 @@ msgstr "Заповнювач"
 #. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/xml/website.editor.xml:0
-msgid "Places API"
-msgstr "API місць"
+msgid "Places API (NEW)"
+msgstr ""
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_countdown_options
@@ -11401,7 +11407,7 @@ msgstr ""
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_image_frame
 msgid "Product highlight"
-msgstr ""
+msgstr "Виділення товару"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.footer_custom
@@ -11859,7 +11865,7 @@ msgstr "Вилучити"
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_card_options
 msgid "Remove Cover"
-msgstr ""
+msgstr "Вилучити обкладинку"
 
 #. module: website
 #. odoo-javascript
@@ -12363,7 +12369,7 @@ msgstr "Другорядний стиль"
 #: code:addons/website/static/src/snippets/s_countdown/000.js:0
 #: model_terms:ir.ui.view,arch_db:website.s_countdown
 msgid "Seconds"
-msgstr "Другорядні"
+msgstr "Секунди"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_dynamic_snippet_options_template
@@ -13310,7 +13316,7 @@ msgstr "Системні шрифти"
 #. odoo-javascript
 #: code:addons/website/static/src/components/dialog/seo.xml:0
 msgid "T"
-msgstr ""
+msgstr "T"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_mega_menu_menus_logos
@@ -13939,8 +13945,8 @@ msgid ""
 "to (soft) reset a broken view."
 msgstr ""
 "Поле збереже поточне `arch_db` перед записом на ньому.\n"
-"                                                                         Корисно "
-"для (м'якого) скидання перерваного перегляду."
+"                                                                         "
+"Корисно для (м'якого) скидання перерваного перегляду."
 
 #. module: website
 #. odoo-javascript
@@ -15981,7 +15987,7 @@ msgstr "X"
 #. module: website
 #: model:ir.model.fields,field_description:website.field_website__social_twitter
 msgid "X Account"
-msgstr ""
+msgstr "Обліковий запис X"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.snippet_options
@@ -16152,8 +16158,8 @@ msgid ""
 "because you did not provide both a filter and a template to use.<br/>"
 msgstr ""
 "Ваш динамічний сніппет буде відображено тут... Це повідомлення "
-"відображається, оскільки ви не надали ні фільтр, ні шаблон для використання."
-"<br/>"
+"відображається, оскільки ви не надали ні фільтр, ні шаблон для "
+"використання.<br/>"
 
 #. module: website
 #. odoo-javascript
@@ -17271,6 +17277,9 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:website.s_key_benefits
 msgid "✽  What We Offer"
 msgstr ""
+
+#~ msgid "Places API"
+#~ msgstr "API місць"
 
 #~ msgid "$12.00"
 #~ msgstr "$12.00"

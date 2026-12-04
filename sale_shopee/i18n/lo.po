@@ -1,19 +1,24 @@
 # Translation of Odoo Server.
 # This file contains the translation of the following modules:
-# 	* sale_shopee
+# * sale_shopee
 #
+# Weblate <noreply-mt-weblate@weblate.org>, 2026.
+# Bone NI <bounkirdni@gmail.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-12-29 18:45+0000\n"
-"PO-Revision-Date: 2025-12-29 18:45+0000\n"
-"Last-Translator: \n"
-"Language-Team: \n"
+"PO-Revision-Date: 2026-05-20 23:47+0000\n"
+"Last-Translator: Bone NI <bounkirdni@gmail.com>\n"
+"Language-Team: Lao <https://translate.odoo.com/projects/odoo-18/sale_shopee/"
+"lo/>\n"
+"Language: lo\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: \n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 5.17\n"
 
 #. module: sale_shopee
 #: model:mail.template,body_html:sale_shopee.order_sync_failure
@@ -34,6 +39,27 @@ msgid ""
 "            </div>\n"
 "        "
 msgstr ""
+"<div>\n"
+"                <p>ການເຊື່ອມໂຍງຂໍ້ມູນຂອງລາຍການສັ່ງຊື້ Shopee ດ້ວຍລະຫັດອ້າງອີງ <t t-"
+"out=\"ctx.get('shopee_order_ref') or ''\">REF</t> ພົບຂໍ້ຜິດພາດ ແລະ ບໍ່ສຳເລັດ.</p>\n"
+"                <p>ນອກຈາກວ່າລາຍການສັ່ງຊື້ຈະຖືກຍົກເລີກໃນ Shopee, ຈະບໍ່ມີການພະຍາຍາມເຊື່ອມໂຍງ"
+"ຂໍ້ມູນຄືນໃໝ່.</p>\n"
+"                <p>ເພື່ອຕັ້ງກຳນົດເວລາການພະຍາຍາມເຊື່ອມໂຍງຂໍ້ມູນໃໝ່, ໃຫ້ປະຕິບັດຕາມຂັ້ນຕອນດັ່ງນີ້:\n"
+"                    </p><ol>\n"
+"                        <li>ເຂົ້າໄປທີ່ ເຄື່ອງມືນັກພັດທະນາ (Developer Tools).</li>\n"
+"                        <li>ເປີດຟອມຂອງຮ້ານຄ້າ Shopee ທີ່ລາຍການສັ່ງຊື້ຖືກສ້າງຂຶ້ນ.</li>\n"
+"                        <li>ໄປທີ່ແຖບ ການຕິດຕາມລາຍການສັ່ງຊື້ (Order Follow-up).</li>"
+"\n"
+"                        <li>ກຳນົດວັນທີໃຫ້ກັບ <em>ວັນທີເຊື່ອມໂຍງລາຍການສັ່ງຊື້ຫຼ້າສຸດ</em> ໃຫ້ເປັ"
+"ນວັນທີກ່ອນການອັບເດດສະຖານະຫຼ້າສຸດຂອງລາຍການສັ່ງຊື້.</li>\n"
+"                        <li>ບັນທຶກການປ່ຽນແປງ ແລະ ຄລິກໃສ່ປຸ່ມ <em>ຊິ້ງຂໍ້ມູນລາຍການສັ່ງຊື້ "
+"(SYNC ORDERS)</em>.</li>\n"
+"                    </ol>\n"
+"                \n"
+"                <p>ຖ້າຫາກບັນຫາຍັງຄົງມີຢູ່, ກະລຸນາຕິດຕໍ່ <a href=\"https://www.odoo.com/"
+"help/\">ຝ່າຍຊ່ວຍເຫຼືອ Odoo</a>.</p>\n"
+"            </div>\n"
+"        "
 
 #. module: sale_shopee
 #: model_terms:ir.ui.view,arch_db:sale_shopee.shopee_shop_view_form
@@ -41,6 +67,9 @@ msgid ""
 "<strong>Warning:</strong>\n"
 "                    Shop authorization is expired. Please re-authorize the shop in the Shopee Account page."
 msgstr ""
+"<strong>ຄຳເຕືອນ:</strong>\n"
+"                    ການອະນຸຍາດຮ້ານຄ້າໝົດອາຍຸແລ້ວ. ກະລຸນາຢືນຢັນສິດຮ້ານຄ້າຄືນໃໝ່ໃນໜ້າບັນຊີ "
+"Shopee."
 
 #. module: sale_shopee
 #: model_terms:ir.ui.view,arch_db:sale_shopee.shopee_shop_view_form
@@ -48,6 +77,9 @@ msgid ""
 "<strong>Warning:</strong>\n"
 "                    Shop authorization will expire soon. Re-authorize the shop in the Shopee Account page."
 msgstr ""
+"<strong>ຄຳເຕືອນ:</strong>\n"
+"                    ການອະນຸຍາດຮ້ານຄ້າໃກ້ຈະໝົດອາຍຸແລ້ວ. ກະລຸນາຢືນຢັນສິດຮ້ານຄ້າຄືນໃໝ່ໃນໜ້າບັນຊີ "
+"Shopee."
 
 #. module: sale_shopee
 #: model:mail.template,body_html:sale_shopee.picking_sync_failure
@@ -107,6 +139,68 @@ msgid ""
 "            </div>\n"
 "        </body>"
 msgstr ""
+"<style>\n"
+"                .shopee_table {\n"
+"                    width: 100%;\n"
+"                    max-width: 900px;\n"
+"                    border-collapse: collapse;\n"
+"                }\n"
+"\n"
+"                .shopee_table th,\n"
+"                .shopee_table td {\n"
+"                    border: 1px solid #888;\n"
+"                }\n"
+"\n"
+"                .shopee_table th {\n"
+"                    white-space: nowrap;\n"
+"                }\n"
+"\n"
+"                .shopee_table thead th {\n"
+"                    padding: 0.5em 0.5em;\n"
+"                    text-align: center;\n"
+"                    border-bottom: 1px solid #888;\n"
+"                }\n"
+"\n"
+"                .shopee_table tbody th,\n"
+"                .shopee_table tbody td {\n"
+"                    padding: 0.5em 0.5em 1em;\n"
+"                    vertical-align: top;\n"
+"                }\n"
+"            </style>\n"
+"            <body><div>\n"
+"                <p>ການເຊື່ອມໂຍງຂໍ້ມູນສະຫຼາກການສົ່ງເຄື່ອງຂອງ Shopee ພົບຂໍ້ຜິດພາດບາງຢ່າງ ແລະ ບໍ່"
+"ສຳເລັດ.</p>\n"
+"                <p>ກະລຸນາແກ້ໄຂບັນຫາກ່ອນທີ່ຈະຊິ້ງຂໍ້ມູນການເບີກສິນຄ້າດ້ວຍຕົນເອງອີກຄັ້ງ, ເພາະຈະບໍ່ມີກາ"
+"ນພະຍາຍາມເຊື່ອມໂຍງຂໍ້ມູນອັດຕະໂນມັດຄືນໃໝ່.</p>\n"
+"                <p>ນີ້ແມ່ນຂໍ້ຜິດພາດທີ່ສົ່ງມາຈາກ Shopee: </p>\n"
+"                <table class=\"shopee_table\">\n"
+"                    <thead>\n"
+"                        <tr>\n"
+"                            <th>ລະຫັດອ້າງອີງການເບີກສິນຄ້າແບບຊຸດ</th>\n"
+"                            <th>ຂໍ້ຄວາມ</th>\n"
+"                        </tr>\n"
+"                    </thead>\n"
+"                    <tbody>\n"
+"                        <tr t-foreach=\"ctx.get('error_messages')\" t-"
+"as=\"error\">\n"
+"                            <th><t t-out=\"error['batch_picking_refs']\"/></"
+"th>\n"
+"                            <td>\n"
+"                                <t t-if=\"error['message']\" t-"
+"out=\"error['message']\"/>\n"
+"                                <t t-else=\"\">ເກີດຂໍ້ຜິດພາດທີ່ບໍ່ຮູ້ຈັກໃນລະຫວ່າງການເຊື່ອມໂ"
+"ຍງຂໍ້ມູນກັບ Shopee.\n"
+"                                    ຂໍອະໄພ, ທ່ານຈຳເປັນຕ້ອງກວດສອບສະຖານະຂອງລາຍການສັ່ງ"
+"ຊື້ດ້ວຍຕົນເອງວ່າຖືກຕ້ອງຫຼືບໍ່.\n"
+"                                    ຖ້າຫາກບັນຫາຍັງຄົງມີຢູ່, ກະລຸນາຕິດຕໍ່ <a "
+"href=\"https://www.odoo.com/help/\">ຝ່າຍຊ່ວຍເຫຼືອ Odoo </a>.\n"
+"                                </t>\n"
+"                            </td>\n"
+"                        </tr>\n"
+"                    </tbody>\n"
+"                </table>\n"
+"            </div>\n"
+"        </body>"
 
 #. module: sale_shopee
 #: model:mail.template,body_html:sale_shopee.inventory_sync_failure
@@ -167,26 +261,89 @@ msgid ""
 "            </div>\n"
 "        </body>"
 msgstr ""
+"<style>\n"
+"                .shopee_table {\n"
+"                    width: 100%;\n"
+"                    max-width: 900px;\n"
+"                    border-collapse: collapse;\n"
+"                }\n"
+"\n"
+"                .shopee_table th,\n"
+"                .shopee_table td {\n"
+"                    border: 1px solid #888;\n"
+"                }\n"
+"\n"
+"                .shopee_table th {\n"
+"                    white-space: nowrap;\n"
+"                }\n"
+"\n"
+"                .shopee_table thead th {\n"
+"                    padding: 0.5em 0.5em;\n"
+"                    text-align: center;\n"
+"                    border-bottom: 1px solid #888;\n"
+"                }\n"
+"\n"
+"                .shopee_table tbody th,\n"
+"                .shopee_table tbody td {\n"
+"                    padding: 0.5em 0.5em 1em;\n"
+"                    vertical-align: top;\n"
+"                }\n"
+"            </style>\n"
+"            <body><div>\n"
+"                <p>ການເຊື່ອມໂຍງຂໍ້ມູນສາງສິນຄ້າສຳລັບຮ້ານຄ້າ Shopee\n"
+"                    <b><t t-out=\"ctx.get('shopee_shop') or ''\">REF</t></b>"
+"\n"
+"                    ພົບຂໍ້ຜິດພາດບາງຢ່າງ ແລະ ບໍ່ສຳເລັດ.</p>\n"
+"                <p>ນີ້ແມ່ນຂໍ້ຜິດພາດທີ່ສົ່ງມາຈາກ Shopee: </p>\n"
+"                <table class=\"shopee_table\">\n"
+"                    <thead>\n"
+"                        <tr>\n"
+"                            <th>ລະຫັດສິນຄ້າ Shopee</th>\n"
+"                            <th>ຂໍ້ຄວາມ</th>\n"
+"                        </tr>\n"
+"                    </thead>\n"
+"                    <tbody>\n"
+"                        <tr t-foreach=\"ctx.get('error_messages')\" t-"
+"as=\"error\">\n"
+"                            <th><t t-out=\"error['item_identifier']\"/></th>"
+"\n"
+"                            <td>\n"
+"                                <t t-if=\"error['message']\" t-"
+"out=\"error['message']\"/>\n"
+"                                <t t-else=\"\">ເກີດຂໍ້ຜິດພາດທີ່ບໍ່ຮູ້ຈັກໃນລະຫວ່າງການເຊື່ອມໂ"
+"ຍງຂໍ້ມູນກັບ Shopee.\n"
+"                                    ຂໍອະໄພ, ທ່ານຈຳເປັນຕ້ອງກວດສອບຈຳນວນສິນຄ້າທີ່ພ້ອມຂາຍດ້"
+"ວຍຕົນເອງວ່າຖືກຕ້ອງຫຼືບໍ່.\n"
+"                                    ຖ້າຫາກບັນຫາຍັງຄົງມີຢູ່, ກະລຸນາຕິດຕໍ່ <a "
+"href=\"https://www.odoo.com/help/\">ຝ່າຍຊ່ວຍເຫຼືອ Odoo </a>.\n"
+"                                </t>\n"
+"                            </td>\n"
+"                        </tr>\n"
+"                    </tbody>\n"
+"                </table>\n"
+"            </div>\n"
+"        </body>"
 
 #. module: sale_shopee
 #: model:ir.model.fields,field_description:sale_shopee.field_shopee_account__api_endpoint
 msgid "API Endpoint"
-msgstr ""
+msgstr "ຈຸດເຊື່ອມຕໍ່ API"
 
 #. module: sale_shopee
 #: model:ir.model.fields,field_description:sale_shopee.field_shopee_shop__access_token
 msgid "Access Token"
-msgstr ""
+msgstr "ໂທເຄັນການເຂົ້າເຖິງ"
 
 #. module: sale_shopee
 #: model:ir.model.fields,field_description:sale_shopee.field_shopee_shop__access_token_expiration_date
 msgid "Access Token Expiration Date"
-msgstr ""
+msgstr "ວັນໝົດອາຍຸໂທເຄັນການເຂົ້າເຖິງ"
 
 #. module: sale_shopee
 #: model:ir.model.fields,help:sale_shopee.field_shopee_shop__access_token
 msgid "Access Token expires in 4 hours and is used to access the Shopee API."
 msgstr ""
+"ໂທເຄັນການເຂົ້າເຖິງຈະໝົດອາຍຸໃນ 4 ຊົ່ວໂມງ ແລະ ຖືກນຳໃຊ້ເພື່ອເຂົ້າເຖິງ Shopee API."
 
 #. module: sale_shopee
 #: model:ir.model.fields,help:sale_shopee.field_shopee_shop__access_token_expiration_date
@@ -194,45 +351,46 @@ msgid ""
 "Access token expiration date. Computed using the expires_in returned by "
 "Shopee."
 msgstr ""
+"ວັນໝົດອາຍຸຂອງໂທເຄັນການເຂົ້າເຖິງ. ຄຳນວນໂດຍໃຊ້ expires_in ທີ່ສົ່ງຄືນມາຈາກ Shopee."
 
 #. module: sale_shopee
 #: model_terms:ir.ui.view,arch_db:sale_shopee.shopee_account_view_form
 msgid "Account Name"
-msgstr ""
+msgstr "ຊື່ບັນຊີ"
 
 #. module: sale_shopee
 #: model:ir.ui.menu,name:sale_shopee.accounts_menu
 msgid "Accounts"
-msgstr ""
+msgstr "ບັນຊີ"
 
 #. module: sale_shopee
 #: model:ir.model.fields,field_description:sale_shopee.field_shopee_shop__active
 #: model:ir.model.fields.selection,name:sale_shopee.selection__shopee_shop__status__active
 #: model_terms:ir.ui.view,arch_db:sale_shopee.shopee_shop_view_search
 msgid "Active"
-msgstr ""
+msgstr "ເປີດໃຊ້ງານ"
 
 #. module: sale_shopee
 #. odoo-python
 #: code:addons/sale_shopee/models/shopee_shop.py:0
 msgid "Add-on Deal Main"
-msgstr ""
+msgstr "ຂໍ້ສະເໜີເສີມຫຼັກ (Add-on Deal Main)"
 
 #. module: sale_shopee
 #. odoo-python
 #: code:addons/sale_shopee/models/shopee_shop.py:0
 msgid "Add-on Deal Sub"
-msgstr ""
+msgstr "ຂໍ້ສະເໜີເສີມຍ່ອຍ (Add-on Deal Sub)"
 
 #. module: sale_shopee
 #: model:ir.model.fields,field_description:sale_shopee.field_shopee_account__company_ids
 msgid "Allowed Company"
-msgstr ""
+msgstr "ບໍລິສັດທີ່ໄດ້ຮັບອະນຸຍາດ"
 
 #. module: sale_shopee
 #: model_terms:ir.ui.view,arch_db:sale_shopee.shopee_shop_view_form
 msgid "Archived"
-msgstr ""
+msgstr "ເກັບຖາວອນ"
 
 #. module: sale_shopee
 #. odoo-python
@@ -242,6 +400,10 @@ msgid ""
 "\n"
 "%(error_message)s"
 msgstr ""
+"ທີ່ຮ້ານຄ້າ - %(shop_name)s, ເກີດຂໍ້ຜິດພາດ %(error_code)s ໃນລະຫວ່າງການດຳເນີນການ %"
+"(operation)s ເມື່ອຕິດຕໍ່ກັບ Shopee API. Shopee ສົ່ງຂໍ້ຄວາມມາວ່າ:\n"
+"\n"
+"%(error_message)s"
 
 #. module: sale_shopee
 #. odoo-python
@@ -251,6 +413,10 @@ msgid ""
 "\n"
 "%(error_message)s"
 msgstr ""
+"ທີ່ຮ້ານຄ້າ - %(shop_name)s, ເກີດຂໍ້ຜິດພາດ %(error_code)s ໃນລະຫວ່າງການດຳເນີນການ %"
+"(operation)s ເມື່ອຕິດຕໍ່ກັບ Shopee API:\n"
+"\n"
+"%(error_message)s"
 
 #. module: sale_shopee
 #. odoo-python
@@ -259,122 +425,124 @@ msgid ""
 "Authorization Code is required to request an Access Token. Please authorize "
 "the connection first."
 msgstr ""
+"ຕ້ອງມີລະຫັດການອະນຸຍາດ (Authorization Code) ເພື່ອຂໍໂທເຄັນການເຂົ້າເຖິງ. ກະລຸນາຢືນຢັນສິດການເຊື່ອມ"
+"ຕໍ່ກ່ອນ."
 
 #. module: sale_shopee
 #: model:ir.model.fields,field_description:sale_shopee.field_shopee_shop__authorization_expiration_date
 msgid "Authorization Expiration Date"
-msgstr ""
+msgstr "ວັນໝົດອາຍຸການອະນຸຍາດ"
 
 #. module: sale_shopee
 #: model:ir.model.fields,field_description:sale_shopee.field_shopee_shop__authorization_remaining_days
 msgid "Authorization Remaining Days"
-msgstr ""
+msgstr "ຈຳນວນວັນທີ່ເຫຼືອຂອງການອະນຸຍາດ"
 
 #. module: sale_shopee
 #: model_terms:ir.ui.view,arch_db:sale_shopee.shopee_account_view_form
 msgid "Authorize Shop"
-msgstr ""
+msgstr "ອະນຸຍາດຮ້ານຄ້າ"
 
 #. module: sale_shopee
 #. odoo-python
 #: code:addons/sale_shopee/models/shopee_shop.py:0
 msgid "Bundle Deal"
-msgstr ""
+msgstr "ຂໍ້ສະເໜີແບບຊຸດ (Bundle Deal)"
 
 #. module: sale_shopee
 #: model_terms:ir.ui.view,arch_db:sale_shopee.quick_create_account_form
 msgid "Cancel"
-msgstr ""
+msgstr "ຍົກເລີກ"
 
 #. module: sale_shopee
 #: model:ir.model.fields.selection,name:sale_shopee.selection__sale_order__shopee_delivery_status__cancelled
 msgid "Cancelled"
-msgstr ""
+msgstr "ຍົກເລີກແລ້ວ"
 
 #. module: sale_shopee
 #: model_terms:ir.ui.view,arch_db:sale_shopee.picking_view_form
 msgid "Cancelled on Shopee"
-msgstr ""
+msgstr "ຍົກເລີກໃນ Shopee ແລ້ວ"
 
 #. module: sale_shopee
 #. odoo-python
 #: code:addons/sale_shopee/models/shopee_account.py:0
 msgid "Changing API endpoint will reset the authorization of the shops."
-msgstr ""
+msgstr "ການປ່ຽນແປງຈຸດເຊື່ອມຕໍ່ API ຈະເປັນການຣີເຊັດການອະນຸຍາດຂອງຮ້ານຄ້າ."
 
 #. module: sale_shopee
 #. odoo-python
 #: code:addons/sale_shopee/models/shopee_shop.py:0
 msgid "Changing the company of a Shopee shop is not allowed."
-msgstr ""
+msgstr "ບໍ່ອະນຸຍາດໃຫ້ປ່ຽນບໍລິສັດຂອງຮ້ານຄ້າ Shopee."
 
 #. module: sale_shopee
 #: model:ir.model.fields,field_description:sale_shopee.field_shopee_item__company_id
 #: model:ir.model.fields,field_description:sale_shopee.field_shopee_shop__company_id
 msgid "Company"
-msgstr ""
+msgstr "ບໍລິສັດ"
 
 #. module: sale_shopee
 #: model:ir.model,name:sale_shopee.model_res_partner
 msgid "Contact"
-msgstr ""
+msgstr "ຜູ້ຕິດຕໍ່"
 
 #. module: sale_shopee
 #. odoo-python
 #: code:addons/sale_shopee/controllers/onboarding.py:0
 msgid "Could not find Shopee account with id %(account)s"
-msgstr ""
+msgstr "ບໍ່ພົບບັນຊີ Shopee ທີ່ມີລະຫັດ %(account)s"
 
 #. module: sale_shopee
 #: model:ir.actions.act_window,name:sale_shopee.quick_create_account_action
 msgid "Create Shopee Accounts"
-msgstr ""
+msgstr "ສ້າງບັນຊີ Shopee"
 
 #. module: sale_shopee
 #: model:ir.model.fields,field_description:sale_shopee.field_shopee_account__create_uid
 #: model:ir.model.fields,field_description:sale_shopee.field_shopee_item__create_uid
 #: model:ir.model.fields,field_description:sale_shopee.field_shopee_shop__create_uid
 msgid "Created by"
-msgstr ""
+msgstr "ສ້າງໂດຍ"
 
 #. module: sale_shopee
 #: model:ir.model.fields,field_description:sale_shopee.field_shopee_account__create_date
 #: model:ir.model.fields,field_description:sale_shopee.field_shopee_item__create_date
 #: model:ir.model.fields,field_description:sale_shopee.field_shopee_shop__create_date
 msgid "Created on"
-msgstr ""
+msgstr "ສ້າງເມື່ອ"
 
 #. module: sale_shopee
 #: model_terms:ir.ui.view,arch_db:sale_shopee.shopee_account_view_form
 msgid "Credentials"
-msgstr ""
+msgstr "ຂໍ້ມູນປະຈຳຕົວ"
 
 #. module: sale_shopee
 #: model_terms:ir.ui.view,arch_db:sale_shopee.shopee_shop_view_form
 msgid "Days"
-msgstr ""
+msgstr "ວັນ"
 
 #. module: sale_shopee
 #: model:ir.model.fields,field_description:sale_shopee.field_shopee_shop__team_id
 msgid "Default Sales Team"
-msgstr ""
+msgstr "ທີມຂາຍເລີ່ມຕົ້ນ"
 
 #. module: sale_shopee
 #: model:ir.model.fields,field_description:sale_shopee.field_shopee_shop__user_id
 msgid "Default Salesperson"
-msgstr ""
+msgstr "ພະນັກງານຂາຍເລີ່ມຕົ້ນ"
 
 #. module: sale_shopee
 #: model:ir.model.fields,field_description:sale_shopee.field_shopee_account__display_name
 #: model:ir.model.fields,field_description:sale_shopee.field_shopee_item__display_name
 #: model:ir.model.fields,field_description:sale_shopee.field_shopee_shop__display_name
 msgid "Display Name"
-msgstr ""
+msgstr "ຊື່ທີ່ສະແດງ"
 
 #. module: sale_shopee
 #: model:ir.model.fields.selection,name:sale_shopee.selection__shopee_shop__status__error
 msgid "Error"
-msgstr ""
+msgstr "ຂໍ້ຜິດພາດ"
 
 #. module: sale_shopee
 #: model:ir.model.fields,help:sale_shopee.field_shopee_shop__authorization_expiration_date
@@ -383,16 +551,17 @@ msgid ""
 "Shopee shop authorization on Shopee Account view. Once expired, the user "
 "must re-authorize the connection on Shopee Account view."
 msgstr ""
+"ວັນໝົດອາຍຸການອະນຸຍາດຂອງຮ້ານຄ້າ. ເມື່ອໝົດອາຍຸແລ້ວ, ຜູ້ໃຊ້ຕ້ອງຢືນຢັນສິດການເຊື່ອມຕໍ່ໃໝ່ໃນໜ້າບັນຊີ Shopee."
 
 #. module: sale_shopee
 #: model:ir.model.fields,field_description:sale_shopee.field_shopee_shop__fbs_location_id
 msgid "FBS Stock Location"
-msgstr ""
+msgstr "ສະຖານທີ່ສາງ FBS"
 
 #. module: sale_shopee
 #: model:ir.model.fields.selection,name:sale_shopee.selection__stock_picking__shopee_label_status__failed
 msgid "Failed"
-msgstr ""
+msgstr "ລົ້ມເຫຼວ"
 
 #. module: sale_shopee
 #. odoo-python
@@ -403,70 +572,74 @@ msgid ""
 "\n"
 "One of the following input could be incorrect: Partner ID, Partner Key, or API Endpoint."
 msgstr ""
+"ບໍ່ສາມາດອະນຸຍາດຮ້ານຄ້າໄດ້ເນື່ອງຈາກຂໍ້ຜິດພາດດັ່ງນີ້:\n"
+"- %(message)s\n"
+"\n"
+"ຂໍ້ມູນໃດໜຶ່ງຕໍ່ໄປນີ້ອາດຈະບໍ່ຖືກຕ້ອງ: Partner ID, Partner Key, ຫຼື API Endpoint."
 
 #. module: sale_shopee
 #: model:ir.actions.server,name:sale_shopee.action_fetch_shipping_label
 msgid "Fetch Shipping Label"
-msgstr ""
+msgstr "ດຶງຂໍ້ມູນສະຫຼາກການສົ່ງເຄື່ອງ"
 
 #. module: sale_shopee
 #: model_terms:ir.ui.view,arch_db:sale_shopee.shopee_shop_view_form
 msgid "Fetch Shipping Labels"
-msgstr ""
+msgstr "ດຶງຂໍ້ມູນສະຫຼາກການສົ່ງເຄື່ອງ"
 
 #. module: sale_shopee
 #: model_terms:ir.ui.view,arch_db:sale_shopee.picking_view_form
 msgid "Fetch Shopee Label"
-msgstr ""
+msgstr "ດຶງຂໍ້ມູນສະຫຼາກ Shopee"
 
 #. module: sale_shopee
 #. odoo-python
 #: code:addons/sale_shopee/models/shopee_shop.py:0
 msgid "Flash Sale"
-msgstr ""
+msgstr "ແຟລຊເຊວ (Flash Sale)"
 
 #. module: sale_shopee
 #: model_terms:ir.ui.view,arch_db:sale_shopee.view_order_form
 msgid "Fulfilled by Cross Border Seller"
-msgstr ""
+msgstr "ດຳເນີນການໂດຍຜູ້ຂາຍຂ້າມພົມແດນ"
 
 #. module: sale_shopee
 #: model_terms:ir.ui.view,arch_db:sale_shopee.view_order_form
 msgid "Fulfilled by Merchant"
-msgstr ""
+msgstr "ດຳເນີນການໂດຍຜູ້ຂາຍ"
 
 #. module: sale_shopee
 #: model_terms:ir.ui.view,arch_db:sale_shopee.view_order_form
 msgid "Fulfilled by Shopee"
-msgstr ""
+msgstr "ດຳເນີນການໂດຍ Shopee"
 
 #. module: sale_shopee
 #: model:ir.model.fields.selection,name:sale_shopee.selection__sale_order__shopee_fulfillment_type__hybrid
 msgid "Fulfillment by Cross Border Seller"
-msgstr ""
+msgstr "ການດຳເນີນການໂດຍຜູ້ຂາຍຂ້າມພົມແດນ"
 
 #. module: sale_shopee
 #: model:ir.model.fields.selection,name:sale_shopee.selection__sale_order__shopee_fulfillment_type__fbm
 msgid "Fulfillment by Merchant"
-msgstr ""
+msgstr "ການດຳເນີນການໂດຍຜູ້ຂາຍ"
 
 #. module: sale_shopee
 #: model:ir.model.fields.selection,name:sale_shopee.selection__sale_order__shopee_fulfillment_type__fbs
 msgid "Fulfillment by Shopee"
-msgstr ""
+msgstr "ການດຳເນີນການໂດຍ Shopee"
 
 #. module: sale_shopee
 #: model:ir.model.fields,field_description:sale_shopee.field_shopee_account__id
 #: model:ir.model.fields,field_description:sale_shopee.field_shopee_item__id
 #: model:ir.model.fields,field_description:sale_shopee.field_shopee_shop__id
 msgid "ID"
-msgstr ""
+msgstr "ລະຫັດ"
 
 #. module: sale_shopee
 #: model:ir.model.fields,help:sale_shopee.field_shopee_shop__active
 msgid ""
 "If made inactive, this account will no longer be synchronized with Shopee."
-msgstr ""
+msgstr "ຖ້າປິດການໃຊ້ງານ, ບັນຊີນີ້ຈະບໍ່ຖືກເຊື່ອມໂຍງຂໍ້ມູນກັບ Shopee ອີກຕໍ່ໄປ."
 
 #. module: sale_shopee
 #: model_terms:ir.ui.view,arch_db:sale_shopee.view_order_form
@@ -474,154 +647,156 @@ msgid ""
 "If the sale is locked, you can not modify it anymore. However, you will "
 "still be able to invoice or deliver."
 msgstr ""
+"ຖ້າການຂາຍຖືກລັອກ, ທ່ານຈະບໍ່ສາມາດແກ້ໄຂໄດ້ອີກ. ເຖິງຢ່າງໃດກໍຕາມ, ທ່ານຍັງສາມາດອອກໃບແຈ້ງໜີ້ ຫຼື ສົ່ງເຄື່ອ"
+"ງໄດ້."
 
 #. module: sale_shopee
 #: model:ir.model.fields,help:sale_shopee.field_shopee_account__company_ids
 msgid "If this field is empty, all companies will be allowed."
-msgstr ""
+msgstr "ຖ້າຫ້ອງນີ້ຫວ່າງໄວ້, ຈະອະນຸຍາດໃຫ້ທຸກບໍລິສັດ."
 
 #. module: sale_shopee
 #: model:ir.model.fields.selection,name:sale_shopee.selection__shopee_shop__status__inactive
 #: model_terms:ir.ui.view,arch_db:sale_shopee.shopee_shop_view_search
 msgid "Inactive"
-msgstr ""
+msgstr "ປິດການໃຊ້ງານ"
 
 #. module: sale_shopee
 #: model:ir.model.constraint,message:sale_shopee.constraint_shopee_item_unique_shopee_item_and_model_identifiers
 msgid "Item and Model Identifiers must be unique for a given shop."
-msgstr ""
+msgstr "ລະຫັດສິນຄ້າ ແລະ ລະຫັດຮຸ່ນ ຕ້ອງບໍ່ຊ້ຳກັນສຳລັບແຕ່ລະຮ້ານຄ້າ."
 
 #. module: sale_shopee
 #: model:ir.model.fields,field_description:sale_shopee.field_stock_picking__shopee_label_status
 msgid "Label Status"
-msgstr ""
+msgstr "ສະຖານະສະຫຼາກ"
 
 #. module: sale_shopee
 #: model:ir.model.fields,field_description:sale_shopee.field_shopee_shop__last_orders_sync_date
 msgid "Last Order Synchronization Date"
-msgstr ""
+msgstr "ວັນທີເຊື່ອມໂຍງລາຍການສັ່ງຊື້ຫຼ້າສຸດ"
 
 #. module: sale_shopee
 #: model:ir.model.fields,field_description:sale_shopee.field_stock_picking__last_picking_sync_date
 msgid "Last Picking Sync Date"
-msgstr ""
+msgstr "ວັນທີຊິ້ງຂໍ້ມູນການເບີກສິນຄ້າຫຼ້າສຸດ"
 
 #. module: sale_shopee
 #: model:ir.model.fields,field_description:sale_shopee.field_shopee_shop__last_shop_status_sync_date
 msgid "Last Shop Status Synchronization Date"
-msgstr ""
+msgstr "ວັນທີເຊື່ອມໂຍງສະຖານະຮ້ານຄ້າຫຼ້າສຸດ"
 
 #. module: sale_shopee
 #: model:ir.model.fields,field_description:sale_shopee.field_shopee_item__last_inventory_sync_date
 msgid "Last Sync Date"
-msgstr ""
+msgstr "ວັນທີຊິ້ງຂໍ້ມູນຫຼ້າສຸດ"
 
 #. module: sale_shopee
 #: model:ir.model.fields,field_description:sale_shopee.field_shopee_account__write_uid
 #: model:ir.model.fields,field_description:sale_shopee.field_shopee_item__write_uid
 #: model:ir.model.fields,field_description:sale_shopee.field_shopee_shop__write_uid
 msgid "Last Updated by"
-msgstr ""
+msgstr "ອັບເດດຫຼ້າສຸດໂດຍ"
 
 #. module: sale_shopee
 #: model:ir.model.fields,field_description:sale_shopee.field_shopee_account__write_date
 #: model:ir.model.fields,field_description:sale_shopee.field_shopee_item__write_date
 #: model:ir.model.fields,field_description:sale_shopee.field_shopee_shop__write_date
 msgid "Last Updated on"
-msgstr ""
+msgstr "ອັບເດດຫຼ້າສຸດເມື່ອ"
 
 #. module: sale_shopee
 #: model_terms:ir.ui.view,arch_db:sale_shopee.view_order_form
 msgid "Lock"
-msgstr ""
+msgstr "ລັອກ"
 
 #. module: sale_shopee
 #: model:ir.model.fields,field_description:sale_shopee.field_shopee_account__name
 #: model:ir.model.fields,field_description:sale_shopee.field_shopee_shop__name
 msgid "Name"
-msgstr ""
+msgstr "ຊື່"
 
 #. module: sale_shopee
 #: model_terms:ir.ui.view,arch_db:sale_shopee.picking_view_form
 msgid "Need to rearrange shipment on Shopee"
-msgstr ""
+msgstr "ຈຳເປັນຕ້ອງຈັດການການຈັດສົ່ງໃໝ່ໃນ Shopee"
 
 #. module: sale_shopee
 #: model_terms:ir.ui.view,arch_db:sale_shopee.shopee_account_view_list
 msgid "New"
-msgstr ""
+msgstr "ໃໝ່"
 
 #. module: sale_shopee
 #: model:ir.model.fields.selection,name:sale_shopee.selection__stock_picking__shopee_label_status__not_available
 msgid "Not Available"
-msgstr ""
+msgstr "ບໍ່ພ້ອມໃຊ້ງານ"
 
 #. module: sale_shopee
 #: model:ir.model.fields,field_description:sale_shopee.field_shopee_shop__order_count
 msgid "Order Count"
-msgstr ""
+msgstr "ຈຳນວນລາຍການສັ່ງຊື້"
 
 #. module: sale_shopee
 #: model_terms:ir.ui.view,arch_db:sale_shopee.shopee_shop_view_form
 msgid "Orders"
-msgstr ""
+msgstr "ລາຍການສັ່ງຊື້"
 
 #. module: sale_shopee
 #: model:ir.model.fields,field_description:sale_shopee.field_shopee_account__partner_identifier
 msgid "Partner ID"
-msgstr ""
+msgstr "ລະຫັດຄູ່ຄ້າ (Partner ID)"
 
 #. module: sale_shopee
 #: model:ir.model.fields,field_description:sale_shopee.field_shopee_account__partner_key
 msgid "Partner Key"
-msgstr ""
+msgstr "ລະຫັດລັບຄູ່ຄ້າ (Partner Key)"
 
 #. module: sale_shopee
 #: model:ir.model.fields.selection,name:sale_shopee.selection__sale_order__shopee_delivery_status__error
 msgid "Pickup Failed"
-msgstr ""
+msgstr "ການເຂົ້າຮັບສິນຄ້າລົ້ມເຫຼວ"
 
 #. module: sale_shopee
 #: model:ir.model.fields.selection,name:sale_shopee.selection__stock_picking__shopee_label_status__processing
 msgid "Processing"
-msgstr ""
+msgstr "ກຳລັງປະມວນຜົນ"
 
 #. module: sale_shopee
 #: model:ir.model.fields,field_description:sale_shopee.field_shopee_item__product_id
 #: model_terms:ir.ui.view,arch_db:sale_shopee.shopee_item_view_search
 msgid "Product"
-msgstr ""
+msgstr "ສິນຄ້າ"
 
 #. module: sale_shopee
 #. odoo-python
 #: code:addons/sale_shopee/models/shopee_shop.py:0
 msgid "Product Promotion"
-msgstr ""
+msgstr "ໂປຣໂມຊັນສິນຄ້າ"
 
 #. module: sale_shopee
 #: model:ir.model,name:sale_shopee.model_product_product
 msgid "Product Variant"
-msgstr ""
+msgstr "ລຸ້ນສິນຄ້າ"
 
 #. module: sale_shopee
 #: model:ir.model.fields.selection,name:sale_shopee.selection__stock_picking__shopee_label_status__ready
 msgid "Ready"
-msgstr ""
+msgstr "ພ້ອມແລ້ວ"
 
 #. module: sale_shopee
 #: model:ir.model.fields.selection,name:sale_shopee.selection__sale_order__shopee_delivery_status__draft
 msgid "Ready to Ship"
-msgstr ""
+msgstr "ພ້ອມສົ່ງ"
 
 #. module: sale_shopee
 #: model_terms:ir.ui.view,arch_db:sale_shopee.picking_view_form
 msgid "Ready to arrange shipment via Shopee"
-msgstr ""
+msgstr "ພ້ອມທີ່ຈະຈັດການການຈັດສົ່ງຜ່ານ Shopee"
 
 #. module: sale_shopee
 #: model:ir.model.fields,field_description:sale_shopee.field_shopee_shop__refresh_token
 msgid "Refresh Token"
-msgstr ""
+msgstr "ໂທເຄັນຣີເຟຣຊ"
 
 #. module: sale_shopee
 #: model:ir.model.fields,help:sale_shopee.field_shopee_shop__refresh_token
@@ -630,16 +805,19 @@ msgid ""
 "Once expired, the user must re-authorize the connection on Shopee Account "
 "view."
 msgstr ""
+"ໂທເຄັນຣີເຟຣຊ ຖືກໃຊ້ເພື່ອຂໍໂທເຄັນການເຂົ້າເຖິງໃໝ່ ແລະ ຈະໝົດອາຍຸໃນ 30 ວັນ. ເມື່ອໝົດອາຍຸແລ້ວ, ຜູ້ໃຊ້ຕ້ອງຢື"
+"ນຢັນສິດການເຊື່ອມຕໍ່ໃໝ່ໃນໜ້າບັນຊີ Shopee."
 
 #. module: sale_shopee
 #: model_terms:ir.actions.act_window,help:sale_shopee.action_shopee_account_list
 msgid "Register your Shopee account"
-msgstr ""
+msgstr "ລົງທະບຽນບັນຊີ Shopee ຂອງທ່ານ"
 
 #. module: sale_shopee
 #: model_terms:ir.actions.act_window,help:sale_shopee.action_shopee_account_list
 msgid "Register yours to start synchronizing your orders into Odoo."
 msgstr ""
+"ລົງທະບຽນບັນຊີຂອງທ່ານເພື່ອເລີ່ມຕົ້ນການເຊື່ອມໂຍງລາຍການສັ່ງຊື້ເຂົ້າໃນ Odoo."
 
 #. module: sale_shopee
 #: model:ir.model.fields,help:sale_shopee.field_shopee_shop__authorization_remaining_days
@@ -647,150 +825,152 @@ msgid ""
 "Remaining days of the shop authorization. Show a warning in the Shopee Shop "
 "view that the authorization will expire soon."
 msgstr ""
+"ຈຳນວນວັນທີ່ເຫຼືອຂອງການອະນຸຍາດຮ້ານຄ້າ. ສະແດງຄຳເຕືອນໃນໜ້າຮ້ານຄ້າ Shopee ວ່າການອະນຸຍາດໃກ້ຈະໝົດອາ"
+"ຍຸ."
 
 #. module: sale_shopee
 #. odoo-python
 #: code:addons/sale_shopee/models/shopee_shop.py:0
 msgid "Sale Orders"
-msgstr ""
+msgstr "ໃບສັ່ງຂາຍ"
 
 #. module: sale_shopee
 #: model:ir.model,name:sale_shopee.model_sale_order
 msgid "Sales Order"
-msgstr ""
+msgstr "ໃບສັ່ງຂາຍ"
 
 #. module: sale_shopee
 #: model_terms:ir.ui.view,arch_db:sale_shopee.quick_create_account_form
 msgid "Save And Authorize"
-msgstr ""
+msgstr "ບັນທຶກ ແລະ ອະນຸຍາດ"
 
 #. module: sale_shopee
 #: model:ir.model.fields.selection,name:sale_shopee.selection__sale_order__shopee_delivery_status__confirmed
 msgid "Shipment Arranged"
-msgstr ""
+msgstr "ຈັດການການຈັດສົ່ງແລ້ວ"
 
 #. module: sale_shopee
 #: model_terms:ir.ui.view,arch_db:sale_shopee.picking_view_form
 msgid "Shipment arranged via Shopee"
-msgstr ""
+msgstr "ຈັດການການຈັດສົ່ງຜ່ານ Shopee ແລ້ວ"
 
 #. module: sale_shopee
 #: model:ir.model.fields.selection,name:sale_shopee.selection__sale_order__shopee_delivery_status__done
 msgid "Shipped"
-msgstr ""
+msgstr "ສົ່ງເຄື່ອງແລ້ວ"
 
 #. module: sale_shopee
 #: model_terms:ir.ui.view,arch_db:sale_shopee.picking_view_form
 msgid "Shipped via Shopee"
-msgstr ""
+msgstr "ສົ່ງເຄື່ອງຜ່ານ Shopee ແລ້ວ"
 
 #. module: sale_shopee
 #. odoo-python
 #: code:addons/sale_shopee/models/stock_picking.py:0
 msgid "Shipping Label Not Ready"
-msgstr ""
+msgstr "ສະຫຼາກການສົ່ງເຄື່ອງຍັງບໍ່ພ້ອມ"
 
 #. module: sale_shopee
 #: model:ir.model.fields,field_description:sale_shopee.field_shopee_item__shop_id
 #: model_terms:ir.ui.view,arch_db:sale_shopee.shopee_shop_view_search
 msgid "Shop"
-msgstr ""
+msgstr "ຮ້ານຄ້າ"
 
 #. module: sale_shopee
 #: model:ir.model.fields,field_description:sale_shopee.field_shopee_account__shop_count
 msgid "Shop Count"
-msgstr ""
+msgstr "ຈຳນວນຮ້ານຄ້າ"
 
 #. module: sale_shopee
 #: model_terms:ir.ui.view,arch_db:sale_shopee.shopee_shop_view_form
 msgid "Shop Information"
-msgstr ""
+msgstr "ຂໍ້ມູນຮ້ານຄ້າ"
 
 #. module: sale_shopee
 #: model_terms:ir.ui.view,arch_db:sale_shopee.shopee_shop_view_form
 msgid "Shop Name"
-msgstr ""
+msgstr "ຊື່ຮ້ານຄ້າ"
 
 #. module: sale_shopee
 #: model_terms:ir.ui.view,arch_db:sale_shopee.shopee_shop_view_form
 msgid "Shop Settings"
-msgstr ""
+msgstr "ການຕັ້ງຄ່າຮ້ານຄ້າ"
 
 #. module: sale_shopee
 #: model_terms:ir.ui.view,arch_db:sale_shopee.shopee_shop_view_form
 msgid "Shop Status: Active"
-msgstr ""
+msgstr "ສະຖານະຮ້ານຄ້າ: ເປີດໃຊ້ງານ"
 
 #. module: sale_shopee
 #: model_terms:ir.ui.view,arch_db:sale_shopee.shopee_shop_view_form
 msgid "Shop Status: Error"
-msgstr ""
+msgstr "ສະຖານະຮ້ານຄ້າ: ຂໍ້ຜິດພາດ"
 
 #. module: sale_shopee
 #: model_terms:ir.ui.view,arch_db:sale_shopee.shopee_shop_view_form
 msgid "Shop Status: Inactive"
-msgstr ""
+msgstr "ສະຖານະຮ້ານຄ້າ: ປິດການໃຊ້ງານ"
 
 #. module: sale_shopee
 #: model:ir.ui.menu,name:sale_shopee.root_menu
 msgid "Shopee"
-msgstr ""
+msgstr "Shopee"
 
 #. module: sale_shopee
 #. odoo-python
 #: code:addons/sale_shopee/models/shopee_account.py:0
 msgid "Shopee API Account - %(partner_id)s"
-msgstr ""
+msgstr "ບັນຊີ Shopee API - %(partner_id)s"
 
 #. module: sale_shopee
 #: model:ir.model,name:sale_shopee.model_shopee_account
 #: model:ir.model.fields,field_description:sale_shopee.field_shopee_shop__account_id
 #: model_terms:ir.ui.view,arch_db:sale_shopee.shopee_account_view_form
 msgid "Shopee Account"
-msgstr ""
+msgstr "ບັນຊີ Shopee"
 
 #. module: sale_shopee
 #: model:ir.actions.act_window,name:sale_shopee.action_shopee_account_list
 #: model_terms:ir.ui.view,arch_db:sale_shopee.shopee_account_view_list
 msgid "Shopee Accounts"
-msgstr ""
+msgstr "ບັນຊີ Shopee"
 
 #. module: sale_shopee
 #: model:product.template,name:sale_shopee.default_adjustment_product_product_template
 msgid "Shopee Amount Adjustment"
-msgstr ""
+msgstr "ການປັບປຸງຍອດເງິນ Shopee"
 
 #. module: sale_shopee
 #: model:ir.model.fields,field_description:sale_shopee.field_res_partner__shopee_buyer_identifier
 #: model:ir.model.fields,field_description:sale_shopee.field_res_users__shopee_buyer_identifier
 msgid "Shopee Buyer ID"
-msgstr ""
+msgstr "ລະຫັດຜູ້ຊື້ Shopee"
 
 #. module: sale_shopee
 #. odoo-python
 #: code:addons/sale_shopee/models/shopee_shop.py:0
 msgid "Shopee Customer #%(order_no)s"
-msgstr ""
+msgstr "ລູກຄ້າ Shopee #%(order_no)s"
 
 #. module: sale_shopee
 #: model:ir.model.fields,field_description:sale_shopee.field_sale_order__shopee_fulfillment_type
 msgid "Shopee Fulfillment Type"
-msgstr ""
+msgstr "ປະເພດການດຳເນີນການຂອງ Shopee"
 
 #. module: sale_shopee
 #: model:ir.model,name:sale_shopee.model_shopee_item
 msgid "Shopee Item"
-msgstr ""
+msgstr "ສິນຄ້າ Shopee"
 
 #. module: sale_shopee
 #: model:ir.model.fields,field_description:sale_shopee.field_shopee_shop__shopee_item_count
 msgid "Shopee Item Count"
-msgstr ""
+msgstr "ຈຳນວນສິນຄ້າ Shopee"
 
 #. module: sale_shopee
 #: model:ir.model.fields,field_description:sale_shopee.field_shopee_item__shopee_item_identifier
 msgid "Shopee Item ID"
-msgstr ""
+msgstr "ລະຫັດສິນຄ້າ Shopee"
 
 #. module: sale_shopee
 #. odoo-python
@@ -801,68 +981,68 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:sale_shopee.shopee_item_view_list
 #: model_terms:ir.ui.view,arch_db:sale_shopee.shopee_shop_view_form
 msgid "Shopee Items"
-msgstr ""
+msgstr "ສິນຄ້າ Shopee"
 
 #. module: sale_shopee
 #. odoo-python
 #: code:addons/sale_shopee/models/stock_picking.py:0
 msgid "Shopee Label"
-msgstr ""
+msgstr "ສະຫຼາກ Shopee"
 
 #. module: sale_shopee
 #: model:ir.model.fields,field_description:sale_shopee.field_shopee_item__shopee_model_identifier
 msgid "Shopee Model ID"
-msgstr ""
+msgstr "ລະຫັດຮຸ່ນ Shopee"
 
 #. module: sale_shopee
 #. odoo-python
 #: code:addons/sale_shopee/tests/test_shopee.py:0
 msgid "Shopee Order %(order)s at mock_shopee_shop"
-msgstr ""
+msgstr "ລາຍການສັ່ງຊື້ Shopee %(order)s ທີ່ mock_shopee_shop"
 
 #. module: sale_shopee
 #. odoo-python
 #: code:addons/sale_shopee/models/shopee_shop.py:0
 msgid "Shopee Order %(shopee_order_ref)s at %(shop_name)s"
-msgstr ""
+msgstr "ລາຍການສັ່ງຊື້ Shopee %(shopee_order_ref)s ທີ່ %(shop_name)s"
 
 #. module: sale_shopee
 #. odoo-python
 #: code:addons/sale_shopee/models/shopee_shop.py:0
 #: code:addons/sale_shopee/tests/test_shopee.py:0
 msgid "Shopee Pricelist %(currency)s"
-msgstr ""
+msgstr "ລາຍການລາຄາ Shopee %(currency)s"
 
 #. module: sale_shopee
 #: model:ir.model.fields.selection,name:sale_shopee.selection__shopee_account__api_endpoint__production_brazil
 msgid "Shopee Production Endpoint (Brazil)"
-msgstr ""
+msgstr "ຈຸດເຊື່ອມຕໍ່ລະບົບຈິງ Shopee (ບຣາຊິນ)"
 
 #. module: sale_shopee
 #: model:ir.model.fields.selection,name:sale_shopee.selection__shopee_account__api_endpoint__production_china
 msgid "Shopee Production Endpoint (China)"
-msgstr ""
+msgstr "ຈຸດເຊື່ອມຕໍ່ລະບົບຈິງ Shopee (ຈີນ)"
 
 #. module: sale_shopee
 #: model:ir.model.fields.selection,name:sale_shopee.selection__shopee_account__api_endpoint__production_singapore
 msgid "Shopee Production Endpoint (Singapore)"
-msgstr ""
+msgstr "ຈຸດເຊື່ອມຕໍ່ລະບົບຈິງ Shopee (ສິງກະໂປ)"
 
 #. module: sale_shopee
 #: model:ir.model.fields,field_description:sale_shopee.field_sale_order__shopee_order_ref
 #: model:ir.model.fields,field_description:sale_shopee.field_stock_picking__shopee_order_ref
 msgid "Shopee Reference"
-msgstr ""
+msgstr "ລະຫັດອ້າງອີງ Shopee"
 
 #. module: sale_shopee
 #: model:product.template,name:sale_shopee.default_sale_product_product_template
 msgid "Shopee Sale"
-msgstr ""
+msgstr "ການຂາຍ Shopee"
 
 #. module: sale_shopee
 #: model:product.template,name:sale_shopee.default_shipping_product_product_template
 msgid "Shopee Shipping"
-msgstr ""
+msgstr "ການສົ່ງເຄື່ອງ Shopee"
 
 #. module: sale_shopee
 #: model:ir.model,name:sale_shopee.model_shopee_shop
@@ -870,51 +1050,51 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:sale_shopee.shopee_item_view_search
 #: model_terms:ir.ui.view,arch_db:sale_shopee.shopee_shop_view_form
 msgid "Shopee Shop"
-msgstr ""
+msgstr "ຮ້ານຄ້າ Shopee"
 
 #. module: sale_shopee
 #. odoo-python
 #: code:addons/sale_shopee/models/shopee_shop.py:0
 msgid "Shopee Shop #%(shop_id)s"
-msgstr ""
+msgstr "ຮ້ານຄ້າ Shopee #%(shop_id)s"
 
 #. module: sale_shopee
 #: model:ir.model.fields,field_description:sale_shopee.field_shopee_shop__shop_identifier
 msgid "Shopee Shop ID"
-msgstr ""
+msgstr "ລະຫັດຮ້ານຄ້າ Shopee"
 
 #. module: sale_shopee
 #: model:ir.actions.act_window,name:sale_shopee.action_shopee_shop_list
 #: model_terms:ir.ui.view,arch_db:sale_shopee.shopee_shop_view_list
 msgid "Shopee Shops"
-msgstr ""
+msgstr "ຮ້ານຄ້າ Shopee"
 
 #. module: sale_shopee
 #: model:ir.model.fields,field_description:sale_shopee.field_sale_order__shopee_delivery_status
 #: model:ir.model.fields,field_description:sale_shopee.field_stock_picking__shopee_delivery_status
 msgid "Shopee Status"
-msgstr ""
+msgstr "ສະຖານະ Shopee"
 
 #. module: sale_shopee
 #: model:ir.model.fields.selection,name:sale_shopee.selection__shopee_account__api_endpoint__test
 msgid "Shopee Testing Endpoint"
-msgstr ""
+msgstr "ຈຸດເຊື່ອມຕໍ່ລະບົບທົດສອບ Shopee"
 
 #. module: sale_shopee
 #: model:ir.model.fields.selection,name:sale_shopee.selection__shopee_account__api_endpoint__test_china
 msgid "Shopee Testing Endpoint (China)"
-msgstr ""
+msgstr "ຈຸດເຊື່ອມຕໍ່ລະບົບທົດສອບ Shopee (ຈີນ)"
 
 #. module: sale_shopee
 #. odoo-python
 #: code:addons/sale_shopee/models/shopee_shop.py:0
 msgid "Shopee Warehouse - %(shop)s"
-msgstr ""
+msgstr "ສາງສິນຄ້າ Shopee - %(shop)s"
 
 #. module: sale_shopee
 #: model_terms:ir.actions.act_window,help:sale_shopee.action_shopee_account_list
 msgid "Shopee accounts correspond to Shopee Seller Central accounts."
-msgstr ""
+msgstr "ບັນຊີ Shopee ຈະກົງກັບບັນຊີ Shopee Seller Central."
 
 #. module: sale_shopee
 #. odoo-python
@@ -923,47 +1103,48 @@ msgid ""
 "Shopee is processing the shipping label. Odoo will try fetching the shipping"
 " label again later."
 msgstr ""
+"Shopee ກຳລັງປະມວນຜົນສະຫຼາກການສົ່ງເຄື່ອງ. Odoo ຈະພະຍາຍາມດຶງຂໍ້ມູນສະຫຼາກອີກຄັ້ງໃນພາຍຫຼັງ."
 
 #. module: sale_shopee
 #. odoo-python
 #: code:addons/sale_shopee/models/shopee_shop.py:0
 msgid "Shopee move: %(name)s"
-msgstr ""
+msgstr "ການເຄື່ອນໄຫວ Shopee: %(name)s"
 
 #. module: sale_shopee
 #: model:mail.template,name:sale_shopee.inventory_sync_failure
 msgid "Shopee: Inventory Synchronization Failure"
-msgstr ""
+msgstr "Shopee: ການເຊື່ອມໂຍງຂໍ້ມູນສາງສິນຄ້າລົ້ມເຫຼວ"
 
 #. module: sale_shopee
 #: model:mail.template,name:sale_shopee.order_sync_failure
 msgid "Shopee: Order Synchronization Failure"
-msgstr ""
+msgstr "Shopee: ການເຊື່ອມໂຍງຂໍ້ມູນລາຍການສັ່ງຊື້ລົ້ມເຫຼວ"
 
 #. module: sale_shopee
 #: model:mail.template,name:sale_shopee.picking_sync_failure
 msgid "Shopee: Shipping Label Synchronization Failure"
-msgstr ""
+msgstr "Shopee: ການເຊື່ອມໂຍງຂໍ້ມູນສະຫຼາກການສົ່ງເຄື່ອງລົ້ມເຫຼວ"
 
 #. module: sale_shopee
 #: model:ir.actions.server,name:sale_shopee.ir_cron_sync_shopee_pickings_retry_ir_actions_server
 msgid "Shopee: retry sync shipping labels"
-msgstr ""
+msgstr "Shopee: ພະຍາຍາມຊິ້ງຂໍ້ມູນສະຫຼາກການສົ່ງເຄື່ອງໃໝ່"
 
 #. module: sale_shopee
 #: model:ir.actions.server,name:sale_shopee.ir_cron_sync_shopee_inventory_ir_actions_server
 msgid "Shopee: sync inventory"
-msgstr ""
+msgstr "Shopee: ຊິ້ງຂໍ້ມູນສາງສິນຄ້າ"
 
 #. module: sale_shopee
 #: model:ir.actions.server,name:sale_shopee.ir_cron_sync_shopee_orders_ir_actions_server
 msgid "Shopee: sync orders"
-msgstr ""
+msgstr "Shopee: ຊິ້ງຂໍ້ມູນລາຍການສັ່ງຊື້"
 
 #. module: sale_shopee
 #: model:ir.actions.server,name:sale_shopee.ir_cron_sync_shopee_pickings_ir_actions_server
 msgid "Shopee: sync shipping labels"
-msgstr ""
+msgstr "Shopee: ຊິ້ງຂໍ້ມູນສະຫຼາກການສົ່ງເຄື່ອງ"
 
 #. module: sale_shopee
 #. odoo-python
@@ -971,58 +1152,59 @@ msgstr ""
 #: model:ir.model.fields,field_description:sale_shopee.field_shopee_account__shop_ids
 #: model_terms:ir.ui.view,arch_db:sale_shopee.shopee_account_view_form
 msgid "Shops"
-msgstr ""
+msgstr "ຮ້ານຄ້າ"
 
 #. module: sale_shopee
 #: model:ir.model.fields,field_description:sale_shopee.field_shopee_shop__status
 msgid "Status"
-msgstr ""
+msgstr "ສະຖານະ"
 
 #. module: sale_shopee
 #: model:ir.model.fields.selection,name:sale_shopee.selection__stock_picking__shopee_label_status__stored
 msgid "Stored"
-msgstr ""
+msgstr "ເກັບໄວ້ແລ້ວ"
 
 #. module: sale_shopee
 #: model_terms:ir.ui.view,arch_db:sale_shopee.shopee_shop_view_form
 msgid "Sync Inventory"
-msgstr ""
+msgstr "ຊິ້ງຂໍ້ມູນສາງສິນຄ້າ"
 
 #. module: sale_shopee
 #: model_terms:ir.ui.view,arch_db:sale_shopee.shopee_shop_view_form
 msgid "Sync Orders"
-msgstr ""
+msgstr "ຊິ້ງຂໍ້ມູນລາຍການສັ່ງຊື້"
 
 #. module: sale_shopee
 #: model_terms:ir.ui.view,arch_db:sale_shopee.shopee_shop_view_form
 msgid "Synchronization Information"
-msgstr ""
+msgstr "ຂໍ້ມູນການເຊື່ອມໂຍງຂໍ້ມູນ"
 
 #. module: sale_shopee
 #: model:mail.template,subject:sale_shopee.inventory_sync_failure
 msgid "Synchronization of Shopee inventory has failed"
-msgstr ""
+msgstr "ການເຊື່ອມໂຍງຂໍ້ມູນສາງສິນຄ້າ Shopee ລົ້ມເຫຼວ"
 
 #. module: sale_shopee
 #: model:mail.template,subject:sale_shopee.order_sync_failure
 msgid ""
 "Synchronization of Shopee order {{ ctx.get('shopee_order_ref') }} has failed"
 msgstr ""
+"ການເຊື່ອມໂຍງຂໍ້ມູນລາຍການສັ່ງຊື້ Shopee {{ ctx.get('shopee_order_ref') }} ລົ້ມເຫຼວ"
 
 #. module: sale_shopee
 #: model:mail.template,subject:sale_shopee.picking_sync_failure
 msgid "Synchronization of shipping labels has failed"
-msgstr ""
+msgstr "ການເຊື່ອມໂຍງຂໍ້ມູນສະຫຼາກການສົ່ງເຄື່ອງລົ້ມເຫຼວ"
 
 #. module: sale_shopee
 #: model:ir.model.fields,field_description:sale_shopee.field_shopee_shop__synchronize_inventory
 msgid "Synchronize Inventory"
-msgstr ""
+msgstr "ຊິ້ງຂໍ້ມູນສາງສິນຄ້າ"
 
 #. module: sale_shopee
 #: model:ir.model.fields,field_description:sale_shopee.field_shopee_item__sync_to_shopee
 msgid "Synchronize Inventory to Shopee"
-msgstr ""
+msgstr "ຊິ້ງຂໍ້ມູນສາງສິນຄ້າໄປຫາ Shopee"
 
 #. module: sale_shopee
 #: model:ir.model.fields,help:sale_shopee.field_shopee_account__api_endpoint
@@ -1031,27 +1213,28 @@ msgid ""
 "testing endpoints. Among the endpoints, choose the one that is "
 "geographically closest to the marketplace you are targeting."
 msgstr ""
+"ຈຸດເຊື່ອມຕໍ່ API ທີ່ໃຊ້ສຳລັບການເອີ້ນໃຊ້ Shopee API. ໃຫ້ເລືອກອັນທີ່ຢູ່ໃກ້ກັບຕະຫຼາດເປົ້າໝາຍຂອງທ່ານທີ່ສຸດ."
 
 #. module: sale_shopee
 #: model:ir.model.fields,help:sale_shopee.field_sale_order__shopee_shop_id
 msgid "The Shopee shop from which the order was placed."
-msgstr ""
+msgstr "ຮ້ານຄ້າ Shopee ທີ່ລາຍການສັ່ງຊື້ຖືກສ້າງຂຶ້ນ."
 
 #. module: sale_shopee
 #: model:ir.model.fields,help:sale_shopee.field_sale_order__shopee_order_ref
 #: model:ir.model.fields,help:sale_shopee.field_stock_picking__shopee_order_ref
 msgid "The Shopee-defined order reference."
-msgstr ""
+msgstr "ລະຫັດອ້າງອີງລາຍການສັ່ງຊື້ທີ່ກຳນົດໂດຍ Shopee."
 
 #. module: sale_shopee
 #: model:ir.model.fields,help:sale_shopee.field_shopee_shop__team_id
 msgid "The default Sales Team assigned to Shopee orders for reporting"
-msgstr ""
+msgstr "ທີມຂາຍເລີ່ມຕົ້ນທີ່ຖືກມອບໝາຍໃຫ້ກັບລາຍການສັ່ງຊື້ Shopee ສຳລັບການລາຍງານ"
 
 #. module: sale_shopee
 #: model:ir.model.fields,help:sale_shopee.field_shopee_shop__user_id
 msgid "The default salesperson assigned to Shopee orders"
-msgstr ""
+msgstr "ພະນັກງານຂາຍເລີ່ມຕົ້ນທີ່ຖືກມອບໝາຍໃຫ້ກັບລາຍການສັ່ງຊື້ Shopee"
 
 #. module: sale_shopee
 #: model:ir.model.fields,help:sale_shopee.field_shopee_shop__last_orders_sync_date
@@ -1059,22 +1242,24 @@ msgid ""
 "The last time the orders were synchronized with Shopee. Orders whose status "
 "has not changed since this date will not be created nor updated in Odoo."
 msgstr ""
+"ຄັ້ງຫຼ້າສຸດທີ່ລາຍການສັ່ງຊື້ຖືກຊິ້ງຂໍ້ມູນກັບ Shopee. ລາຍການໃດທີ່ບໍ່ມີການປ່ຽນແປງສະຖານະຫຼັງຈາກວັນທີນີ້ຈະບໍ່ຖືກສ້າ"
+"ງ ຫຼື ອັບເດດໃນ Odoo."
 
 #. module: sale_shopee
 #: model:ir.model.fields,help:sale_shopee.field_stock_picking__last_picking_sync_date
 msgid "The last time the picking was synchronized with Shopee."
-msgstr ""
+msgstr "ຄັ້ງຫຼ້າສຸດທີ່ການເບີກສິນຄ້າຖືກຊິ້ງຂໍ້ມູນກັບ Shopee."
 
 #. module: sale_shopee
 #: model:ir.model.fields,help:sale_shopee.field_shopee_shop__last_shop_status_sync_date
 msgid "The last time the shop status was synchronized with Shopee"
-msgstr ""
+msgstr "ຄັ້ງຫຼ້າສຸດທີ່ສະຖານະຮ້ານຄ້າຖືກຊິ້ງຂໍ້ມູນກັບ Shopee"
 
 #. module: sale_shopee
 #. odoo-python
 #: code:addons/sale_shopee/controllers/onboarding.py:0
 msgid "The request signature is not valid."
-msgstr ""
+msgstr "ລາຍເຊັນຂອງຄຳຮ້ອງຂໍບໍ່ຖືກຕ້ອງ."
 
 #. module: sale_shopee
 #: model:ir.model.fields,help:sale_shopee.field_shopee_shop__status
@@ -1083,6 +1268,8 @@ msgid ""
 "Shopee.- Active: The shop is active and can be synchronized with Odoo.- "
 "Error: The shop is banned and cannot be synchronized with Odoo."
 msgstr ""
+"ສະຖານະຮ້ານຄ້າໃນ Shopee.- ປິດການໃຊ້ງານ: ຮ້ານຄ້າລໍຖ້າການອະນຸມັດ.- ເປີດໃຊ້ງານ: ຮ້ານຄ້າພ້ອມຊິ້ງຂໍ້ມູ"
+"ນ.- ຂໍ້ຜິດພາດ: ຮ້ານຄ້າຖືກແບນ."
 
 #. module: sale_shopee
 #: model:ir.model.fields,help:sale_shopee.field_sale_order__shopee_delivery_status
@@ -1095,6 +1282,12 @@ msgid ""
 "- Cancelled: The order has been cancelled.\n"
 "- Pickup Failed: 3PL parcel pickup failed. Need to rearrange shipment."
 msgstr ""
+"ສະຖານະຂອງລາຍການສັ່ງຊື້ໃນ Shopee:\n"
+"- ພ້ອມສົ່ງ: ຜູ້ຂາຍສາມາດຈັດການການຈັດສົ່ງໄດ້.\n"
+"- ຈັດການການຈັດສົ່ງແລ້ວ: ຜູ້ຂາຍໄດ້ຈັດການອອນລາຍ ແລະ ໄດ້ເລກຕິດຕາມພັດສະດຸແລ້ວ.\n"
+"- ສົ່ງແລ້ວ: ພັດສະດຸຖືກສົ່ງໃຫ້ບໍລິສັດຂົນສົ່ງແລ້ວ.\n"
+"- ຍົກເລີກແລ້ວ: ລາຍການສັ່ງຊື້ຖືກຍົກເລີກ.\n"
+"- ການເຂົ້າຮັບພັດສະດຸລົ້ມເຫຼວ: ຈຳເປັນຕ້ອງຈັດການການຈັດສົ່ງໃໝ່."
 
 #. module: sale_shopee
 #: model:ir.model.fields,help:sale_shopee.field_stock_picking__shopee_label_status
@@ -1106,52 +1299,58 @@ msgid ""
 "- Stored: The shipping label has been downloaded and stored.\n"
 "- Failed: The shipping label creation failed."
 msgstr ""
+"ສະຖານະຂອງສະຫຼາກການສົ່ງເຄື່ອງ:\n"
+"- ບໍ່ພ້ອມໃຊ້ງານ: ສະຫຼາກຍັງບໍ່ທັນມີ.\n"
+"- ກຳລັງປະມວນຜົນ: ສະຫຼາກກຳລັງຖືກສ້າງ.\n"
+"- ພ້ອມແລ້ວ: ສະຫຼາກພ້ອມໃຫ້ດາວໂຫຼດ.\n"
+"- ເກັບໄວ້ແລ້ວ: ສະຫຼາກຖືກດາວໂຫຼດ ແລະ ເກັບໄວ້ແລ້ວ.\n"
+"- ລົ້ມເຫຼວ: ການສ້າງສະຫຼາກລົ້ມເຫຼວ."
 
 #. module: sale_shopee
 #: model:ir.model.fields,help:sale_shopee.field_shopee_shop__fbs_location_id
 msgid ""
 "The stock location managed by Shopee under the Fulfilled by Shopee (FBS) "
 "program."
-msgstr ""
+msgstr "ສະຖານທີ່ສາງທີ່ຈັດການໂດຍ Shopee ພາຍໃຕ້ໂຄງການ Fulfilled by Shopee (FBS)."
 
 #. module: sale_shopee
 #: model:ir.model.fields,help:sale_shopee.field_shopee_account__name
 msgid "The user-defined name of the account."
-msgstr ""
+msgstr "ຊື່ບັນຊີທີ່ຜູ້ໃຊ້ກຳນົດເອງ."
 
 #. module: sale_shopee
 #: model:ir.model.constraint,message:sale_shopee.constraint_sale_order_unique_shopee_order_ref_shopee_shop_id
 msgid ""
 "There can only exist one sale order for a given Shopee Order Reference per "
 "Shop."
-msgstr ""
+msgstr "ສາມາດມີໃບສັ່ງຂາຍໄດ້ພຽງອັນດຽວຕໍ່ໜຶ່ງລະຫັດອ້າງອີງ Shopee ໃນແຕ່ລະຮ້ານຄ້າ."
 
 #. module: sale_shopee
 #: model_terms:ir.ui.view,arch_db:sale_shopee.shopee_shop_view_form
 msgid "Tokens"
-msgstr ""
+msgstr "ໂທເຄັນ"
 
 #. module: sale_shopee
 #: model:ir.model,name:sale_shopee.model_stock_picking
 msgid "Transfer"
-msgstr ""
+msgstr "ການໂອນ"
 
 #. module: sale_shopee
 #. odoo-python
 #: code:addons/sale_shopee/models/shopee_shop.py:0
 msgid "Unknown Promotion Type"
-msgstr ""
+msgstr "ບໍ່ຮູ້ປະເພດໂປຣໂມຊັນ"
 
 #. module: sale_shopee
 #: model_terms:ir.ui.view,arch_db:sale_shopee.shopee_shop_view_form
 msgid "Update Shop"
-msgstr ""
+msgstr "ອັບເດດຮ້ານຄ້າ"
 
 #. module: sale_shopee
 #. odoo-python
 #: code:addons/sale_shopee/models/shopee_account.py:0
 msgid "Warning"
-msgstr ""
+msgstr "ຄຳເຕືອນ"
 
 #. module: sale_shopee
 #: model:ir.model.fields,help:sale_shopee.field_shopee_shop__synchronize_inventory
@@ -1160,18 +1359,20 @@ msgid ""
 "synchronized with Shopee. Only products available in FBM or hybrid will be "
 "synchronized."
 msgstr ""
+"ກຳນົດວ່າຈະໃຫ້ຊິ້ງຂໍ້ມູນຈຳນວນສິນຄ້າໃນຮ້ານກັບ Shopee ຫຼື ບໍ່. ຈະຊິ້ງສະເພາະສິນຄ້າທີ່ເປັນແບບ FBM ຫຼື "
+"Hybrid ເທົ່ານັ້ນ."
 
 #. module: sale_shopee
 #. odoo-python
 #: code:addons/sale_shopee/controllers/onboarding.py:0
 msgid "You are not allowed to access this page."
-msgstr ""
+msgstr "ທ່ານບໍ່ໄດ້ຮັບອະນຸຍາດໃຫ້ເຂົ້າເຖິງໜ້ານີ້."
 
 #. module: sale_shopee
 #. odoo-python
 #: code:addons/sale_shopee/models/shopee_shop.py:0
 msgid "[%(sku)s] %(product_name)s"
-msgstr ""
+msgstr "[%(sku)s] %(product_name)s"
 
 #. module: sale_shopee
 #. odoo-python
@@ -1180,13 +1381,15 @@ msgid ""
 "[%(sku)s] %(product_title)s\n"
 "Promotion: %(promotion_type)s - id: %(promotion_id)d"
 msgstr ""
+"[%(sku)s] %(product_title)s\n"
+"ໂປຣໂມຊັນ: %(promotion_type)s - ລະຫັດ: %(promotion_id)d"
 
 #. module: sale_shopee
 #: model_terms:ir.ui.view,arch_db:sale_shopee.shopee_account_view_form
 msgid "e.g. American Market"
-msgstr ""
+msgstr "ຕົວຢ່າງ: ຕະຫຼາດອາເມລິກາ"
 
 #. module: sale_shopee
 #: model_terms:ir.ui.view,arch_db:sale_shopee.shopee_shop_view_form
 msgid "e.g. Indonesian Shop"
-msgstr ""
+msgstr "ຕົວຢ່າງ: ຮ້ານຄ້າອິນໂດເນເຊຍ"

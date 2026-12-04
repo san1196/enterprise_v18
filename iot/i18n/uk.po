@@ -11,19 +11,19 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-12-29 18:45+0000\n"
+"POT-Creation-Date: 2026-10-24 17:45+0000\n"
 "PO-Revision-Date: 2026-03-06 09:47+0000\n"
 "Last-Translator: Alina Lisnenko <alina.lisnenko@erp.co.ua>\n"
-"Language-Team: Ukrainian <https://translate.odoo.com/projects/odoo-18/iot/"
-"uk/>\n"
+"Language-Team: Ukrainian <https://translate.odoo.com/projects/odoo-18/iot/uk/"
+">\n"
 "Language: uk\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=4; plural=(n % 1 == 0 && n % 10 == 1 && n % 100 != 11 "
-"? 0 : n % 1 == 0 && n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > "
-"14) ? 1 : n % 1 == 0 && (n % 10 ==0 || (n % 10 >=5 && n % 10 <=9) || (n % "
-"100 >=11 && n % 100 <=14 )) ? 2: 3);\n"
+"Plural-Forms: nplurals=4; plural=(n % 1 == 0 && n % 10 == 1 && n % 100 != "
+"11 ? 0 : n % 1 == 0 && n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % "
+"100 > 14) ? 1 : n % 1 == 0 && (n % 10 ==0 || (n % 10 >=5 && n % 10 <=9) || "
+"(n % 100 >=11 && n % 100 <=14 )) ? 2: 3);\n"
 "X-Generator: Weblate 5.16.1\n"
 
 #. module: iot
@@ -76,8 +76,8 @@ msgstr ""
 "                    1. Скопіюйте токен нижче<br/>\n"
 "                    2. Перебуваючи в одній мережі з IoT Box, відкрийте веб-"
 "браузер і перейдіть до ip-адреси IoT Box<br/>\n"
-"                    3. У розділі «Сервер» натисніть кнопку «Налаштувати"
-"».<br/>\n"
+"                    3. У розділі «Сервер» натисніть кнопку «Налаштувати».<br/"
+">\n"
 "                    4. Вставте токен у розділ «Токен сервера» та натисніть "
 "кнопку «Підключити».<br/>\n"
 "                    5. Через деякий час IoT Box має з’явитися в списку разом "
@@ -758,6 +758,12 @@ msgstr "Підтип пристрою."
 #: code:addons/iot/static/src/view_widgets/iot_restart_odoo.js:0
 msgid "Success"
 msgstr "Успіх"
+
+#. module: iot
+#. odoo-javascript
+#: code:addons/iot/static/src/iot_report_action.js:0
+msgid "Successfully printed on %s"
+msgstr ""
 
 #. module: iot
 #: model_terms:ir.ui.view,arch_db:iot.iot_box_view_form

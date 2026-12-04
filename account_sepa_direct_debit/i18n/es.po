@@ -9,12 +9,13 @@
 #
 # "Larissa Manderfeld (lman)" <lman@odoo.com>, 2025.
 # "Noemi Pla Garcia (nopl)" <nopl@odoo.com>, 2025, 2026.
+# Weblate <noreply-mt-weblate@weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-10 18:48+0000\n"
-"PO-Revision-Date: 2026-02-27 05:17+0000\n"
+"POT-Creation-Date: 2026-06-19 17:47+0000\n"
+"PO-Revision-Date: 2026-11-06 11:33+0000\n"
 "Last-Translator: \"Noemi Pla Garcia (nopl)\" <nopl@odoo.com>\n"
 "Language-Team: Spanish <https://translate.odoo.com/projects/odoo-18/"
 "account_sepa_direct_debit/es/>\n"
@@ -24,7 +25,7 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n != 0 && n % 1000000 == "
 "0) ? 1 : 2);\n"
-"X-Generator: Weblate 5.14.3\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: account_sepa_direct_debit
 #: model_terms:ir.ui.view,arch_db:account_sepa_direct_debit.sdd_mandate_form
@@ -712,7 +713,7 @@ msgstr ""
 #. module: account_sepa_direct_debit
 #: model:ir.model.fields,help:account_sepa_direct_debit.field_sdd_mandate__partner_bank_id
 msgid "Account of the customer to collect payments from."
-msgstr "La cuenta de cliente de la que se cobrarán los pagos."
+msgstr "Cuenta del cliente a la que realizarle los cobros."
 
 #. module: account_sepa_direct_debit
 #: model:ir.model.fields,field_description:account_sepa_direct_debit.field_sdd_mandate__message_needaction
@@ -733,7 +734,7 @@ msgstr "Actividades"
 #. module: account_sepa_direct_debit
 #: model:ir.model.fields,field_description:account_sepa_direct_debit.field_sdd_mandate__activity_exception_decoration
 msgid "Activity Exception Decoration"
-msgstr "Decoración de Actividad de Excepción"
+msgstr "Indicador de excepción de actividad"
 
 #. module: account_sepa_direct_debit
 #: model:ir.model.fields,field_description:account_sepa_direct_debit.field_sdd_mandate__activity_state
@@ -853,7 +854,7 @@ msgstr "Cancelado"
 #. odoo-python
 #: code:addons/account_sepa_direct_debit/wizard/sdd_mandate_send.py:0
 msgid "Check Partner(s) Email(s)"
-msgstr "Verificar correo(s) electrónico(s) de contacto(s)"
+msgstr "Verificar correos electrónicos de los contactos"
 
 #. module: account_sepa_direct_debit
 #: model_terms:ir.ui.view,arch_db:account_sepa_direct_debit.account_sepa_direct_debit_mandate_form
@@ -869,7 +870,7 @@ msgstr "Cerrado"
 #. module: account_sepa_direct_debit
 #: model_terms:ir.ui.view,arch_db:account_sepa_direct_debit.account_sepa_direct_debit_mandate_form
 msgid "Collections"
-msgstr "Cobranza"
+msgstr "Cobros"
 
 #. module: account_sepa_direct_debit
 #: model:ir.model,name:account_sepa_direct_debit.model_res_company
@@ -885,7 +886,7 @@ msgstr "Compañía"
 #. module: account_sepa_direct_debit
 #: model:ir.model.fields,help:account_sepa_direct_debit.field_sdd_mandate__company_id
 msgid "Company for whose invoices the mandate can be used."
-msgstr "Compañía para la que se puede usar el mandato de facturas."
+msgstr "Empresa para cuyas facturas se puede utilizar el mandato."
 
 #. module: account_sepa_direct_debit
 #: model:ir.model,name:account_sepa_direct_debit.model_res_config_settings
@@ -960,7 +961,7 @@ msgstr "Mandato del cliente"
 #: model:ir.model.fields,help:account_sepa_direct_debit.field_sdd_mandate__partner_id
 #: model:ir.model.fields,help:account_sepa_direct_debit.field_sdd_mandate_send__partner_id
 msgid "Customer whose payments are to be managed by this mandate."
-msgstr "Cliente cuyos pagos los gestiona este mandato."
+msgstr "Cliente cuyos pagos se gestionarán mediante este mandato."
 
 #. module: account_sepa_direct_debit
 #: model_terms:ir.ui.view,arch_db:account_sepa_direct_debit.sdd_mandate_form
@@ -970,7 +971,7 @@ msgstr "DEBT1234"
 #. module: account_sepa_direct_debit
 #: model:ir.model.fields,help:account_sepa_direct_debit.field_sdd_mandate__start_date
 msgid "Date from which the mandate can be used (inclusive)."
-msgstr "Fecha a partir de la cual se puede utilizar el mandato (inclusivo)."
+msgstr "Fecha a partir de la cual se puede utilizar el mandato (incluida)."
 
 #. module: account_sepa_direct_debit
 #: model:ir.model.fields,help:account_sepa_direct_debit.field_sdd_mandate__end_date
@@ -1062,12 +1063,12 @@ msgid ""
 "Revoked: Fraudulent mandates. Previous invoices might need reimbursement.\n"
 msgstr ""
 "Borrador: validar antes de usar.\n"
-"Activo: mandatos válidos para cobrar los pagos.\n"
-"Cancelado: mandatos que nunca se validaron.\n"
-"Cerrado: mandatos que caducaron o se cerraron manualmente. Las transacciones "
-"previas siguen siendo válidas.\n"
-"Revocado: mandatos fraudulentos. Es posible que tenga que reembolsar "
-"facturas previas.\n"
+"Activo: mandatos válidos para cobrar pagos.\n"
+"Cancelado: mandatos nunca validados.\n"
+"Cerrado: mandatos caducados o cerrados manualmente. Las transacciones "
+"anteriores siguen siendo válidas.\n"
+"Revocado: mandatos fraudulentos. Es posible que sea necesario reembolsar las "
+"facturas anteriores.\n"
 
 #. module: account_sepa_direct_debit
 #: model:ir.model.fields,field_description:account_sepa_direct_debit.field_sdd_mandate_send__checkbox_send_mail
@@ -1104,7 +1105,7 @@ msgstr "Todos los mandatos que pertenecen a este contacto."
 #. module: account_sepa_direct_debit
 #: model:ir.model.fields,field_description:account_sepa_direct_debit.field_sdd_mandate__expiration_warning_already_sent
 msgid "Expiration warning sent"
-msgstr "Advertencia de caducidad enviada"
+msgstr "Aviso de caducidad enviado"
 
 #. module: account_sepa_direct_debit
 #: model_terms:ir.ui.view,arch_db:account_sepa_direct_debit.view_batch_payment_form_inherit
@@ -1305,6 +1306,14 @@ msgstr "Mandato"
 #: model:ir.model.fields,field_description:account_sepa_direct_debit.field_sdd_mandate__mandate_pdf_file
 msgid "Mandate Form PDF"
 msgstr "PDF de formulario del mandato"
+
+#. module: account_sepa_direct_debit
+#. odoo-python
+#: code:addons/account_sepa_direct_debit/models/sdd_mandate.py:0
+msgid "Mandate customer and bank account need to match."
+msgstr ""
+"Es obligatorio que los datos del cliente y los de la cuenta bancaria "
+"coincidan."
 
 #. module: account_sepa_direct_debit
 #: model:ir.actions.report,name:account_sepa_direct_debit.sdd_mandate_form_report_main
@@ -2027,8 +2036,8 @@ msgid ""
 "The minimum notice period in days, used to inform the customer prior to "
 "collection."
 msgstr ""
-"El periodo mínimo de notificación en días que se usa para informar al "
-"cliente antes del cobro."
+"El periodo de preaviso mínimo en días, utilizado para informar al cliente "
+"antes del cobro."
 
 #. module: account_sepa_direct_debit
 #. odoo-python
@@ -2105,8 +2114,8 @@ msgid ""
 "Trying to generate a Direct Debit XML file containing payments from another "
 "company than that file's creditor."
 msgstr ""
-"Está tratando de generar un archivo XML de domiciliación bancaria que "
-"contiene pagos de una empresa diferente a la del acreedor del archivo."
+"Se está intentando generar un archivo XML de domiciliación bancaria que "
+"contenga pagos de una empresa distinta a la del acreedor de dicho archivo."
 
 #. module: account_sepa_direct_debit
 #. odoo-python
@@ -2115,8 +2124,9 @@ msgid ""
 "Trying to generate a Direct Debit XML for payments coming from another "
 "payment method than SEPA Direct Debit."
 msgstr ""
-"Está tratando de generar un XML de domiciliación bancaria para pagos "
-"provenientes de un método de pago diferente a la domiciliación bancaria SEPA."
+"Se está intentando generar un archivo XML de domiciliación bancaria para "
+"pagos procedentes de un método de pago distinto al de la domiciliación "
+"bancaria SEPA."
 
 #. module: account_sepa_direct_debit
 #. odoo-python
@@ -2124,8 +2134,8 @@ msgstr ""
 msgid ""
 "Trying to register a payment on a mandate belonging to a different partner."
 msgstr ""
-"Está tratando de registrar un pago en un mandato que le pertenece a un "
-"contacto distinto."
+"Se está intentando registrar un pago en una orden de domiciliación que "
+"pertenece a otro contacto."
 
 #. module: account_sepa_direct_debit
 #: model:ir.model.fields,help:account_sepa_direct_debit.field_sdd_mandate__activity_exception_decoration

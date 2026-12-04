@@ -119,7 +119,7 @@ class Project(models.Model):
         fsm_projects.update({'sale_line_id': False})
         super(Project, self - fsm_projects)._compute_sale_line_id()
 
-    @api.depends('sale_line_employee_ids.sale_line_id', 'sale_line_id')
+    @api.depends('is_fsm')
     def _compute_partner_id(self):
         basic_projects = self.filtered(lambda project: not project.is_fsm)
         super(Project, basic_projects)._compute_partner_id()

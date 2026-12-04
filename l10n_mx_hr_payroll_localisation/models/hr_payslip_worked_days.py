@@ -6,7 +6,7 @@ from odoo import api, models
 class HrPayslipWorkedDays(models.Model):
     _inherit = 'hr.payslip.worked_days'
 
-    @api.depends('is_paid', 'is_credit_time', 'number_of_hours', 'payslip_id', 'contract_id.wage', 'payslip_id.sum_worked_hours')
+    @api.depends('is_paid', 'is_credit_time', 'number_of_hours', 'payslip_id', 'contract_id.wage', 'contract_id.l10n_mx_schedule_pay_temp', 'payslip_id.sum_worked_hours')
     def _compute_amount(self):
         mx_worked_days = self.filtered(lambda wd: wd.payslip_id.struct_id.country_id.code == "MX")
         for worked_days in mx_worked_days:
@@ -37,4 +37,7 @@ class HrPayslipWorkedDays(models.Model):
         if self.contract_id.wage_type == 'hourly':
             return self.contract_id.hourly_wage * self.number_of_hours
         else:
-            return self.contract_id.wage * self.number_of_hours / (sum_worked_hours or 1)
+            payslip = self.payslip_id
+            days_in_period = payslip._rule_parameter('l10n_mx_schedule_table')[self.contract_id.l10n_mx_schedule_pay_temp or 'monthly']
+            days_per_month = payslip._rule_parameter('l10n_mx_days_per_month')
+            return self.contract_id.wage * days_in_period / days_per_month * self.number_of_hours / (sum_worked_hours or 1)

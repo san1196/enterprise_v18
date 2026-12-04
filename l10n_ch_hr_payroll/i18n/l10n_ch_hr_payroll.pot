@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-10 19:07+0000\n"
-"PO-Revision-Date: 2026-04-10 19:07+0000\n"
+"POT-Creation-Date: 2026-11-13 18:05+0000\n"
+"PO-Revision-Date: 2026-11-13 18:05+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -3205,6 +3205,15 @@ msgstr ""
 
 #. module: l10n_ch_hr_payroll
 #. odoo-python
+#: code:addons/l10n_ch_hr_payroll/models/hr_payslip.py:0
+msgid ""
+"Refunds are not supported for Swiss payroll as only one payslip per month is"
+" permitted. Please cancel this payslip instead and generate a new one to "
+"apply corrections."
+msgstr ""
+
+#. module: l10n_ch_hr_payroll
+#. odoo-python
 #: code:addons/l10n_ch_hr_payroll/models/hr_employee.py:0
 msgid "Registered Partnership"
 msgstr ""
@@ -4073,7 +4082,6 @@ msgstr ""
 
 #. module: l10n_ch_hr_payroll
 #: model:ir.model.fields,help:l10n_ch_hr_payroll.field_hr_salary_rule__l10n_ch_ijm_included
-#: model:ir.model.fields,help:l10n_ch_hr_payroll.field_hr_salary_rule__l10n_ch_source_tax_included
 msgid ""
 "Whether the amount is included in the basis to compute the daily sick pay "
 "deduction"
@@ -4084,6 +4092,13 @@ msgstr ""
 msgid ""
 "Whether the amount is included in the basis to compute the "
 "retirement/unemployement deduction"
+msgstr ""
+
+#. module: l10n_ch_hr_payroll
+#: model:ir.model.fields,help:l10n_ch_hr_payroll.field_hr_salary_rule__l10n_ch_source_tax_included
+msgid ""
+"Whether the amount is included in the basis to compute the source tax (IS) "
+"deduction"
 msgstr ""
 
 #. module: l10n_ch_hr_payroll

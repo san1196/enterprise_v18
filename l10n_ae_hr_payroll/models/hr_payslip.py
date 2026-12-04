@@ -134,7 +134,7 @@ class HrPayslip(models.Model):
                 "EDR",
                 (employee.identification_id or '').zfill(14),
                 employee.bank_account_id.bank_id.l10n_ae_routing_code or '',
-                employee.bank_account_id.acc_number or '',
+                employee.bank_account_id.sanitized_acc_number or '',
                 payslip.date_from.strftime('%Y-%m-%d'),
                 payslip.date_to.strftime('%Y-%m-%d'),
                 (payslip.date_to - payslip.date_from).days + 1,

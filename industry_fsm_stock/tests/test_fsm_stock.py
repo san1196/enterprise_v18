@@ -506,6 +506,20 @@ class TestFsmFlowStock(TestFsmFlowSaleCommon):
         self.assertEqual(order_line.product_uom_qty, 3)
         self.assertEqual(order_line.qty_delivered, 0)
 
+    def test_no_confirmation_mail_on_empty_fsm_sale_order(self):
+        """Check that the quotation template confirmation mail is not sent when a sales order is created from a task."""
+        if self.env['ir.module.module']._get('sale_management').state != 'installed':
+            self.skipTest("If the 'sale_management' module isn't installed, there is no quotation template mail.")
+        self.env.company.sale_order_template_id = self.env['sale.order.template'].create({
+            'name': 'Default Template',
+            'mail_template_id': self.env.ref('sale.mail_template_sale_confirmation').id,
+        })
+        self.task.partner_id = self.partner_1
+
+        self.consu_product_ordered.with_context(fsm_task_id=self.task.id).set_fsm_quantity(1)
+        self.task.action_fsm_validate()
+        self.assertFalse(self.task.sale_order_id.message_ids.filtered(lambda m: m.subtype_id == self.env.ref('mail.mt_comment')))
+
     def test_set_quantity_with_done_so(self):
         self.task.write({'partner_id': self.partner_1.id})
         product = self.consu_product_ordered.with_context({'fsm_task_id': self.task.id})
@@ -618,6 +632,37 @@ class TestFsmFlowStock(TestFsmFlowSaleCommon):
         stock_picking = stock_pickings[0]
         self.assertEqual(stock_picking.product_id, self.storable_product_ordered)
         self.assertEqual(stock_picking.move_ids, stock_move)
+
+    def test_fsm_untracked_product_uses_quant_sublocation(self):
+        """Untracked FSM materials should consume from the reserved quant location."""
+        self.warehouse.delivery_steps = 'ship_only'
+        self.project_user.property_warehouse_id = self.warehouse
+        product = self.env['product.product'].create({
+            'name': 'FSM product in sublocation',
+            'list_price': 50,
+            'is_storable': True,
+            'invoice_policy': 'order',
+            'taxes_id': False,
+        })
+        shelf_location = self.env['stock.location'].create({
+            'name': 'FSM Shelf',
+            'location_id': self.warehouse.lot_stock_id.id,
+        })
+        self.env['stock.quant']._update_available_quantity(product, shelf_location, 1)
+
+        self.task.partner_id = self.partner_1
+        product.with_user(self.project_user).with_context(fsm_task_id=self.task.id).set_fsm_quantity(1)
+
+        order_line = self.task.sale_order_id.order_line.filtered(lambda line: line.product_id == product)
+        move = order_line.move_ids
+        self.assertEqual(move.move_line_ids.location_id, shelf_location)
+
+        self.task.with_user(self.project_user).action_fsm_validate()
+
+        self.assertEqual(move.state, 'done')
+        self.assertEqual(move.move_line_ids.location_id, shelf_location)
+        self.assertEqual(self.env['stock.quant']._get_available_quantity(product, shelf_location, strict=True), 0)
+        self.assertEqual(self.env['stock.quant']._get_available_quantity(product, self.warehouse.lot_stock_id, strict=True, allow_negative=True), 0)
 
     def test_fsm_flow_with_multi_routing(self):
         """

@@ -1,112 +1,117 @@
 # Translation of Odoo Server.
 # This file contains the translation of the following modules:
-# 	* spreadsheet_dashboard_hr_contract
+# * spreadsheet_dashboard_hr_contract
 #
+# Weblate <noreply-mt-weblate@weblate.org>, 2026.
+# Bone NI <bounkirdni@gmail.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-12-29 18:49+0000\n"
-"PO-Revision-Date: 2025-12-29 18:49+0000\n"
-"Last-Translator: \n"
-"Language-Team: \n"
+"PO-Revision-Date: 2026-05-26 04:50+0000\n"
+"Last-Translator: Bone NI <bounkirdni@gmail.com>\n"
+"Language-Team: Lao <https://translate.odoo.com/projects/odoo-18/"
+"spreadsheet_dashboard_hr_contract/lo/>\n"
+"Language: lo\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: \n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 5.17\n"
 
 #. module: spreadsheet_dashboard_hr_contract
 #. odoo-javascript
 #: code:addons/spreadsheet_dashboard_hr_contract/data/files/employees_sample_dashboard.json:0
 msgid "3 years"
-msgstr ""
+msgstr "3 ປີ"
 
 #. module: spreadsheet_dashboard_hr_contract
 #. odoo-javascript
 #: code:addons/spreadsheet_dashboard_hr_contract/data/files/employees_dashboard.json:0
 #: code:addons/spreadsheet_dashboard_hr_contract/data/files/employees_sample_dashboard.json:0
 msgid "Avg Duration"
-msgstr ""
+msgstr "ໄລຍະເວລາສະເລ່ຍ"
 
 #. module: spreadsheet_dashboard_hr_contract
 #. odoo-javascript
 #: code:addons/spreadsheet_dashboard_hr_contract/data/files/employees_dashboard.json:0
 #: code:addons/spreadsheet_dashboard_hr_contract/data/files/employees_sample_dashboard.json:0
 msgid "Avg contract duration"
-msgstr ""
+msgstr "ໄລຍະເວລາສັນຍາສະເລ່ຍ"
 
 #. module: spreadsheet_dashboard_hr_contract
 #. odoo-javascript
 #: code:addons/spreadsheet_dashboard_hr_contract/data/files/employees_dashboard.json:0
 #: code:addons/spreadsheet_dashboard_hr_contract/data/files/employees_sample_dashboard.json:0
 msgid "Avg. Salary"
-msgstr ""
+msgstr "ເງິນເດືອນສະເລ່ຍ"
 
 #. module: spreadsheet_dashboard_hr_contract
 #. odoo-javascript
 #: code:addons/spreadsheet_dashboard_hr_contract/data/files/employees_sample_dashboard.json:0
 msgid "Cancelled contracts"
-msgstr ""
+msgstr "ສັນຍາທີ່ຖືກຍົກເລີກ"
 
 #. module: spreadsheet_dashboard_hr_contract
 #. odoo-javascript
 #: code:addons/spreadsheet_dashboard_hr_contract/data/files/employees_dashboard.json:0
 msgid "Company"
-msgstr ""
+msgstr "ບໍລິສັດ"
 
 #. module: spreadsheet_dashboard_hr_contract
 #. odoo-javascript
 #: code:addons/spreadsheet_dashboard_hr_contract/data/files/employees_dashboard.json:0
 #: code:addons/spreadsheet_dashboard_hr_contract/data/files/employees_sample_dashboard.json:0
 msgid "Contracts"
-msgstr ""
+msgstr "ສັນຍາ"
 
 #. module: spreadsheet_dashboard_hr_contract
 #. odoo-javascript
 #: code:addons/spreadsheet_dashboard_hr_contract/data/files/employees_sample_dashboard.json:0
 msgid "Current period"
-msgstr ""
+msgstr "ງວດປັດຈຸບັນ"
 
 #. module: spreadsheet_dashboard_hr_contract
 #. odoo-javascript
 #: code:addons/spreadsheet_dashboard_hr_contract/data/files/employees_dashboard.json:0
 msgid "Date"
-msgstr ""
+msgstr "ວັນທີ"
 
 #. module: spreadsheet_dashboard_hr_contract
 #. odoo-javascript
 #: code:addons/spreadsheet_dashboard_hr_contract/data/files/employees_dashboard.json:0
 #: code:addons/spreadsheet_dashboard_hr_contract/data/files/employees_sample_dashboard.json:0
 msgid "Departed"
-msgstr ""
+msgstr "ອອກວຽກແລ້ວ"
 
 #. module: spreadsheet_dashboard_hr_contract
 #. odoo-javascript
 #: code:addons/spreadsheet_dashboard_hr_contract/data/files/employees_dashboard.json:0
 #: code:addons/spreadsheet_dashboard_hr_contract/data/files/employees_sample_dashboard.json:0
 msgid "Departed employees"
-msgstr ""
+msgstr "ພະນັກງານທີ່ອອກວຽກແລ້ວ"
 
 #. module: spreadsheet_dashboard_hr_contract
 #. odoo-javascript
 #: code:addons/spreadsheet_dashboard_hr_contract/data/files/employees_dashboard.json:0
 #: code:addons/spreadsheet_dashboard_hr_contract/data/files/employees_sample_dashboard.json:0
 msgid "Department"
-msgstr ""
+msgstr "ພະແນກ"
 
 #. module: spreadsheet_dashboard_hr_contract
 #. odoo-javascript
 #: code:addons/spreadsheet_dashboard_hr_contract/data/files/employees_dashboard.json:0
 #: code:addons/spreadsheet_dashboard_hr_contract/data/files/employees_sample_dashboard.json:0
 msgid "Departure Reason"
-msgstr ""
+msgstr "ເຫດຜົນການລາອອກ"
 
 #. module: spreadsheet_dashboard_hr_contract
 #. odoo-javascript
 #: code:addons/spreadsheet_dashboard_hr_contract/data/files/employees_dashboard.json:0
 #: code:addons/spreadsheet_dashboard_hr_contract/data/files/employees_sample_dashboard.json:0
 msgid "Departure employees"
-msgstr ""
+msgstr "ພະນັກງານທີ່ລາອອກ"
 
 #. module: spreadsheet_dashboard_hr_contract
 #. odoo-javascript
@@ -114,143 +119,143 @@ msgstr ""
 #: code:addons/spreadsheet_dashboard_hr_contract/data/files/employees_sample_dashboard.json:0
 #: model:spreadsheet.dashboard,name:spreadsheet_dashboard_hr_contract.spreadsheet_dashboard_employees
 msgid "Employees"
-msgstr ""
+msgstr "ພະນັກງານ"
 
 #. module: spreadsheet_dashboard_hr_contract
 #. odoo-javascript
 #: code:addons/spreadsheet_dashboard_hr_contract/data/files/employees_dashboard.json:0
 #: code:addons/spreadsheet_dashboard_hr_contract/data/files/employees_sample_dashboard.json:0
 msgid "Expired contracts"
-msgstr ""
+msgstr "ສັນຍາທີ່ໝົດອາຍຸ"
 
 #. module: spreadsheet_dashboard_hr_contract
 #. odoo-javascript
 #: code:addons/spreadsheet_dashboard_hr_contract/data/files/employees_dashboard.json:0
 #: code:addons/spreadsheet_dashboard_hr_contract/data/files/employees_sample_dashboard.json:0
 msgid "Hires"
-msgstr ""
+msgstr "ການຈ້າງງານ"
 
 #. module: spreadsheet_dashboard_hr_contract
 #. odoo-javascript
 #: code:addons/spreadsheet_dashboard_hr_contract/data/files/employees_dashboard.json:0
 #: code:addons/spreadsheet_dashboard_hr_contract/data/files/employees_sample_dashboard.json:0
 msgid "Job Position"
-msgstr ""
+msgstr "ຕຳແໜ່ງວຽກ"
 
 #. module: spreadsheet_dashboard_hr_contract
 #. odoo-javascript
 #: code:addons/spreadsheet_dashboard_hr_contract/data/files/employees_sample_dashboard.json:0
 msgid "New + Running"
-msgstr ""
+msgstr "ໃໝ່ + ພວມດຳເນີນການ"
 
 #. module: spreadsheet_dashboard_hr_contract
 #. odoo-javascript
 #: code:addons/spreadsheet_dashboard_hr_contract/data/files/employees_sample_dashboard.json:0
 msgid "New Employees"
-msgstr ""
+msgstr "ພະນັກງານໃໝ່"
 
 #. module: spreadsheet_dashboard_hr_contract
 #. odoo-javascript
 #: code:addons/spreadsheet_dashboard_hr_contract/data/files/employees_dashboard.json:0
 #: code:addons/spreadsheet_dashboard_hr_contract/data/files/employees_sample_dashboard.json:0
 msgid "New contracts"
-msgstr ""
+msgstr "ສັນຍາໃໝ່"
 
 #. module: spreadsheet_dashboard_hr_contract
 #. odoo-javascript
 #: code:addons/spreadsheet_dashboard_hr_contract/data/files/employees_dashboard.json:0
 #: code:addons/spreadsheet_dashboard_hr_contract/data/files/employees_sample_dashboard.json:0
 msgid "New employees"
-msgstr ""
+msgstr "ພະນັກງານໃໝ່"
 
 #. module: spreadsheet_dashboard_hr_contract
 #. odoo-javascript
 #: code:addons/spreadsheet_dashboard_hr_contract/data/files/employees_sample_dashboard.json:0
 msgid "Previous period"
-msgstr ""
+msgstr "ງວດກ່ອນໜ້າ"
 
 #. module: spreadsheet_dashboard_hr_contract
 #. odoo-javascript
 #: code:addons/spreadsheet_dashboard_hr_contract/data/files/employees_dashboard.json:0
 #: code:addons/spreadsheet_dashboard_hr_contract/data/files/employees_sample_dashboard.json:0
 msgid "Reason"
-msgstr ""
+msgstr "ເຫດຜົນ"
 
 #. module: spreadsheet_dashboard_hr_contract
 #. odoo-javascript
 #: code:addons/spreadsheet_dashboard_hr_contract/data/files/employees_dashboard.json:0
 msgid "Running and new contracts"
-msgstr ""
+msgstr "ສັນຍາທີ່ພວມດຳເນີນການ ແລະ ສັນຍາໃໝ່"
 
 #. module: spreadsheet_dashboard_hr_contract
 #. odoo-javascript
 #: code:addons/spreadsheet_dashboard_hr_contract/data/files/employees_sample_dashboard.json:0
 msgid "Running contracts"
-msgstr ""
+msgstr "ສັນຍາທີ່ພວມດຳເນີນການ"
 
 #. module: spreadsheet_dashboard_hr_contract
 #. odoo-javascript
 #: code:addons/spreadsheet_dashboard_hr_contract/data/files/employees_dashboard.json:0
 msgid "This month"
-msgstr ""
+msgstr "ເດືອນນີ້"
 
 #. module: spreadsheet_dashboard_hr_contract
 #. odoo-javascript
 #: code:addons/spreadsheet_dashboard_hr_contract/data/files/employees_dashboard.json:0
 msgid "Today"
-msgstr ""
+msgstr "ມື້ນີ້"
 
 #. module: spreadsheet_dashboard_hr_contract
 #. odoo-javascript
 #: code:addons/spreadsheet_dashboard_hr_contract/data/files/employees_dashboard.json:0
 #: code:addons/spreadsheet_dashboard_hr_contract/data/files/employees_sample_dashboard.json:0
 msgid "Top Departments"
-msgstr ""
+msgstr "ພະແນກດີເດັ່ນ"
 
 #. module: spreadsheet_dashboard_hr_contract
 #. odoo-javascript
 #: code:addons/spreadsheet_dashboard_hr_contract/data/files/employees_dashboard.json:0
 #: code:addons/spreadsheet_dashboard_hr_contract/data/files/employees_sample_dashboard.json:0
 msgid "Top Paid Job Positions"
-msgstr ""
+msgstr "ຕຳແໜ່ງງານທີ່ໄດ້ຮັບຄ່າຈ້າງສູງສຸດ"
 
 #. module: spreadsheet_dashboard_hr_contract
 #. odoo-javascript
 #: code:addons/spreadsheet_dashboard_hr_contract/data/files/employees_dashboard.json:0
 #: code:addons/spreadsheet_dashboard_hr_contract/data/files/employees_sample_dashboard.json:0
 msgid "Total Duration"
-msgstr ""
+msgstr "ໄລຍະເວລາທັງໝົດ"
 
 #. module: spreadsheet_dashboard_hr_contract
 #. odoo-javascript
 #: code:addons/spreadsheet_dashboard_hr_contract/data/files/employees_sample_dashboard.json:0
 msgid "Turnover"
-msgstr ""
+msgstr "ການອອກວຽກ"
 
 #. module: spreadsheet_dashboard_hr_contract
 #. odoo-javascript
 #: code:addons/spreadsheet_dashboard_hr_contract/data/files/employees_dashboard.json:0
 #: code:addons/spreadsheet_dashboard_hr_contract/data/files/employees_sample_dashboard.json:0
 msgid "Turnover Rate"
-msgstr ""
+msgstr "ອັດຕາການອອກວຽກ"
 
 #. module: spreadsheet_dashboard_hr_contract
 #. odoo-javascript
 #: code:addons/spreadsheet_dashboard_hr_contract/data/files/employees_dashboard.json:0
 #: code:addons/spreadsheet_dashboard_hr_contract/data/files/employees_sample_dashboard.json:0
 msgid "Turnover by Month"
-msgstr ""
+msgstr "ການອອກວຽກຕາມເດືອນ"
 
 #. module: spreadsheet_dashboard_hr_contract
 #. odoo-javascript
 #: code:addons/spreadsheet_dashboard_hr_contract/data/files/employees_dashboard.json:0
 #: code:addons/spreadsheet_dashboard_hr_contract/data/files/employees_sample_dashboard.json:0
 msgid "Turnover rate"
-msgstr ""
+msgstr "ອັດຕາການອອກວຽກ"
 
 #. module: spreadsheet_dashboard_hr_contract
 #. odoo-javascript
 #: code:addons/spreadsheet_dashboard_hr_contract/data/files/employees_dashboard.json:0
 #: code:addons/spreadsheet_dashboard_hr_contract/data/files/employees_sample_dashboard.json:0
 msgid "Variation on Employees by Month"
-msgstr ""
+msgstr "ການປ່ຽນແປງຂອງພະນັກງານຕາມເດືອນ"

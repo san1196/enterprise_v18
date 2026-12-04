@@ -31,13 +31,15 @@
 # "Jessica Tuulia Sade Jäkärä (jtsj)" <jtsj@odoo.com>, 2025.
 # Weblate <noreply-mt-weblate@weblate.org>, 2026.
 # Saara Hakanen <sahak@odoo.com>, 2026.
+# Tommi Jokinen <tommi.jokinen@collapick.com>, 2026.
+# Deleted User <noreply+18@weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-24 17:39+0000\n"
-"PO-Revision-Date: 2026-05-16 09:05+0000\n"
-"Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
+"POT-Creation-Date: 2026-10-24 17:38+0000\n"
+"PO-Revision-Date: 2026-11-12 08:33+0000\n"
+"Last-Translator: Saara Hakanen <sahak@odoo.com>\n"
 "Language-Team: Finnish <https://translate.odoo.com/projects/odoo-18/"
 "spreadsheet/fi/>\n"
 "Language: fi\n"
@@ -45,7 +47,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.17\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -297,6 +299,13 @@ msgid ""
 "being sorted in descending order. If not sorted, invalid results will be "
 "returned.      "
 msgstr ""
+"(1) Haku alkaa ensimmäisestä kohteesta.      (-1) Haku alkaa viimeisestä "
+"kohteesta.      (2) Suorita binäärihaku, joka perustuu siihen, että "
+"lookup_array on lajiteltu nousevaan järjestykseen. Jos hakua ei ole "
+"lajiteltu, palautettavat tulokset ovat virheellisiä.      (-2) Suorita "
+"binäärihaku, joka perustuu siihen, että lookup_array on lajiteltu laskevaan "
+"järjestykseen. Jos hakua ei ole lajiteltu, palautettavat tulokset ovat "
+"virheellisiä.      "
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -1697,6 +1706,13 @@ msgstr "Linkkiä ei voi avata, koska linkitetty arkki on piilotettu."
 #. module: spreadsheet
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
+msgid ""
+"Cannot perform this action on merged cells. Unmerge the cells and try again."
+msgstr ""
+
+#. module: spreadsheet
+#. odoo-javascript
+#: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Cannot remove duplicates for an unknown reason"
 msgstr "Kaksoiskappaleita ei voi poistaa tuntemattomasta syystä"
 
@@ -1804,7 +1820,7 @@ msgstr "Kehäviite"
 #: code:addons/spreadsheet/static/src/global_filters/components/filter_value/filter_value.xml:0
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.xml:0
 msgid "Clear"
-msgstr "Pyyhi"
+msgstr "Tyhjennä"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -2476,7 +2492,7 @@ msgstr "Tietopalkki"
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Data cleanup"
-msgstr "Tietojen puhdistaminen"
+msgstr "Tietojen siivous"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -2544,11 +2560,7 @@ msgstr "Päivämäärä usean työpäivän jälkeen."
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/global_filters/components/filter_date_from_to_value/filter_date_from_to_value.xml:0
 msgid "Date from..."
-msgstr ""
-"Jotta voit luoda työkirjaukset uudelleen, sinun on annettava ohjatulle "
-"toiminnolle employee_id, date_from ja date_to. Tämän lisäksi date_from- ja "
-"date_to-kohdan määrittelemä aikaväli ei saa sisältää yhtään validoitua "
-"työkirjausta."
+msgstr "Päivästä..."
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -3387,7 +3399,7 @@ msgstr "Suodatin-painike"
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/public_readonly_app/public_readonly.xml:0
 msgid "Filters"
-msgstr "Suotimet"
+msgstr "Suodattimet"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -6058,7 +6070,7 @@ msgstr "Poistaa välilyöntimerkit."
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.xml:0
 msgid "Rename"
-msgstr "Uudelleennimeä"
+msgstr "Nimeä uudelleen"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -6768,7 +6780,7 @@ msgstr "Jakaminen korvaa olemassa olevan sisällön"
 #. module: spreadsheet
 #: model:ir.model.fields,field_description:spreadsheet.field_spreadsheet_mixin__spreadsheet_data
 msgid "Spreadsheet Data"
-msgstr "Taulukkolaskentataulukon data"
+msgstr "Taulukkolaskennan data"
 
 #. module: spreadsheet
 #: model:ir.model.fields,field_description:spreadsheet.field_spreadsheet_mixin__spreadsheet_file_name
@@ -6783,7 +6795,7 @@ msgstr "Taulukkolaskentatiedosto"
 #. module: spreadsheet
 #: model:ir.model,name:spreadsheet.model_spreadsheet_mixin
 msgid "Spreadsheet mixin"
-msgstr "Taulukkolaskenta yhdistelmä"
+msgstr "Taulukkolaskennan mixin"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -7017,7 +7029,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "Table"
-msgstr "Pöytä"
+msgstr "Taulukko"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -10736,11 +10748,9 @@ msgstr "Tämä toiminto ei ole sallittua, kun kyseessä on useita valintoja."
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid ""
-"This operation is not possible due to a merge. Please remove the merges "
-"first than try again."
+"This operation would cause tables to overlap. Move or remove the conflicting "
+"table and try again."
 msgstr ""
-"Tämä toiminto ei ole mahdollinen yhdistämisen vuoksi. Poista yhdistäminen "
-"ensin ja yritä sitten uudelleen."
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -11294,7 +11304,7 @@ msgstr "Pystysuora haku."
 #. odoo-javascript
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "View"
-msgstr "Näytä"
+msgstr "Katso"
 
 #. module: spreadsheet
 #. odoo-javascript
@@ -11448,7 +11458,7 @@ msgid ""
 "default behavior is to treat         consecutive delimiters as one (if "
 "TRUE). If FALSE, empty cells values are added between consecutive delimiters."
 msgstr ""
-"Poistetaanko tyhjät tekstiviestit jakotuloksista vai ei. Oletuksena        "
+"Poistetaanko tyhjät tekstiviestit jaon tuloksista vai ei. Oletuksena        "
 "peräkkäisiä erottimia käsitellään yhtenä (jos TRUE). Jos FALSE, tyhjien "
 "solujen arvot lisätään peräkkäisten erottimien väliin."
 
@@ -11951,6 +11961,13 @@ msgstr "eilen"
 #: code:addons/spreadsheet/static/src/o_spreadsheet/o_spreadsheet.js:0
 msgid "zero"
 msgstr "nolla"
+
+#~ msgid ""
+#~ "This operation is not possible due to a merge. Please remove the merges "
+#~ "first than try again."
+#~ msgstr ""
+#~ "Tämä toiminto ei ole mahdollinen yhdistämisen vuoksi. Poista yhdistäminen "
+#~ "ensin ja yritä sitten uudelleen."
 
 #~ msgid ""
 #~ "(0) Exact match. \n"

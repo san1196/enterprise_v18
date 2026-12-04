@@ -307,3 +307,61 @@ class TestPayslipFlow(TestPayslipBase):
         payslip_wizard.structure_id = structure_b
         payslip_wizard._compute_employee_ids()
         self.assertIn(self.richard_emp, payslip_wizard.employee_ids, 'Richard has a close/open structure B contract in January')
+
+    def test_payslip_name_january_iso_year(self):
+        """
+        Test that January 2027 payslip name uses calendar year (2027) rather than ISO week year (2026).
+        """
+        self.env.user.lang = 'en_US'
+        self.richard_emp.contract_ids[0].state = 'open'
+        payslip = self.env['hr.payslip'].create({
+            'name': 'TEMP',
+            'employee_id': self.richard_emp.id,
+            'date_from': datetime.date(2027, 1, 1),
+            'date_to': datetime.date(2027, 1, 31),
+        })
+
+        payslip._compute_name()
+
+        self.assertIn("January 2027", payslip.name)
+        self.assertNotIn("2026", payslip.name)
+
+    def test_payslip_name_bimonthly_december_iso_year(self):
+        """
+        Test that a bi-monthly payslip ending on December 31, 2024 uses calendar year (2024) instead of ISO week year (2025).
+        """
+        self.env.user.lang = 'en_US'
+
+        bimonthly_structure_type = self.env['hr.payroll.structure.type'].create({
+            'name': 'Bi-monthly Structure Type',
+            'default_schedule_pay': 'bi-monthly',
+        })
+        bimonthly_structure = self.env['hr.payroll.structure'].create({
+            'name': 'Bi-monthly Structure',
+            'type_id': bimonthly_structure_type.id,
+            'payslip_name': 'Salary Slip',
+        })
+
+        contract = self.richard_emp.contract_ids[0]
+        contract.write({
+            'state': 'open',
+            'structure_type_id': bimonthly_structure_type.id,
+            'schedule_pay': 'bi-monthly',
+        })
+
+        payslip = self.env['hr.payslip'].create({
+            'name': 'TEMP',
+            'employee_id': self.richard_emp.id,
+            'contract_id': contract.id,
+            'struct_id': bimonthly_structure.id,
+            'date_from': datetime.date(2024, 11, 1),
+            'date_to': datetime.date(2024, 12, 31),
+        })
+
+        payslip._compute_name()
+
+        period_name = payslip._get_period_name(cache={})
+        self.assertEqual(period_name, "November 2024 and December 2024")
+
+        self.assertIn("December 2024", payslip.name)
+        self.assertNotIn("2025", payslip.name)

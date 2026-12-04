@@ -7,6 +7,7 @@ import { _t } from "@web/core/l10n/translation";
 import { patch } from "@web/core/utils/patch";
 
 import { markup } from "@odoo/owl";
+import { waitUntil } from "@odoo/hoot-dom";
 
 patch(registry.category("web_tour.tours").get("industry_fsm_tour"), {
     steps() {
@@ -118,19 +119,15 @@ patch(registry.category("web_tour.tours").get("industry_fsm_tour"), {
                 trigger: ".o_project_portal_sidebar",
             },
             {
-                isActive: ["auto"],
                 trigger: 'div[class="container"] h5#time_and_material',
-                content: ('"Time and Material" section is rendered'),
-                run: "click",
+                content: '"Time and Material" section is rendered',
             },
             {
                 trigger: ".o_project_portal_sidebar",
             },
             {
-                isActive: ["auto"],
                 trigger: 'div[class="container"] tbody[class="sale_tbody"]:not(:empty)',
-                content: ('At least a product is rendered'),
-                run: "click",
+                content: 'At least a product is rendered',
             },
             {
                 trigger: '.o_web_sign_auto_button',
@@ -140,6 +137,18 @@ patch(registry.category("web_tour.tours").get("industry_fsm_tour"), {
             },
             {
                 trigger: ".o_project_portal_sidebar",
+            },
+            {
+                trigger: ".modal canvas.o_web_sign_signature",
+                async run(helpers) {
+                    await waitUntil(() => {
+                        const canvas = helpers.anchor;
+                        const context = canvas.getContext("2d");
+                        const imageData = context.getImageData(0, 0, canvas.width, canvas.height);
+                        const pixels = new Uint32Array(imageData.data.buffer);
+                        return pixels.some((pixel) => pixel !== 0);
+                    });
+                },
             },
             {
                 trigger: '.modal .o_portal_sign_submit',

@@ -416,7 +416,7 @@ else:
         <field name="condition_select">none</field>
         <field name="amount_select">code</field>
         <field name="amount_python_compute">
-result = sum(result_rules[rule.code]['total'] for rule in payslip.struct_id.rule_ids if rule.l10n_ch_vacation_pay_included)
+result = sum([result_rules[rule.code]['total'] for rule in payslip.struct_id.rule_ids if rule.l10n_ch_vacation_pay_included])
         </field>
         <field name="appears_on_payslip" eval="False"/>
         <field name="l10n_ch_5_cents_rounding" eval="False"/>
@@ -3219,6 +3219,35 @@ result_name = inputs['WT_2000'].name
         <field name="struct_id" ref="l10n_ch_hr_payroll_elm_transmission.hr_payroll_structure_ch_elm"/>
     </record>
 
+    <record id="l10n_ch_elm_2000_net" model="hr.salary.rule">
+        <field name="category_id" ref="hr_payroll.ALW"/>
+        <field name="name">Loss-of-earnings indemnity (APG) (Net compensation)</field>
+        <field name="code">WT_2000_NET</field>
+        <field name="l10n_ch_code">2000</field>
+        <field name="sequence">20</field>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = 'WT_2000_NET' in inputs</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">
+result = inputs['WT_2000_NET'].amount
+result_name = inputs['WT_2000_NET'].name
+        </field>
+        <field name="l10n_ch_gross_included" eval="True"/>
+        <field name="l10n_ch_ac_included" eval="True"/>
+        <field name="l10n_ch_laac_included" eval="False"/>
+        <field name="l10n_ch_aanp_included" eval="False"/>
+        <field name="l10n_ch_ijm_included" eval="True"/>
+        <field name="l10n_ch_lpp_forecast" eval="False"/>
+        <field name="l10n_ch_lpp_factor" eval="0"/>
+        <field name="l10n_ch_lpp_retroactive" eval="False"/>
+        <field name="l10n_ch_source_tax_included" eval="True"/>
+        <field name="l10n_ch_salary_certificate">1</field>
+        <field name="l10n_ch_is_periodic" eval="True"/>
+        <field name="l10n_ch_wage_statement">Y</field>
+        <field name="l10n_ch_13th_month_included" eval="False"/>
+        <field name="struct_id" ref="l10n_ch_hr_payroll_elm_transmission.hr_payroll_structure_ch_elm"/>
+    </record>
+
     <record id="l10n_ch_elm_2005" model="hr.salary.rule">
         <field name="category_id" ref="hr_payroll.ALW"/>
         <field name="name">Military compensation benefit (CCM)</field>
@@ -3248,6 +3277,35 @@ result_name = inputs['WT_2005'].name
         <field name="struct_id" ref="l10n_ch_hr_payroll_elm_transmission.hr_payroll_structure_ch_elm"/>
     </record>
 
+    <record id="l10n_ch_elm_2005_net" model="hr.salary.rule">
+        <field name="category_id" ref="hr_payroll.ALW"/>
+        <field name="name">Military compensation benefit (CCM) (Net compensation)</field>
+        <field name="code">WT_2005_NET</field>
+        <field name="l10n_ch_code">2005</field>
+        <field name="sequence">20</field>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = 'WT_2005_NET' in inputs</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">
+result = inputs['WT_2005_NET'].amount
+result_name = inputs['WT_2005_NET'].name
+        </field>
+        <field name="l10n_ch_gross_included" eval="True"/>
+        <field name="l10n_ch_ac_included" eval="True"/>
+        <field name="l10n_ch_laac_included" eval="True"/>
+        <field name="l10n_ch_aanp_included" eval="True"/>
+        <field name="l10n_ch_ijm_included" eval="True"/>
+        <field name="l10n_ch_lpp_forecast" eval="False"/>
+        <field name="l10n_ch_lpp_factor" eval="0"/>
+        <field name="l10n_ch_lpp_retroactive" eval="False"/>
+        <field name="l10n_ch_source_tax_included" eval="True"/>
+        <field name="l10n_ch_salary_certificate">1</field>
+        <field name="l10n_ch_is_periodic" eval="True"/>
+        <field name="l10n_ch_wage_statement">Y</field>
+        <field name="l10n_ch_13th_month_included" eval="False"/>
+        <field name="struct_id" ref="l10n_ch_hr_payroll_elm_transmission.hr_payroll_structure_ch_elm"/>
+    </record>
+
     <record id="l10n_ch_elm_2010" model="hr.salary.rule">
         <field name="category_id" ref="hr_payroll.ALW"/>
         <field name="name">Subsidiary military fund</field>
@@ -3260,6 +3318,35 @@ result_name = inputs['WT_2005'].name
         <field name="amount_python_compute">
 result = inputs['WT_2010'].amount
 result_name = inputs['WT_2010'].name
+        </field>
+        <field name="l10n_ch_gross_included" eval="True"/>
+        <field name="l10n_ch_ac_included" eval="True"/>
+        <field name="l10n_ch_laac_included" eval="True"/>
+        <field name="l10n_ch_aanp_included" eval="True"/>
+        <field name="l10n_ch_ijm_included" eval="True"/>
+        <field name="l10n_ch_lpp_forecast" eval="False"/>
+        <field name="l10n_ch_lpp_factor" eval="0"/>
+        <field name="l10n_ch_lpp_retroactive" eval="False"/>
+        <field name="l10n_ch_source_tax_included" eval="True"/>
+        <field name="l10n_ch_salary_certificate">1</field>
+        <field name="l10n_ch_is_periodic" eval="True"/>
+        <field name="l10n_ch_wage_statement">Y</field>
+        <field name="l10n_ch_13th_month_included" eval="False"/>
+        <field name="struct_id" ref="l10n_ch_hr_payroll_elm_transmission.hr_payroll_structure_ch_elm"/>
+    </record>
+
+    <record id="l10n_ch_elm_2010_net" model="hr.salary.rule">
+        <field name="category_id" ref="hr_payroll.ALW"/>
+        <field name="name">Subsidiary military fund (Net compensation)</field>
+        <field name="code">WT_2010_NET</field>
+        <field name="l10n_ch_code">2010</field>
+        <field name="sequence">20</field>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = 'WT_2010_NET' in inputs</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">
+result = inputs['WT_2010_NET'].amount
+result_name = inputs['WT_2010_NET'].name
         </field>
         <field name="l10n_ch_gross_included" eval="True"/>
         <field name="l10n_ch_ac_included" eval="True"/>
@@ -3318,6 +3405,35 @@ result_name = inputs['WT_2015'].name
         <field name="amount_python_compute">
 result = inputs['WT_2020'].amount
 result_name = inputs['WT_2020'].name
+        </field>
+        <field name="l10n_ch_gross_included" eval="True"/>
+        <field name="l10n_ch_ac_included" eval="True"/>
+        <field name="l10n_ch_laac_included" eval="False"/>
+        <field name="l10n_ch_aanp_included" eval="False"/>
+        <field name="l10n_ch_ijm_included" eval="True"/>
+        <field name="l10n_ch_lpp_forecast" eval="False"/>
+        <field name="l10n_ch_lpp_factor" eval="0"/>
+        <field name="l10n_ch_lpp_retroactive" eval="False"/>
+        <field name="l10n_ch_source_tax_included" eval="True"/>
+        <field name="l10n_ch_salary_certificate">1</field>
+        <field name="l10n_ch_is_periodic" eval="True"/>
+        <field name="l10n_ch_wage_statement">Y</field>
+        <field name="l10n_ch_13th_month_included" eval="False"/>
+        <field name="struct_id" ref="l10n_ch_hr_payroll_elm_transmission.hr_payroll_structure_ch_elm"/>
+    </record>
+
+    <record id="l10n_ch_elm_2020_net" model="hr.salary.rule">
+        <field name="category_id" ref="hr_payroll.ALW"/>
+        <field name="name">Military insurance compensation (Net compensation)</field>
+        <field name="code">WT_2020_NET</field>
+        <field name="l10n_ch_code">2020</field>
+        <field name="sequence">20</field>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = 'WT_2020_NET' in inputs</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">
+result = inputs['WT_2020_NET'].amount
+result_name = inputs['WT_2020_NET'].name
         </field>
         <field name="l10n_ch_gross_included" eval="True"/>
         <field name="l10n_ch_ac_included" eval="True"/>
@@ -3420,6 +3536,35 @@ result_name = inputs['WT_2025'].name
         <field name="struct_id" ref="l10n_ch_hr_payroll_elm_transmission.hr_payroll_structure_ch_elm"/>
     </record>
 
+    <record id="l10n_ch_elm_2025_net" model="hr.salary.rule">
+        <field name="category_id" ref="hr_payroll.ALW"/>
+        <field name="name">DI allowance (Net compensation)</field>
+        <field name="code">WT_2025_NET</field>
+        <field name="l10n_ch_code">2025</field>
+        <field name="sequence">20</field>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = 'WT_2025_NET' in inputs</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">
+result = inputs['WT_2025_NET'].amount
+result_name = inputs['WT_2025_NET'].name
+        </field>
+        <field name="l10n_ch_gross_included" eval="True"/>
+        <field name="l10n_ch_ac_included" eval="True"/>
+        <field name="l10n_ch_laac_included" eval="False"/>
+        <field name="l10n_ch_aanp_included" eval="False"/>
+        <field name="l10n_ch_ijm_included" eval="True"/>
+        <field name="l10n_ch_lpp_forecast" eval="False"/>
+        <field name="l10n_ch_lpp_factor" eval="0"/>
+        <field name="l10n_ch_lpp_retroactive" eval="False"/>
+        <field name="l10n_ch_source_tax_included" eval="True"/>
+        <field name="l10n_ch_salary_certificate">1</field>
+        <field name="l10n_ch_is_periodic" eval="True"/>
+        <field name="l10n_ch_wage_statement">Y</field>
+        <field name="l10n_ch_13th_month_included" eval="False"/>
+        <field name="struct_id" ref="l10n_ch_hr_payroll_elm_transmission.hr_payroll_structure_ch_elm"/>
+    </record>
+
     <record id="l10n_ch_elm_2026" model="hr.salary.rule">
         <field name="category_id" ref="hr_payroll.ALW"/>
         <field name="name">DI pension</field>
@@ -3488,6 +3633,34 @@ result_name = inputs['WT_2027'].name
         <field name="amount_python_compute">
 result = inputs['WT_2030'].amount
 result_name = inputs['WT_2030'].name
+        </field>
+        <field name="l10n_ch_gross_included" eval="True"/>
+        <field name="l10n_ch_ac_included" eval="False"/>
+        <field name="l10n_ch_laac_included" eval="False"/>
+        <field name="l10n_ch_aanp_included" eval="False"/>
+        <field name="l10n_ch_ijm_included" eval="False"/>
+        <field name="l10n_ch_lpp_forecast" eval="False"/>
+        <field name="l10n_ch_lpp_factor" eval="0"/>
+        <field name="l10n_ch_lpp_retroactive" eval="False"/>
+        <field name="l10n_ch_source_tax_included" eval="True"/>
+        <field name="l10n_ch_salary_certificate">1</field>
+        <field name="l10n_ch_is_periodic" eval="True"/>
+        <field name="l10n_ch_13th_month_included" eval="False"/>
+        <field name="struct_id" ref="l10n_ch_hr_payroll_elm_transmission.hr_payroll_structure_ch_elm"/>
+    </record>
+
+    <record id="l10n_ch_elm_2030_net" model="hr.salary.rule">
+        <field name="category_id" ref="hr_payroll.ALW"/>
+        <field name="name">Accident - daily allowance (Net compensation)</field>
+        <field name="code">WT_2030_NET</field>
+        <field name="l10n_ch_code">2030</field>
+        <field name="sequence">20</field>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = 'WT_2030_NET' in inputs</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">
+result = inputs['WT_2030_NET'].amount
+result_name = inputs['WT_2030_NET'].name
         </field>
         <field name="l10n_ch_gross_included" eval="True"/>
         <field name="l10n_ch_ac_included" eval="False"/>
@@ -3588,6 +3761,34 @@ result_name = inputs['WT_2035'].name
         <field name="struct_id" ref="l10n_ch_hr_payroll_elm_transmission.hr_payroll_structure_ch_elm"/>
     </record>
 
+    <record id="l10n_ch_elm_2035_net" model="hr.salary.rule">
+        <field name="category_id" ref="hr_payroll.ALW"/>
+        <field name="name">Daily sickness allowance (Net compensation)</field>
+        <field name="code">WT_2035_NET</field>
+        <field name="l10n_ch_code">2035</field>
+        <field name="sequence">20</field>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = 'WT_2035_NET' in inputs</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">
+result = inputs['WT_2035_NET'].amount
+result_name = inputs['WT_2035_NET'].name
+        </field>
+        <field name="l10n_ch_gross_included" eval="True"/>
+        <field name="l10n_ch_ac_included" eval="False"/>
+        <field name="l10n_ch_laac_included" eval="False"/>
+        <field name="l10n_ch_aanp_included" eval="False"/>
+        <field name="l10n_ch_ijm_included" eval="False"/>
+        <field name="l10n_ch_lpp_forecast" eval="False"/>
+        <field name="l10n_ch_lpp_factor" eval="0"/>
+        <field name="l10n_ch_lpp_retroactive" eval="False"/>
+        <field name="l10n_ch_source_tax_included" eval="True"/>
+        <field name="l10n_ch_salary_certificate">1</field>
+        <field name="l10n_ch_is_periodic" eval="True"/>
+        <field name="l10n_ch_13th_month_included" eval="False"/>
+        <field name="struct_id" ref="l10n_ch_hr_payroll_elm_transmission.hr_payroll_structure_ch_elm"/>
+    </record>
+
     <record id="l10n_ch_elm_2040" model="hr.salary.rule">
         <field name="category_id" ref="hr_payroll.ALW"/>
         <field name="name">Maternity/Paternity allowance</field>
@@ -3617,6 +3818,35 @@ result_name = inputs['WT_2040'].name
         <field name="struct_id" ref="l10n_ch_hr_payroll_elm_transmission.hr_payroll_structure_ch_elm"/>
     </record>
 
+    <record id="l10n_ch_elm_2040_net" model="hr.salary.rule">
+        <field name="category_id" ref="hr_payroll.ALW"/>
+        <field name="name">Maternity/Paternity allowance (Net compensation)</field>
+        <field name="code">WT_2040_NET</field>
+        <field name="l10n_ch_code">2040</field>
+        <field name="sequence">20</field>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = 'WT_2040_NET' in inputs</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">
+result = inputs['WT_2040_NET'].amount
+result_name = inputs['WT_2040_NET'].name
+        </field>
+        <field name="l10n_ch_gross_included" eval="True"/>
+        <field name="l10n_ch_ac_included" eval="True"/>
+        <field name="l10n_ch_laac_included" eval="False"/>
+        <field name="l10n_ch_aanp_included" eval="False"/>
+        <field name="l10n_ch_ijm_included" eval="True"/>
+        <field name="l10n_ch_lpp_forecast" eval="False"/>
+        <field name="l10n_ch_lpp_factor" eval="0"/>
+        <field name="l10n_ch_lpp_retroactive" eval="False"/>
+        <field name="l10n_ch_source_tax_included" eval="True"/>
+        <field name="l10n_ch_salary_certificate">1</field>
+        <field name="l10n_ch_is_periodic" eval="True"/>
+        <field name="l10n_ch_wage_statement">Y</field>
+        <field name="l10n_ch_13th_month_included" eval="False"/>
+        <field name="struct_id" ref="l10n_ch_hr_payroll_elm_transmission.hr_payroll_structure_ch_elm"/>
+    </record>
+
     <record id="l10n_ch_elm_2050" model="hr.salary.rule">
         <field name="category_id" ref="hr_payroll.ALW"/>
         <field name="name">Third Party Correction</field>
@@ -3624,7 +3854,7 @@ result_name = inputs['WT_2040'].name
         <field name="l10n_ch_code">2050</field>
         <field name="sequence">20</field>
         <field name="condition_select">python</field>
-        <field name="condition_python">result = 'WT_2050' in inputs or any(wt in inputs for wt in payslip._get_third_party_payment_wage_types())</field>
+        <field name="condition_python">result = 'WT_2050' in inputs or any([wt in inputs for wt in payslip._get_third_party_payment_wage_types()])</field>
         <field name="amount_select">code</field>
         <field name="amount_python_compute">
 if 'WT_2050' in inputs:
@@ -4228,11 +4458,14 @@ result_name = inputs['WT_3037'].name
         <field name="l10n_ch_code">4900</field>
         <field name="sequence">20</field>
         <field name="condition_select">python</field>
-        <field name="condition_python">result = 'WT_4900' in inputs</field>
+        <field name="condition_python">result = 'WT_4900' in inputs or any([wage_type in inputs for wage_type in payslip._get_net_compensation_wage_types()])</field>
         <field name="amount_select">code</field>
         <field name="amount_python_compute">
-result = inputs['WT_4900'].amount
-result_name = inputs['WT_4900'].name
+if 'WT_4900' in inputs:
+    result = inputs['WT_4900'].amount
+    result_name = inputs['WT_4900'].name
+else:
+    result = payslip._l10n_ch_get_net_compensation()
         </field>
         <field name="l10n_ch_gross_included" eval="True"/>
         <field name="l10n_ch_ac_included" eval="True"/>
@@ -4260,7 +4493,7 @@ result_name = inputs['WT_4900'].name
         <field name="condition_python">result = contract.l10n_ch_thirteen_month</field>
         <field name="amount_select">code</field>
         <field name="amount_python_compute">
-result = sum(result_rules[rule.code]['total'] for rule in payslip.struct_id.rule_ids if rule.l10n_ch_13th_month_included)
+result = sum([result_rules[rule.code]['total'] for rule in payslip.struct_id.rule_ids if rule.l10n_ch_13th_month_included])
 result_rate = contract.l10n_ch_contractual_13th_month_rate
         </field>
         <field name="appears_on_payslip" eval="False"/>
@@ -4278,7 +4511,7 @@ result_rate = contract.l10n_ch_contractual_13th_month_rate
         <field name="condition_python">result = contract.l10n_ch_14th_month</field>
         <field name="amount_select">code</field>
         <field name="amount_python_compute">
-result = sum(result_rules[rule.code]['total'] for rule in payslip.struct_id.rule_ids if rule.l10n_ch_13th_month_included)
+result = sum([result_rules[rule.code]['total'] for rule in payslip.struct_id.rule_ids if rule.l10n_ch_13th_month_included])
 result_rate = contract.l10n_ch_contractual_13th_month_rate
         </field>
         <field name="l10n_ch_5_cents_rounding" eval="False"/>
@@ -4296,7 +4529,7 @@ result_rate = contract.l10n_ch_contractual_13th_month_rate
         <field name="condition_python">result = contract.l10n_ch_thirteen_month</field>
         <field name="amount_select">code</field>
         <field name="amount_python_compute">
-result = sum(result_rules[rule.code]['total'] for rule in payslip.struct_id.rule_ids if rule.l10n_ch_13th_month_hourly_included)
+result = sum([result_rules[rule.code]['total'] for rule in payslip.struct_id.rule_ids if rule.l10n_ch_13th_month_hourly_included])
 result_rate = contract.l10n_ch_contractual_13th_month_rate
         </field>
         <field name="appears_on_payslip" eval="False"/>
@@ -4314,7 +4547,7 @@ result_rate = contract.l10n_ch_contractual_13th_month_rate
         <field name="condition_python">result = contract.l10n_ch_14th_month</field>
         <field name="amount_select">code</field>
         <field name="amount_python_compute">
-result = sum(result_rules[rule.code]['total'] for rule in payslip.struct_id.rule_ids if rule.l10n_ch_13th_month_hourly_included)
+result = sum([result_rules[rule.code]['total'] for rule in payslip.struct_id.rule_ids if rule.l10n_ch_13th_month_hourly_included])
 result_rate = contract.l10n_ch_contractual_13th_month_rate
         </field>
         <field name="l10n_ch_5_cents_rounding" eval="False"/>
@@ -4335,11 +4568,8 @@ result_rate = contract.l10n_ch_contractual_13th_month_rate
 if 'WT_1200' in inputs:
     result = inputs["WT_1200"].amount
 else:
-    line_values = previous_payslips._get_line_values(['13THMONTHPROVISION', '13THMONTH'], compute_sum=True)
-    cumulated_13th_month_provision = line_values['13THMONTHPROVISION']['sum']['total'] + result_rules['13THMONTHPROVISION']['total']
-    paid_out_13th_month = line_values['13THMONTH']['sum']['total']
-
-    result = max(0, cumulated_13th_month_provision - paid_out_13th_month)
+    result = payslip._l10n_ch_get_13th_month_amount(
+        previous_payslips, '13THMONTHPROVISION', '13THMONTH', result_rules['13THMONTHPROVISION']['total'])
         </field>
         <field name="appears_on_payslip" eval="True"/>
         <field name="l10n_ch_gross_included" eval="True"/>
@@ -4368,11 +4598,8 @@ else:
 if 'WT_1205' in inputs:
     result = inputs["WT_1205"].amount
 else:
-    line_values = previous_payslips._get_line_values(['14THMONTHPROVISION', '14THMONTH'], compute_sum=True)
-    cumulated_14th_month_provision = line_values['14THMONTHPROVISION']['sum']['total'] + result_rules['14THMONTHPROVISION']['total']
-    paid_out_14th_month = line_values['14THMONTH']['sum']['total']
-
-    result = max(0, cumulated_14th_month_provision - paid_out_14th_month)
+    result = payslip._l10n_ch_get_13th_month_amount(
+        previous_payslips, '14THMONTHPROVISION', '14THMONTH', result_rules['14THMONTHPROVISION']['total'])
         </field>
         <field name="appears_on_payslip" eval="True"/>
         <field name="l10n_ch_gross_included" eval="True"/>
@@ -4455,7 +4682,7 @@ else:
         <field name="condition_select">none</field>
         <field name="amount_select">code</field>
         <field name="amount_python_compute">
-result = sum(result_rules[rule.code]['total'] for rule in payslip.struct_id.rule_ids if rule.l10n_ch_gross_included)
+result = sum([result_rules[rule.code]['total'] for rule in payslip.struct_id.rule_ids if rule.l10n_ch_gross_included])
         </field>
         <field name="struct_id" ref="l10n_ch_hr_payroll_elm_transmission.hr_payroll_structure_ch_elm"/>
     </record>
@@ -4471,7 +4698,7 @@ result = sum(result_rules[rule.code]['total'] for rule in payslip.struct_id.rule
         <field name="condition_select">none</field>
         <field name="amount_select">code</field>
         <field name="amount_python_compute">
-result = sum(result_rules[rule.code]['total'] for rule in payslip.struct_id.rule_ids if rule.l10n_ch_ac_included)
+result = sum([result_rules[rule.code]['total'] for rule in payslip.struct_id.rule_ids if rule.l10n_ch_ac_included])
         </field>
         <field name="appears_on_payslip" eval="False"/>
         <field name="struct_id" ref="l10n_ch_hr_payroll_elm_transmission.hr_payroll_structure_ch_elm"/>
@@ -5162,7 +5389,7 @@ result_rate = payslip.l10n_ch_social_insurance_id._get_additional_ac_rates(rate_
         <field name="condition_select">none</field>
         <field name="amount_select">code</field>
         <field name="amount_python_compute">
-result =  sum(result_rules[rule.code]['total'] for rule in payslip.struct_id.rule_ids if rule.l10n_ch_aanp_included)
+result = sum([result_rules[rule.code]['total'] for rule in payslip.struct_id.rule_ids if rule.l10n_ch_aanp_included])
         </field>
         <field name="appears_on_payslip" eval="False"/>
         <field name="struct_id" ref="l10n_ch_hr_payroll_elm_transmission.hr_payroll_structure_ch_elm"/>
@@ -5286,7 +5513,7 @@ result = result_rules['LAASALARY']['total']
         <field name="condition_select">none</field>
         <field name="amount_select">code</field>
         <field name="amount_python_compute">
-result = sum(result_rules[rule.code]['total'] for rule in payslip.struct_id.rule_ids if rule.l10n_ch_laac_included)
+result = sum([result_rules[rule.code]['total'] for rule in payslip.struct_id.rule_ids if rule.l10n_ch_laac_included])
         </field>
         <field name="appears_on_payslip" eval="False"/>
         <field name="struct_id" ref="l10n_ch_hr_payroll_elm_transmission.hr_payroll_structure_ch_elm"/>
@@ -5565,7 +5792,7 @@ result_rate = rate * (employer_rate) / 100
         <field name="condition_select">none</field>
         <field name="amount_select">code</field>
         <field name="amount_python_compute">
-result = sum(result_rules[rule.code]['total'] for rule in payslip.struct_id.rule_ids if rule.l10n_ch_ijm_included)
+result = sum([result_rules[rule.code]['total'] for rule in payslip.struct_id.rule_ids if rule.l10n_ch_ijm_included])
         </field>
         <field name="appears_on_payslip" eval="False"/>
         <field name="struct_id" ref="l10n_ch_hr_payroll_elm_transmission.hr_payroll_structure_ch_elm"/>
@@ -6011,7 +6238,7 @@ result = total_compensation
         <field name="condition_select">none</field>
         <field name="amount_select">code</field>
         <field name="amount_python_compute">
-result = sum(result_rules[rule.code]['total'] for rule in payslip.struct_id.rule_ids if rule.l10n_ch_source_tax_included)
+result = sum([result_rules[rule.code]['total'] for rule in payslip.struct_id.rule_ids if rule.l10n_ch_source_tax_included])
         </field>
         <field name="appears_on_payslip" eval="False"/>
         <field name="struct_id" ref="l10n_ch_hr_payroll_elm_transmission.hr_payroll_structure_ch_elm"/>
@@ -6026,7 +6253,7 @@ result = sum(result_rules[rule.code]['total'] for rule in payslip.struct_id.rule
         <field name="amount_select">code</field>
         <field name="amount_python_compute">
 periodic_rules = [rule for rule in payslip.struct_id.rule_ids if rule.l10n_ch_source_tax_included and rule.l10n_ch_is_periodic]
-result = sum(result_rules[rule.code]['total'] for rule in periodic_rules)
+result = sum([result_rules[rule.code]['total'] for rule in periodic_rules])
         </field>
         <field name="appears_on_payslip" eval="False"/>
         <field name="struct_id" ref="l10n_ch_hr_payroll_elm_transmission.hr_payroll_structure_ch_elm"/>
@@ -6041,7 +6268,7 @@ result = sum(result_rules[rule.code]['total'] for rule in periodic_rules)
         <field name="amount_select">code</field>
         <field name="amount_python_compute">
 periodic_rules = [rule for rule in payslip.struct_id.rule_ids if rule.l10n_ch_source_tax_included and not rule.l10n_ch_is_periodic]
-result = sum(result_rules[rule.code]['total'] for rule in periodic_rules)
+result = sum([result_rules[rule.code]['total'] for rule in periodic_rules])
         </field>
         <field name="appears_on_payslip" eval="False"/>
         <field name="struct_id" ref="l10n_ch_hr_payroll_elm_transmission.hr_payroll_structure_ch_elm"/>
@@ -6334,8 +6561,8 @@ if payslip.l10n_ch_is_code and not payslip.l10n_ch_after_departure_payment == 'N
         is_salary = result_rules['ISSALARY']['total']
         is_dt_salary = result_rules['ISDTSALARY']['total']
         min_is, rate = payslip._find_rate(payslip.l10n_ch_is_code, is_dt_salary)
-        is_amount = max(is_salary * rate / 100, 0)
-        result = -max(is_amount, min_is)
+        is_amount = max(is_salary * rate / 100, 0, min_is)
+        result = -is_amount
         payslip._log_is_line(is_canton=canton, municipality=municipality, is_code=code, code='IS', amount=is_amount)
     else:
         total_is = 0
@@ -6348,7 +6575,7 @@ if payslip.l10n_ch_is_code and not payslip.l10n_ch_after_departure_payment == 'N
             is_amount = code_is_salary * rate / 100 - code_total_is
             if is_amount >= 0:
                 is_amount = max(min_is, is_amount)
-            total_is -= is_amount
+            total_is -= float_round(is_amount, precision_rounding=0.05, rounding_method="HALF-UP")
             payslip._log_is_line(is_canton=canton, municipality=municipality, is_code=st_code, code='IS', amount=is_amount)
         result = total_is
 else:

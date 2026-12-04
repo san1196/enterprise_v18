@@ -59,7 +59,7 @@ export class PlanningControllerActions {
                     sticky: true,
                     className: "planning_notification",
                     buttons: [{
-                        name: 'Undo',
+                        name: _t("Undo"),
                         icon: 'fa-undo',
                         onClick: async () => {
                             await this.orm.call(
@@ -133,7 +133,7 @@ export class PlanningControllerActions {
                 sticky: true,
                 buttons: [
                     {
-                        name: "Undo",
+                        name: _t("Undo"),
                         icon: "fa-undo",
                         onClick: async () => {
                             if (multipleClickProtection) {

@@ -37,23 +37,25 @@ class SaleOrder(models.Model):
 
     l10n_mx_edi_partner_address_complete = fields.Boolean(related="partner_id.l10n_mx_edi_partner_address_complete")
 
-    @api.depends('partner_id')
+    @api.depends('partner_invoice_id')
     def _compute_l10n_mx_edi_payment_method_id(self):
         for order in self:
             if order.country_code == 'MX':
                 order.l10n_mx_edi_payment_method_id = (
-                    order.partner_id.l10n_mx_edi_payment_method_id or
+                    order.partner_invoice_id.l10n_mx_edi_payment_method_id or
+                    order.partner_invoice_id.commercial_partner_id.l10n_mx_edi_payment_method_id or
                     order.l10n_mx_edi_payment_method_id
                 )
             else:
                 order.l10n_mx_edi_payment_method_id = False
 
-    @api.depends('partner_id')
+    @api.depends('partner_invoice_id')
     def _compute_l10n_mx_edi_usage(self):
         for order in self:
             if order.country_code == 'MX':
                 order.l10n_mx_edi_usage = (
-                    order.partner_id.l10n_mx_edi_usage or
+                    order.partner_invoice_id.l10n_mx_edi_usage or
+                    order.partner_invoice_id.commercial_partner_id.l10n_mx_edi_usage or
                     order.l10n_mx_edi_usage or
                     'G03'
                 )

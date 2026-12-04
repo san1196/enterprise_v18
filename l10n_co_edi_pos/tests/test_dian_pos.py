@@ -1,3 +1,4 @@
+import json
 from unittest.mock import patch
 import requests
 
@@ -60,6 +61,22 @@ class TestDianPos(TestL10nCoEdiPosCommon):
         # checks on the invoice
         self.assertTrue(order.l10n_co_edi_pos_attachment_id)
         self.assertEqual(order.l10n_co_edi_pos_dian_state, 'invoice_accepted')
+
+    def test_receipt_data_multiple_obligation_types(self):
+        """ The company partner having several fiscal obligations must not crash the receipt computation. """
+        obligation_types = self.env.ref('l10n_co_edi.obligation_type_1') \
+            + self.env.ref('l10n_co_edi.obligation_type_12') \
+            + self.env.ref('l10n_co_edi.obligation_type_14')
+        self.config.company_id.partner_id.l10n_co_edi_obligation_type_ids = obligation_types
+
+        order = self._send_test_set_async()
+        self._mock_get_status_zip_pos_order(order=order, response_file='GetStatusZip_warnings.xml')
+
+        receipt_data = json.loads(order.l10n_co_edi_pos_receipt_data)
+        self.assertEqual(
+            set(receipt_data['before_footer']['obligation_type_description'].split(', ')),
+            set(obligation_types.mapped('description')),
+        )
 
     def test_get_status_zip_habilitation(self):
         """ SendTestSetAsync then GetStatusZip which inform that they passed the habitation process. """

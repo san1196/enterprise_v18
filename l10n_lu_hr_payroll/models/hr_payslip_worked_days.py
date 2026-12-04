@@ -18,5 +18,6 @@ class HrPayslipWorkedDays(models.Model):
             if worked_days.payslip_id.contract_id.wage_type == "monthly":
                 worked_days.amount = worked_days.payslip_id.l10n_lu_prorated_wage * worked_days.number_of_hours / (worked_days.payslip_id.sum_worked_hours or 1) if worked_days.is_paid else 0
             else:
-                worked_days.amount = worked_days.contract_id.l10n_lu_indexed_wage * worked_days.number_of_hours
+                indexed_wage = worked_days.contract_id._get_l10n_lu_indexed_wage(worked_days.payslip_id.date_to)
+                worked_days.amount = indexed_wage * worked_days.number_of_hours
         return super(HrPayslipWorkedDays, self - lu_worked_days)._compute_amount()

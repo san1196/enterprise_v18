@@ -4,6 +4,9 @@ from freezegun import freeze_time
 from datetime import date, datetime
 from dateutil.relativedelta import relativedelta
 
+from odoo import Command
+from odoo.exceptions import AccessError
+from odoo.tests import Form
 from odoo.tests.common import TransactionCase
 
 
@@ -259,3 +262,65 @@ class TestHrAppraisal(TransactionCase):
         self.hr_employee.next_appraisal_date = date.today() + relativedelta(months=6)
         self.hr_employee.action_archive()
         self.assertFalse(self.hr_employee.next_appraisal_date, 'next_appraisal_date should be empty for archived employee')
+
+    def test_duplicate_appraisal_warning(self):
+        """The duplicate warning must only match an ongoing appraisal having exactly the same appraisers."""
+        def new_appraisal_form(managers):
+            form = Form(self.HrAppraisal)
+            form.employee_id = self.hr_employee
+            form.manager_ids.clear()
+            for manager in managers:
+                form.manager_ids.add(manager)
+            return form
+
+        manager_m, manager_n = self.manager, self.colleague
+        appraisal_m = self.HrAppraisal.create({
+            'employee_id': self.hr_employee.id,
+            'manager_ids': [Command.set(manager_m.ids)],
+        })
+        appraisal_n = self.HrAppraisal.create({
+            'employee_id': self.hr_employee.id,
+            'manager_ids': [Command.set(manager_n.ids)],
+        })
+
+        # {M, N} is the union of both ongoing appraisals but matches none of them
+        form = new_appraisal_form(manager_m | manager_n)
+        self.assertFalse(form.duplicate_appraisal_id)
+
+        appraisal_n.manager_ids = manager_m | manager_n
+        # {M} exactly matches appraisal_m, even though another appraisal also contains M
+        form = new_appraisal_form(manager_m)
+        self.assertEqual(form.duplicate_appraisal_id, appraisal_m)
+
+        form = new_appraisal_form(manager_m | manager_n)
+        self.assertEqual(form.duplicate_appraisal_id, appraisal_n)
+
+    def test_appraiser_without_hierarchical_link_cannot_create_or_duplicate(self):
+        self.manager_user.groups_id = self.env.ref('base.group_user')
+        appraisal = self.HrAppraisal.create({
+            'employee_id': self.colleague.id,
+            'manager_ids': [self.manager.id],
+        })
+        with self.assertRaises(AccessError, msg="An appraiser without hierarchical link should not be able to duplicate an appraisal"):
+            appraisal.with_user(self.manager_user).copy()
+        with self.assertRaises(AccessError, msg="An appraiser without hierarchical link should not be able to create an appraisal"):
+            self.HrAppraisal.with_user(self.manager_user).create({
+                'employee_id': self.colleague.id,
+                'manager_ids': [self.manager.id],
+            })
+        own_appraisal = self.HrAppraisal.with_user(self.manager_user).create({
+            'employee_id': self.manager.id,
+            'manager_ids': [self.manager.id],
+            'state': 'new',
+        })
+        self.assertNotEqual(self.manager.last_appraisal_id, own_appraisal,
+            "An appraisal created by a regular employee for himself should not become his last appraisal")
+        with self.assertRaises(AccessError, msg="An appraiser without hierarchical link should not be able to move an appraisal to another employee"):
+            own_appraisal.write({'employee_id': self.colleague.id})
+        subordinate_appraisal = self.HrAppraisal.with_user(self.manager_user).create({
+            'employee_id': self.hr_employee.id,
+            'manager_ids': [self.manager.id],
+            'state': 'new',
+        })
+        self.assertEqual(self.hr_employee.last_appraisal_id, subordinate_appraisal,
+            "A manager can create the appraisal of his subordinate, which becomes the last one")

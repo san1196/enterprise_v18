@@ -240,9 +240,9 @@
                         </tr>
                         <tr class="h-100">
                             <td class="o_text py-2 text-start align-middle">Daily Target</td>
-                            <HelpdeskTeamTarget update="(value) => this.updateHelpdeskTarget('helpdesk_target_closed', value)" hotkey="v" showDemo="showDemo" demoClass="demoClass" value="parseInteger(state.dashboardValues.helpdesk_target_closed)"/>
-                            <HelpdeskTeamTarget t-if="state.dashboardValues.success_rate_enable" update="(value) => this.updateHelpdeskTarget('helpdesk_target_success', value)" hotkey="x" showDemo="showDemo" demoClass="demoClass" value="parseInteger(state.dashboardValues.helpdesk_target_success)" percentage="true"/>
-                            <HelpdeskTeamTarget t-if="state.dashboardValues.rating_enable" update="(value) => this.updateHelpdeskTarget('helpdesk_target_rating', value)" hotkey="w" showDemo="showDemo" demoClass="demoClass" value="state.dashboardValues.helpdesk_target_rating" rating="true"/>
+                            <HelpdeskTeamTarget update="(value) => this.updateHelpdeskTarget('helpdesk_target_closed', value)" hotkey="'v'" showDemo="showDemo" demoClass="demoClass" value="parseInteger(state.dashboardValues.helpdesk_target_closed)"/>
+                            <HelpdeskTeamTarget t-if="state.dashboardValues.success_rate_enable" update="(value) => this.updateHelpdeskTarget('helpdesk_target_success', value)" hotkey="'x'" showDemo="showDemo" demoClass="demoClass" value="parseInteger(state.dashboardValues.helpdesk_target_success)" percentage="true"/>
+                            <HelpdeskTeamTarget t-if="state.dashboardValues.rating_enable" update="(value) => this.updateHelpdeskTarget('helpdesk_target_rating', value)" hotkey="'w'" showDemo="showDemo" demoClass="demoClass" value="state.dashboardValues.helpdesk_target_rating" rating="true"/>
                         </tr>
                     </tbody>
                 </table>

@@ -32,8 +32,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-17 18:44+0000\n"
-"PO-Revision-Date: 2026-04-18 18:31+0000\n"
+"POT-Creation-Date: 2026-10-30 17:49+0000\n"
+"PO-Revision-Date: 2026-10-27 12:31+0000\n"
 "Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Lithuanian <https://translate.odoo.com/projects/odoo-18/"
 "web_studio/lt/>\n"
@@ -42,9 +42,9 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=4; plural=(n % 10 == 1 && (n % 100 > 19 || n % 100 < "
-"11) ? 0 : (n % 10 >= 2 && n % 10 <=9) && (n % 100 > 19 || n % 100 < 11) ? 1 "
-": n % 1 != 0 ? 2: 3);\n"
-"X-Generator: Weblate 5.16.2\n"
+"11) ? 0 : (n % 10 >= 2 && n % 10 <=9) && (n % 100 > 19 || n % 100 < 11) ? "
+"1 : n % 1 != 0 ? 2: 3);\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: web_studio
 #. odoo-python
@@ -161,7 +161,7 @@ msgstr ""
 #. module: web_studio
 #: model_terms:web_tour.tour,rainbow_man_message:web_studio.web_studio_new_app_tour
 msgid "<span><b>Good job!</b> You went through all steps of this tour.</span>"
-msgstr ""
+msgstr "<span><b>Puiku!</b> Jūs atlikote visus žingsnius.</span>"
 
 #. module: web_studio
 #. odoo-javascript
@@ -425,6 +425,7 @@ msgid ""
 "Additional models you may choose to export in addition to the Studio "
 "customizations"
 msgstr ""
+"Papildomi modeliai, kuriuos galite eksportuoti kartu su „Studio“ pritaikymais"
 
 #. module: web_studio
 #. odoo-javascript
@@ -532,7 +533,7 @@ msgstr "Patvirtinimai"
 #. odoo-python
 #: code:addons/web_studio/models/studio_approval.py:0
 msgid "Approvals %(model_name)s"
-msgstr ""
+msgstr "Patvirtinimai %(model_name)s"
 
 #. module: web_studio
 #. odoo-python
@@ -618,7 +619,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/web_studio/static/src/client_action/view_editor/interactive_editor/properties/field_properties/field_properties.js:0
 msgid "Are you sure you want to remove the selection values?"
-msgstr ""
+msgstr "Ar tikrai norite pašalinti pasirinkimo vertes?"
 
 #. module: web_studio
 #. odoo-javascript
@@ -630,7 +631,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/web_studio/static/src/client_action/navbar/home_menu_customizer/home_menu_customizer.js:0
 msgid "Are you sure you want to reset the background image?"
-msgstr ""
+msgstr "Ar tikrai norite iš naujo nustatyti fono paveikslėlį?"
 
 #. module: web_studio
 #. odoo-javascript
@@ -722,7 +723,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/web_studio/static/src/client_action/view_editor/editors/cohort/cohort_editor.js:0
 msgid "Backwards"
-msgstr ""
+msgstr "Atgal"
 
 #. module: web_studio
 #. odoo-javascript
@@ -890,13 +891,13 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/web_studio/static/src/client_action/app_creator/app_creator.xml:0
 msgid "Choose an app name"
-msgstr ""
+msgstr "Pasirinkite programėlės pavadinimą"
 
 #. module: web_studio
 #. odoo-javascript
 #: code:addons/web_studio/static/src/client_action/menu_creator/menu_creator.xml:0
 msgid "Choose the name of the menu"
-msgstr ""
+msgstr "Pasirinkite meniu pavadinimą"
 
 #. module: web_studio
 #. odoo-javascript
@@ -920,7 +921,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/web_studio/static/src/approval/studio_approval.xml:0
 msgid "Click to see all approval rules."
-msgstr ""
+msgstr "Spustelėkite, kad peržiūrėtumėte visas patvirtinimo taisykles."
 
 #. module: web_studio
 #. odoo-javascript
@@ -1087,7 +1088,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/web_studio/static/src/client_action/navbar/home_menu_customizer/home_menu_customizer.js:0
 msgid "Could not change the background"
-msgstr ""
+msgstr "Nepavyko pakeisti fono"
 
 #. module: web_studio
 #. odoo-javascript
@@ -1113,6 +1114,8 @@ msgstr ""
 msgid ""
 "Create your <b>selection values</b> (e.g.: Romance, Polar, Fantasy, etc.)"
 msgstr ""
+"Sukurkite savo „ <b>“ pasirinkimo vertes</b> (pvz.: romanas, poliarinis, "
+"fantazija ir pan.)"
 
 #. module: web_studio
 #. odoo-javascript
@@ -1334,6 +1337,12 @@ msgstr "Standartiškai grupuoti pagal"
 #. module: web_studio
 #. odoo-javascript
 #: code:addons/web_studio/static/src/client_action/view_editor/editors/gantt/gantt_editor_sidebar.xml:0
+msgid "Default Range"
+msgstr ""
+
+#. module: web_studio
+#. odoo-javascript
+#: code:addons/web_studio/static/src/client_action/view_editor/editors/gantt/gantt_editor_sidebar.xml:0
 msgid "Default Scale"
 msgstr ""
 
@@ -1520,6 +1529,7 @@ msgstr "Atlikta"
 msgid ""
 "Drag & drop <b>another field</b>. Let's try with a <i>selection field</i>."
 msgstr ""
+"Pervilkite <b>kitą laukelį</b>. Išbandykime su <i>pasirinkimo laukeliu</i>."
 
 #. module: web_studio
 #. odoo-javascript
@@ -1584,7 +1594,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/web_studio/static/src/client_action/editor/app_menu_editor/app_menu_editor.xml:0
 msgid "Edit selection"
-msgstr ""
+msgstr "Redaguoti pasirinkimą"
 
 #. module: web_studio
 #. odoo-javascript
@@ -1677,7 +1687,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/web_studio/static/src/client_action/report_editor/report_editor.xml:0
 msgid "Error name:"
-msgstr ""
+msgstr "Klaidos pavadinimas:"
 
 #. module: web_studio
 #. odoo-javascript
@@ -1778,7 +1788,7 @@ msgstr "Failas"
 #. odoo-python
 #: code:addons/web_studio/controllers/main.py:0
 msgid "Filename for %s"
-msgstr ""
+msgstr "Failo pavadinimas %s"
 
 #. module: web_studio
 #. odoo-javascript
@@ -1914,13 +1924,15 @@ msgstr "Grįžti"
 #. odoo-javascript
 #: code:addons/web_studio/static/src/js/tours/web_studio_tour.js:0
 msgid "Go on, you are almost done!"
-msgstr ""
+msgstr "Pirmyn, jau beveik baigėte!"
 
 #. module: web_studio
 #. odoo-javascript
 #: code:addons/web_studio/static/src/js/tours/web_studio_tour.js:0
 msgid "Good job! To add more <b>fields</b>, come back to the <i>Add tab</i>."
 msgstr ""
+"Puikiai padirbėta! Norėdami pridėti daugiau „ <b>“ laukelių</b>, grįžkite į "
+"„ <i>“ skirtuką „Pridėti“</i>."
 
 #. module: web_studio
 #. odoo-python
@@ -2027,7 +2039,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/web_studio/static/src/client_action/view_editor/editors/map/map_editor_sidebar.xml:0
 msgid "Hide Name"
-msgstr ""
+msgstr "Paslėpti vardą"
 
 #. module: web_studio
 #. odoo-javascript
@@ -2050,7 +2062,7 @@ msgstr ""
 #. module: web_studio
 #: model:ir.model.fields,field_description:web_studio.field_res_company__background_image
 msgid "Home Menu Background Image"
-msgstr ""
+msgstr "Pagrindinis meniu fono paveikslėlis"
 
 #. module: web_studio
 #. odoo-javascript
@@ -2757,6 +2769,8 @@ msgid ""
 "Nicely done! Let's build your screen now; <b>drag</b> a <i>text field</i> "
 "and <b>drop</b> it in your view, on the right."
 msgstr ""
+"Puikiai padaryta! Dabar sukursime jūsų ekraną; <b>drag</b> a <i>text field</"
+"i> and <b>drop</b> jį į savo vaizdą, dešinėje pusėje."
 
 #. module: web_studio
 #. odoo-javascript
@@ -2863,6 +2877,8 @@ msgid ""
 "Only groups with an external ID can be used here. Please choose another "
 "group or assign manually an external ID to this group."
 msgstr ""
+"Čia galima naudoti tik grupes su išoriniu ID. Prašome pasirinkti kitą grupę "
+"arba šiai grupei rankiniu būdu priskirti išorinį ID."
 
 #. module: web_studio
 #. odoo-javascript
@@ -2993,7 +3009,7 @@ msgstr ""
 #. module: web_studio
 #: model_terms:ir.ui.view,arch_db:web_studio.models_to_export_list
 msgid "Preset"
-msgstr ""
+msgstr "Iš anksto nustatyta"
 
 #. module: web_studio
 #. odoo-javascript
@@ -3195,7 +3211,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/web_studio/static/src/client_action/report_editor/report_editor_wysiwyg/report_editor_wysiwyg.xml:0
 msgid "Report name"
-msgstr ""
+msgstr "Ataskaitos pavadinimas"
 
 #. module: web_studio
 #. odoo-javascript
@@ -3232,7 +3248,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/web_studio/static/src/client_action/navbar/home_menu_customizer/home_menu_customizer.xml:0
 msgid "Reset Default Background"
-msgstr ""
+msgstr "Atkurti numatytąjį foną"
 
 #. module: web_studio
 #. odoo-javascript
@@ -3412,53 +3428,55 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/web_studio/static/src/client_action/view_editor/editors/components/field_selector_dialog.xml:0
 msgid "Select a Field"
-msgstr ""
+msgstr "Pasirinkite sritį"
 
 #. module: web_studio
 #: model_terms:ir.ui.view,arch_db:web_studio.studio_approval_rule_form_view_quick_create
 msgid "Select a group..."
-msgstr ""
+msgstr "Pasirinkite grupę..."
 
 #. module: web_studio
 #. odoo-javascript
 #: code:addons/web_studio/static/src/client_action/view_editor/editors/form/form_editor_sidebar/properties/button_properties/new_button_box_dialog.xml:0
 msgid "Select a related field"
-msgstr ""
+msgstr "Pasirinkite susijusią sritį"
 
 #. module: web_studio
 #. odoo-javascript
 #: code:addons/web_studio/static/src/client_action/view_editor/editors/form/form_editor_sidebar/properties/button_properties/new_button_box_dialog.js:0
 msgid "Select a related field."
-msgstr ""
+msgstr "Pasirinkite susijusią sritį."
 
 #. module: web_studio
 #: model_terms:ir.ui.view,arch_db:web_studio.studio_approval_rule_form_view
 msgid "Select group"
-msgstr ""
+msgstr "Pasirinkite grupę"
 
 #. module: web_studio
 #. odoo-javascript
 #: code:addons/web_studio/static/src/client_action/editor/new_view_dialogs/map_new_view_dialog.xml:0
 msgid "Select the contact field to use to get the coordinates of your records."
 msgstr ""
+"Pasirinkite kontaktinį lauką, kurį norite naudoti, kad gautumėte savo įrašų "
+"koordinates."
 
 #. module: web_studio
 #. odoo-javascript
 #: code:addons/web_studio/static/src/client_action/view_editor/interactive_editor/field_configuration/field_configuration.xml:0
 msgid "Select the model in relation to this one"
-msgstr ""
+msgstr "Pasirinkite modelį, susijusį su šiuo"
 
 #. module: web_studio
 #. odoo-javascript
 #: code:addons/web_studio/static/src/client_action/view_editor/interactive_editor/field_configuration/field_configuration.xml:0
 msgid "Select the reciprocal ManyToOne field"
-msgstr ""
+msgstr "Pasirinkite abipusį „ManyToOne“ lauką"
 
 #. module: web_studio
 #: model_terms:ir.ui.view,arch_db:web_studio.studio_approval_rule_form_view
 #: model_terms:ir.ui.view,arch_db:web_studio.studio_approval_rule_form_view_quick_create
 msgid "Select users..."
-msgstr ""
+msgstr "Pasirinkite vartotojus..."
 
 #. module: web_studio
 #. odoo-javascript
@@ -3532,7 +3550,7 @@ msgstr "Rodyti nematomus elementus"
 #. odoo-javascript
 #: code:addons/web_studio/static/src/client_action/report_editor/report_editor.xml:0
 msgid "Show Traceback"
-msgstr ""
+msgstr "Rodyti seką"
 
 #. module: web_studio
 #. odoo-javascript
@@ -3592,7 +3610,7 @@ msgstr ""
 #: code:addons/web_studio/static/src/client_action/view_editor/editors/kanban_legacy/kanban_editor_sidebar_legacy/kanban_editor_sidebar_legacy.xml:0
 #: code:addons/web_studio/static/src/client_action/view_editor/editors/list/list_editor_sidebar/list_editor_sidebar.xml:0
 msgid "Sort By"
-msgstr ""
+msgstr "Rūšiuoti pagal"
 
 #. module: web_studio
 #. odoo-javascript
@@ -4371,6 +4389,12 @@ msgstr "Metai"
 #. module: web_studio
 #. odoo-python
 #: code:addons/web_studio/models/studio_approval.py:0
+msgid "You are not allowed to delegate this approval rule."
+msgstr ""
+
+#. module: web_studio
+#. odoo-python
+#: code:addons/web_studio/models/studio_approval.py:0
 msgid "You can not approve this rule."
 msgstr ""
 
@@ -4495,4 +4519,4 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/web_studio/static/src/client_action/view_editor/interactive_editor/field_configuration/selection_content_dialog.xml:0
 msgid "{{ item.isInEdition ? 'Add selection' : 'Edit selection' }}"
-msgstr ""
+msgstr "{{ item.isInEdition ? 'Add selection' : 'Edit selection' }}"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-12-29 18:45+0000\n"
+"POT-Creation-Date: 2026-11-20 17:45+0000\n"
 "PO-Revision-Date: 2026-03-30 06:16+0000\n"
 "Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Chinese (Traditional Han script) <https://translate.odoo.com/"
@@ -195,8 +195,7 @@ msgstr "DHL API 密鑰缺漏，請修改你的送貨方式設定。"
 #. module: delivery_dhl_rest
 #. odoo-python
 #: code:addons/delivery_dhl_rest/models/dhl_request.py:0
-msgid ""
-"DHL API secret is missing, please modify your delivery method settings."
+msgid "DHL API secret is missing, please modify your delivery method settings."
 msgstr "DHL API 秘密缺漏，請修改你的送貨方式設定。"
 
 #. module: delivery_dhl_rest
@@ -209,6 +208,18 @@ msgstr "DHL 帳戶號碼"
 #: model:product.template,name:delivery_dhl_rest.product_product_delivery_dhl_be_dom_product_template
 msgid "DHL BE"
 msgstr "DHL 比利時"
+
+#. module: delivery_dhl_rest
+#. odoo-python
+#: code:addons/delivery_dhl_rest/models/delivery_dhl.py:0
+msgid "DHL Commercial Invoice"
+msgstr ""
+
+#. module: delivery_dhl_rest
+#. odoo-python
+#: code:addons/delivery_dhl_rest/models/delivery_dhl.py:0
+msgid "DHL Commercial Invoice (return)"
+msgstr ""
 
 #. module: delivery_dhl_rest
 #: model_terms:ir.ui.view,arch_db:delivery_dhl_rest.view_delivery_carrier_form_with_provider_dhl
@@ -289,14 +300,16 @@ msgstr "運輸請求的額外資料"
 #: model:ir.model.fields,help:delivery_dhl_rest.field_delivery_carrier__dhl_extra_data_ship_request
 msgid ""
 "Extra data to be sent in the request. It should be JSON-formatted.\n"
-"This functionality is advanced/technical and should only be used if you know what you are doing.\n"
+"This functionality is advanced/technical and should only be used if you know "
+"what you are doing.\n"
 "\n"
 "Example of a valid value: ```\n"
 "\"content\": {\"packages\": {\"description\": \"amazing package\"}}\n"
 "```\n"
 "\n"
 "With the above example, the description of each package will be updated.\n"
-"For more information, please refer to the DHL API documentation: https://developer.dhl.com/api-reference/dhl-express-mydhl-api.\n"
+"For more information, please refer to the DHL API documentation: https://"
+"developer.dhl.com/api-reference/dhl-express-mydhl-api.\n"
 msgstr ""
 
 #. module: delivery_dhl_rest
@@ -486,7 +499,8 @@ msgstr ""
 #. odoo-python
 #: code:addons/delivery_dhl_rest/models/dhl_request.py:0
 msgid ""
-"The address of your company warehouse is missing or wrong (Missing field(s) :\n"
+"The address of your company warehouse is missing or wrong (Missing "
+"field(s) :\n"
 " %s)"
 msgstr ""
 "你公司倉庫的地址缺漏或錯誤（缺漏欄位：\n"
@@ -496,7 +510,8 @@ msgstr ""
 #. odoo-python
 #: code:addons/delivery_dhl_rest/models/dhl_request.py:0
 msgid ""
-"The estimated shipping price cannot be computed because the weight is missing for the following product(s): \n"
+"The estimated shipping price cannot be computed because the weight is "
+"missing for the following product(s): \n"
 " %s"
 msgstr ""
 "由於以下產品缺漏重量資料，因此未能估算預計運費：\n"
@@ -509,12 +524,6 @@ msgid ""
 "The package cannot be created because the total weight of the products in "
 "the picking is 0.0 %s"
 msgstr "無法建立貨件，因為提貨單上產品的重量總計是 0.0 %s"
-
-#. module: delivery_dhl_rest
-#. odoo-python
-#: code:addons/delivery_dhl_rest/models/delivery_dhl.py:0
-msgid "The planned date for the shipment must be in the future."
-msgstr "規劃的運輸日期，必須是將來的日期。"
 
 #. module: delivery_dhl_rest
 #. odoo-python
@@ -575,3 +584,6 @@ msgstr "Z - Destination Charges"
 #: model:ir.model.fields.selection,name:delivery_dhl_rest.selection__delivery_carrier__dhl_label_image_format__zpl2
 msgid "ZPL2"
 msgstr "ZPL2"
+
+#~ msgid "The planned date for the shipment must be in the future."
+#~ msgstr "規劃的運輸日期，必須是將來的日期。"

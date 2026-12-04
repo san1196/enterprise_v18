@@ -1,3 +1,7 @@
+# Part of Odoo. See LICENSE file for full copyright and licensing details.
+
+import base64
+
 import odoo.tests
 from odoo import Command
 from odoo.addons.website.tools import MockRequest
@@ -41,12 +45,15 @@ class TestPosUrbanPiperCommon(TestPointOfSaleHttpCommon):
         cls.MockRequest = staticmethod(MockRequest)
 
     def _test_order_json(self, data):
-        taxes = data['product_id'].taxes_id.compute_all(
-            data['product_id'].list_price, data['product_id'].currency_id, data['quantity']
+        product = data['product_id']
+        tax_types = product.taxes_id.flatten_taxes_hierarchy().mapped('price_include')
+        taxes = product.taxes_id.compute_all(
+            product.list_price, product.currency_id, data['quantity']
         )
-        unit_price = data['product_id'].taxes_id.compute_all(
-            data['product_id'].list_price, data['product_id'].currency_id, 1
-        )['total_excluded']
+        unit_prices = product.taxes_id.compute_all(
+            product.list_price, product.currency_id, 1
+        )
+        unit_price = unit_prices['total_included'] if tax_types and tax_types[0] else unit_prices['total_excluded']
         price_with_tax = taxes['total_included']
         price_without_tax = taxes['total_excluded']
         delivery_datetime = data['delivery_datetime']
@@ -69,11 +76,11 @@ class TestPosUrbanPiperCommon(TestPointOfSaleHttpCommon):
             "order": {
                 "next_states": ["Acknowledged", "Food Ready", "Dispatched", "Completed", "Cancelled"],
                 "items": [{
-                    "food_type": data['product_id'].urbanpiper_meal_type,
+                    "food_type": product.urbanpiper_meal_type,
                     "total": price_without_tax,
                     "id": 1111111,
-                    "title": data['product_id'].name,
-                    "total_with_tax": price_with_tax,
+                    "title": product.name,
+                    "total_with_tax": price_with_tax * data['quantity'],
                     "discounts": [],
                     "tags": [],
                     "price": unit_price,
@@ -305,6 +312,67 @@ class TestFrontend(TestPosUrbanPiperCommon):
         self.assertEqual(order.lines[2].tax_ids.id, False)
         self.assertEqual(order.lines[3].tax_ids.id, self.tax_15.id)
 
+    def test_inclusive_tax_type_with_normal_order_line(self):
+        self.tax_15 = self.env['account.tax'].create({
+            'name': '15% VAT Inclusive',
+            'amount': 15,
+            'amount_type': 'percent',
+            'price_include_override': 'tax_included',
+        })
+        self.product_1.taxes_id = [(6, 0, self.tax_15.ids)]
+        self.urban_piper_config.open_ui()
+        with MockRequest(self.env):
+            self.make_test_order({
+                'product_id': self.product_1,
+                'quantity': 2,
+                'delivery_instruction': 'Leave at door',
+                'delivery_provider_id': self.env.ref('pos_urban_piper.pos_delivery_provider_justeat'),
+                'delivery_identifier': "order_inclusive_tax",
+                'config_id': self.urban_piper_config,
+            })
+        order = self.env['pos.order'].search([('delivery_identifier', '=', 'order_inclusive_tax')])
+        line = order.lines[0]
+        self.assertEqual(line.tax_ids.id, self.tax_15.id)
+        self.assertAlmostEqual(line.price_unit, 100.0, places=2)
+        self.assertAlmostEqual(line.price_subtotal, 173.91, places=2)
+        self.assertAlmostEqual(line.price_subtotal_incl, 200.0, places=2)
+
+    def test_charges_use_product_taxes(self):
+        tax_excluded = self.env['account.tax'].create({
+            'name': '15% VAT Excluded',
+            'amount': 15,
+            'amount_type': 'percent',
+        })
+        tax_included = self.env['account.tax'].create({
+            'name': '15% VAT Included',
+            'amount': 15,
+            'amount_type': 'percent',
+            'price_include_override': 'tax_included',
+        })
+        packaging_product = self.env.ref('pos_urban_piper.product_packaging_charges')
+        delivery_product = self.env.ref('pos_urban_piper.product_delivery_charges')
+        packaging_product.taxes_id = [Command.set(tax_excluded.ids)]
+        delivery_product.taxes_id = [Command.set(tax_included.ids)]
+        self.urban_piper_config.open_ui()
+        with MockRequest(self.env):
+            self.make_test_order({
+                'product_id': self.product_1,
+                'delivery_provider_id': self.env.ref('pos_urban_piper.pos_delivery_provider_justeat'),
+                'delivery_identifier': 'order_charges',
+                'config_id': self.urban_piper_config,
+                'packaging_charge': 20.0,
+                'delivery_charge': 10.0,
+            })
+        order = self.env['pos.order'].search([('delivery_identifier', '=', 'order_charges')])
+        packaging_line = order.lines.filtered(lambda line: line.product_id == packaging_product)
+        delivery_line = order.lines.filtered(lambda line: line.product_id == delivery_product)
+        self.assertEqual(packaging_line.tax_ids, tax_excluded)
+        self.assertAlmostEqual(packaging_line.price_unit, 17.39, places=2)
+        self.assertAlmostEqual(packaging_line.price_subtotal_incl, 20.0)
+        self.assertEqual(delivery_line.tax_ids, tax_included)
+        self.assertAlmostEqual(delivery_line.price_unit, 10.0)
+        self.assertAlmostEqual(delivery_line.price_subtotal_incl, 10.0)
+
     def test_charges_sent_to_urbanpiper(self):
         up = UrbanPiperClient(self.urban_piper_config)
         delivery_charge_product = self.env.ref('pos_urban_piper.product_delivery_charges')
@@ -314,3 +382,53 @@ class TestFrontend(TestPosUrbanPiperCommon):
             charges,
             [{'code': 'DC_F', 'title': 'Delivery Charges', 'active': True, 'structure': {'applicable_on': 'order.order_subtotal', 'value': 10.0}, 'item_ref_ids': ['all']}]
         )
+
+    def test_order_cancllaton_status(self):
+        self.urban_piper_config.open_ui()
+        with MockRequest(self.env):
+            self.make_test_order({
+                'product_id': self.product_1,
+                'config_id': self.urban_piper_config,
+                'delivery_instruction': 'Too Late',
+                'delivery_provider_id': self.env.ref('pos_urban_piper.pos_delivery_provider_justeat'),
+                'delivery_identifier': 'order-to-cancel',
+            })
+        order = self.env['pos.order'].search([('delivery_identifier', '=', 'order-to-cancel')], limit=1)
+        self.env['pos_preparation_display.order'].process_order(order.id)
+        with MockRequest(self.env):
+            UpController = self.up_controller
+            UpController._order_status_update({
+                'order_id': 'order-to-cancel',
+                'new_state': 'Cancelled',
+                'store_id': self.urban_piper_config.urbanpiper_store_identifier,
+            })
+        self.assertEqual(order.delivery_status, 'cancelled')
+        self.assertEqual(order.state, 'cancel')
+        prep_order = self.env['pos_preparation_display.order'].search([('pos_order_id', '=', order.id)])
+        prep_line = prep_order.preparation_display_order_line_ids
+        self.assertEqual(len(prep_line), 1)
+        self.assertEqual(prep_line.product_quantity, 1)
+        self.assertEqual(prep_line.product_cancelled, 1)
+
+    def test_category_image_url_payload(self):
+        self.urban_piper_config.urbanpiper_webhook_url = 'http://localhost:8069'
+        category = self.env['pos.category'].create({'name': 'Test Category', 'sequence': 21})
+        up = UrbanPiperClient(self.urban_piper_config)
+        category_data = up._prepare_categories_data(category)
+
+        self.assertEqual(len(category_data), 1)
+        self.assertEqual(category_data[0]['name'], 'Test Category')
+        self.assertEqual(category_data[0]['sort_order'], 21)
+        self.assertFalse('img_url' in category_data[0])
+
+        image = """<svg height='180' width='180'>
+            <rect width="180" height="180" style="fill: #FF5F1F;" />
+            <text fill='#EEE' font-size='96' text-anchor='middle' x='90' y='125'>P</text>
+        </svg>"""
+        category.image_128 = base64.b64encode(image.encode()).decode()
+        category_data = up._prepare_categories_data(category)
+
+        self.assertEqual(len(category_data), 1)
+        self.assertEqual(category_data[0]['name'], 'Test Category')
+        self.assertTrue('img_url' in category_data[0])
+        self.assertIn('http://localhost:8069/web/image/', category_data[0]['img_url'])

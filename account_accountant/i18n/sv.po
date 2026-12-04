@@ -26,12 +26,13 @@
 # Wil Odoo, 2025
 # Weblate <noreply-mt-weblate@weblate.org>, 2025, 2026.
 # Hanna Kharraziha <hakha@odoo.com>, 2026.
+# David Poole <david@proloc.se>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-04-10 18:48+0000\n"
-"PO-Revision-Date: 2026-05-06 21:40+0000\n"
+"PO-Revision-Date: 2026-11-10 13:05+0000\n"
 "Last-Translator: Hanna Kharraziha <hakha@odoo.com>\n"
 "Language-Team: Swedish <https://translate.odoo.com/projects/odoo-18/"
 "account_accountant/sv/>\n"
@@ -40,7 +41,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.17\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: account_accountant
 #. odoo-python
@@ -59,8 +60,8 @@ msgid ""
 "%(display_name_html)s with an open amount of %(open_amount)s will be reduced "
 "by %(amount)s."
 msgstr ""
-"%(display_name_html)s med ett öppet belopp på %(open_amount)s kommer att "
-"reduceras med %(amount)s."
+"%(display_name_html)s med ett utestående belopp på %(open_amount)s kommer "
+"att reduceras med %(amount)s."
 
 #. module: account_accountant
 #: model_terms:ir.ui.view,arch_db:account_accountant.view_account_form
@@ -95,7 +96,7 @@ msgstr ""
 #. module: account_accountant
 #: model_terms:ir.ui.view,arch_db:account_accountant.view_account_change_lock_date
 msgid "<i>Lock transactions up to specific dates, inclusive</i>"
-msgstr "<i>Lås transaktioner fram till ett visst datum, inklusive</i>"
+msgstr "<i>Lås verifikationer fram till och inklusive ett visst datum</i>"
 
 #. module: account_accountant
 #: model_terms:ir.ui.view,arch_db:account_accountant.view_move_form_inherit
@@ -221,6 +222,11 @@ msgid ""
 "                                    <i>but allow exceptions</i>\n"
 "                                </span>"
 msgstr ""
+"<span class=\"text-muted\" "
+"invisible=\"min_fiscalyear_lock_date_exception_for_me_id or "
+"min_fiscalyear_lock_date_exception_for_everyone_id\">\n"
+"                                    <i>men tillåt undantag</i>\n"
+"                                </span>"
 
 #. module: account_accountant
 #: model_terms:ir.ui.view,arch_db:account_accountant.view_account_change_lock_date
@@ -230,6 +236,10 @@ msgid ""
 "                                    <i>after a tax closing</i>\n"
 "                                </span>"
 msgstr ""
+"<span class=\"text-muted\" invisible=\"min_tax_lock_date_exception_for_me_id "
+"or min_tax_lock_date_exception_for_everyone_id\">\n"
+"                                    <i>efter ett skattebokslut</i>\n"
+"                                </span>"
 
 #. module: account_accountant
 #: model_terms:digest.tip,tip_description:account_accountant.digest_tip_account_accountant_1
@@ -398,7 +408,7 @@ msgstr "Belopp"
 #. module: account_accountant
 #: model:ir.model.fields,field_description:account_accountant.field_bank_rec_widget_line__amount_currency
 msgid "Amount Currency"
-msgstr "Valutabelopp"
+msgstr "Belopp i valuta"
 
 #. module: account_accountant
 #: model_terms:ir.ui.view,arch_db:account_accountant.view_account_move_line_list_bank_rec_widget
@@ -436,17 +446,17 @@ msgstr ""
 #: code:addons/account_accountant/static/src/components/bank_reconciliation/bank_rec_form.xml:0
 #: code:addons/account_accountant/static/src/components/bank_reconciliation/kanban.js:0
 msgid "Analytic"
-msgstr "Objekt"
+msgstr "Analytisk"
 
 #. module: account_accountant
 #: model:ir.model.fields,field_description:account_accountant.field_bank_rec_widget_line__analytic_distribution
 msgid "Analytic Distribution"
-msgstr "Objektfördelning"
+msgstr "Analytisk fördelning"
 
 #. module: account_accountant
 #: model:ir.model.fields,field_description:account_accountant.field_bank_rec_widget_line__analytic_precision
 msgid "Analytic Precision"
-msgstr "Objektprecision"
+msgstr "Analytisk precision"
 
 #. module: account_accountant
 #: model:ir.model.fields,field_description:account_accountant.field_res_config_settings__use_anglo_saxon
@@ -595,7 +605,7 @@ msgstr "Kontoutdrag.pdf"
 #. module: account_accountant
 #: model:ir.model,name:account_accountant.model_bank_rec_widget
 msgid "Bank reconciliation widget for a single statement line"
-msgstr "Bankavstämningswidget för en enda kontoutdragsrad"
+msgstr "Bankavstämningswidget för enskilda kontoutdragsrader"
 
 #. module: account_accountant
 #: model_terms:ir.ui.view,arch_db:account_accountant.res_config_settings_view_form
@@ -623,18 +633,18 @@ msgstr ""
 #. module: account_accountant
 #: model:ir.model.fields,field_description:account_accountant.field_bank_rec_widget__st_line_checked
 msgid "Checked"
-msgstr "Markerad"
+msgstr "Kontrollerad"
 
 #. module: account_accountant
 #. odoo-javascript
 #: code:addons/account_accountant/static/src/components/move_line_list/move_line_list.xml:0
 msgid "Choose a line to preview its attachments."
-msgstr "Markera en rad för att förhandsvisa relaterade bilagor."
+msgstr "Klicka på en rad för att förhandsvisa eventuella bilagor."
 
 #. module: account_accountant
 #: model:ir.model.fields.selection,name:account_accountant.selection__account_auto_reconcile_wizard__search_mode__zero_balance
 msgid "Clear Account"
-msgstr "Rensa konto"
+msgstr "Töm konto"
 
 #. module: account_accountant
 #: model_terms:ir.actions.act_window,help:account_accountant.actions_account_fiscal_year
@@ -979,12 +989,12 @@ msgstr "Visningsnamn"
 #. module: account_accountant
 #: model:ir.model.fields,field_description:account_accountant.field_bank_rec_widget_line__display_stroked_amount_currency
 msgid "Display Stroked Amount Currency"
-msgstr "Visa Genomstruken Valutabelopp"
+msgstr "Visa genomstruket belopp i valuta"
 
 #. module: account_accountant
 #: model:ir.model.fields,field_description:account_accountant.field_bank_rec_widget_line__display_stroked_balance
 msgid "Display Stroked Balance"
-msgstr "Visa Genomstruken Balans"
+msgstr "Visa genomstruket saldo"
 
 #. module: account_accountant
 #: model:ir.model.fields,field_description:account_accountant.field_res_company__sign_invoice
@@ -994,7 +1004,7 @@ msgstr "Visa underskriftsfält på fakturor"
 #. module: account_accountant
 #: model:ir.model.fields,field_description:account_accountant.field_bank_rec_widget_line__distribution_analytic_account_ids
 msgid "Distribution Analytic Account"
-msgstr "Distribution Analytic Account"
+msgstr "Analytisk kontofördelning"
 
 #. module: account_accountant
 #. odoo-python
@@ -1083,7 +1093,7 @@ msgstr "Undantag gäller"
 #. module: account_accountant
 #: model:ir.model.fields,field_description:account_accountant.field_account_change_lock_date__exception_needed
 msgid "Exception needed"
-msgstr ""
+msgstr "Undantag krävs"
 
 #. module: account_accountant
 #. odoo-python
@@ -1153,7 +1163,7 @@ msgstr "Tvinga fram delvis avstämning"
 #. module: account_accountant
 #: model:ir.model.fields,field_description:account_accountant.field_bank_rec_widget_line__force_price_included_taxes
 msgid "Force Price Included Taxes"
-msgstr "Tvinga Pris Inklusive Skatter"
+msgstr "Tvinga pris inklusive moms"
 
 #. module: account_accountant
 #: model:ir.model.fields,field_description:account_accountant.field_bank_rec_widget_line__transaction_currency_id
@@ -1163,7 +1173,7 @@ msgstr "Utländsk valuta"
 #. module: account_accountant
 #: model:ir.model.fields,field_description:account_accountant.field_bank_rec_widget__form_index
 msgid "Form Index"
-msgstr "Formulär Index"
+msgstr "Formulärindex"
 
 #. module: account_accountant
 #: model:ir.model.fields,field_description:account_accountant.field_account_auto_reconcile_wizard__from_date
@@ -1219,12 +1229,12 @@ msgstr "Skapa bokföringsposter"
 #. module: account_accountant
 #: model_terms:ir.ui.view,arch_db:account_accountant.view_account_move_line_reconcile_search
 msgid "Group By"
-msgstr "Grupp Av"
+msgstr "Gruppera efter"
 
 #. module: account_accountant
 #: model:ir.model.fields,field_description:account_accountant.field_bank_rec_widget_line__group_tax_id
 msgid "Group Tax"
-msgstr "Gruppskatt"
+msgstr "Gruppera skatt"
 
 #. module: account_accountant
 #: model:ir.model.fields,field_description:account_accountant.field_account_change_lock_date__hard_lock_date
@@ -1259,13 +1269,15 @@ msgstr "ID"
 #. module: account_accountant
 #: model:ir.model.fields,help:account_accountant.field_account_bank_statement__message_needaction
 msgid "If checked, new messages require your attention."
-msgstr "Om ikryssad, så finns det nya meddelanden som kräver din uppmärksamhet."
+msgstr ""
+"Om rutan är markerad, så finns det nya meddelanden som kräver din "
+"uppmärksamhet."
 
 #. module: account_accountant
 #: model:ir.model.fields,help:account_accountant.field_account_bank_statement__message_has_error
 #: model:ir.model.fields,help:account_accountant.field_account_bank_statement__message_has_sms_error
 msgid "If checked, some messages have a delivery error."
-msgstr "Om ikryssad, så finns det meddelanden med leveransfel."
+msgstr "Om rutan är markerad, så har vissa meddelanden leveransfel."
 
 #. module: account_accountant
 #: model:ir.model.fields,help:account_accountant.field_bank_rec_widget__st_line_checked
@@ -1275,14 +1287,14 @@ msgid ""
 "move needs to be checked again."
 msgstr ""
 "Om denna kryssruta inte är markerad betyder det att användaren inte var "
-"säker på all relaterad information vid tidpunkten för skapandet av flytten "
-"och att flytten måste kontrolleras igen."
+"säker på all relaterad information vid tidpunkten för verifikationens "
+"skapande och att verifikationen måste kontrolleras igen."
 
 #. module: account_accountant
 #. odoo-javascript
 #: code:addons/account_accountant/static/src/components/bank_reconciliation/bank_rec_form.xml:0
 msgid "In Company Currency"
-msgstr ""
+msgstr "I företagets valuta"
 
 #. module: account_accountant
 #: model_terms:ir.ui.view,arch_db:account_accountant.view_move_line_reconcile_tree
@@ -1293,7 +1305,7 @@ msgstr "I valuta"
 #. odoo-javascript
 #: code:addons/account_accountant/static/src/components/bank_reconciliation/bank_rec_form.xml:0
 msgid "In Foreign Currency"
-msgstr ""
+msgstr "I utländsk valuta"
 
 #. module: account_accountant
 #: model_terms:ir.ui.view,arch_db:account_accountant.view_account_move_line_search_bank_rec_widget
@@ -1340,7 +1352,7 @@ msgid ""
 "Reconciled: The bank transaction has already been processed. Nothing left to "
 "do."
 msgstr ""
-"Ogiltig: Banktransaktionen kan inte valideras eftersom mellanräkningskontot "
+"Ogiltig: Banktransaktionen kan inte valideras eftersom interimskontot "
 "fortfarande är involverat.\n"
 "Giltig: Banktransaktionen kan valideras.\n"
 "Avstämd: Banktransaktionen har redan behandlats. Inget kvar att göra."
@@ -1373,7 +1385,7 @@ msgstr "Är Följare"
 #. module: account_accountant
 #: model:ir.model.fields,field_description:account_accountant.field_bank_rec_widget__is_multi_currency
 msgid "Is Multi Currency"
-msgstr ""
+msgstr "Flera valutor"
 
 #. module: account_accountant
 #: model:ir.model.fields,field_description:account_accountant.field_account_reconcile_wizard__is_rec_pay_account
@@ -1426,7 +1438,7 @@ msgstr "Journal"
 #. module: account_accountant
 #: model:ir.model.fields,field_description:account_accountant.field_bank_rec_widget__journal_currency_id
 msgid "Journal Currency"
-msgstr "Journalvaluta"
+msgstr "Journalens valuta"
 
 #. module: account_accountant
 #: model:ir.model,name:account_accountant.model_account_move
@@ -1453,7 +1465,7 @@ msgstr "Journalhändelser"
 #. module: account_accountant
 #: model:ir.actions.act_window,name:account_accountant.action_move_line_posted_unreconciled
 msgid "Journal Items to reconcile"
-msgstr "Journalhändelser att stämma av"
+msgstr "Avstämningar"
 
 #. module: account_accountant
 #: model_terms:ir.ui.view,arch_db:account_accountant.view_account_move_line_reconcile_search
@@ -1537,12 +1549,12 @@ msgstr "Rad"
 #. module: account_accountant
 #: model:ir.model,name:account_accountant.model_bank_rec_widget_line
 msgid "Line of the bank reconciliation widget"
-msgstr "Rad i bankavstämningsmodulen"
+msgstr "Rad i widgeten för bankavstämningar"
 
 #. module: account_accountant
 #: model:ir.ui.menu,name:account_accountant.menu_action_change_lock_date
 msgid "Lock Dates"
-msgstr "Lås datum"
+msgstr "Låsningsdatum"
 
 #. module: account_accountant
 #: model:ir.model.fields,field_description:account_accountant.field_account_change_lock_date__fiscalyear_lock_date
@@ -1562,7 +1574,7 @@ msgstr "Lås allt för mig"
 #. module: account_accountant
 #: model:ir.actions.act_window,name:account_accountant.action_view_account_change_lock_date
 msgid "Lock Journal Entries"
-msgstr "Lås bokföringsposter"
+msgstr "Låsningsdatum"
 
 #. module: account_accountant
 #: model:ir.model.fields,field_description:account_accountant.field_account_change_lock_date__purchase_lock_date
@@ -1618,7 +1630,7 @@ msgstr "Huvudbilaga"
 #. odoo-javascript
 #: code:addons/account_accountant/static/src/components/bank_reconciliation/bank_rec_form.xml:0
 msgid "Manual Operations"
-msgstr "Manuella Operationer"
+msgstr "Manuella operationer"
 
 #. module: account_accountant
 #: model:ir.model.fields.selection,name:account_accountant.selection__res_company__generate_deferred_expense_entries_method__manual
@@ -1641,7 +1653,7 @@ msgstr "Match"
 #. odoo-javascript
 #: code:addons/account_accountant/static/src/components/bank_reconciliation/bank_rec_form.xml:0
 msgid "Match Existing Entries"
-msgstr "Matcha Befintliga Poster"
+msgstr "Matcha befintliga verifikationer"
 
 #. module: account_accountant
 #: model_terms:ir.ui.view,arch_db:account_accountant.view_bank_statement_line_kanban_bank_rec_widget
@@ -1663,7 +1675,7 @@ msgstr "Matchning"
 #. module: account_accountant
 #: model:ir.model.fields,field_description:account_accountant.field_bank_rec_widget__matching_rules_allow_auto_reconcile
 msgid "Matching Rules Allow Auto Reconcile"
-msgstr "Matchningsregler Tillåter Automatisk Avstämning"
+msgstr "Matchningsregler tillåter automatisk avstämning"
 
 #. module: account_accountant
 #: model_terms:ir.ui.view,arch_db:account_accountant.view_bank_statement_line_quick_create_form_bank_rec_widget
@@ -1678,7 +1690,7 @@ msgstr "Meny"
 #. module: account_accountant
 #: model:ir.model.fields,field_description:account_accountant.field_account_bank_statement__message_has_error
 msgid "Message Delivery error"
-msgstr "Leveransfel för meddelanden"
+msgstr "Leveransfel för meddelande"
 
 #. module: account_accountant
 #: model:ir.model.fields,field_description:account_accountant.field_account_bank_statement__message_ids
@@ -1741,7 +1753,7 @@ msgstr "Undantag för minsta låsningsdatum för skatter för mig"
 #. odoo-python
 #: code:addons/account_accountant/models/bank_rec_widget.py:0
 msgid "Misc"
-msgstr "Övrigt"
+msgstr "Diverse"
 
 #. module: account_accountant
 #: model:ir.model,name:account_accountant.model_ir_model
@@ -1779,12 +1791,12 @@ msgstr "Namn"
 #. module: account_accountant
 #: model:ir.model.fields,field_description:account_accountant.field_bank_rec_widget_line__narration
 msgid "Narration"
-msgstr ""
+msgstr "Beskrivning"
 
 #. module: account_accountant
 #: model_terms:ir.ui.view,arch_db:account_accountant.view_account_change_lock_date
 msgid "Need an irreversible lock to ensure inalterability, for all users?"
-msgstr "Vill du aktivera en låsning som inte går att ändra, oavsett användare?"
+msgstr "Vill du göra en låsning som ingen kan ändra, oavsett användarens roll?"
 
 #. module: account_accountant
 #. odoo-javascript
@@ -1898,7 +1910,7 @@ msgstr "Öppna bilaga i popup-fönster"
 #. odoo-python
 #: code:addons/account_accountant/models/bank_rec_widget.py:0
 msgid "Open balance of %(amount)s"
-msgstr ""
+msgstr "Öppet saldo på %(amount)s"
 
 #. module: account_accountant
 #. odoo-python
@@ -1938,32 +1950,32 @@ msgstr "Partner"
 #. module: account_accountant
 #: model:ir.model.fields,field_description:account_accountant.field_bank_rec_widget_line__partner_currency_id
 msgid "Partner Currency"
-msgstr "Kontaktens Valuta"
+msgstr "Partnerns valuta"
 
 #. module: account_accountant
 #: model:ir.model.fields,field_description:account_accountant.field_bank_rec_widget__partner_name
 msgid "Partner Name"
-msgstr "Företagsnamn"
+msgstr "Partnerns namn"
 
 #. module: account_accountant
 #: model:ir.model.fields,field_description:account_accountant.field_bank_rec_widget_line__partner_payable_account_id
 msgid "Partner Payable Account"
-msgstr "Kontaktens konto för leverantörsreskontra"
+msgstr "Konto för partners skulder"
 
 #. module: account_accountant
 #: model:ir.model.fields,field_description:account_accountant.field_bank_rec_widget_line__partner_payable_amount
 msgid "Partner Payable Amount"
-msgstr "Kontaktens belopp i leverantörsreskontra"
+msgstr "Belopp för partners skulder"
 
 #. module: account_accountant
 #: model:ir.model.fields,field_description:account_accountant.field_bank_rec_widget_line__partner_receivable_account_id
 msgid "Partner Receivable Account"
-msgstr "Kontaktens konto för kundreskontra"
+msgstr "Konto för partners fordringar"
 
 #. module: account_accountant
 #: model:ir.model.fields,field_description:account_accountant.field_bank_rec_widget_line__partner_receivable_amount
 msgid "Partner Receivable Amount"
-msgstr "Kontaktens belopp i kundreskontra"
+msgstr "Belopp för partners fordringar"
 
 #. module: account_accountant
 #: model:ir.model.fields,field_description:account_accountant.field_account_auto_reconcile_wizard__partner_ids
@@ -1979,7 +1991,7 @@ msgstr "Skulder"
 #. odoo-javascript
 #: code:addons/account_accountant/static/src/components/bank_reconciliation/bank_rec_form.xml:0
 msgid "Payable:"
-msgstr "Betalbar:"
+msgstr "Skuld:"
 
 #. module: account_accountant
 #: model_terms:ir.ui.view,arch_db:account_accountant.view_account_payment_form_inherit_account_accountant
@@ -2006,7 +2018,7 @@ msgstr "Matchning av betalningar"
 #. module: account_accountant
 #: model:ir.model.fields.selection,name:account_accountant.selection__account_auto_reconcile_wizard__search_mode__one_to_one
 msgid "Perfect Match"
-msgstr "Perfekt matchning"
+msgstr "Perfekta matchningar"
 
 #. module: account_accountant
 #. odoo-python
@@ -2084,13 +2096,13 @@ msgstr "Stäm av konto"
 #. module: account_accountant
 #: model:ir.model.fields,field_description:account_accountant.field_bank_rec_widget_line__reconcile_model_id
 msgid "Reconcile Model"
-msgstr "Modell för Avstämning"
+msgstr "Avstämningsmodell"
 
 #. module: account_accountant
 #: model:ir.actions.act_window,name:account_accountant.action_open_auto_reconcile_wizard
 #: model_terms:ir.ui.view,arch_db:account_accountant.view_account_auto_reconcile_wizard
 msgid "Reconcile automatically"
-msgstr "Stäm av automatiskt"
+msgstr "Automatisk avstämning"
 
 #. module: account_accountant
 #: model:ir.model.fields,help:account_accountant.field_account_auto_reconcile_wizard__search_mode
@@ -2114,7 +2126,7 @@ msgstr "Avstämningsmodell"
 #. module: account_accountant
 #: model_terms:ir.ui.view,arch_db:account_accountant.res_config_settings_view_form
 msgid "Record cost of goods sold in your journal entries"
-msgstr "Redovisa kostnaden för sålda varor i dina journalanteckningar"
+msgstr "Redovisa kostnaden för sålda varor i dina verifikationer"
 
 #. module: account_accountant
 #: model:ir.model.fields,field_description:account_accountant.field_bank_rec_widget_line__ref
@@ -2156,7 +2168,7 @@ msgstr "Återstående i valuta"
 #. module: account_accountant
 #: model:ir.model.fields,field_description:account_accountant.field_bank_rec_widget__return_todo_command
 msgid "Return Todo Command"
-msgstr "Returnerar Todo-kommando"
+msgstr "Återger ett Att-göra-kommando"
 
 #. module: account_accountant
 #: model_terms:ir.ui.view,arch_db:account_accountant.view_account_change_lock_date
@@ -2210,7 +2222,7 @@ msgstr ""
 #. module: account_accountant
 #: model:ir.model.fields,field_description:account_accountant.field_bank_rec_widget__selected_aml_ids
 msgid "Selected Aml"
-msgstr "Utvalda Aml"
+msgstr "Utvalda förebyggande åtgärder mot penningtvätt"
 
 #. module: account_accountant
 #: model:ir.model.fields,field_description:account_accountant.field_bank_rec_widget__selected_reco_model_id
@@ -2227,7 +2239,7 @@ msgstr "Ange ett belopp."
 #. odoo-javascript
 #: code:addons/account_accountant/static/src/components/bank_reconciliation/bank_rec_form.xml:0
 msgid "Set as Checked"
-msgstr "Markera som Kontrollerad"
+msgstr "Markera som kontrollerad"
 
 #. module: account_accountant
 #. odoo-javascript
@@ -2281,52 +2293,52 @@ msgstr "Läge för enskild valuta"
 #. module: account_accountant
 #: model:ir.model.fields,field_description:account_accountant.field_bank_rec_widget_line__source_aml_id
 msgid "Source Aml"
-msgstr "Källa Aml"
+msgstr "Ursprungliga förebyggande åtgärder mot penningtvätt"
 
 #. module: account_accountant
 #: model:ir.model.fields,field_description:account_accountant.field_bank_rec_widget_line__source_aml_move_id
 msgid "Source Aml Move"
-msgstr "Källa Aml Flytt"
+msgstr "Ursprunglig penningtvättsverifikation"
 
 #. module: account_accountant
 #: model:ir.model.fields,field_description:account_accountant.field_bank_rec_widget_line__source_aml_move_name
 msgid "Source Aml Move Name"
-msgstr "Namn på Källa Aml Flytt"
+msgstr "Namn på ursprunglig penningtvättsverifikation"
 
 #. module: account_accountant
 #: model:ir.model.fields,field_description:account_accountant.field_bank_rec_widget_line__source_amount_currency
 msgid "Source Amount Currency"
-msgstr "Källbelopp Valuta"
+msgstr "Ursprungligt belopp i valuta"
 
 #. module: account_accountant
 #: model:ir.model.fields,field_description:account_accountant.field_bank_rec_widget_line__source_balance
 msgid "Source Balance"
-msgstr "Källa Balans"
+msgstr "Ursprungligt saldo"
 
 #. module: account_accountant
 #: model:ir.model.fields,field_description:account_accountant.field_bank_rec_widget_line__source_credit
 msgid "Source Credit"
-msgstr "Källa Kredit"
+msgstr "Ursprunglig kredit"
 
 #. module: account_accountant
 #: model:ir.model.fields,field_description:account_accountant.field_bank_rec_widget_line__source_debit
 msgid "Source Debit"
-msgstr "Källa Debet"
+msgstr "Ursprunglig debet"
 
 #. module: account_accountant
 #: model:ir.model.fields,field_description:account_accountant.field_bank_rec_widget_line__source_rate
 msgid "Source Rate"
-msgstr ""
+msgstr "Ursprunglig sats"
 
 #. module: account_accountant
 #: model:ir.model.fields,field_description:account_accountant.field_bank_rec_widget__st_line_id
 msgid "St Line"
-msgstr "St Linje"
+msgstr "Rad i kontoutdrag"
 
 #. module: account_accountant
 #: model:ir.model.fields,field_description:account_accountant.field_bank_rec_widget__st_line_transaction_details
 msgid "St Line Transaction Details"
-msgstr "St Line Transaktionsdetaljer"
+msgstr "Rad i kontoutdrag med transaktionsuppgifter"
 
 #. module: account_accountant
 #: model:ir.model.fields,field_description:account_accountant.field_account_fiscal_year__date_from
@@ -2342,7 +2354,7 @@ msgstr "Startdatum, ingår i räkenskapsåret."
 #. module: account_accountant
 #: model:ir.model.fields,field_description:account_accountant.field_bank_rec_widget__state
 msgid "State"
-msgstr "Läge"
+msgstr "Status"
 
 #. module: account_accountant
 #: model:ir.actions.server,name:account_accountant.action_bank_statement_attachment
@@ -2365,17 +2377,17 @@ msgstr "Prenumeration 12 månader"
 #. module: account_accountant
 #: model:ir.model.fields,field_description:account_accountant.field_bank_rec_widget_line__suggestion_amount_currency
 msgid "Suggestion Amount Currency"
-msgstr "Förslag belopp i valuta"
+msgstr "Föreslaget belopp i valuta"
 
 #. module: account_accountant
 #: model:ir.model.fields,field_description:account_accountant.field_bank_rec_widget_line__suggestion_balance
 msgid "Suggestion Balance"
-msgstr "Föreslagen balans"
+msgstr "Föreslaget saldo"
 
 #. module: account_accountant
 #: model:ir.model.fields,field_description:account_accountant.field_bank_rec_widget_line__suggestion_html
 msgid "Suggestion Html"
-msgstr "Förslag Html"
+msgstr "Förslag i HTML"
 
 #. module: account_accountant
 #: model_terms:ir.ui.view,arch_db:account_accountant.view_account_move_line_list_bank_rec_widget
@@ -2392,7 +2404,7 @@ msgstr "Skatt"
 #. module: account_accountant
 #: model:ir.model.fields,field_description:account_accountant.field_bank_rec_widget_line__tax_base_amount_currency
 msgid "Tax Base Amount Currency"
-msgstr "Skattebasbelopp Valuta"
+msgstr "Grundskattebelopp i valuta"
 
 #. module: account_accountant
 #: model_terms:ir.ui.view,arch_db:account_accountant.view_move_line_reconcile_tree
@@ -2407,7 +2419,7 @@ msgstr "Rad för skattefördelning"
 #. module: account_accountant
 #: model:ir.model.fields,field_description:account_accountant.field_bank_rec_widget_line__tax_tag_ids
 msgid "Tax Tag"
-msgstr "Skattemärkning"
+msgstr "Skattetagg"
 
 #. module: account_accountant
 #. odoo-javascript
@@ -2420,7 +2432,7 @@ msgstr "Skatter"
 #. odoo-javascript
 #: code:addons/account_accountant/static/src/components/bank_reconciliation/rainbowman_content.xml:0
 msgid "That's on average"
-msgstr "Genomsnittliga betalningsdagar"
+msgstr "Det är genomsnittet"
 
 #. module: account_accountant
 #: model:ir.model.fields,help:account_accountant.field_bank_rec_widget__country_code
@@ -2429,8 +2441,8 @@ msgid ""
 "The ISO country code in two chars. \n"
 "You can use this field for quick search."
 msgstr ""
-"ISO-landskoden med två tecken.\n"
-"Du kan använda det här fältet för snabb sökning."
+"ISO-landskod angiven med två tecken.\n"
+"Fältet kan användas för snabbsökning."
 
 #. module: account_accountant
 #: model:ir.model.fields,help:account_accountant.field_bank_rec_widget_line__amount_transaction_currency
@@ -2438,7 +2450,7 @@ msgid ""
 "The amount expressed in an optional other currency if it is a multi-currency "
 "entry."
 msgstr ""
-"Det belopp som uttrycks i en valfri annan valuta om det är en post med flera "
+"Beloppet uttryckt i valfri sekundär valuta om det är ett verifikat med flera "
 "valutor."
 
 #. module: account_accountant
@@ -2497,7 +2509,7 @@ msgid ""
 "The invoice %(display_name_html)s with an open amount of %(open_amount)s "
 "will be entirely paid by the transaction."
 msgstr ""
-"Fakturan %(display_name_html)s med ett öppet belopp på %(open_amount)s "
+"Fakturan %(display_name_html)s med ett utestående belopp på %(open_amount)s "
 "kommer att betalas i sin helhet av transaktionen."
 
 #. module: account_accountant
@@ -2507,7 +2519,7 @@ msgid ""
 "The invoice %(display_name_html)s with an open amount of %(open_amount)s "
 "will be reduced by %(amount)s."
 msgstr ""
-"Fakturan %(display_name_html)s med ett öppet belopp på %(open_amount)s "
+"Fakturan %(display_name_html)s med ett utestående belopp på %(open_amount)s "
 "kommer att reduceras med %(amount)s."
 
 #. module: account_accountant
@@ -2515,12 +2527,13 @@ msgstr ""
 msgid ""
 "The invoices before this date will not be taken into account as accounting "
 "entries"
-msgstr ""
+msgstr "Fakturor innan detta datum kommer inte att räknas som verifikationer"
 
 #. module: account_accountant
 #: model:ir.model.fields,help:account_accountant.field_bank_rec_widget_line__transaction_currency_id
 msgid "The optional other currency if it is a multi-currency entry."
-msgstr "Den valfria extra valutan om det är en post med flera valutor."
+msgstr ""
+"Den valfria sekundära valutan om det är ett verifikat med flera valutor."
 
 #. module: account_accountant
 #: model:ir.model.fields,help:account_accountant.field_account_bank_statement_line__deferred_original_move_ids
@@ -2554,8 +2567,7 @@ msgid ""
 "This bank transaction has been automatically validated using the "
 "reconciliation model '%s'."
 msgstr ""
-"Denna banktransaktion har validerats automatiskt med avstämningsmodellen "
-"'%s'."
+"Banktransaktionen har validerats automatiskt med avstämningsmodellen '%s'."
 
 #. module: account_accountant
 #. odoo-python
@@ -2565,6 +2577,8 @@ msgid ""
 "You can't hit the reset button on it. So, do you want to \"unreconcile\" it "
 "instead?"
 msgstr ""
+"Banktransaktionen är låst! Det är inte möjligt att återställa den. Vill du "
+"istället återkalla avstämningen?"
 
 #. module: account_accountant
 #. odoo-python
@@ -2618,7 +2632,7 @@ msgstr "Lägg till underskrifter på dina fakturor, för ökad tillförlitlighet
 #. module: account_accountant
 #: model:ir.model.fields,field_description:account_accountant.field_bank_rec_widget__todo_command
 msgid "Todo Command"
-msgstr "Kommando Att Göra"
+msgstr "Att-göra-kommando"
 
 #. module: account_accountant
 #: model_terms:ir.ui.view,arch_db:account_accountant.view_move_line_reconcile_tree
@@ -2659,7 +2673,7 @@ msgstr "Transaktionens valuta"
 #. odoo-javascript
 #: code:addons/account_accountant/static/src/components/bank_reconciliation/bank_rec_form.xml:0
 msgid "Transaction Details"
-msgstr "Detaljer om transaktionen"
+msgstr "Transaktionsuppgifter"
 
 #. module: account_accountant
 #: model_terms:ir.ui.view,arch_db:account_accountant.account_journal_dashboard_kanban_view
@@ -2718,7 +2732,7 @@ msgstr "Visa"
 #. odoo-python
 #: code:addons/account_accountant/models/bank_rec_widget.py:0
 msgid "View Reconciled Entries"
-msgstr ""
+msgstr "Visa avstämda verifikationer"
 
 #. module: account_accountant
 #. odoo-javascript
@@ -2744,13 +2758,13 @@ msgstr "Med återstående"
 #. module: account_accountant
 #: model:ir.model.fields,field_description:account_accountant.field_bank_rec_widget_line__wizard_id
 msgid "Wizard"
-msgstr "Guide"
+msgstr "Verktygsguide"
 
 #. module: account_accountant
 #: model:ir.model.fields,field_description:account_accountant.field_bank_rec_widget__company_currency_id
 #: model:ir.model.fields,field_description:account_accountant.field_bank_rec_widget_line__company_currency_id
 msgid "Wizard Company Currency"
-msgstr "Guidad Företagsvaluta"
+msgstr "Verktygsguide för företagsvaluta"
 
 #. module: account_accountant
 #. odoo-python
@@ -2786,7 +2800,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/account_accountant/models/bank_rec_widget.py:0
 msgid "You can't hit the reset button on a secured bank transaction."
-msgstr ""
+msgstr "Det är inte möjligt att återställa en säkrad banktransaktion."
 
 #. module: account_accountant
 #. odoo-python
@@ -2819,7 +2833,9 @@ msgstr ""
 #. odoo-python
 #: code:addons/account_accountant/models/account_move.py:0
 msgid "You cannot generate deferred entries for a miscellaneous journal entry."
-msgstr "Du kan inte skapa uppskjutna poster för en diverse journalpost."
+msgstr ""
+"Det är inte möjligt att generera periodiseringsposter för en diverse "
+"verifikation."
 
 #. module: account_accountant
 #. odoo-python
@@ -2896,7 +2912,7 @@ msgstr "Du stämde av"
 #. module: account_accountant
 #: model:ir.model.fields.selection,name:account_accountant.selection__bank_rec_widget_line__flag__aml
 msgid "aml"
-msgstr "aml"
+msgstr "förebyggande åtgärder mot penningtvättaml"
 
 #. module: account_accountant
 #: model:ir.model.fields.selection,name:account_accountant.selection__bank_rec_widget_line__flag__auto_balance
@@ -2906,7 +2922,7 @@ msgstr "auto_balance"
 #. module: account_accountant
 #: model_terms:ir.ui.view,arch_db:account_accountant.view_account_reconcile_model_widget_wizard
 msgid "e.g. Bank Fees"
-msgstr "t.ex Bankavgifter"
+msgstr "t.ex bankavgifter"
 
 #. module: account_accountant
 #: model:ir.model.fields.selection,name:account_accountant.selection__bank_rec_widget_line__flag__early_payment

@@ -76,8 +76,8 @@ class Picking(models.Model):
             Status of sending the DTE to the partner:
             - Not sent: the DTE has not been sent to the partner but it has sent to SII.
             - Sent: The DTE has been sent to the partner.""")
-    l10n_cl_sii_send_file = fields.Many2one('ir.attachment', string='SII Send file', copy=False)
-    l10n_cl_dte_file = fields.Many2one('ir.attachment', string='DTE file', copy=False)
+    l10n_cl_sii_send_file = fields.Many2one('ir.attachment', string='SII Send file', copy=False, index='btree_not_null')
+    l10n_cl_dte_file = fields.Many2one('ir.attachment', string='DTE file', copy=False, index='btree_not_null')
     l10n_cl_sii_send_ident = fields.Text(string='SII Send Identification(Track ID)', copy=False, tracking=True)
 
     _sql_constraints = [
@@ -191,6 +191,9 @@ class Picking(models.Model):
             raise UserError(_(
                 'There are no activity codes configured in your company. This is mandatory for electronic '
                 'delivery guide. Please go to your company and set the correct activity codes (www.sii.cl - Mi SII)'))
+        if len(self.company_id.l10n_cl_company_activity_ids) > 4:
+            raise UserError(self.env._(
+                'The maximum amount of Activities Names is 4. Please go to your company and select only 4 or less options.'))
         if not self.company_id.l10n_cl_sii_regional_office:
             raise UserError(_(
                 'There is no SII Regional Office configured in your company. This is mandatory for electronic '
@@ -267,11 +270,14 @@ class Picking(models.Model):
         move_retentions = self.env['account.tax']
         for move in self.move_ids.filtered(lambda x: x.quantity > 0):
             sale_line = move.sale_line_id
-            if guide_price == "product" or not sale_line:
+            # Kit components link to the kit's sale line, price them from their own
+            # product to avoid a cross-category UoM conversion
+            move_guide_price = "product" if sale_line and move.product_id != sale_line.product_id else guide_price
+            if move_guide_price == "product" or not sale_line:
                 taxes = move.product_id.taxes_id.filtered(lambda t: t.company_id == self.company_id)
                 price = move.product_id.lst_price
                 qty = move.quantity
-            elif guide_price == "sale_order":
+            elif move_guide_price == "sale_order":
                 taxes = sale_line.tax_id
                 qty = move.product_uom._compute_quantity(move.quantity, sale_line.product_uom)
                 price = sale_line.price_unit * (1 - (sale_line.discount or 0.0) / 100.0)
@@ -312,7 +318,7 @@ class Picking(models.Model):
                 "wh_taxes": move_retentions,
                 "exempt": not taxes and tax_res['total_excluded'] != 0.0,
             }
-            if guide_price == "sale_order" and sale_line.discount:
+            if move_guide_price == "sale_order" and sale_line.discount:
                 tax_res_disc = taxes.compute_all(
                     sale_line.price_unit,
                     currency=self.company_id.currency_id,
@@ -434,8 +440,8 @@ class Picking(models.Model):
         return {
             'ted': Markup(re.sub(r'\n\s*$', '', ted, flags=re.MULTILINE)),
             'barcode': etree.tostring(etree.fromstring(re.sub(
-                r'<TmstFirma>.*</TmstFirma>', '', ted.replace('&', '&amp;')),
-                parser=etree.XMLParser(remove_blank_text=True)))
+                r'<TmstFirma>.*</TmstFirma>', '', ted),
+                parser=etree.XMLParser(remove_blank_text=True, resolve_entities=False)), encoding='unicode')
         }
 
     def _pdf417_barcode(self, barcode_data):
@@ -443,7 +449,7 @@ class Picking(models.Model):
         barcode_file = io.BytesIO()
         if pdf417gen is None:
             return False
-        bc = pdf417gen.encode(barcode_data, security_level=5, columns=13)
+        bc = pdf417gen.encode(barcode_data.encode('ISO-8859-1', 'replace'), security_level=5, columns=13)
         image = pdf417gen.render_image(bc, padding=15, scale=1)
         image.save(barcode_file, 'PNG')
         data = barcode_file.getvalue()
@@ -466,6 +472,8 @@ class Picking(models.Model):
         return dte_barcode_xml['barcode'], signed_dte
 
     def _l10n_cl_get_dte_envelope(self, receiver_rut='60803000-K'):
+        if not self.l10n_cl_dte_file:
+            return False, False
         file_name = 'F{}T{}.xml'.format(self.l10n_latam_document_number, self.l10n_latam_document_type_id.code)
         digital_signature_sudo = self.company_id.sudo()._get_digital_signature(user_id=self.env.user.id)
         # Guia is always DTE
@@ -493,6 +501,8 @@ class Picking(models.Model):
 
     def _l10n_cl_create_partner_dte(self):
         dte_signed, file_name = self._l10n_cl_get_dte_envelope(self.partner_id.vat)
+        if not dte_signed:
+            return False
         dte_partner_attachment = self.env['ir.attachment'].create({
             'name': file_name,
             'res_model': self._name,
@@ -510,6 +520,8 @@ class Picking(models.Model):
     def _l10n_cl_send_dte_to_partner(self):
         # We need a DTE with the partner vat as RutReceptor to be sent to the partner
         dte_partner_attachment = self._l10n_cl_create_partner_dte()
+        if not dte_partner_attachment:
+            return
         self.env.ref('l10n_cl_edi_stock.l10n_cl_edi_email_template_picking').send_mail(
             self.id, email_values={'attachment_ids': [dte_partner_attachment.id]})
         self.l10n_cl_dte_partner_status = 'sent'

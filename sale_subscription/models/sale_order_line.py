@@ -5,7 +5,8 @@ from collections import defaultdict
 
 from odoo import fields, models, api, _, Command
 from odoo.osv.expression import AND
-from odoo.tools import float_is_zero, format_date
+from odoo.tools import float_is_zero, float_round, format_date
+from odoo.tools.sql import column_exists, create_column
 
 from .sale_order import SUBSCRIPTION_CLOSED_STATE
 
@@ -88,6 +89,7 @@ class SaleOrderLine(models.Model):
         today = fields.Date.today()
         other_lines = self.env['sale.order.line']
         line_per_so = defaultdict(lambda: self.env['sale.order.line'])
+        discount_precision = self.env['decimal.precision'].precision_get('Discount')
         for line in self:
             if not line.recurring_invoice:
                 # normal sale line are handled by super if they are not belonging to closed subscription
@@ -121,9 +123,10 @@ class SaleOrderLine(models.Model):
             line_to_discount, discount_comment = lines._get_renew_discount_info()
             for line in line_to_discount:
                 if line.parent_line_id and line.parent_line_id.discount:
-                    line.discount = (1 - ratio * (1 - line.parent_line_id.discount / 100)) * 100
+                    discount = (1 - ratio * (1 - line.parent_line_id.discount / 100)) * 100
                 else:
-                    line.discount = (1 - ratio) * 100
+                    discount = (1 - ratio) * 100
+                line.discount = float_round(discount, precision_digits=discount_precision)
                 # Add prorata reason for discount if necessary
                 if ratio != 1 and "(*)" not in line.name:
                     line.name += "(*)"
@@ -192,6 +195,11 @@ class SaleOrderLine(models.Model):
             if line.recurring_invoice and is_order_active and not float_is_zero(line.price_subtotal, precision_rounding=line.currency_id.rounding):
                 recurring_monthly_tax_incl = line.recurring_monthly / line.price_subtotal * line.price_total
                 line.amount_to_invoice = recurring_monthly_tax_incl
+
+    def _auto_init(self):
+        if not column_exists(self.env.cr, 'sale_order_line', 'last_invoiced_date'):
+            create_column(self.env.cr, 'sale_order_line', 'last_invoiced_date', 'date')
+        return super()._auto_init()
 
     @api.depends('invoice_lines.deferred_end_date', 'invoice_lines.move_id.state', 'invoice_lines.subscription_id')
     def _compute_last_invoiced_date(self):
@@ -451,8 +459,8 @@ class SaleOrderLine(models.Model):
             res.update({
                 'name': description,
                 'quantity': qty_to_invoice,
-                'deferred_start_date': new_period_start,
-                'deferred_end_date': new_period_stop,
+                'deferred_start_date': new_period_start if self.recurring_invoice else False,
+                'deferred_end_date': new_period_stop if self.recurring_invoice else False,
                 'subscription_id': parent_order_id,
             })
         elif self.order_id.is_subscription and not res.get('subscription_id'):

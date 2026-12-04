@@ -131,6 +131,9 @@ export class CommonOdooChartConfigPanel extends Component {
     }
 
     delete() {
-        this.env.model.dispatch("DELETE_FIGURE", { figureId: this.props.figureId });
+        this.env.model.dispatch("DELETE_FIGURE", {
+            id: this.props.figureId,
+            sheetId: this.env.model.getters.getFigureSheetId(this.props.figureId),
+        });
     }
 }

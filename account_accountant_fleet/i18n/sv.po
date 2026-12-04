@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-12-29 18:46+0000\n"
-"PO-Revision-Date: 2026-02-21 10:01+0000\n"
+"PO-Revision-Date: 2026-11-05 11:39+0000\n"
 "Last-Translator: Hanna Kharraziha <hakha@odoo.com>\n"
 "Language-Team: Swedish <https://translate.odoo.com/projects/odoo-18/"
 "account_accountant_fleet/sv/>\n"
@@ -21,12 +21,12 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.14.3\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: account_accountant_fleet
 #: model:ir.model,name:account_accountant_fleet.model_bank_rec_widget
 msgid "Bank reconciliation widget for a single statement line"
-msgstr "Bankavstämningsmodul för en enda kontoutdragsrad"
+msgstr "Bankavstämningswidget för enskilda kontoutdragsrader"
 
 #. module: account_accountant_fleet
 #: model:ir.model,name:account_accountant_fleet.model_account_move_line
@@ -36,7 +36,7 @@ msgstr "Affärshändelse"
 #. module: account_accountant_fleet
 #: model:ir.model,name:account_accountant_fleet.model_bank_rec_widget_line
 msgid "Line of the bank reconciliation widget"
-msgstr "Rad i bankavstämningsmodulen"
+msgstr "Rad i widgeten för bankavstämningar"
 
 #. module: account_accountant_fleet
 #: model:ir.model,name:account_accountant_fleet.model_account_tax

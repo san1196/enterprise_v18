@@ -152,34 +152,34 @@
                 "D129": { "content": "=PIVOT.VALUE(12,\"qty_ordered:sum\",\"#product_id\",10)" },
                 "E106": { "content": "=_t(\"Order date\")" },
                 "E107": {
-                    "content": "=if(A107<>\"\",edate(ODOO.LIST(1,row()-94,\"date_order\"),0),\"\")"
+                    "content": "=if(A107<>\"\",edate(ODOO.LIST(1,1,\"date_order\"),0),\"\")"
                 },
                 "E108": {
-                    "content": "=if(A108<>\"\",edate(ODOO.LIST(1,row()-94,\"date_order\"),0),\"\")"
+                    "content": "=if(A108<>\"\",edate(ODOO.LIST(1,2,\"date_order\"),0),\"\")"
                 },
                 "E109": {
-                    "content": "=if(A109<>\"\",edate(ODOO.LIST(1,row()-94,\"date_order\"),0),\"\")"
+                    "content": "=if(A109<>\"\",edate(ODOO.LIST(1,3,\"date_order\"),0),\"\")"
                 },
                 "E110": {
-                    "content": "=if(A110<>\"\",edate(ODOO.LIST(1,row()-94,\"date_order\"),0),\"\")"
+                    "content": "=if(A110<>\"\",edate(ODOO.LIST(1,4,\"date_order\"),0),\"\")"
                 },
                 "E111": {
-                    "content": "=if(A111<>\"\",edate(ODOO.LIST(1,row()-94,\"date_order\"),0),\"\")"
+                    "content": "=if(A111<>\"\",edate(ODOO.LIST(1,5,\"date_order\"),0),\"\")"
                 },
                 "E112": {
-                    "content": "=if(A112<>\"\",edate(ODOO.LIST(1,row()-94,\"date_order\"),0),\"\")"
+                    "content": "=if(A112<>\"\",edate(ODOO.LIST(1,6,\"date_order\"),0),\"\")"
                 },
                 "E113": {
-                    "content": "=if(A113<>\"\",edate(ODOO.LIST(1,row()-94,\"date_order\"),0),\"\")"
+                    "content": "=if(A113<>\"\",edate(ODOO.LIST(1,7,\"date_order\"),0),\"\")"
                 },
                 "E114": {
-                    "content": "=if(A114<>\"\",edate(ODOO.LIST(1,row()-94,\"date_order\"),0),\"\")"
+                    "content": "=if(A114<>\"\",edate(ODOO.LIST(1,8,\"date_order\"),0),\"\")"
                 },
                 "E115": {
-                    "content": "=if(A115<>\"\",edate(ODOO.LIST(1,row()-94,\"date_order\"),0),\"\")"
+                    "content": "=if(A115<>\"\",edate(ODOO.LIST(1,9,\"date_order\"),0),\"\")"
                 },
                 "E116": {
-                    "content": "=if(A116<>\"\",edate(ODOO.LIST(1,row()-94,\"date_order\"),0),\"\")"
+                    "content": "=if(A116<>\"\",edate(ODOO.LIST(1,10,\"date_order\"),0),\"\")"
                 },
                 "E119": { "content": "=PIVOT.HEADER(12,\"measure\",\"price_average:avg\")" },
                 "E120": { "content": "=PIVOT.VALUE(12,\"price_average:avg\",\"#product_id\",1)" },
@@ -1117,12 +1117,10 @@
                 "B4:C4": 2,
                 "B10:C11": 3,
                 "B18:C27": 3,
-                "C36:C45": 3,
                 "B56:C65": 3,
                 "B70:C79": 3,
                 "C87:E96": 3,
-                "D3:F4": 3,
-                "I4": 3,
+                "E3:F4": 3,
                 "D10:D11": 4,
                 "J4": 4
             },

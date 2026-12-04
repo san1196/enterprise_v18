@@ -17,7 +17,7 @@ class HrSalaryRule(models.Model):
     l10n_ch_ijm_included = fields.Boolean(
         string="IJM Included", help="Whether the amount is included in the basis to compute the daily sick pay deduction")
     l10n_ch_source_tax_included = fields.Boolean(
-        string="Source Tax Included", help="Whether the amount is included in the basis to compute the daily sick pay deduction")
+        string="Source Tax Included", help="Whether the amount is included in the basis to compute the source tax (IS) deduction")
     l10n_ch_13th_month_included = fields.Boolean(string="13th Month Included")
     l10n_ch_5_cents_rounding = fields.Boolean(string="5 cents rounding", default=True)
     l10n_ch_gross_included = fields.Boolean(string="Gross Included")

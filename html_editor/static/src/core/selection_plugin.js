@@ -56,6 +56,7 @@ import { closestScrollableY } from "@web/core/utils/scrolling";
  * @property {(node: Node, newNode: Node) => Cursors} remapNode
  * @property {(newOffset: number) => Cursors} setAnchorOffset
  * @property {(newOffset: number) => Cursors} setFocusOffset
+ * @property {(callback: (cursor: Cursor) => void) => Cursors} setCursor
  * @property {(node: Node, newOffset: number) => Cursors} setOffset
  * @property {(node: Node, shiftOffset: number) => Cursors} shiftOffset
  * @property {{ node: Node, offset: number }} anchor
@@ -206,7 +207,10 @@ export class SelectionPlugin extends Plugin {
         this.addDomListener(this.document, "selectionchange", () => {
             this.updateActiveSelection();
             const selection = this.document.getSelection();
-            if (this.isSelectionInEditable(selection)) {
+            if (
+                this.isSelectionInEditable(selection) &&
+                this.editable.contains(this.document.activeElement)
+            ) {
                 scrollToSelection(selection);
             }
         });
@@ -746,6 +750,15 @@ export class SelectionPlugin extends Plugin {
                     }
                 });
             },
+            setCursor: (callback) => {
+                this.preservedCursors.forEach((ref) => {
+                    const liveCursor = ref.deref();
+                    if (liveCursor) {
+                        callback(liveCursor);
+                    }
+                });
+                return cursor;
+            },
         };
         this.preservedCursors = this.preservedCursors.filter((c) => c.deref()); // filter out dead cursors.
         this.preservedCursors.push(new WeakRef(cursor));
@@ -859,7 +872,9 @@ export class SelectionPlugin extends Plugin {
         if (selection.isCollapsed && selection.anchorNode.nodeType !== Node.TEXT_NODE) {
             targetedNodes = [root];
         }
-        targetedNodes.push(...descendants(root));
+        for (const node of descendants(root)) {
+            targetedNodes.push(node);
+        }
         if (!targetedNodes.length) {
             targetedNodes = [root];
         }

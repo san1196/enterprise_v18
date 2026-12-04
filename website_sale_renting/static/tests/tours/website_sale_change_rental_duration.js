@@ -15,8 +15,8 @@ registry.category("web_tour.tours").add("rental_cart_update_duration", {
     steps: () => [
         ...tourUtils.searchProduct("computer", { select: true }),
         {
-            content: "Wait computer informations are loaded",
-            trigger: "img.product_detail_img[src*='Computer']",
+            content: "Wait for the daterange picker to be initialized",
+            trigger: "#product_detail .o_daterange_picker[data-has-default-dates]",
         },
         {
             content: "Open daterangepicker",
@@ -62,6 +62,10 @@ registry.category("web_tour.tours").add("rental_cart_update_duration", {
         {
             content: "Verify Rental Product is in the cart",
             trigger: '#cart_products div div.css_quantity input[value="1"]',
+        },
+        {
+            content: "Wait for the daterange picker to be initialized",
+            trigger: "#cart_rental_period .o_daterange_picker[data-has-default-dates]",
         },
         {
             content: "Open daterangepicker",

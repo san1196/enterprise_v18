@@ -19,7 +19,7 @@ msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-12-29 18:46+0000\n"
-"PO-Revision-Date: 2026-04-29 19:02+0000\n"
+"PO-Revision-Date: 2026-11-19 13:34+0000\n"
 "Last-Translator: Hanna Kharraziha <hakha@odoo.com>\n"
 "Language-Team: Swedish <https://translate.odoo.com/projects/odoo-18/"
 "appointment_account_payment/sv/>\n"
@@ -28,7 +28,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.17\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: appointment_account_payment
 #. odoo-python
@@ -38,6 +38,9 @@ msgid ""
 "%(date_start)s at %(time_start)s to\n"
 "%(date_end)s at %(time_end)s (%(timezone)s)"
 msgstr ""
+"%(name)s\n"
+"%(date_start)s kl %(time_start)s till\n"
+"%(date_end)s kl %(time_end)s (%(timezone)s)"
 
 #. module: appointment_account_payment
 #. odoo-python
@@ -47,6 +50,9 @@ msgid ""
 "%(date_start)s at %(time_start)s to\n"
 "%(date_end)s at %(time_end)s (%(timezone)s)"
 msgstr ""
+"%(name)s med %(staff_user)s\n"
+"%(date_start)s kl %(time_start)s till\n"
+"%(date_end)s kl %(time_end)s (%(timezone)s)"
 
 #. module: appointment_account_payment
 #: model_terms:ir.ui.view,arch_db:appointment_account_payment.appointment_validated
@@ -94,6 +100,10 @@ msgid ""
 "                            <span invisible=\"not resource_manage_capacity\" "
 "class=\"ms-1\">per seat</span>"
 msgstr ""
+"<span invisible=\"resource_manage_capacity\" class=\"ms-1\">per bokning</"
+"span>\n"
+"                            <span invisible=\"not resource_manage_capacity\" "
+"class=\"ms-1\">per plats</span>"
 
 #. module: appointment_account_payment
 #: model_terms:ir.ui.view,arch_db:appointment_account_payment.calendar_booking_view
@@ -272,7 +282,7 @@ msgstr "Visningsnamn"
 #: model:ir.model.fields,field_description:appointment_account_payment.field_calendar_booking__duration
 #: model_terms:ir.ui.view,arch_db:appointment_account_payment.calendar_booking_view
 msgid "Duration"
-msgstr "Varaktighet"
+msgstr "Tidsperiod"
 
 #. module: appointment_account_payment
 #: model_terms:ir.ui.view,arch_db:appointment_account_payment.calendar_booking_view
@@ -316,13 +326,13 @@ msgstr "Senast uppdaterad den"
 #. odoo-python
 #: code:addons/appointment_account_payment/models/templates/appointment_type.py:0
 msgid "Make customers pay a fee per person when booking your resources"
-msgstr ""
+msgstr "Låt kunder betala en avgift per person när man bokar resurser"
 
 #. module: appointment_account_payment
 #. odoo-python
 #: code:addons/appointment_account_payment/models/templates/appointment_type.py:0
 msgid "Make sure customers pay before they can take a slot in your calendar"
-msgstr ""
+msgstr "Låt kunder betala innan de kan boka en plats i din kalender"
 
 #. module: appointment_account_payment
 #: model:ir.model.fields,field_description:appointment_account_payment.field_calendar_booking__calendar_event_id
@@ -341,7 +351,7 @@ msgstr "Mötesbokning"
 #. module: appointment_account_payment
 #: model:ir.model,name:appointment_account_payment.model_calendar_booking_line
 msgid "Meeting Resource Booking"
-msgstr ""
+msgstr "Bokning av mötesresurser"
 
 #. module: appointment_account_payment
 #: model:appointment.type,name:appointment_account_payment.appointment_type_online_cooking_lesson

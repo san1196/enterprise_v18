@@ -14,8 +14,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-08 17:46+0000\n"
-"PO-Revision-Date: 2026-03-12 10:02+0000\n"
+"POT-Creation-Date: 2026-05-22 17:52+0000\n"
+"PO-Revision-Date: 2026-11-09 09:39+0000\n"
 "Last-Translator: \"Tony Ng (ngto)\" <ngto@odoo.com>\n"
 "Language-Team: Chinese (Traditional Han script) <https://translate.odoo.com/"
 "projects/odoo-18/documents/zh_Hant/>\n"
@@ -24,7 +24,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 5.16.2\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: documents
 #. odoo-javascript
@@ -1083,7 +1083,7 @@ msgstr "加入自訂動作"
 #. odoo-javascript
 #: code:addons/documents/static/src/owl/components/pdf_manager/pdf_manager.xml:0
 msgid "Add File"
-msgstr "加入文件"
+msgstr "加入檔案"
 
 #. module: documents
 #: model:ir.actions.act_window,name:documents.action_folder_form
@@ -1127,13 +1127,13 @@ msgstr "加入新文件"
 #. odoo-javascript
 #: code:addons/documents/static/src/components/documents_permission_panel/documents_member_invite.xml:0
 msgid "Add people or email addresses..."
-msgstr "加入用戶或電郵地址⋯"
+msgstr "加入使用者或電郵地址⋯"
 
 #. module: documents
 #. odoo-javascript
 #: code:addons/documents/static/src/components/documents_permission_panel/documents_member_invite.xml:0
 msgid "Add people or email addresses:"
-msgstr "加入人員或電郵地址："
+msgstr "加入使用者或電郵地址："
 
 #. module: documents
 #. odoo-javascript
@@ -1264,7 +1264,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/documents/static/src/views/hooks.js:0
 msgid "An error occured while uploading."
-msgstr "上載時發生錯誤"
+msgstr "上載時發生錯誤。"
 
 #. module: documents
 #. odoo-javascript
@@ -1288,7 +1288,7 @@ msgstr "任何有連結的人"
 #. odoo-javascript
 #: code:addons/documents/static/src/owl/components/pdf_manager/pdf_manager.xml:0
 msgid "Archive original file(s)"
-msgstr "封存原始文件"
+msgstr "封存原始檔案"
 
 #. module: documents
 #. odoo-javascript
@@ -1715,7 +1715,7 @@ msgstr "已棄用"
 #: model_terms:ir.ui.view,arch_db:documents.folder_deletion_form
 #: model_terms:ir.ui.view,arch_db:documents.tag_view_form
 msgid "Discard"
-msgstr "捨棄"
+msgstr "取消"
 
 #. module: documents
 #. odoo-python
@@ -2081,7 +2081,7 @@ msgstr "最愛："
 #: model:ir.model.fields.selection,name:documents.selection__documents_document__type__binary
 #: model_terms:ir.ui.view,arch_db:documents.document_view_form
 msgid "File"
-msgstr "文件"
+msgstr "檔案"
 
 #. module: documents
 #: model:ir.model.fields,field_description:documents.field_documents_document__datas
@@ -2197,7 +2197,7 @@ msgstr "關注人（業務夥伴）"
 #. module: documents
 #: model:ir.model.fields,help:documents.field_documents_document__activity_type_icon
 msgid "Font awesome icon e.g. fa-tasks"
-msgstr "Font awesome 圖示，例如，fa-task"
+msgstr "Font Awesome 圖示，例如 fa-tasks"
 
 #. module: documents
 #. odoo-javascript
@@ -2333,7 +2333,7 @@ msgstr "在"
 #. module: documents
 #: model:ir.model.fields.selection,name:documents.selection__documents_document__thumbnail_status__restricted
 msgid "Inaccessible"
-msgstr "不可存取"
+msgstr "未能存取"
 
 #. module: documents
 #. odoo-python
@@ -3154,7 +3154,7 @@ msgstr ""
 #. module: documents
 #: model:ir.model.fields.selection,name:documents.selection__documents_document__thumbnail_status__present
 msgid "Present"
-msgstr "現在"
+msgstr "目前"
 
 #. module: documents
 #: model:documents.tag,name:documents.documents_tag_presentations
@@ -3653,10 +3653,10 @@ msgid ""
 "Today: Activity date is today\n"
 "Planned: Future activities."
 msgstr ""
-"根據活動的狀態 \n"
-" 逾期：已經超過截止日期 \n"
-" 現今：活動日期是當天 \n"
-" 計劃：未來活動。"
+"根據活動設定的狀態：\n"
+"逾期：截止日期已過。\n"
+"今天：活動日期是今天。\n"
+"已規劃：將於未來進行的活動。"
 
 #. module: documents
 #. odoo-javascript
@@ -4154,12 +4154,6 @@ msgstr "你沒有權限更改不屬於你的文件的擁有人。"
 #. module: documents
 #. odoo-python
 #: code:addons/documents/models/documents_document.py:0
-msgid "You are not allowed to delete all these items."
-msgstr "你不可刪除所有這些項目。"
-
-#. module: documents
-#. odoo-python
-#: code:addons/documents/models/documents_document.py:0
 msgid "You are not allowed to execute embedded actions."
 msgstr "你沒有權限執行嵌入式操作。"
 
@@ -4479,6 +4473,9 @@ msgid ""
 msgstr ""
 "•\n"
 "                                        <b>網址</b>"
+
+#~ msgid "You are not allowed to delete all these items."
+#~ msgstr "你不可刪除所有這些項目。"
 
 #~ msgid "2025"
 #~ msgstr "2025"

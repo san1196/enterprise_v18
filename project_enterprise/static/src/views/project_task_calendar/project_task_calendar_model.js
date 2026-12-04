@@ -1,6 +1,9 @@
 import { deserializeDate } from "@web/core/l10n/dates";
 import { ProjectTaskCalendarModel } from "@project/views/project_task_calendar/project_task_calendar_model";
 import { useProjectModelActions } from "../project_highlight_tasks";
+
+const IS_ALL_DAY_CELL_KEY = "__is_all_day_cell";
+
 export class ProjectEnterpriseTaskCalendarModel extends ProjectTaskCalendarModel {
     setup() {
         super.setup(...arguments);
@@ -18,7 +21,17 @@ export class ProjectEnterpriseTaskCalendarModel extends ProjectTaskCalendarModel
         return await super.loadRecords(data);
     }
 
+    buildRawRecord(partialRecord, options = {}) {
+        const rawRecord = super.buildRawRecord(partialRecord, options);
+        if (!partialRecord.id) {
+            rawRecord[IS_ALL_DAY_CELL_KEY] = partialRecord.isAllDay;
+        }
+        return rawRecord;
+    }
+
     makeContextDefaults(record) {
+        const isAllDayCell = record[IS_ALL_DAY_CELL_KEY];
+        delete record[IS_ALL_DAY_CELL_KEY];
         const { default_planned_date_start, ...context } = super.makeContextDefaults(record);
         if (
             ["day", "week"].includes(this.meta.scale) ||
@@ -30,6 +43,6 @@ export class ProjectEnterpriseTaskCalendarModel extends ProjectTaskCalendarModel
             context.default_planned_date_begin = default_planned_date_start;
         }
 
-        return { ...context, scale: this.meta.scale };
+        return { ...context, scale: this.meta.scale, use_working_schedule: isAllDayCell };
     }
 }

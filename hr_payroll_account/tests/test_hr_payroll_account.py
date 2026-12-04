@@ -3,6 +3,7 @@
 
 import time
 import odoo.tests
+from unittest.mock import patch
 
 from datetime import date, datetime, timedelta
 from dateutil.relativedelta import relativedelta
@@ -499,6 +500,14 @@ class TestHrPayrollAccount(TestHrPayrollAccountCommon):
             if line.account_id.id == self.hra_account.id:
                 self.assertEqual(line.tax_ids, hra_tax, 'The account default tax is not added to move lines!')
 
+    def test_load_payroll_accounts_not_called_without_context_key(self):
+        """_load_payroll_accounts must NOT be called when chart_template_load is absent."""
+        target = 'odoo.addons.hr_payroll_account.models.account_chart_template.AccountChartTemplate._load_payroll_accounts'
+        with patch(target) as mock_load:
+            ChartTemplate = self.env['account.chart.template']
+            ChartTemplate._post_load_data(None, self.env.company, {})
+            mock_load.assert_not_called()
+
     def test_payslip_refund(self):
         """ Checking if refunding a payslip creates the correct invoice lines """
 
@@ -733,3 +742,21 @@ class TestHrPayrollAccount(TestHrPayrollAccountCommon):
 
         # I verify that an error is thrown if we try to recreate a journal entry on paid payslip.
         self.assertRaises(ValidationError, self.hr_payslip_john.action_payslip_done)
+
+    def test_validate_payslips_multi_company(self):
+        """ Check that payslips of several companies can be validated together. """
+        company_b = self.env['res.company'].create({'name': 'Company B'})
+        self.hr_employee_mark.company_id = company_b
+        self.hr_contract_mark.company_id = company_b
+        payslip_mark = self.env['hr.payslip'].create({
+            'name': 'Test Payslip Mark',
+            'employee_id': self.hr_employee_mark.id,
+            'contract_id': self.hr_contract_mark.id,
+        })
+
+        payslips = (self.hr_payslip_john | payslip_mark).with_context(allowed_company_ids=(self.env.company | company_b).ids)
+        payslips.compute_sheet()
+        payslips.action_payslip_done()
+
+        self.assertTrue(self.hr_payslip_john.move_id)
+        self.assertTrue(payslip_mark.move_id)

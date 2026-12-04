@@ -44,6 +44,7 @@ export class MrpDisplayRecord extends Component {
         updateEmployees: Function,
         workcenters: Array,
         demoRecord: { type: Boolean, optional: true },
+        actionPending: { type: Boolean, optional: true },
     };
     static template = "mrp_workorder.MrpDisplayRecord";
 
@@ -387,13 +388,13 @@ export class MrpDisplayRecord extends Component {
     }
 
     async qualityCheckDone(updateChecks = false, qualityState = "pass") {
-        await this.env.reload(this.props.production);
+        /*
+            As the props are not yet updated with the new checks, we need to use this hack
+            to get the updated next check from the env model.
+         */
+        const production = this.env.model.root.records.find(r => r.resId === this.props.production.resId) || this.props.production;
+        await this.env.reload(production);
         if (updateChecks || qualityState === "pass") {
-            /*
-                As the props are not yet updated with the new checks, we need to use this hack
-                to get the updated next check from the env model.
-             */
-            const production = this.env.model.root.records.find(r => r.resId === this.props.production.resId);
             const workorder = production.data.workorder_ids.records.find(wo => wo.resId === this.props.record.resId);
             const WOChecks = workorder.data.check_ids.records;
             const lastOpenedQualityCheck = WOChecks.find(r => r.resId === this.lastOpenedQualityCheck.resId)
@@ -456,7 +457,7 @@ export class MrpDisplayRecord extends Component {
     }
 
     onClickOpenMenu(ev) {
-        if (this.props.demoRecord){
+        if (this.props.demoRecord || this.props.actionPending) {
             return;
         }
         const params = {
@@ -470,6 +471,9 @@ export class MrpDisplayRecord extends Component {
             params,
             reload: this.env.reload.bind(this),
             removeFromCache: this.props.removeFromCache,
+            onNavigateToMO: () => {
+                this.env.setActionPending();
+            },
         });
     }
 

@@ -4,6 +4,7 @@
 import time
 from datetime import datetime, timedelta
 from odoo.tests import common, Form
+from freezegun import freeze_time
 
 
 class TestMrpMaintenance(common.TransactionCase):
@@ -335,3 +336,49 @@ class TestMrpMaintenance(common.TransactionCase):
                 (datetime(2017, 5, 3, 8, microsecond=500), datetime(2017, 5, 3, 10, microsecond=500))
             ]
         )
+
+    @freeze_time("2026-07-07")
+    def test_block_workcenter_wo_planning(self):
+        """This test make sure that maintenance that block workcenter are correctly taken into account in the workorder planning."""
+
+        self.workcenter_id.write({
+            'maintenance_team_id': self.maintenance_team_id.id,
+            'technician_user_id': self.technician_user_id.id,
+            'expected_mtbf': 0,
+            'effective_date': '2026-04-13',
+        })
+
+        maintenance_request_1 = self._create_workcenter_request(name='Some keys are not working', request_date=datetime(2026, 5, 3).date(), workcenter_id=self.workcenter_id, maintenance_type="corrective")
+        maintenance_request_1.write({"block_workcenter": True, "duration": 9, "schedule_date": datetime(2026, 8, 12, 8)})
+        # duration is counted in working hours: the calendar only has 8 working hours on
+        # 2026-08-12 (8-12, 13-17), so the 9th hour spills into the next working day and
+        # the work center is actually blocked from 2026-08-12 08:00 to 2026-08-13 09:00
+
+        product = self.env['product.product'].create({
+            'name': 'Test Product',
+            'type': 'consu',
+        })
+
+        workorder = self.env['mrp.workorder'].create({
+            'name': 'Test Workorder',
+            'workcenter_id': self.workcenter_id.id,
+            'duration_expected': 60 * 10,  # 2 days
+            'date_start': datetime(2026, 8, 10, 8),
+            'product_id': product.id,
+            'product_uom_id': product.uom_id.id,
+            'production_id': self.env['mrp.production'].create({
+                'product_id': product.id,
+                'product_qty': 1,
+                'product_uom_id': product.uom_id.id,
+            }).id,
+        })
+        workorder._set_dates()
+        # This workorder is not blocked by the maintenance request, so it is scheduled normally (10 hours) 8 hours on 2026-08-10 and 2 hours on 2026-08-11
+        self.assertEqual(workorder.date_start, datetime(2026, 8, 10, 8))
+        self.assertEqual(workorder.date_finished, datetime(2026, 8, 11, 10))
+
+        # This workorder is blocked by the maintenance request: 8 hours on 2026-08-11, then
+        # nothing on 2026-08-12 (fully blocked) and the last 2 hours on 2026-08-13 starting
+        # at 09:00 (since the maintenance leave also covers 08:00-09:00 on 2026-08-13)
+        date_finished = workorder._calculate_date_finished(date_start=datetime(2026, 8, 11, 8))
+        self.assertEqual(date_finished, datetime(2026, 8, 13, 11))

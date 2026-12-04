@@ -46,13 +46,14 @@
 # "Jessica Tuulia Sade Jäkärä (jtsj)" <jtsj@odoo.com>, 2025.
 # Weblate <noreply-mt-weblate@weblate.org>, 2025, 2026.
 # Saara Hakanen <sahak@odoo.com>, 2025, 2026.
+# Deleted User <noreply+18@weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-24 17:38+0000\n"
-"PO-Revision-Date: 2026-05-16 09:07+0000\n"
-"Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
+"POT-Creation-Date: 2026-07-31 17:39+0000\n"
+"PO-Revision-Date: 2026-11-05 10:33+0000\n"
+"Last-Translator: Saara Hakanen <sahak@odoo.com>\n"
 "Language-Team: Finnish <https://translate.odoo.com/projects/odoo-18/website/"
 "fi/>\n"
 "Language: fi\n"
@@ -60,7 +61,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.17\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: website
 #. odoo-javascript
@@ -102,8 +103,8 @@ msgid ""
 "\" Write a quote here from one of your customers. Quotes are a great way to "
 "build confidence in your products or services. \""
 msgstr ""
-"\"Kirjoita asiakkaasi siteeraus tähän. Sitaatit ja lainaukset ovat mainio "
-"tapa rakentaa luottamusta palveluihin ja tuotteisiin.\""
+"\"Kirjoita tähän sitaatti asiakkaaltasi. Asiakaspalaute on hyvä tapa lisätä "
+"luottamusta tuotteisiisi tai palveluihisi.\""
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.bs_debug_view
@@ -388,8 +389,8 @@ msgid ""
 "250 Executive Park Blvd, Suite 3400 <br/> San Francisco CA 94134 <br/>United "
 "States"
 msgstr ""
-"250 Executive Park Blvd, Suite 3400 <br/> San Francisco CA 94134 <br/"
-">Yhdysvallat"
+"250 Executive Park Blvd, Suite 3400 <br/> San Francisco CA 94134 <br/>"
+"Yhdysvallat"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.template_footer_centered
@@ -476,8 +477,8 @@ msgid ""
 "50,000+ companies run Odoo <br class=\"d-none d-lg-inline\"/>to grow their "
 "businesses."
 msgstr ""
-"Yli 50 000 yritystä Odoota <br class=\"d-none d-lg-inline\"/"
-">liiketoimintansa kasvattamiseen."
+"Yli 50 000 yritystä Odoota <br class=\"d-none d-lg-inline\"/>"
+"liiketoimintansa kasvattamiseen."
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_call_to_action
@@ -774,8 +775,8 @@ msgid ""
 "calling extra attention to featured content or information.<br/><br/>"
 msgstr ""
 "<br/>Tämä on yksinkertainen sankariosio, jumbotron-tyylinen osa, jossa "
-"esillä olevaan sisältöön tai tärkeään tietoon tulee kiinnittää huomiota.<br/"
-"><br/>"
+"esillä olevaan sisältöön tai tärkeään tietoon tulee kiinnittää huomiota.<br/>"
+"<br/>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_faq_horizontal
@@ -799,8 +800,8 @@ msgid ""
 "                            87%\n"
 "                        </font>"
 msgstr ""
-"<font class=\"text-gradient\" style=\"background-image: linear-"
-"gradient(0deg, rgb(222, 222, 222) 25%, rgb(29, 32, 48) 80%);\">\n"
+"<font class=\"text-gradient\" style=\"background-image: linear-gradient"
+"(0deg, rgb(222, 222, 222) 25%, rgb(29, 32, 48) 80%);\">\n"
 "                            87%\n"
 "                        </font>"
 
@@ -811,8 +812,8 @@ msgid ""
 "<i class=\"fa fa-1x fa-fw fa-envelope me-2\"/"
 "><span>info@yourcompany.example.com</span>"
 msgstr ""
-"<i class=\"fa fa-1x fa-fw fa-envelope me-2\"/"
-"><span>info@yrityksesi.esimerkki.fi</span>"
+"<i class=\"fa fa-1x fa-fw fa-envelope me-2\"/><span>"
+"info@yrityksesi.esimerkki.fi</span>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.template_footer_call_to_action
@@ -1072,8 +1073,8 @@ msgid ""
 "<i class=\"fa fa-phone fa-fw me-2\"/><span class=\"o_force_ltr\">+1 "
 "555-555-5556</span>"
 msgstr ""
-"<i class=\"fa fa-phone fa-fw me-2\"/><span class=\"o_force_ltr\">+1 "
-"555-555-5556</span>"
+"<i class=\"fa fa-phone fa-fw me-2\"/><span class=\"o_force_ltr\">+1 555-555-"
+"5556</span>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_comparisons
@@ -1628,8 +1629,8 @@ msgid ""
 msgstr ""
 "<span class=\"o_dot o_not_editable position-absolute translate-middle-x "
 "rounded-circle pe-none text-o-color-1\" contenteditable=\"false\"/>\n"
-"                        <small class=\"text-muted\">Huhtikuu 03, 2024</"
-"small>\n"
+"                        <small class=\"text-muted\">Huhtikuu 03, 2024</small>"
+"\n"
 "                        <strong>Uusia työpöydän ominaisuuksia mukautetuille "
 "raporteille</strong>"
 
@@ -1658,8 +1659,8 @@ msgid ""
 msgstr ""
 "<span class=\"o_dot o_not_editable position-absolute translate-middle-x "
 "rounded-circle pe-none text-o-color-1\" contenteditable=\"false\"/>\n"
-"                        <small class=\"text-muted\">Joulukuu 22, 2024</"
-"small>\n"
+"                        <small class=\"text-muted\">Joulukuu 22, 2024</small>"
+"\n"
 "                        <strong>Edistyneiden analytiikkatyökalujen esittely</"
 "strong>"
 
@@ -1674,8 +1675,8 @@ msgid ""
 msgstr ""
 "<span class=\"o_dot o_not_editable position-absolute translate-middle-x "
 "rounded-circle pe-none text-o-color-1\" contenteditable=\"false\"/>\n"
-"                        <small class=\"text-muted\">Helmikuu 11, 2024</"
-"small>\n"
+"                        <small class=\"text-muted\">Helmikuu 11, 2024</small>"
+"\n"
 "                        <strong>Paranneltu käyttöliittymä, jotta navigointi "
 "on tehokkaampaa ja helpompaa</strong>"
 
@@ -1690,8 +1691,8 @@ msgid ""
 msgstr ""
 "<span class=\"o_dot o_not_editable position-absolute translate-middle-x "
 "rounded-circle pe-none text-o-color-1\" contenteditable=\"false\"/>\n"
-"                        <small class=\"text-muted\">Kesäkuu 15, 2024</"
-"small>\n"
+"                        <small class=\"text-muted\">Kesäkuu 15, 2024</small>"
+"\n"
 "                        <strong>Monikielinen tukipalvelu on integroitu ja "
 "lisätty</strong>"
 
@@ -1705,8 +1706,8 @@ msgid ""
 msgstr ""
 "<span class=\"o_dot o_not_editable position-absolute translate-middle-x "
 "rounded-circle pe-none text-o-color-1\" contenteditable=\"false\"/>\n"
-"                        <small class=\"text-muted\">Lokakuu 09, 2024</"
-"small>\n"
+"                        <small class=\"text-muted\">Lokakuu 09, 2024</small>"
+"\n"
 "                        <strong>Mobiilisovellusten yhteensopivuutta "
 "laajennettiin</strong>"
 
@@ -1945,7 +1946,7 @@ msgstr ""
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_website_form
 msgid "<span class=\"s_website_form_label_content\">Your Company</span>"
-msgstr "<span class=\"s_website_form_label_content\">Yritys</span>"
+msgstr "<span class=\"s_website_form_label_content\">Yrityksesi</span>"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_website_form
@@ -1953,7 +1954,7 @@ msgid ""
 "<span class=\"s_website_form_label_content\">Your Email</span>\n"
 "                                <span class=\"s_website_form_mark\"> *</span>"
 msgstr ""
-"<span class=\"s_website_form_label_content\">Sähköpostiosoitteesi</span>\n"
+"<span class=\"s_website_form_label_content\">Sähköpostisi</span>\n"
 "                                <span class=\"s_website_form_mark\"> *</span>"
 
 #. module: website
@@ -2516,8 +2517,8 @@ msgid ""
 "Add 3rd-party service domains <em>(\"www.example.com\" or \"example.com\")</"
 "em>, one per line."
 msgstr ""
-"Lisää kolmannen osapuolen palveluiden verkkotunnukset "
-"<em>(\"www.example.com\" or \"example.com\")</em>, yksi per rivi."
+"Lisää kolmannen osapuolen palveluiden verkkotunnukset <em>"
+"(\"www.example.com\" or \"example.com\")</em>, yksi per rivi."
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_timeline_options
@@ -3039,7 +3040,7 @@ msgstr "Mahtavat sivut"
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_map
 msgid "An address must be specified for a map to be embedded"
-msgstr "Osoite on määritettävä, jotta kartta voidaan upottaa"
+msgstr "Osoite on määritettävä kartan upottamiseksi"
 
 #. module: website
 #. odoo-javascript
@@ -3773,7 +3774,7 @@ msgstr "CDN perus-URL"
 #: model:ir.model.fields,field_description:website.field_res_config_settings__cdn_filters
 #: model:ir.model.fields,field_description:website.field_website__cdn_filters
 msgid "CDN Filters"
-msgstr "CDN suotimet"
+msgstr "CDN-suodattimet"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.snippets
@@ -4011,7 +4012,7 @@ msgstr "Tapaustutkimuksia"
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.snippets
 msgid "Categories"
-msgstr "Tuoteryhmä(t)"
+msgstr "Kategoriat"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.theme_view_search
@@ -4220,8 +4221,8 @@ msgid ""
 "Classic pizza with fresh mozzarella, San Marzano tomatoes, and basil leaves, "
 "drizzled with extra virgin olive oil."
 msgstr ""
-"Klassinen pizza, jonka päällä on tuoretta mozzarellaa, San Marzano "
-"-tomaatteja ja basilikanlehtiä, viimeisteltynä ekstra-neitsytoliiviöljyllä."
+"Klassinen pizza, jonka päällä on tuoretta mozzarellaa, San Marzano -"
+"tomaatteja ja basilikanlehtiä, viimeisteltynä ekstra-neitsytoliiviöljyllä."
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_countdown_options
@@ -4708,8 +4709,7 @@ msgstr "Kännettävä sisältö"
 #: model_terms:ir.ui.view,arch_db:website.s_media_list
 msgid ""
 "Continue reading <i class=\"fa fa-long-arrow-right align-middle ms-1\"/>"
-msgstr ""
-"Jatka lukemista <i class=\"fa fa-long-arrow-right align-middle ms-1\"/>"
+msgstr "Jatka lukemista <i class=\"fa fa-long-arrow-right align-middle ms-1\"/>"
 
 #. module: website
 #: model:ir.model.fields,field_description:website.field_ir_ui_view__controller_page_ids
@@ -5212,7 +5212,7 @@ msgstr "Päivää"
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.snippets
 msgid "Debug"
-msgstr "Virheenkorjaus"
+msgstr "Viankorjaus"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_website_form_options
@@ -5546,7 +5546,7 @@ msgstr "Hylkää"
 #: model_terms:ir.ui.view,arch_db:website.s_quadrant
 #: model_terms:ir.ui.view,arch_db:website.s_striped_top
 msgid "Discover"
-msgstr "Löydä"
+msgstr "Tutustu"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_image_text
@@ -5880,7 +5880,7 @@ msgstr "Pisteviiva"
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.snippet_options_border_line_widgets
 msgid "Double"
-msgstr "Tuplaviiva"
+msgstr "Kaksinkertainen"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_features_grid
@@ -6517,8 +6517,7 @@ msgstr "Tutki"
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_numbers_showcase
 msgid "Explore a vast array of practical and beneficial choices."
-msgstr ""
-"Tutustu laajaan valikoimaan käytännöllisiä ja hyödyllisiä vaihtoehtoja."
+msgstr "Tutustu laajaan valikoimaan käytännöllisiä ja hyödyllisiä vaihtoehtoja."
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_quadrant
@@ -6575,7 +6574,7 @@ msgstr "Lisäosan näkymä"
 #: model:ir.model.fields,field_description:website.field_website_controller_page__xml_id
 #: model:ir.model.fields,field_description:website.field_website_page__xml_id
 msgid "External ID"
-msgstr "Ulkoinen ID"
+msgstr "Ulkoinen tunnus"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_popup_options
@@ -7359,7 +7358,7 @@ msgstr "Siirry näkymään"
 #. odoo-javascript
 #: code:addons/website/static/src/client_actions/website_dashboard/website_dashboard.xml:0
 msgid "Go to Website"
-msgstr "Siirry verkkosivustolle"
+msgstr "Siirry verkkosivulle"
 
 #. module: website
 #. odoo-javascript
@@ -7415,6 +7414,14 @@ msgstr "Google kartta"
 #: model:ir.model.fields,field_description:website.field_website__google_maps_api_key
 msgid "Google Maps API Key"
 msgstr "Google Maps API Key"
+
+#. module: website
+#. odoo-javascript
+#: code:addons/website/static/src/js/editor/snippets.editor.js:0
+msgid ""
+"Google Maps configuration has changed. Please reload the page for changes to "
+"take effect."
+msgstr ""
 
 #. module: website
 #: model:ir.model.fields,field_description:website.field_res_config_settings__has_google_search_console
@@ -7705,7 +7712,7 @@ msgstr "Hei, olen Tony Fred"
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_mega_menu_images_subtitles
 msgid "Help center"
-msgstr "Ohjekeskus"
+msgstr "Tukikeskus"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_pricelist_cafe
@@ -8031,8 +8038,7 @@ msgstr "Jos tosi, uudet tilit liittyvät nykyseen verkkosivuun"
 #. module: website
 #: model:ir.model.fields,help:website.field_website_configurator_feature__menu_sequence
 msgid "If set, a website menu will be created for the feature."
-msgstr ""
-"Jos tämä asetetaan, ominaisuutta varten luodaan verkkosivuston valikko."
+msgstr "Jos tämä asetetaan, ominaisuutta varten luodaan verkkosivuston valikko."
 
 #. module: website
 #: model:ir.model.fields,help:website.field_website_configurator_feature__menu_company
@@ -8057,8 +8063,8 @@ msgid ""
 "If this error is caused by a change of yours in the templates, you have the "
 "possibility to reset the template to its <strong>factory settings</strong>."
 msgstr ""
-"Jos tämä virhe johtuu siitä, että olet muuttanut malleja, voit palauttaa "
-"mallin <strong>tehdasasetukset</strong>."
+"Jos tämä virhe johtuu tekemistäsi muutoksista mallipohjiin, voit palauttaa "
+"mallipohjan <strong>tehdasasetukset</strong>."
 
 #. module: website
 #: model:ir.model.fields,help:website.field_website_controller_page__groups_id
@@ -9527,7 +9533,7 @@ msgstr "Ohjattu livechat-toiminto"
 #: code:addons/website/static/src/xml/web_editor.xml:0
 #: code:addons/website/static/src/xml/website.background.video.xml:0
 msgid "Loading..."
-msgstr "Lataa..."
+msgstr "Ladataan..."
 
 #. module: website
 #. odoo-javascript
@@ -9865,13 +9871,12 @@ msgstr "Valikoilla ei voi olla enempää kuin kaksi hierarkiatasoa."
 #. odoo-python
 #: code:addons/website/models/website_menu.py:0
 msgid "Menus with child menus cannot be added as a submenu."
-msgstr ""
-"Valikoita, joilla on alisteisia valikoita, ei voi lisätä alivalikoiksi."
+msgstr "Valikoita, joilla on alisteisia valikoita, ei voi lisätä alivalikoiksi."
 
 #. module: website
 #: model:ir.model,name:website.model_base_partner_merge_automatic_wizard
 msgid "Merge Partner Wizard"
-msgstr "Kumppanin yhdistämistyökalu"
+msgstr "Ohjattu kumppaneiden yhdistämistoiminto"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_facebook_page_options
@@ -9933,7 +9938,7 @@ msgstr "Keskellä"
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_timeline_list_options
 msgid "Milestones"
-msgstr "Virstanpylväät"
+msgstr "Välitavoitteet"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_chart_options
@@ -10088,8 +10093,8 @@ msgid ""
 "push notification. If they have completed one of your forms, you can send "
 "them an SMS, or call them right away while they are browsing your website."
 msgstr ""
-"Seuraa kävijöitäsi, kun he selaavat verkkosivustoasi Odoo Social "
-"-sovelluksella. Ota heihin yhteyttä vain yhdellä klikkauksella live-chat-"
+"Seuraa kävijöitäsi, kun he selaavat verkkosivustoasi Odoo Social -"
+"sovelluksella. Ota heihin yhteyttä vain yhdellä klikkauksella live-chat-"
 "pyynnön tai push-ilmoituksen avulla. Jos he ovat täyttäneet jonkin "
 "lomakkeistasi, voit lähettää heille tekstiviestin tai soittaa heille heti, "
 "kun he selaavat verkkosivustoasi."
@@ -10375,10 +10380,10 @@ msgid ""
 "will help you configure essential settings such as language, time zone, and "
 "notifications."
 msgstr ""
-"Seuraavaksi tutustut <b>asennuksen helppokäyttötoimintoon</b>, joka on "
-"suunniteltu opastamaan sinua alustan peruskonfiguraatiossa. "
-"Helppokäyttötoiminta auttaa sinua määrittämään olennaiset asetukset, kuten "
-"kielen, aikavyöhykkeen ja ilmoitukset."
+"Seuraavaksi tutustut <b>ohjattuun käyttöönottotoimintoon</b>, joka on "
+"suunniteltu opastamaan sinua alustan perusasetusten kanssa. Ohjattu toiminto "
+"auttaa sinua määrittämään olennaiset asetukset, kuten kielen, aikavyöhykkeen "
+"ja ilmoitukset."
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.step_wizard
@@ -11402,8 +11407,8 @@ msgid ""
 "Paragraph with <strong>bold</strong>, <span class=\"text-muted\">muted</"
 "span> and <em>italic</em> texts"
 msgstr ""
-"Kohta, jossa on <strong>lihavoituja</strong>, <span class=\"text-"
-"muted\">vaimennettuja</span> ja <em>kursiivisia</em> tekstejä"
+"Kohta, jossa on <strong>lihavoituja</strong>, <span class=\"text-muted\">"
+"vaimennettuja</span> ja <em>kursiivisia</em> tekstejä"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.color_combinations_debug_view
@@ -11554,13 +11559,13 @@ msgstr "Pinterest"
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_website_form_options
 msgid "Placeholder"
-msgstr "Paikanpitäjä"
+msgstr "Paikkamerkki"
 
 #. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/xml/website.editor.xml:0
-msgid "Places API"
-msgstr "Places API"
+msgid "Places API (NEW)"
+msgstr ""
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_countdown_options
@@ -11596,7 +11601,7 @@ msgstr "Plausible tunnistusavain"
 #. odoo-javascript
 #: code:addons/website/static/src/snippets/s_website_form/000.js:0
 msgid "Please fill in the form correctly."
-msgstr "Täytä lomakkeen vaaditut kentät."
+msgstr "Ole hyvä ja täytä lomake oikein."
 
 #. module: website
 #. odoo-javascript
@@ -12019,7 +12024,7 @@ msgstr "Qweb"
 #. module: website
 #: model:ir.model,name:website.model_ir_qweb_field_contact
 msgid "Qweb Field Contact"
-msgstr "Qweb kentän kontakti"
+msgstr "Qweb-kentän yhteystieto"
 
 #. module: website
 #: model:ir.model,name:website.model_ir_qweb_field_html
@@ -12601,8 +12606,8 @@ msgid ""
 "Savor our fresh, local cuisine with a modern twist.<br/>Deliciously crafted "
 "for every taste!"
 msgstr ""
-"Nauti tuoreesta, paikallisesta keittiöstämme, jossa on moderni twisti.<br/"
-">Herkullisesti valmistettu jokaiseen makuun!"
+"Nauti tuoreesta, paikallisesta keittiöstämme, jossa on moderni twisti.<br/>"
+"Herkullisesti valmistettu jokaiseen makuun!"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_features
@@ -12785,7 +12790,7 @@ msgstr "Turvallinen ja mukava istuvuus"
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_dynamic_snippet_template
 msgid "See All"
-msgstr "Näytä kaikki"
+msgstr "Katso kaikki"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_dynamic_snippet_template
@@ -13296,7 +13301,7 @@ msgstr "Älypuhelimet"
 #: model_terms:ir.ui.view,arch_db:website.new_page_template_about_s_text_cover
 #: model_terms:ir.ui.view,arch_db:website.snippets
 msgid "Social"
-msgstr "Some"
+msgstr "Sosiaalinen"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_company_team_detail
@@ -13849,13 +13854,13 @@ msgstr "Televisiot"
 #: model_terms:ir.ui.view,arch_db:website.s_masonry_block_options
 #: model_terms:ir.ui.view,arch_db:website.snippet_options
 msgid "Template"
-msgstr "Malli"
+msgstr "Mallipohja"
 
 #. module: website
 #. odoo-javascript
 #: code:addons/website/static/src/components/resource_editor/resource_editor.js:0
 msgid "Template ID: %s"
-msgstr "Mallipohjan ID: %s"
+msgstr "Mallipohjan tunnus: %s"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.qweb_500
@@ -14073,8 +14078,7 @@ msgstr "Täydellinen URL palvelintoimintoon verkkosivun kautta."
 #. odoo-python
 #: code:addons/website/models/website.py:0
 msgid "The homepage URL should be relative and start with '/'."
-msgstr ""
-"Kotisivun URL-osoitteen tulisi olla suhteellinen ja alkaa '/'-merkillä."
+msgstr "Kotisivun URL-osoitteen tulisi olla suhteellinen ja alkaa '/'-merkillä."
 
 #. module: website
 #. odoo-javascript
@@ -14365,8 +14369,8 @@ msgid ""
 msgstr ""
 "Tämä kenttä tallentaa nykyisen `arch_db`-tietokannan ennen kuin siihen "
 "kirjoitetaan.\n"
-"                                                                         Hyödyllinen "
-"rikkinäisen näkymän (pehmeään) nollaamiseen."
+"                                                                         "
+"Hyödyllinen rikkinäisen näkymän (pehmeään) nollaamiseen."
 
 #. module: website
 #. odoo-javascript
@@ -14411,9 +14415,9 @@ msgid ""
 "This is a simple hero unit, a simple jumbotron-style component for calling "
 "extra attention to featured content or information."
 msgstr ""
-"Tämä on yksinkertainen sankariyksikkö. Yksinkertainen jumbotron-tyylinen "
-"komponentti, jolla kiinnitetään erityistä huomiota esillä olevaan sisältöön "
-"tai tietoon."
+"Tämä on yksinkertainen hero-yksikkö. Yksinkertainen jumbotron-tyylinen "
+"komponentti, jolla kiinnitetään huomiota esillä olevaan sisältöön tai "
+"tietoon."
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_key_images
@@ -14708,9 +14712,9 @@ msgid ""
 "list view and click on 'Portal Access Management' option in the dropdown "
 "menu *Action*."
 msgstr ""
-"Lähettääksesi kutsuja B2B-tilassa, avaa kontakti tai valitse useita "
-"listanäkymässä, ja klikkaa \"Portaalin käyttöoikeuksien hallinta\" "
-"\"Toiminto\"-pudotusvalikosta."
+"Lähetä kutsuja B2B-tilassa avaamalla yhteystieto tai valitsemalla useita "
+"listanäkymässä. Klikkaa pudotusvalikossa \"Portaalin käyttöoikeuksien "
+"hallinta\"."
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.bs_debug_view
@@ -14740,7 +14744,7 @@ msgstr "Tony Fred, toimitusjohtaja"
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_chart_options
 msgid "Tooltip"
-msgstr "Työkaluvinkki"
+msgstr "Työkaluvihje"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_card_options
@@ -14890,7 +14894,7 @@ msgstr "Käännetty sisältö"
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.snippet_options
 msgid "Trigger"
-msgstr "Liipaisin"
+msgstr "Laukaisin"
 
 #. module: website
 #: model:ir.model.fields,help:website.field_website__configurator_done
@@ -15404,7 +15408,7 @@ msgstr "Video"
 #: model:ir.model.fields,field_description:website.field_website_page__view_id
 #: model_terms:ir.ui.view,arch_db:website.website_controller_pages_form_view
 msgid "View"
-msgstr "Näytä"
+msgstr "Katso"
 
 #. module: website
 #: model:ir.model.fields,field_description:website.field_website_controller_page__arch
@@ -15886,8 +15890,8 @@ msgid ""
 msgstr ""
 "Ymmärrämme, että alkuasetukset voivat olla pelottavia, varsinkin jos olet "
 "uusi käyttäjämme, joten olemme suunnitelleet vaiheittaisen oppaan, joka "
-"opastaa sinut jokaisen vaiheen läpi ja varmistaa, että pääset heti alkuun."
-"<br/>"
+"opastaa sinut jokaisen vaiheen läpi ja varmistaa, että pääset heti "
+"alkuun.<br/>"
 
 #. module: website
 #. odoo-javascript
@@ -16134,7 +16138,7 @@ msgstr "Verkkosivun teemasivu"
 #: model:ir.model.fields,field_description:website.field_website_published_multi_mixin__website_url
 #: model:ir.model.fields,field_description:website.field_website_snippet_filter__website_url
 msgid "Website URL"
-msgstr "Verkkosivuston osoite"
+msgstr "Verkkosivun URL"
 
 #. module: website
 #: model:ir.model.fields,field_description:website.field_ir_actions_server__website_url
@@ -16539,10 +16543,10 @@ msgid ""
 "inquiries or issues."
 msgstr ""
 "Voit ottaa yhteyttä asiakastukitiimiimme lähettämällä sähköpostia "
-"osoitteeseen info@yrityksesi.esimerkki.fi, soittamalla numeroon +1 "
-"555-555-5556 tai käyttämällä verkkosivustomme live-chattia. Asiantunteva "
-"tiimimme on käytettävissäsi ympäri vuorokauden ja auttaa kaikissa "
-"tiedusteluissa sekä ongelmissa."
+"osoitteeseen info@yrityksesi.esimerkki.fi, soittamalla numeroon +1 555-555-"
+"5556 tai käyttämällä verkkosivustomme live-chattia. Asiantunteva tiimimme on "
+"käytettävissäsi ympäri vuorokauden ja auttaa kaikissa tiedusteluissa sekä "
+"ongelmissa."
 
 #. module: website
 #. odoo-javascript
@@ -17143,7 +17147,7 @@ msgstr "kehittää brändiä"
 #. odoo-javascript
 #: code:addons/website/static/src/components/website_loader/website_loader.js:0
 msgid "e-learning platform"
-msgstr "verkko-oppimisalusta"
+msgstr "verkko-oppimisen alusta"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.s_countdown_options
@@ -17440,7 +17444,7 @@ msgid ""
 "history, story, events, milestones, chronology, sequence, progression, "
 "achievements"
 msgstr ""
-"historia, tarina, tapahtumat, virstanpylväät, kronologia, järjestys, "
+"historia, tarina, tapahtumat, välitavoitteet, kronologia, sekvenssi, "
 "eteneminen, saavutukset"
 
 #. module: website
@@ -17449,9 +17453,9 @@ msgid ""
 "history, story, events, milestones, chronology, sequence, progression, "
 "achievements, changelog, updates, announcements, recent, latest"
 msgstr ""
-"historia, tarina, tapahtumat, virstanpylväät, kronologia, järjestys, "
-"eteneminen, saavutukset, muutospäiväkirja, päivitykset, ilmoitukset, "
-"viimeisimmät, uusimmat, viimeisimmät"
+"historia, tarina, tapahtumat, välitavoitteet, kronologia, sekvenssi, "
+"eteneminen, saavutukset, muutosloki, päivitykset, ilmoitukset, viimeisimmät, "
+"uusimmat"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.res_config_settings_view_form
@@ -17577,7 +17581,7 @@ msgstr "odoo.official"
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.step_wizard
 msgid "of"
-msgstr "of"
+msgstr " "
 
 #. module: website
 #. odoo-javascript
@@ -17652,7 +17656,7 @@ msgstr ""
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.color_combinations_debug_view
 msgid "placeholder"
-msgstr "paikanvaraaja"
+msgstr "paikkamerkki"
 
 #. module: website
 #. odoo-javascript
@@ -17819,9 +17823,9 @@ msgid ""
 "skills, achievements, benchmarks, milestones, indicators, data, "
 "measurements, reports, trends, results"
 msgstr ""
-"tilastot, tilastot, KPI, mittarit, kojelauta, analytiikka, kohokohdat, "
-"luvut, taidot, saavutukset, vertailuarvot, virstanpylväät, indikaattorit, "
-"tiedot, mittaukset, raportit, trendit, tulokset"
+"statistiikka, tilastot, suorituskykymittarit, KPI, mittarit, koontinäyttö, "
+"analytiikka, kohokohdat, luvut, taidot, saavutukset, vertailuarvot, "
+"välitavoitteet, indikaattorit, data, mittaukset, raportit, trendit, tulokset"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.snippets
@@ -17831,10 +17835,10 @@ msgid ""
 "measurements, reports, trends, results, analytics, cta, call to action, "
 "button"
 msgstr ""
-"tilastot, tilastot, KPI, mittarit, kojelauta, analytiikka, kohokohdat, "
-"luvut, taidot, saavutukset, vertailuarvot, virstanpylväät, indikaattorit, "
-"tiedot, mittaukset, raportit, trendit, tulokset, analytiikka, cta, "
-"toimintakutsu, painike, painike"
+"statistiikka, tilastot, suorituskykymittarit, KPI, mittarit, koontinäyttö, "
+"analytiikka, kohokohdat, luvut, taidot, saavutukset, vertailuarvot, "
+"välitavoitteet, indikaattorit, data, mittaukset, raportit, trendit, "
+"tulokset, analytiikka, cta, toimintakehote, painike"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.snippets
@@ -17843,10 +17847,10 @@ msgid ""
 "skills, achievements, benchmarks, milestones, indicators, data, "
 "measurements, reports, trends, results, analytics, summaries, summary"
 msgstr ""
-"tilastot, tilastot, KPI, mittarit, kojelauta, analytiikka, kohokohdat, "
-"luvut, taidot, saavutukset, vertailuarvot, virstanpylväät, indikaattorit, "
-"tiedot, mittaukset, raportit, trendit, tulokset, analytiikka, yhteenvedot, "
-"yhteenveto, yhteenveto"
+"statistiikka, tilastot, suorituskykymittarit, KPI, mittarit, koontinäyttö, "
+"analytiikka, kohokohdat, luvut, taidot, saavutukset, vertailuarvot, "
+"välitavoitteet, indikaattorit, data, mittaukset, raportit, trendit, "
+"tulokset, analytiikka, yhteenvedot, yhteenveto"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.snippets
@@ -17856,10 +17860,11 @@ msgid ""
 "measurements, reports, trends, results, analytics, summaries, summary, large-"
 "figures, prominent, standout"
 msgstr ""
-"tilastot, tilastot, KPI, mittarit, kojelauta, analytiikka, kohokohdat, "
-"luvut, taidot, saavutukset, vertailuarvot, virstanpylväät, indikaattorit, "
-"tiedot, mittaukset, raportit, trendit, tulokset, analytiikka, yhteenvedot, "
-"yhteenveto, yhteenveto, suuret luvut, näkyvä, erottuva, erottuva"
+"statistiikka, tilastot, suorituskykymittarit, KPI, mittarit, koontinäyttö, "
+"analytiikka, kohokohdat, luvut, taidot, saavutukset, vertailuarvot, "
+"välitavoitteet, indikaattorit, data, mittaukset, raportit, trendit, "
+"tulokset, analytiikka, yhteenvedot, yhteenveto, suuret luvut, merkittävä, "
+"erottuva"
 
 #. module: website
 #: model_terms:ir.ui.view,arch_db:website.color_combinations_debug_view
@@ -17940,6 +17945,9 @@ msgstr "✽ Pizzat"
 #: model_terms:ir.ui.view,arch_db:website.s_key_benefits
 msgid "✽  What We Offer"
 msgstr "✽ Mitä tarjoamme"
+
+#~ msgid "Places API"
+#~ msgstr "Places API"
 
 #~ msgid "<u>Wednesday</u><br/>8.00am-12.00am"
 #~ msgstr "<u>Keskiviikko</u><br/>8.00-12.00"

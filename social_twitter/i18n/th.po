@@ -11,8 +11,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-10 18:52+0000\n"
-"PO-Revision-Date: 2026-04-11 18:34+0000\n"
+"POT-Creation-Date: 2026-10-24 17:49+0000\n"
+"PO-Revision-Date: 2026-10-27 17:33+0000\n"
 "Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Thai <https://translate.odoo.com/projects/odoo-18/"
 "social_twitter/th/>\n"
@@ -21,7 +21,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 5.16.2\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: social_twitter
 #. odoo-python
@@ -248,14 +248,6 @@ msgid "Likes"
 msgstr "ถูกใจ"
 
 #. module: social_twitter
-#. odoo-python
-#: code:addons/social_twitter/models/social_stream.py:0
-msgid ""
-"Looks like you've made too many requests. Please wait a few minutes before "
-"giving it another try."
-msgstr "ดูเหมือนว่าคุณได้ส่งคำขอมากเกินไป โปรดรอสักครู่ก่อนที่จะลองอีกครั้ง"
-
-#. module: social_twitter
 #: model:ir.model.fields,field_description:social_twitter.field_social_media__media_type
 msgid "Media Type"
 msgstr "ประเภทมีเดีย"
@@ -342,6 +334,12 @@ msgid "Replies from posts older than 7 days must be accessed on Twitter.com"
 msgstr "ต้องเข้าถึงการตอบกลับจากโพสต์ที่เก่ากว่า 7 วันบน Twitter.com"
 
 #. module: social_twitter
+#. odoo-javascript
+#: code:addons/social_twitter/static/src/xml/social_twitter_templates.xml:0
+msgid "Reply"
+msgstr "ตอบกลับ"
+
+#. module: social_twitter
 #: model_terms:ir.ui.view,arch_db:social_twitter.social_stream_post_view_kanban
 msgid "Repost"
 msgstr "รีโพสต์"
@@ -413,14 +411,6 @@ msgstr "โพสต์สตรีมโซเชียล"
 #: model:ir.model,name:social_twitter.model_social_twitter_account
 msgid "Social X Account"
 msgstr "บัญชีโซเชียล X"
-
-#. module: social_twitter
-#. odoo-python
-#: code:addons/social_twitter/models/social_stream.py:0
-msgid ""
-"The keyword you've typed in does not look valid. Please try again with other "
-"words."
-msgstr "คำค้นหาที่คุณพิมพ์ไม่ถูกต้อง โปรดลองอีกครั้งโดยใช้คำอื่น"
 
 #. module: social_twitter
 #. odoo-python
@@ -670,6 +660,22 @@ msgstr "รหัสโพสต์ X"
 
 #. module: social_twitter
 #. odoo-python
+#: code:addons/social_twitter/models/social_stream.py:0
+msgid ""
+"X: Looks like you've made too many requests. Please wait a few minutes "
+"before giving it another try."
+msgstr ""
+
+#. module: social_twitter
+#. odoo-python
+#: code:addons/social_twitter/models/social_stream.py:0
+msgid ""
+"X: The keyword you've typed in does not look valid. Please try again with "
+"other words."
+msgstr ""
+
+#. module: social_twitter
+#. odoo-python
 #: code:addons/social_twitter/models/social_stream_post.py:0
 msgid "You are not authenticated"
 msgstr "คุณไม่ได้รับการรับรองความถูกต้อง"
@@ -691,6 +697,14 @@ msgstr ""
 "อาจเป็นเพราะได้รับการปกป้อง เพื่อแก้ไขปัญหานี้ โปรดปฏิบัติตามก่อนที่จะลองอีกครั้ง"
 
 #. module: social_twitter
+#. odoo-javascript
+#: code:addons/social_twitter/static/src/xml/social_twitter_templates.xml:0
+msgid ""
+"You cannot reply from an external service because this post doesn't mention "
+"or quote your account."
+msgstr ""
+
+#. module: social_twitter
 #. odoo-python
 #: code:addons/social_twitter/models/social_media.py:0
 msgid "You don't have an active subscription. Please buy one here: %s"
@@ -707,3 +721,13 @@ msgstr "คุณต้องเพิ่ม URL โทรกลับต่อ�
 #: model_terms:ir.ui.view,arch_db:social_twitter.social_stream_view_form
 msgid "e.g. #odoo"
 msgstr "เช่น #odoo"
+
+#~ msgid ""
+#~ "Looks like you've made too many requests. Please wait a few minutes "
+#~ "before giving it another try."
+#~ msgstr "ดูเหมือนว่าคุณได้ส่งคำขอมากเกินไป โปรดรอสักครู่ก่อนที่จะลองอีกครั้ง"
+
+#~ msgid ""
+#~ "The keyword you've typed in does not look valid. Please try again with "
+#~ "other words."
+#~ msgstr "คำค้นหาที่คุณพิมพ์ไม่ถูกต้อง โปรดลองอีกครั้งโดยใช้คำอื่น"

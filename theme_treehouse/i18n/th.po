@@ -1,33 +1,34 @@
 # Translation of Odoo Server.
 # This file contains the translation of the following modules:
-# 	* theme_treehouse
-# 
+# * theme_treehouse
+#
 # Translators:
 # Wil Odoo, 2024
 # Rasareeyar Lappiam, 2025
-# 
+#
+# Weblate <noreply-mt-weblate@weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-10-07 13:28+0000\n"
-"PO-Revision-Date: 2024-09-25 18:03+0000\n"
-"Last-Translator: Rasareeyar Lappiam, 2025\n"
-"Language-Team: Thai (https://app.transifex.com/odoo/teams/41243/th/)\n"
+"POT-Creation-Date: 2026-06-19 17:38+0000\n"
+"PO-Revision-Date: 2026-07-05 18:09+0000\n"
+"Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
+"Language-Team: Thai <https://translate.odoo.com/projects/odoo-18/"
+"theme_treehouse/th/>\n"
+"Language: th\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Language: th\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 2026.6.1\n"
 
 #. module: theme_treehouse
 #: model_terms:theme.ir.ui.view,arch:theme_treehouse.s_quotes_carousel_minimal
 msgid ""
 "\" A leader in environmental protection. <br/>Committed, knowledgeable, and "
 "always striving for sustainability. \""
-msgstr ""
-"“ผู้นำด้านการปกป้องสิ่งแวดล้อม <br/>มุ่งมั่น มีความรู้ "
-"และมุ่งมั่นเพื่อความยั่งยืนอยู่เสมอ”"
+msgstr "“ผู้นำด้านการปกป้องสิ่งแวดล้อม <br/>มุ่งมั่น มีความรู้ และมุ่งมั่นเพื่อความยั่งยืนอยู่เสมอ”"
 
 #. module: theme_treehouse
 #: model_terms:theme.ir.ui.view,arch:theme_treehouse.s_quotes_carousel_minimal
@@ -35,52 +36,17 @@ msgid ""
 "\" Outstanding efforts and results! <br/>They consistently advance our "
 "mission to protect the planet. \""
 msgstr ""
-"“ความพยายามและผลลัพธ์ที่โดดเด่น! "
-"<br/>สิ่งเหล่านี้ช่วยส่งเสริมภารกิจของเราในการปกป้องโลกได้อย่างต่อเนื่อง”"
+"“ความพยายามและผลลัพธ์ที่โดดเด่น! <br/"
+">สิ่งเหล่านี้ช่วยส่งเสริมภารกิจของเราในการปกป้องโลกได้อย่างต่อเนื่อง”"
 
 #. module: theme_treehouse
 #: model_terms:theme.ir.ui.view,arch:theme_treehouse.s_quotes_carousel_minimal
 msgid ""
-"\" Their impact on conservation is profound. <br/>Innovative, effective, and"
-" dedicated to the environment. \""
+"\" Their impact on conservation is profound. <br/>Innovative, effective, and "
+"dedicated to the environment. \""
 msgstr ""
 "\" ผลกระทบของพวกเขาต่อการอนุรักษ์นั้นลึกซึ้ง <br/>นวัตกรรม มีประสิทธิภาพ "
 "และมุ่งมั่นต่อสิ่งแวดล้อม \""
-
-#. module: theme_treehouse
-#: model_terms:theme.ir.ui.view,arch:theme_treehouse.s_pricelist_boxed
-msgid "$2,500.00"
-msgstr "$2,500.00"
-
-#. module: theme_treehouse
-#: model_terms:theme.ir.ui.view,arch:theme_treehouse.s_pricelist_boxed
-msgid "$3,000.00"
-msgstr "$3,000.00"
-
-#. module: theme_treehouse
-#: model_terms:theme.ir.ui.view,arch:theme_treehouse.s_pricelist_boxed
-msgid "$3,500.00"
-msgstr "$3,500.00"
-
-#. module: theme_treehouse
-#: model_terms:theme.ir.ui.view,arch:theme_treehouse.s_pricelist_boxed
-msgid "$4,500.00"
-msgstr "$4,500.00"
-
-#. module: theme_treehouse
-#: model_terms:theme.ir.ui.view,arch:theme_treehouse.s_pricelist_boxed
-msgid "$5,000.00"
-msgstr "$5,000.00"
-
-#. module: theme_treehouse
-#: model_terms:theme.ir.ui.view,arch:theme_treehouse.s_pricelist_boxed
-msgid "$8,000.00"
-msgstr "$8,000.00"
-
-#. module: theme_treehouse
-#: model_terms:theme.ir.ui.view,arch:theme_treehouse.s_big_number
-msgid "1,250"
-msgstr ""
 
 #. module: theme_treehouse
 #: model_terms:theme.ir.ui.view,arch:theme_treehouse.s_numbers_list
@@ -93,26 +59,6 @@ msgid "2 Million"
 msgstr ""
 
 #. module: theme_treehouse
-#: model_terms:theme.ir.ui.view,arch:theme_treehouse.s_numbers_list
-msgid "45%"
-msgstr "45%"
-
-#. module: theme_treehouse
-#: model_terms:theme.ir.ui.view,arch:theme_treehouse.s_numbers_list
-msgid "500,000"
-msgstr ""
-
-#. module: theme_treehouse
-#: model_terms:theme.ir.ui.view,arch:theme_treehouse.s_numbers_list
-msgid "60%"
-msgstr ""
-
-#. module: theme_treehouse
-#: model_terms:theme.ir.ui.view,arch:theme_treehouse.s_numbers_list
-msgid "85%"
-msgstr "85%"
-
-#. module: theme_treehouse
 #: model_terms:theme.ir.ui.view,arch:theme_treehouse.s_text_image
 msgid "<b>ABOUT US</b>"
 msgstr "<b>เกี่ยวกับเรา</b>"
@@ -121,18 +67,25 @@ msgstr "<b>เกี่ยวกับเรา</b>"
 #: model_terms:theme.ir.ui.view,arch:theme_treehouse.s_color_blocks_2
 msgid ""
 "<br/>\n"
-"        Environmental protection is the practice of safeguarding the natural world from harmful human activities and preserving ecosystems for future generations. It involves efforts to reduce pollution, conserve biodiversity, and sustainably manage natural resources such as air, water, and soil.\n"
+"        Environmental protection is the practice of safeguarding the natural "
+"world from harmful human activities and preserving ecosystems for future "
+"generations. It involves efforts to reduce pollution, conserve biodiversity, "
+"and sustainably manage natural resources such as air, water, and soil.\n"
 "        <br/>"
 msgstr ""
 "<br/>\n"
-"        การปกป้องสิ่งแวดล้อมคือแนวทางปฏิบัติในการปกป้องโลกธรรมชาติจากกิจกรรมที่เป็นอันตรายของมนุษย์ และรักษาระบบนิเวศไว้ให้กับคนรุ่นต่อไป โดยเกี่ยวข้องกับความพยายามในการลดมลพิษ อนุรักษ์ความหลากหลายทางชีวภาพ และจัดการทรัพยากรธรรมชาติ เช่น อากาศ น้ำ และดิน อย่างยั่งยืน\n"
+"        การปกป้องสิ่งแวดล้อมคือแนวทางปฏิบัติในการปกป้องโลกธรรมชาติจากกิจกรรมที่เป็นอันตรายของมนุษย์ "
+"และรักษาระบบนิเวศไว้ให้กับคนรุ่นต่อไป โดยเกี่ยวข้องกับความพยายามในการลดมลพิษ "
+"อนุรักษ์ความหลากหลายทางชีวภาพ และจัดการทรัพยากรธรรมชาติ เช่น อากาศ น้ำ และดิน "
+"อย่างยั่งยืน\n"
 "        <br/>"
 
 #. module: theme_treehouse
 #: model_terms:theme.ir.ui.view,arch:theme_treehouse.s_sidegrid
 msgid ""
 "<br/>\n"
-"        Every step we take towards sustainability is a commitment to preserving nature's beauty and resources, for today and tomorrow."
+"        Every step we take towards sustainability is a commitment to "
+"preserving nature's beauty and resources, for today and tomorrow."
 msgstr ""
 "<br/>\n"
 "        ทุกขั้นตอนที่เราดำเนินการไปสู่ความยั่งยืนคือความมุ่งมั่นในการรักษาความงามและทรัพยากรของธรรมชาติเพื่ออนาคตที่ดีกว่า"
@@ -141,28 +94,31 @@ msgstr ""
 #: model_terms:theme.ir.ui.view,arch:theme_treehouse.s_numbers_list
 msgid ""
 "<br/>\n"
-"        From carbon footprint reduction to renewable energy adoption and biodiversity preservation, our key milestones reflect our commitment to creating a sustainable future for all."
+"        From carbon footprint reduction to renewable energy adoption and "
+"biodiversity preservation, our key milestones reflect our commitment to "
+"creating a sustainable future for all."
 msgstr ""
 "<br/>\n"
-"        ตั้งแต่การลดการปล่อยก๊าซคาร์บอนไดออกไซด์ไปจนถึงการใช้พลังงานทดแทนและการอนุรักษ์ความหลากหลายทางชีวภาพ เหตุการณ์สำคัญของเราสะท้อนให้เห็นถึงความมุ่งมั่นของเราในการสร้างอนาคตที่ยั่งยืนสำหรับทุกคน"
+"        ตั้งแต่การลดการปล่อยก๊าซคาร์บอนไดออกไซด์ไปจนถึงการใช้พลังงานทดแทนและการอนุรักษ์ความหลากหลายทางชีวภาพ "
+"เหตุการณ์สำคัญของเราสะท้อนให้เห็นถึงความมุ่งมั่นของเราในการสร้างอนาคตที่ยั่งยืนสำหรับทุกคน"
 
 #. module: theme_treehouse
 #: model_terms:theme.ir.ui.view,arch:theme_treehouse.s_text_cover
 msgid ""
 "<br/>Highlight your environmental initiatives and projects with a user-"
 "friendly platform that simplifies all the steps, from setup to campaign "
-"management, making it easy to engage supporters and drive positive "
-"change.<br/>"
+"management, making it easy to engage supporters and drive positive change."
+"<br/>"
 msgstr ""
-"<br/>ไฮไลท์โปรเจ็กต์และไอเดียด้านสิ่งแวดล้อมของคุณด้วยแพลตฟอร์มที่ใช้งานง่าย"
-" ที่จะลดความซับซ้อนของขั้นตอนทั้งหมด ตั้งแต่การตั้งค่าจนถึงการจัดการแคมเปญ "
+"<br/>ไฮไลท์โปรเจ็กต์และไอเดียด้านสิ่งแวดล้อมของคุณด้วยแพลตฟอร์มที่ใช้งานง่าย "
+"ที่จะลดความซับซ้อนของขั้นตอนทั้งหมด ตั้งแต่การตั้งค่าจนถึงการจัดการแคมเปญ "
 "ทำให้การดึงดูดผู้สนับสนุนและผลักดันการเปลี่ยนแปลงเป็นเรื่องง่าย<br/>"
 
 #. module: theme_treehouse
 #: model_terms:theme.ir.ui.view,arch:theme_treehouse.s_empowerment
 msgid ""
-"<br/>Immerse yourself in peaceful environments that harmonize with "
-"nature.<br/><br/>"
+"<br/>Immerse yourself in peaceful environments that harmonize with nature."
+"<br/><br/>"
 msgstr "<br/>ดื่มด่ำไปกับบรรยากาศที่เงียบสงบและกลมกลืนไปกับธรรมชาติ<br/><br/>"
 
 #. module: theme_treehouse
@@ -176,8 +132,8 @@ msgid ""
 "<i class=\"fa fa-fw fa-info-circle o_not-animable\" role=\"img\"/>  Eco-"
 "friendly retreats"
 msgstr ""
-"<i class=\"fa fa-fw fa-info-circle o_not-animable\" "
-"role=\"img\"/>  การพักผ่อนที่เป็นมิตรกับสิ่งแวดล้อม"
+"<i class=\"fa fa-fw fa-info-circle o_not-animable\" role=\"img\"/"
+">  การพักผ่อนที่เป็นมิตรกับสิ่งแวดล้อม"
 
 #. module: theme_treehouse
 #: model_terms:theme.ir.ui.view,arch:theme_treehouse.s_color_blocks_2
@@ -217,8 +173,7 @@ msgstr ""
 #: model_terms:theme.ir.ui.view,arch:theme_treehouse.s_pricelist_boxed
 msgid ""
 "Certification services for buildings aiming to meet green standards, "
-"including energy efficiency assessments and sustainable materials "
-"consulting."
+"including energy efficiency assessments and sustainable materials consulting."
 msgstr ""
 "บริการรับรองสำหรับอาคารที่ต้องการปฏิบัติตามมาตรฐานการรับรองด้านสิ่งแวดล้อม "
 "รวมถึงการประเมินประสิทธิภาพพลังงานและการให้คำปรึกษาเกี่ยวกับวัสดุที่ยั่งยืน"
@@ -254,8 +209,8 @@ msgid ""
 "Comprehensive restoration of natural habitats to support wildlife "
 "conservation, including reforestation and wetland revitalization."
 msgstr ""
-"การฟื้นฟูแหล่งที่อยู่อาศัยตามธรรมชาติอย่างครอบคลุมเพื่อสนับสนุนการอนุรักษ์สัตว์ป่า"
-" รวมถึงการปลูกป่าทดแทนและฟื้นฟูพื้นที่ชุ่มน้ำ"
+"การฟื้นฟูแหล่งที่อยู่อาศัยตามธรรมชาติอย่างครอบคลุมเพื่อสนับสนุนการอนุรักษ์สัตว์ป่า "
+"รวมถึงการปลูกป่าทดแทนและฟื้นฟูพื้นที่ชุ่มน้ำ"
 
 #. module: theme_treehouse
 #: model_terms:theme.ir.ui.view,arch:theme_treehouse.s_carousel_intro
@@ -263,8 +218,8 @@ msgid ""
 "Contribute to a healthier planet with our initiatives that promote "
 "sustainability, preserve ecosystems, and combat climate change."
 msgstr ""
-"ร่วมสนับสนุนให้โลกมีสุขภาพที่ดีขึ้นด้วยความคิดริเริ่มของเราที่ส่งเสริมความยั่งยืน"
-" อนุรักษ์ระบบนิเวศ และต่อสู้กับการเปลี่ยนแปลงสภาพภูมิอากาศ"
+"ร่วมสนับสนุนให้โลกมีสุขภาพที่ดีขึ้นด้วยความคิดริเริ่มของเราที่ส่งเสริมความยั่งยืน อนุรักษ์ระบบนิเวศ "
+"และต่อสู้กับการเปลี่ยนแปลงสภาพภูมิอากาศ"
 
 #. module: theme_treehouse
 #: model_terms:theme.ir.ui.view,arch:theme_treehouse.s_wavy_grid
@@ -287,8 +242,7 @@ msgid ""
 "Discover our natural escapes   <i class=\"fa fa-long-arrow-right\" "
 "role=\"img\"/>"
 msgstr ""
-"ค้นพบสถานที่ธรรมชาติของเรา   <i class=\"fa fa-long-arrow-right\" "
-"role=\"img\"/>"
+"ค้นพบสถานที่ธรรมชาติของเรา   <i class=\"fa fa-long-arrow-right\" role=\"img\"/>"
 
 #. module: theme_treehouse
 #: model_terms:theme.ir.ui.view,arch:theme_treehouse.s_features_wall
@@ -357,10 +311,9 @@ msgstr "ค้นพบผลิตภัณฑ์และบริการน
 #. module: theme_treehouse
 #: model_terms:theme.ir.ui.view,arch:theme_treehouse.s_carousel_intro
 msgid ""
-"Explore more and get involved in our ecological programs, designed to make a"
-" positive impact and ensure a sustainable future."
-msgstr ""
-"ค้นพบเพิ่มเติมและมีส่วนร่วมในโปรแกรมนิเวศวิทยาของเราที่ออกแบบมาเพื่อสร้างผลกระทบเชิงบวกและสร้างอนาคตที่ยั่งยืน"
+"Explore more and get involved in our ecological programs, designed to make a "
+"positive impact and ensure a sustainable future."
+msgstr "ค้นพบเพิ่มเติมและมีส่วนร่วมในโปรแกรมนิเวศวิทยาของเราที่ออกแบบมาเพื่อสร้างผลกระทบเชิงบวกและสร้างอนาคตที่ยั่งยืน"
 
 #. module: theme_treehouse
 #: model_terms:theme.ir.ui.view,arch:theme_treehouse.s_pricelist_boxed
@@ -369,8 +322,8 @@ msgid ""
 "protect and enhance our planet. Each service is tailored to meet your "
 "sustainability goals."
 msgstr ""
-"ค้นพบบริการด้านสิ่งแวดล้อมที่ครอบคลุมของเราซึ่งออกแบบมาเพื่อปกป้องและเสริมสร้างโลกของเรา"
-" บริการแต่ละอย่างได้รับการปรับแต่งให้ตรงตามเป้าหมายด้านความยั่งยืนของคุณ"
+"ค้นพบบริการด้านสิ่งแวดล้อมที่ครอบคลุมของเราซึ่งออกแบบมาเพื่อปกป้องและเสริมสร้างโลกของเรา "
+"บริการแต่ละอย่างได้รับการปรับแต่งให้ตรงตามเป้าหมายด้านความยั่งยืนของคุณ"
 
 #. module: theme_treehouse
 #: model_terms:theme.ir.ui.view,arch:theme_treehouse.s_quadrant
@@ -403,8 +356,7 @@ msgstr "แบบจำลองที่อยู่อาศัย"
 msgid ""
 "Habitats with a minimum footprint on the planet and a maximum positive "
 "impact on the local community."
-msgstr ""
-"ถิ่นอาศัยที่มีร่องรอยบนโลกน้อยที่สุดและมีผลกระทบเชิงบวกสูงสุดต่อชุมชนท้องถิ่น"
+msgstr "ถิ่นอาศัยที่มีร่องรอยบนโลกน้อยที่สุดและมีผลกระทบเชิงบวกสูงสุดต่อชุมชนท้องถิ่น"
 
 #. module: theme_treehouse
 #: model_terms:theme.ir.ui.view,arch:theme_treehouse.s_banner
@@ -444,8 +396,8 @@ msgstr ""
 #. module: theme_treehouse
 #: model_terms:theme.ir.ui.view,arch:theme_treehouse.s_pricelist_boxed
 msgid ""
-"Installation and management of renewable energy systems such as solar panels"
-" and wind turbines to reduce carbon footprint and energy costs."
+"Installation and management of renewable energy systems such as solar panels "
+"and wind turbines to reduce carbon footprint and energy costs."
 msgstr ""
 "การติดตั้งและจัดการระบบพลังงานหมุนเวียน เช่น แผงโซลาร์เซลล์และกังหันลม "
 "เพื่อลดปริมาณคาร์บอนและต้นทุนด้านพลังงาน"
@@ -460,8 +412,7 @@ msgstr "เข้าร่วม NGO ของเราและช่วยเ�
 msgid ""
 "Join our initiatives to protect natural habitats and preserve biodiversity "
 "through hands-on conservation projects."
-msgstr ""
-"มาร่วมกับเราในการริเริ่มปกป้องถิ่นที่อยู่อาศัยตามธรรมชาติและรักษาความหลากหลายทางชีวภาพผ่านโครงการอนุรักษ์เชิงปฏิบัติ"
+msgstr "มาร่วมกับเราในการริเริ่มปกป้องถิ่นที่อยู่อาศัยตามธรรมชาติและรักษาความหลากหลายทางชีวภาพผ่านโครงการอนุรักษ์เชิงปฏิบัติ"
 
 #. module: theme_treehouse
 #: model_terms:theme.ir.ui.view,arch:theme_treehouse.s_cta_box
@@ -476,10 +427,9 @@ msgstr "เข้าร่วมกับเราและทำให้โล
 #. module: theme_treehouse
 #: model_terms:theme.ir.ui.view,arch:theme_treehouse.s_striped_center_top
 msgid ""
-"Join us in making a difference with eco-friendly initiatives and sustainable"
-" development practices that protect our planet."
-msgstr ""
-"มาร่วมกันสร้างความแตกต่างด้วยโครงการที่เป็นมิตรต่อสิ่งแวดล้อมและแนวปฏิบัติในการพัฒนาที่ยั่งยืนที่จะช่วยปกป้องโลกของเรา"
+"Join us in making a difference with eco-friendly initiatives and sustainable "
+"development practices that protect our planet."
+msgstr "มาร่วมกันสร้างความแตกต่างด้วยโครงการที่เป็นมิตรต่อสิ่งแวดล้อมและแนวปฏิบัติในการพัฒนาที่ยั่งยืนที่จะช่วยปกป้องโลกของเรา"
 
 #. module: theme_treehouse
 #: model_terms:theme.ir.ui.view,arch:theme_treehouse.s_key_images
@@ -494,19 +444,19 @@ msgid ""
 "development. We focus on creating a greener future through innovative "
 "ecological solutions."
 msgstr ""
-"มาร่วมกับเราในภารกิจของเราในการปกป้องสิ่งแวดล้อมและส่งเสริมการพัฒนาอย่างยั่งยืน"
-" เรามุ่งเน้นที่การสร้างอนาคตที่เป็นมิตรต่อสิ่งแวดล้อมผ่านโซลูชั่นแบบนวัตกรรม"
+"มาร่วมกับเราในภารกิจของเราในการปกป้องสิ่งแวดล้อมและส่งเสริมการพัฒนาอย่างยั่งยืน "
+"เรามุ่งเน้นที่การสร้างอนาคตที่เป็นมิตรต่อสิ่งแวดล้อมผ่านโซลูชั่นแบบนวัตกรรม"
 
 #. module: theme_treehouse
 #: model_terms:theme.ir.ui.view,arch:theme_treehouse.s_quadrant
 msgid ""
 "Join us in promoting sustainability and protecting the environment. Our "
-"initiatives focus on eco-friendly practices and sustainable "
-"development.<br/><br/> Be part of the change for a greener future."
+"initiatives focus on eco-friendly practices and sustainable development.<br/"
+"><br/> Be part of the change for a greener future."
 msgstr ""
 "ร่วมส่งเสริมความยั่งยืนและปกป้องสิ่งแวดล้อมไปพร้อมกับเรา "
-"ความคิดริเริ่มของเรามุ่งเน้นไปที่แนวทางปฏิบัติที่เป็นมิตรต่อสิ่งแวดล้อมและการพัฒนาที่ยั่งยืน<br/><br/>"
-" เป็นส่วนหนึ่งของการเปลี่ยนแปลงเพื่ออนาคตที่ดีกว่า"
+"ความคิดริเริ่มของเรามุ่งเน้นไปที่แนวทางปฏิบัติที่เป็นมิตรต่อสิ่งแวดล้อมและการพัฒนาที่ยั่งยืน<br/><br/> "
+"เป็นส่วนหนึ่งของการเปลี่ยนแปลงเพื่ออนาคตที่ดีกว่า"
 
 #. module: theme_treehouse
 #: model_terms:theme.ir.ui.view,arch:theme_treehouse.s_numbers_list
@@ -526,10 +476,9 @@ msgstr "ผู้นำด้านความยั่งยืนเพื่
 #. module: theme_treehouse
 #: model_terms:theme.ir.ui.view,arch:theme_treehouse.s_three_columns
 msgid ""
-"Learn how to use organic gardening methods to grow the freshest food in your"
-" fruit and vegetable garden."
-msgstr ""
-"เรียนรู้วิธีใช้วิธีการทำสวนออร์แกนิกเพื่อปลูกอาหารที่สดใหม่ในสวนผักผลไม้ของคุณ"
+"Learn how to use organic gardening methods to grow the freshest food in your "
+"fruit and vegetable garden."
+msgstr "เรียนรู้วิธีใช้วิธีการทำสวนออร์แกนิกเพื่อปลูกอาหารที่สดใหม่ในสวนผักผลไม้ของคุณ"
 
 #. module: theme_treehouse
 #: model_terms:theme.ir.ui.view,arch:theme_treehouse.s_intro_pill
@@ -568,8 +517,8 @@ msgid ""
 "our products and services, ensuring minimal impact on the planet while "
 "maintaining high quality."
 msgstr ""
-"ความมุ่งมั่นของเราต่อสิ่งแวดล้อมรวมถึงการใช้วัสดุที่เป็นมิตรกับสิ่งแวดล้อมในผลิตภัณฑ์และบริการของเรา"
-" โดยรับประกันผลกระทบต่อโลกให้น้อยที่สุดในขณะที่ยังคงคุณภาพสูง"
+"ความมุ่งมั่นของเราต่อสิ่งแวดล้อมรวมถึงการใช้วัสดุที่เป็นมิตรกับสิ่งแวดล้อมในผลิตภัณฑ์และบริการของเรา "
+"โดยรับประกันผลกระทบต่อโลกให้น้อยที่สุดในขณะที่ยังคงคุณภาพสูง"
 
 #. module: theme_treehouse
 #: model_terms:theme.ir.ui.view,arch:theme_treehouse.s_empowerment
@@ -581,8 +530,7 @@ msgstr "จุดหมายของเรา"
 msgid ""
 "Our mission is to create a shared plan<br/> for saving the planet’s most "
 "exceptional wild places."
-msgstr ""
-"ภารกิจของเราคือการสร้างแผนร่วมกัน<br/>ในการอนุรักษ์สถานที่ป่าที่โดดเด่นที่สุดในโลก"
+msgstr "ภารกิจของเราคือการสร้างแผนร่วมกัน<br/>ในการอนุรักษ์สถานที่ป่าที่โดดเด่นที่สุดในโลก"
 
 #. module: theme_treehouse
 #: model_terms:theme.ir.ui.view,arch:theme_treehouse.s_key_benefits
@@ -642,8 +590,7 @@ msgstr "การรีไซเคิลน้ำ"
 msgid ""
 "Recycling water for reuse applications instead of using freshwater supplies "
 "can be a water-saving measure."
-msgstr ""
-"การรีไซเคิลน้ำเพื่อนำกลับมาใช้ใหม่แทนการใช้แหล่งน้ำจืดอาจเป็นมาตรการประหยัดน้ำได้"
+msgstr "การรีไซเคิลน้ำเพื่อนำกลับมาใช้ใหม่แทนการใช้แหล่งน้ำจืดอาจเป็นมาตรการประหยัดน้ำได้"
 
 #. module: theme_treehouse
 #: model_terms:theme.ir.ui.view,arch:theme_treehouse.s_numbers_list
@@ -694,8 +641,7 @@ msgstr ""
 msgid ""
 "Support our efforts to educate the public and advocate for policies that "
 "promote environmental sustainability and green practices."
-msgstr ""
-"สนับสนุนความพยายามของเราในการให้ความรู้แก่สาธารณชนและส่งเสริมนโยบายที่สนับสนุนความยั่งยืนด้านสิ่งแวดล้อมและการปฏิบัติที่เป็นมิตรต่อสิ่งแวดล้อม"
+msgstr "สนับสนุนความพยายามของเราในการให้ความรู้แก่สาธารณชนและส่งเสริมนโยบายที่สนับสนุนความยั่งยืนด้านสิ่งแวดล้อมและการปฏิบัติที่เป็นมิตรต่อสิ่งแวดล้อม"
 
 #. module: theme_treehouse
 #: model_terms:theme.ir.ui.view,arch:theme_treehouse.s_carousel_intro
@@ -705,7 +651,7 @@ msgstr "สนับสนุนภารกิจของเราด้วย
 #. module: theme_treehouse
 #: model_terms:theme.ir.ui.view,arch:theme_treehouse.s_quadrant
 msgid "Sustainability"
-msgstr ""
+msgstr "ความยั่งยืน"
 
 #. module: theme_treehouse
 #: model_terms:theme.ir.ui.view,arch:theme_treehouse.s_striped_center_top
@@ -729,8 +675,8 @@ msgid ""
 "Sustainable landscaping solutions using native plants, efficient irrigation "
 "systems, and organic practices to enhance green spaces."
 msgstr ""
-"โซลูชันการจัดสวนที่ยั่งยืน โดยใช้พืชพื้นเมือง ระบบการให้น้ำที่มีประสิทธิภาพ "
-"และวิธีการออร์แกนิก เพื่อเสริมสร้างพื้นที่สีเขียว"
+"โซลูชันการจัดสวนที่ยั่งยืน โดยใช้พืชพื้นเมือง ระบบการให้น้ำที่มีประสิทธิภาพ และวิธีการออร์แกนิก "
+"เพื่อเสริมสร้างพื้นที่สีเขียว"
 
 #. module: theme_treehouse
 #: model:ir.model,name:theme_treehouse.model_theme_utils
@@ -742,8 +688,7 @@ msgstr "ยูทิลิตี้ธีม"
 msgid ""
 "Together, we collaborate with leading organizations committed to protecting "
 "the environment and building a greener future."
-msgstr ""
-"เราร่วมมือกับองค์กรชั้นนำที่มุ่งมั่นในการปกป้องสิ่งแวดล้อมและสร้างอนาคตที่เป็นมิตรกับสิ่งแวดล้อมมากขึ้น"
+msgstr "เราร่วมมือกับองค์กรชั้นนำที่มุ่งมั่นในการปกป้องสิ่งแวดล้อมและสร้างอนาคตที่เป็นมิตรกับสิ่งแวดล้อมมากขึ้น"
 
 #. module: theme_treehouse
 #: model_terms:theme.ir.ui.view,arch:theme_treehouse.s_numbers_list
@@ -778,12 +723,12 @@ msgstr ""
 #. module: theme_treehouse
 #: model_terms:theme.ir.ui.view,arch:theme_treehouse.s_cards_grid
 msgid ""
-"We actively engage with our community to promote environmental awareness and"
-" participate in local green initiatives, fostering a collective effort "
-"toward a more sustainable future."
+"We actively engage with our community to promote environmental awareness and "
+"participate in local green initiatives, fostering a collective effort toward "
+"a more sustainable future."
 msgstr ""
-"เรามีส่วนร่วมกับชุมชนของเราอยู่เสมอเพื่อส่งเสริมการตระหนักรู้ด้านสิ่งแวดล้อมและมีส่วนร่วมทางโครงการสีเขียวในท้องถิ่น"
-" ส่งเสริมความพยายามร่วมกันเพื่ออนาคตที่ยั่งยืนมากขึ้น"
+"เรามีส่วนร่วมกับชุมชนของเราอยู่เสมอเพื่อส่งเสริมการตระหนักรู้ด้านสิ่งแวดล้อมและมีส่วนร่วมทางโครงการสีเขียวในท้องถิ่น "
+"ส่งเสริมความพยายามร่วมกันเพื่ออนาคตที่ยั่งยืนมากขึ้น"
 
 #. module: theme_treehouse
 #: model_terms:theme.ir.ui.view,arch:theme_treehouse.s_wavy_grid
@@ -801,8 +746,8 @@ msgid ""
 "We develop tailored strategies and solutions to address your unique "
 "environmental challenges and goals, promoting sustainability and impact."
 msgstr ""
-"เราพัฒนากลยุทธ์และโซลูชันที่ปรับแต่งเฉพาะเพื่อตอบสนองความท้าทายและเป้าหมายด้านสิ่งแวดล้อมที่ไม่เหมือนใคร"
-" เพื่อส่งเสริมความยั่งยืนและสร้างผลกระทบที่มีความหมาย"
+"เราพัฒนากลยุทธ์และโซลูชันที่ปรับแต่งเฉพาะเพื่อตอบสนองความท้าทายและเป้าหมายด้านสิ่งแวดล้อมที่ไม่เหมือนใคร "
+"เพื่อส่งเสริมความยั่งยืนและสร้างผลกระทบที่มีความหมาย"
 
 #. module: theme_treehouse
 #: model_terms:theme.ir.ui.view,arch:theme_treehouse.s_wavy_grid
@@ -811,8 +756,7 @@ msgid ""
 "conservation goals. Using the latest practices, we help drive positive "
 "environmental change."
 msgstr ""
-"เราใช้วิธีการที่เป็นนวัตกรรมใหม่และมีส่วนร่วมกับชุมชนเพื่อก้าวไปสู่เป้าหมายการอนุรักษ์ของเรา"
-" "
+"เราใช้วิธีการที่เป็นนวัตกรรมใหม่และมีส่วนร่วมกับชุมชนเพื่อก้าวไปสู่เป้าหมายการอนุรักษ์ของเรา "
 "เราช่วยขับเคลื่อนการเปลี่ยนแปลงด้านสิ่งแวดล้อมเชิงบวกโดยใช้แนวทางปฏิบัติล่าสุด"
 
 #. module: theme_treehouse
@@ -851,8 +795,7 @@ msgid ""
 "people concerned with them are growing<br/> to prevent the negative impact."
 msgstr ""
 "ด้วยปัญหาทั่วโลกที่โลกของเราเผชิญอยู่ทุกวันนี้<br/> "
-"คอมมูนิตี้ของผู้ที่เกี่ยวข้องกับพวกเขากำลังเติบโต<br/> "
-"เพื่อป้องกันผลกระทบด้านลบ"
+"คอมมูนิตี้ของผู้ที่เกี่ยวข้องกับพวกเขากำลังเติบโต<br/> เพื่อป้องกันผลกระทบด้านลบ"
 
 #. module: theme_treehouse
 #: model_terms:theme.ir.ui.view,arch:theme_treehouse.s_wavy_grid
@@ -894,3 +837,27 @@ msgstr ""
 #: model_terms:theme.ir.ui.view,arch:theme_treehouse.s_pricelist_boxed
 msgid "✽  Sustainability Solutions"
 msgstr ""
+
+#~ msgid "$2,500.00"
+#~ msgstr "$2,500.00"
+
+#~ msgid "$3,000.00"
+#~ msgstr "$3,000.00"
+
+#~ msgid "$3,500.00"
+#~ msgstr "$3,500.00"
+
+#~ msgid "$4,500.00"
+#~ msgstr "$4,500.00"
+
+#~ msgid "$5,000.00"
+#~ msgstr "$5,000.00"
+
+#~ msgid "$8,000.00"
+#~ msgstr "$8,000.00"
+
+#~ msgid "45%"
+#~ msgstr "45%"
+
+#~ msgid "85%"
+#~ msgstr "85%"

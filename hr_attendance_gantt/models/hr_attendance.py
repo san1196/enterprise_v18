@@ -1,13 +1,16 @@
 # Part of Odoo. See LICENSE file for full copyright and licensing details.
 
+from collections import defaultdict
+from datetime import datetime
+
 from dateutil.relativedelta import relativedelta
-from pytz import UTC, utc
+from pytz import UTC, utc, timezone
 
 from odoo import api, fields, models
 from odoo.osv import expression
 from odoo.tools import float_is_zero
 
-from odoo.addons.resource.models.utils import timezone_datetime
+from odoo.addons.resource.models.utils import Intervals, timezone_datetime
 
 
 class HrAttendance(models.Model):
@@ -36,6 +39,10 @@ class HrAttendance(models.Model):
         Compute the total work hours of the employee based on the intervals selected on the Gantt view.
         The calculation takes into account the working calendar (flexible or not).
         """
+        user_tz = timezone(self.env.user.tz or 'UTC')
+        employee_tz = timezone(employee.tz or 'UTC')
+        start = employee_tz.localize(datetime.combine(start.astimezone(user_tz).date(), datetime.min.time()))
+        stop = employee_tz.localize(datetime.combine(stop.astimezone(user_tz).date(), datetime.min.time()))
         return self.env['resource.calendar']._get_attendance_intervals_days_data(employee._employee_attendance_intervals(start, stop))['hours']
 
     def _get_gantt_progress_bar_domain(self, res_ids, start, stop):
@@ -57,6 +64,16 @@ class HrAttendance(models.Model):
             aggregates=['worked_hours:sum']
         )
         employee_data = {emp.id: worked_hours for emp, worked_hours in worked_hours_group}
+        start_naive, stop_naive = start.replace(tzinfo=None), stop.replace(tzinfo=None)
+        overlapping_attendances = self.search([
+            ('employee_id', 'in', res_ids),
+            ('check_in', '<', stop_naive),
+            ('check_out', '>', start_naive),
+            '|', ('check_in', '<', start_naive), ('check_out', '>', stop_naive),
+        ])
+        for attendance in overlapping_attendances:
+            employee_id = attendance.employee_id.id
+            employee_data[employee_id] = employee_data.get(employee_id, 0) + attendance._get_worked_hours_in_range(start_naive, stop_naive)
         employees = self.env['hr.employee'].browse(res_ids)
         for employee in employees:
             # Retrieve expected attendance for that employee
@@ -113,13 +130,38 @@ class HrAttendance(models.Model):
             timezone_datetime(stop),
         )
 
-        unavailable_intervals = employees.resource_id._get_unavailable_intervals(start, stop)
+        resources_per_calendar = defaultdict(lambda: self.env['resource.resource'])
+        for employee in employees:
+            for (start_period, stop_period, calendar) in calendar_periods_by_employee[employee]:
+                # An employee under a fully flexible schedule has no calendar,
+                # hence no unavailability to display.
+                if not calendar:
+                    continue
+                resources_per_calendar[calendar] += employee.resource_id
+
+        unavailable_intervals_by_calendar = {}
+        for calendar, resources in resources_per_calendar.items():
+            unavailable_intervals_by_calendar[calendar] = calendar._unavailable_intervals_batch(
+                timezone_datetime(start), timezone_datetime(stop), resources, tz=timezone(calendar.tz)
+            )
+
+        unavailable_intervals = {}
+        for employee in employees:
+            employee_intervals = Intervals([])
+            for (start_period, stop_period, calendar) in calendar_periods_by_employee[employee]:
+                if not calendar:
+                    continue
+                resource_intervals = unavailable_intervals_by_calendar[calendar].get(employee.resource_id.id, [])
+                calendar_intervals = Intervals([(i[0], i[1], self.env['resource.calendar']) for i in resource_intervals])
+                validity_interval = Intervals([(start_period, stop_period, self.env['resource.calendar'])])
+                employee_intervals |= calendar_intervals & validity_interval
+            unavailable_intervals[employee.resource_id.id] = [(i[0], i[1]) for i in employee_intervals]
 
         result = {}
         for employee in employees:
             # When an employee doesn't have any calendar,
             # he is considered unavailable for the entire interval
-            if employee not in calendar_periods_by_employee:
+            if not calendar_periods_by_employee.get(employee):
                 result[employee.id] = [{
                     'start': start.astimezone(UTC),
                     'stop': stop.astimezone(UTC),
@@ -128,7 +170,7 @@ class HrAttendance(models.Model):
 
             intervals = unavailable_intervals.get(employee.resource_id.id, [])
             result[employee.id] = [
-                {'start': inv[0], 'stop': inv[1]}
+                {'start': inv[0].astimezone(UTC), 'stop': inv[1].astimezone(UTC)}
                 for inv in intervals
             ]
 

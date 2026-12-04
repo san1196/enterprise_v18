@@ -14,8 +14,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-08 17:46+0000\n"
-"PO-Revision-Date: 2026-05-13 16:53+0000\n"
+"POT-Creation-Date: 2026-05-22 17:52+0000\n"
+"PO-Revision-Date: 2026-10-22 17:13+0000\n"
 "Last-Translator: \"Fernanda Alvarez (mfar)\" <mfar@odoo.com>\n"
 "Language-Team: Spanish (Latin America) <https://translate.odoo.com/projects/"
 "odoo-18/documents/es_419/>\n"
@@ -25,7 +25,7 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n != 0 && n % 1000000 == "
 "0) ? 1 : 2);\n"
-"X-Generator: Weblate 5.17\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: documents
 #. odoo-javascript
@@ -1332,7 +1332,7 @@ msgstr "¿Está seguro de que desea eliminar esta página?"
 #. odoo-javascript
 #: code:addons/documents/static/src/components/documents_manage_versions_panel/documents_manage_versions_panel.js:0
 msgid "Are you sure you want to delete this attachment?"
-msgstr "¿Está seguro de que desea eliminar este archivo adjunto?"
+msgstr "¿De verdad quieres eliminar este archivo adjunto?"
 
 #. module: documents
 #. odoo-javascript
@@ -2884,7 +2884,7 @@ msgstr "Resumen de la siguiente actividad"
 #. module: documents
 #: model:ir.model.fields,field_description:documents.field_documents_document__activity_type_id
 msgid "Next Activity Type"
-msgstr "Tipo de la siguiente actividad"
+msgstr "Siguiente tipo de actividad"
 
 #. module: documents
 #. odoo-javascript
@@ -4187,7 +4187,7 @@ msgstr "Lector"
 msgid ""
 "Want to become a <b>paperless company</b>? Let's discover Odoo Documents."
 msgstr ""
-"¿Quiere convertirse en una <b>empresa libre de papel</b>? Descubra la "
+"¿Quieres que tu empresa sea <b>una empresa libre de papel</b>? Descubre la "
 "aplicación Documentos de Odoo."
 
 #. module: documents
@@ -4239,12 +4239,6 @@ msgstr "No tiene permitido archivar o desarchivar documentos."
 msgid "You are not allowed to change ownerships of documents you do not own."
 msgstr ""
 "No puede cambiar quién es el propietario de documentos que no le pertenecen."
-
-#. module: documents
-#. odoo-python
-#: code:addons/documents/models/documents_document.py:0
-msgid "You are not allowed to delete all these items."
-msgstr "No puede eliminar todos estos elementos."
 
 #. module: documents
 #. odoo-python
@@ -4578,6 +4572,9 @@ msgid ""
 msgstr ""
 "•\n"
 "                                        <b>URL</b>"
+
+#~ msgid "You are not allowed to delete all these items."
+#~ msgstr "No puede eliminar todos estos elementos."
 
 #~ msgid "2025"
 #~ msgstr "2025"

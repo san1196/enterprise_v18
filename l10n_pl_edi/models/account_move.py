@@ -1,14 +1,19 @@
+import base64
+import contextlib
 import logging
+import os
 import re
 from xml.dom.minidom import parseString
 
 from dateutil.relativedelta import relativedelta
+from hashlib import sha256
 from lxml import etree
 from stdnum.pl.nip import compact
+from decimal import Decimal
 
 from odoo import Command, api, fields, models
 from odoo.exceptions import UserError
-from odoo.tools import float_compare, float_is_zero, float_repr, OrderedSet
+from odoo.tools import float_compare, float_is_zero, float_repr, format_date, mute_logger, OrderedSet
 
 from odoo.addons.l10n_pl_edi.tools.ksef_api_service import KsefApiService
 
@@ -22,6 +27,9 @@ class AccountMove(models.Model):
         ('sent', 'Sent (In Progress)'),
         ('accepted', 'Accepted'),
         ('rejected', 'Rejected'),
+        ('fetch_ready', 'Fetch Ready'),
+        ('fetched', 'Fetched'),
+        ('fetch_failed', 'Fetch Failed'),
     ], string='KSeF Status', readonly=True, copy=False)
     l10n_pl_edi_ref = fields.Char(string='KSeF Reference Number', readonly=True, copy=False)
     l10n_pl_edi_register = fields.Boolean(related='company_id.l10n_pl_edi_register')
@@ -47,9 +55,11 @@ class AccountMove(models.Model):
         depends=['l10n_pl_edi_upo_file'],
     )
 
-    _sql_constraints = [
-        ('unique_l10n_pl_edi_number', 'UNIQUE(l10n_pl_edi_number)', 'The KSeF number must be unique'),
-    ]
+    _sql_constraints = [(
+        'unique_l10n_pl_edi_number_company_id_move_type',
+        'UNIQUE(l10n_pl_edi_number, company_id, move_type)',
+        'The KSeF number must be unique per company per move_type'
+    )]
 
     def _l10n_pl_edi_check_mandatory_fields(self):
         errors = {}
@@ -60,6 +70,13 @@ class AccountMove(models.Model):
             errors['vat_missing'] = {'message': self.env._("You must have a VAT number to be able to issue e-invoices\n")}
         if not company.country_id or not company.street or not company.city:
             errors['address_problem'] = {'message': self.env._("Please complete the address of your company\n")}
+        untaxed_lines = self.invoice_line_ids.filtered(lambda line: line.display_type == 'product' and not line.tax_tag_ids)
+        if untaxed_lines:
+            errors['tax_missing'] = {'message': self.env._(
+                "These lines have no tax mapped to a KSeF tax rate: %(lines)s\n"
+                "If no VAT applies, use the 0%% or the exempt tax.\n",
+                lines=", ".join(untaxed_lines.mapped(lambda line: line.name or line.product_id.display_name or ''))
+            )}
         return errors
 
     def _l10n_pl_edi_get_ksef_invoice_type(self):
@@ -161,6 +178,21 @@ class AccountMove(models.Model):
             conversion_rate = abs(conversion_line.balance / conversion_line.amount_currency) if self.currency_id != self.env.ref('base.PLN') and conversion_line else 1
             return get_amounts_from_tag(tax_group_id) * conversion_rate
 
+        def get_base_amounts_from_tag(tax_tag_string):
+            lines = self.line_ids.filtered(lambda line: line.tax_tag_ids & get_tags(tax_tag_string))
+            if 'OSS' in tax_tag_string:
+                lines = lines.filtered(lambda line: line.tax_ids if 'Base' in tax_tag_string else not line.tax_ids)
+            return -self.direction_sign * sum(lines.mapped('price_subtotal'))
+
+        def get_base_amount_reverse_charge():
+            return get_base_amounts_from_tag("K_31")
+
+        def get_base_amount_outside_country():
+            # P_13_8 excludes the amounts already reported in P_13_5 (OSS) and P_13_9 (np II)
+            excluded_tags = get_tags('K_12') | get_tags('OSS_Base')
+            lines = self.line_ids.filtered(lambda line: line.tax_tag_ids & get_tags('K_11') and not line.tax_tag_ids & excluded_tags)
+            return -self.direction_sign * sum(lines.mapped('price_subtotal'))
+
         def compute_p_12(tag_names):
             """
                 Determines the KSeF tax rate code (P_12) based on the line's tax.
@@ -217,7 +249,7 @@ class AccountMove(models.Model):
                 'P_7': line.name,
                 'P_8A': line.product_uom_id.name or 'szt.',
                 'P_8B': line.quantity * sign,
-                'P_9A': float_repr(line.price_unit, 2),
+                'P_9A': float_repr(line.price_unit, 8),
                 'P_11': float_repr(line.price_subtotal * sign, 2),
                 'P_12': compute_p_12(tag_names),
             }
@@ -237,15 +269,14 @@ class AccountMove(models.Model):
         correction_info = {}
         if 'KOR' in ksef_type:
             origin = self.reversed_entry_id
-            origin_ksef_id = origin.l10n_pl_edi_ref if origin else False
+            origin_ksef_id = origin.l10n_pl_edi_number if origin else False
 
             correction_info = {
                 'PrzyczynaKorekty': self.ref or 'Korekta',
                 'TypKorekty': '1',
                 'NrFaKorygowanej': origin.name if origin else 'BRAK',
                 'DataWystFaKorygowanej': origin.invoice_date if origin else self.invoice_date,
-                'NrKSeF': origin_ksef_id,
-                'NrKSeFN': '1' if not origin_ksef_id else False,
+                'NrKSeFFaKorygowanej': origin_ksef_id,
             }
 
         return {
@@ -263,11 +294,16 @@ class AccountMove(models.Model):
             'get_vat_number': get_vat_number,
             'get_amounts_from_tag': get_amounts_from_tag,
             'get_amounts_from_tag_in_PLN_currency': get_amounts_from_tag_in_PLN_currency,
+            'get_base_amounts_from_tag': get_base_amounts_from_tag,
+            'get_base_amount_reverse_charge': get_base_amount_reverse_charge,
+            'get_base_amount_outside_country': get_base_amount_outside_country,
             'invoice_type': ksef_type,
             'related_invoices': self._l10n_pl_edi_get_related_invoices(),
             'correction_info': correction_info,
-            'special_transactions': {'OSS_Base', 'OSS_Tax', 'Triangular Sale'} & invoice_tag_names,
+            'special_transactions': {'OSS_Base', 'OSS_Tax', 'Triangular Sale', 'K_21', 'K_12'} & invoice_tag_names,
             'triangular_transaction': '1' if 'Triangular Sale' in invoice_tag_names else '2',
+            'prefiks_podatnika': bool({'K_21', 'K_12', 'Triangular Sale'} & invoice_tag_names),
+            'reverse_charge': any(invoice_line_vals['P_12'] in ('np II', 'oo') for invoice_line_vals in invoice_lines_vals),
         }
 
     def _l10n_pl_edi_render_xml(self):
@@ -279,6 +315,76 @@ class AccountMove(models.Model):
         ksef_values = self._l10n_pl_edi_get_xml_values()
         xml_content = self.env['ir.qweb']._render(qweb_template.id, ksef_values)
         return "\n".join([line for line in xml_content.splitlines() if line.strip()])
+
+    def _l10n_pl_edi_get_qr_host(self):
+        mode = self.env['ir.config_parameter'].sudo().get_param(
+            'l10n_pl_edi_ksef.mode', 'prod'
+        )
+        return f"qr{'' if mode == 'prod' else '-test'}.ksef.mf.gov.pl"
+
+    def _l10n_pl_edi_get_qr_hash(self):
+        self.ensure_one()
+        xml_content = self._l10n_pl_edi_get_xml_bytes()
+        return base64.urlsafe_b64encode(
+            sha256(xml_content).digest()
+        ).decode().rstrip('=') if xml_content else ''
+
+    def _l10n_pl_edi_get_xml_bytes(self):
+        self.ensure_one()
+        return base64.b64decode(self.l10n_pl_edi_attachment_file) if self.l10n_pl_edi_attachment_file else b''
+
+    def _l10n_pl_edi_get_qr_xml_values(self):
+        """ Return the seller NIP and the issue date (P_1) of the stored KSeF XML.
+
+        The QR codes must match the XML they are hashed from, not the current Odoo records.
+        """
+        self.ensure_one()
+        xml_content = self._l10n_pl_edi_get_xml_bytes()
+        if not xml_content:
+            return None, None
+        try:
+            root = etree.fromstring(xml_content)
+        except etree.XMLSyntaxError:
+            return None, None
+        seller_nip = root.findtext('{*}Podmiot1/{*}DaneIdentyfikacyjne/{*}NIP')
+        invoice_date = root.findtext('{*}Fa/{*}P_1')
+        return seller_nip, fields.Date.to_date(invoice_date) if invoice_date else None
+
+    def _l10n_pl_edi_generate_qr_link(self):
+        self.ensure_one()
+        if self.country_code != 'PL':
+            return ''
+        invoice_hash = self._l10n_pl_edi_get_qr_hash()
+        seller_nip, invoice_date = self._l10n_pl_edi_get_qr_xml_values()
+        if not invoice_hash or not seller_nip or not invoice_date:
+            return ''
+        host = self._l10n_pl_edi_get_qr_host()
+        return f"https://{host}/invoice/{seller_nip}/{invoice_date:%d-%m-%Y}/{invoice_hash}"
+
+    def _l10n_pl_edi_generate_qr(self):
+        self.ensure_one()
+        return base64.b64encode(
+            self.env['ir.actions.report'].barcode(
+                barcode_type='QR',
+                value=self._l10n_pl_edi_generate_qr_link(),
+                width=180,
+                height=180,
+                quiet=0,
+            )
+        )
+
+    def _l10n_pl_edi_handle_ksef_unavailable(self, error, xml_content=None, session_id=None):
+        """ Hook called when the online sending of the invoice failed because KSeF is unavailable
+        (connection error, timeout or 5xx answer, see KSeFUnavailableError).
+
+        :param error: the KSeFUnavailableError raised.
+        :param xml_content: the XML bytes sent to KSeF when the sending itself failed (KSeF may have
+            received them), None when the session could not be opened.
+        :param session_id: the KSeF session used by that sending, None when it could not be opened.
+        :return: True if the invoice was handled otherwise, False to report the sending error.
+        """
+        self.ensure_one()
+        return False
 
     def _l10n_pl_edi_get_status_mapping(self):
         """
@@ -296,12 +402,18 @@ class AccountMove(models.Model):
             440: ('rejected', self.env._("KSeF Status: Rejected (Code: 440). Duplicate invoice.")),
             450: ('rejected', self.env._("KSeF Status: Rejected (Code: 450). Invoice document semantics verification error.")),
             500: ('rejected', self.env._("KSeF Status: Error (Code: 500). Unknown error.")),
+            550: ('rejected', self.env._("KSeF Status: Rejected (Code: 550). Processing was canceled by KSeF.")),
         }
 
     def action_l10n_pl_edi_update_invoice_status(self):
         self.ensure_one()
 
         self.env['res.company']._with_locked_records(self)
+        if self.l10n_pl_edi_status != 'sent':
+            return {
+                'type': 'ir.actions.client',
+                'tag': 'reload',
+            }
 
         def ask_status_api():
 
@@ -352,10 +464,49 @@ class AccountMove(models.Model):
             self.with_context(no_new_invoice=True).sudo().message_post(body=message)
 
         self.update(res)
+        # Only refresh an existing PDF: storing a first one would make Send & Print skip its own
+        # rendering, which flags the invoice as sent. The report already shows the KSeF QR codes.
+        if self.l10n_pl_edi_status == 'accepted' and self.invoice_pdf_report_id:
+            try:
+                self._l10n_pl_edi_store_pdf()
+            except Exception:  # noqa: BLE001
+                _logger.exception("Could not render the KSeF invoice visualization for %s", self.display_name)
+                self.message_post(body=self.env._("The KSeF invoice was accepted, but its PDF visualization could not be generated."))
         return {
             'type': 'ir.actions.client',
             'tag': 'reload',
         }
+
+    def _l10n_pl_edi_store_pdf(self):
+        self.ensure_one()
+        old_pdf = self.invoice_pdf_report_id
+        content = self.env['ir.actions.report'].with_company(self.company_id)._render_qweb_pdf(
+            'account.account_invoices', res_ids=self.ids,
+        )[0]
+        if old_pdf:
+            # Detach the old PDF like a reset to draft does, but leave the KSeF XML linked.
+            attachment_name, attachment_extension = os.path.splitext(old_pdf.name)
+            old_pdf.sudo().write({
+                'res_field': False,
+                'name': self.env._(
+                    '%(attachment_name)s (detached by %(user)s on %(date)s)%(attachment_extension)s',
+                    attachment_name=attachment_name,
+                    attachment_extension=attachment_extension,
+                    user=self.env.user.name,
+                    date=format_date(self.env, fields.Date.context_today(self)),
+                ),
+            })
+        new_pdf = self.env['ir.attachment'].sudo().create({
+            'name': self._get_invoice_report_filename(),
+            'raw': content,
+            'mimetype': 'application/pdf',
+            'res_model': self._name,
+            'res_id': self.id,
+            'res_field': 'invoice_pdf_report_file',
+        })
+        self.invalidate_recordset(fnames=['invoice_pdf_report_id', 'invoice_pdf_report_file'])
+        if old_pdf and self.message_main_attachment_id == old_pdf:
+            self.message_main_attachment_id = new_pdf
 
     def action_l10n_pl_edi_get_invoice_UPO(self):
         self.ensure_one()
@@ -408,11 +559,16 @@ class AccountMove(models.Model):
             'target': '_blank',
         }
 
+    def action_l10n_pl_edi_import_from_ksef(self):
+        self._l10n_pl_edi_download_bills_from_ksef()
+        return {
+            'type': 'ir.actions.client',
+            'tag': 'reload',
+        }
+
     def _cron_l10n_pl_edi_check_invoice_status(self):
         """get all moves that are in state sent run action_update_invoice_status on all of them"""
-        to_update_moves = self.env['account.move'].search([*self.env['account.move']._check_company_domain(self.env.company), ('l10n_pl_edi_status', '=', 'sent')])
-        for move in to_update_moves:
-            self.env['res.company']._with_locked_records(move)
+        for move in self.env['account.move'].search([('l10n_pl_edi_status', '=', 'sent')]):
             move.action_l10n_pl_edi_update_invoice_status()
 
     def button_draft(self):
@@ -465,6 +621,40 @@ class AccountMove(models.Model):
             "np I": "vz_impu",
         }
 
+        def get_tax_amount_from_p12(tax_name):
+            """ Derive the tax rate (as a percentage) from the KSeF P_12 code,
+                without relying on a specific tax record existing in the database.
+            """
+            if tax_name in ("0 KR", "0 WDT", "0 EX", "zw", "oo", "np I", "np II"):
+                return 0.0
+            with contextlib.suppress(ValueError):
+                return float(tax_name)
+
+        def get_tax_fallback(tax_name, fiscal_position):
+            tax_amount = get_tax_amount_from_p12(tax_name)
+            domain = [
+                ('type_tax_use', '=', 'purchase'),
+                ('amount_type', '=', 'percent'),
+                ('price_include', '=', False),
+                ('amount', '=', tax_amount),
+                *self.env['account.tax']._check_company_domain(self.env.company)
+            ]
+            matching_taxes = self.env['account.tax'].search(domain, order='sequence')
+            mapped_tax = None
+            if matching_taxes:
+                if fiscal_position:
+                    mapped_taxes = fiscal_position.map_tax(matching_taxes)
+                    mapped_tax = mapped_taxes[0] if mapped_taxes else matching_taxes[0]
+                else:
+                    mapped_tax = matching_taxes[0]
+            return mapped_tax
+
+        def get_tax(tax_name):
+            if xml_id := p12_to_tax_xml_id_map.get(tax_name):
+                if tax := self.env['account.chart.template'].ref(xml_id, raise_if_not_found=False):
+                    return tax
+                raise UserError(self.env._("Purchase tax corresponding to '%s' required for the KSeF import was not found in the system.", tax_name))
+
         def parse_fa3_bill_xml(xml_content):
             root = etree.fromstring(xml_content)
 
@@ -493,15 +683,15 @@ class AccountMove(models.Model):
                 if P_9A := get_value(line_node, '{*}P_9A'):
                     price_unit = float(P_9A)
                 elif P_9B := get_value(line_node, '{*}P_9B'):
-                    if xml_id := p12_to_tax_xml_id_map.get(tax_name):
-                        if tax := self.env['account.chart.template'].ref(xml_id, raise_if_not_found=False):
-                            price_unit = float(P_9B) * (1 - tax.amount / (100 + tax.amount))
-                        else:
-                            raise UserError(self.env._("Purchase tax corresponding to '%s' required for the KSeF import was not found in the system.", tax_name))
-                    else:
-                        raise UserError(self.env._("Tax corresponding to '%s' required to derive the net unit price from gross price during KSeF import was not found in the mapping.", tax_name))
+                    tax_amount = get_tax_amount_from_p12(tax_name)
+                    if tax_amount is None:
+                        raise UserError(self.env._("Tax corresponding to '%s' required to derive the net unit price from gross price during KSeF import could not be interpreted.", tax_name))
+                    price_unit = float(P_9B) * (1 - tax_amount / (100 + tax_amount))
                 else:
-                    raise UserError(self.env._("No net or gross unit price found in the FA (3) for the line with product '%s'.", name))
+                    price_unit = 0.0
+
+                if P_10 := get_value(line_node, '{*}P_10'):
+                    price_unit = float(Decimal(str(price_unit)) - Decimal(P_10))
 
                 lines.append(
                     {
@@ -546,7 +736,15 @@ class AccountMove(models.Model):
                     },
                 )
 
-            currency = self.env['res.currency'].search([('name', '=', data['currency_code'])], limit=1)
+            currency = self.env['res.currency'].with_context(active_test=False).search(
+                [('name', '=', data['currency_code'])], limit=1,
+            )
+            if not currency:
+                raise UserError(self.env._("Currency '%s' from the KSeF bill was not found.", data['currency_code']))
+            if not currency.active:
+                currency.sudo().active = True
+
+            fiscal_position = self.env['account.fiscal.position']._get_fiscal_position(partner)
 
             move_vals = {
                 'move_type': 'in_invoice',
@@ -560,12 +758,10 @@ class AccountMove(models.Model):
 
             for line in data['lines']:
 
-                tax_ids = []
-                if xml_id := p12_to_tax_xml_id_map.get(line['tax_name']):
-                    if tax := self.env['account.chart.template'].ref(xml_id, raise_if_not_found=False):
-                        tax_ids.append(Command.set(tax.ids))
-                    else:
-                        raise UserError(self.env._("Purchase tax corresponding to '%s' required for the KSeF import was not found in the system.", line['tax_name']))
+                tax_name = line['tax_name']
+                mapped_tax = get_tax(tax_name) or get_tax_fallback(tax_name, fiscal_position)
+                if not mapped_tax:
+                    raise UserError(self.env._("Purchase tax corresponding to '%s' required for the KSeF import was not found in the system.", line['tax_name']))
 
                 move_vals['invoice_line_ids'].append(
                     Command.create(
@@ -573,7 +769,7 @@ class AccountMove(models.Model):
                             'name': line['name'],
                             'quantity': line['quantity'],
                             'price_unit': line['price_unit'],
-                            'tax_ids': tax_ids,
+                            'tax_ids': [Command.set(mapped_tax.ids)],
                         }
                     )
                 )
@@ -591,93 +787,161 @@ class AccountMove(models.Model):
 
     @api.model
     def _l10n_pl_edi_download_bills_from_ksef(self):
-
-        def handle_download_bills_from_ksef_error(error):
-            if not (delay := error.get('retry_after')):
-                raise UserError(error.get('message'))
-
-            cron = self.env.ref('l10n_pl_edi.cron_l10n_pl_edi_ksef_download_bills')
-            cron._trigger(at=fields.Datetime.now() + relativedelta(seconds=delay))
-            return True
-
         service = KsefApiService(self.env.company)
+        blocking_error = self._fetch_bills_metadata(service)
+        to_process = self.search([
+            ('l10n_pl_edi_number', '!=', False),
+            ('move_type', '=', 'in_invoice'),
+            ('l10n_pl_edi_status', '=', 'fetch_ready'),
+            *self._check_company_domain(self.env.company),
+        ])
+        blocking_error = blocking_error or self._fetch_bills_data(service, to_process)
+        return blocking_error
+
+    def _handle_download_bills_from_ksef_error(self, error):
+        if not (delay := error.get('retry_after')):
+            raise UserError(error.get('message'))
+
+        cron = self.env.ref('l10n_pl_edi.cron_l10n_pl_edi_ksef_download_bills')
+        cron._trigger(at=fields.Datetime.now() + relativedelta(seconds=delay))
+        return True
+
+    def _fetch_bills_metadata(self, service):
 
         last_processed_move = self.search([
             ('l10n_pl_edi_number', '!=', False),
             ('move_type', '=', 'in_invoice'),
-            *self._check_company_domain(self.env.company)
+            ('invoice_date', '!=', False),
+            *self._check_company_domain(self.env.company),
         ], order='invoice_date DESC', limit=1)
 
         if last_processed_move:
             date_from = fields.Datetime.to_datetime(last_processed_move.invoice_date)
         else:
-            date_from = fields.Datetime.now() - relativedelta(months=1)
+            date_from = fields.Datetime.from_string("2026-01-31 00:00:00")  # The date it became mandatory
+
+        tomorrow = fields.Datetime.now() + relativedelta(days=1)
+        date_to = min(date_from + relativedelta(months=2), tomorrow)
 
         query = {
             'subjectType': 'Subject2',
             'dateRange': {
                 'from': date_from.isoformat(),
-                'to': fields.Datetime.now().isoformat(),
+                'to': date_to.isoformat(),
                 'dateType': 'Invoicing',
             },
         }
 
-        # Rate Limiting of get_invoice_by_ksef_number
-        #
-        #     req/s  |  req/m  |  req/h
-        #   -----------------------------
-        #       8    |    16   |    64
-        #
-        # Page size shouldn't be more than 64.
-
-        page_offset = 0
-        page_size = 64
-
-        has_more = True
-
-        invoice_numbers = []
         blocking_error = False
+        page_offset = 0
+        page_size = 200
+        has_more = True
+        invoice_numbers = OrderedSet()
 
         while has_more:
             response = service.query_invoice_metadata(query, page_size, page_offset)
             if response.get('error'):
-                blocking_error = handle_download_bills_from_ksef_error(response['error'])
+                blocking_error = self._handle_download_bills_from_ksef_error(response['error'])
                 break
-            invoice_numbers.extend(invoice['ksefNumber'] for invoice in response['invoices'])
-            has_more = response['hasMore']
-            page_offset += 1
+
+            invoice_numbers.update(invoice['ksefNumber'] for invoice in response['invoices'])
+            has_more = response['hasMore'] or date_to < tomorrow
+
+            if response['hasMore']:
+                page_offset += 1
+            elif date_to < tomorrow:
+                # Exhaust the current window before moving to the next one.
+                date_from = date_to
+                date_to = min(date_from + relativedelta(months=2), tomorrow)
+                query['dateRange']['from'] = date_from.isoformat()
+                query['dateRange']['to'] = date_to.isoformat()
+                page_offset = 0
 
         already_processed = set(self.env['account.move'].search([
-            ('l10n_pl_edi_number', 'in', invoice_numbers)
+            ('l10n_pl_edi_number', 'in', list(invoice_numbers)),
+            ('move_type', '=', 'in_invoice'),
+            *self._check_company_domain(self.env.company),
         ]).mapped('l10n_pl_edi_number'))
 
-        to_process = [invoice_nr for invoice_nr in invoice_numbers if invoice_nr not in already_processed]
+        if to_process := [invoice_nr for invoice_nr in invoice_numbers if invoice_nr not in already_processed]:
 
-        bills_to_create = {}
-
-        for invoice_nr in to_process:
-            response = service.get_invoice_by_ksef_number(invoice_nr)
-            if response.get('error'):
-                blocking_error = handle_download_bills_from_ksef_error(response['error'])
-                break
-            bill_data = self.l10n_pl_edi_get_ksef_bill_vals_from_xml(response['xml_content'])
-            bill_data['l10n_pl_edi_number'] = invoice_nr
-            bills_to_create[invoice_nr] = {
-                'vals': bill_data,
-                'xml_content': response['xml_content'],
-            }
-
-        created_moves = self.create([bill['vals'] for bill in bills_to_create.values()])
-
-        for created_move in created_moves:
-            self.env['ir.attachment'].sudo().create({
-                'description': self.env._('KSeF Fetched Invoice XML'),
-                'name': f"KSeF-{created_move.l10n_pl_edi_number.replace('/', '_')}.xml",
-                'type': 'binary',
-                'mimetype': 'application/xml',
-                'raw': bills_to_create[created_move.l10n_pl_edi_number]['xml_content'],
-                'res_id': created_move.id,
-                'res_model': created_move._name,
-            })
+            for move in self.create([
+                {
+                    'move_type': 'in_invoice',
+                    'l10n_pl_edi_number': invoice_nr,
+                    'l10n_pl_edi_status': 'fetch_ready',
+                } for invoice_nr in to_process
+            ]):
+                move.message_post(body=self.env._("Fetching Bill from KSeF ..."))
 
         return blocking_error
+
+    def _fetch_bills_data(self, service, bills_to_fetch):
+        for bill in bills_to_fetch:
+            invoice_nr = bill.l10n_pl_edi_number
+            response = service.get_invoice_by_ksef_number(invoice_nr)
+            try:
+                if response.get('error'):
+                    return self._handle_download_bills_from_ksef_error(response['error'])
+
+                bill_data = self.l10n_pl_edi_get_ksef_bill_vals_from_xml(response['xml_content'])
+                with mute_logger('odoo.sql_db'), self.env.cr.savepoint():
+                    bill.write({
+                        'l10n_pl_edi_status': 'fetched',
+                        'l10n_pl_edi_header': 'Fetched From KSeF',
+                        **bill_data
+                    })
+                    bill.message_post(body=self.env._("Bill Fetched Successfully from KSeF"))
+            except UserError as e:
+                bill.l10n_pl_edi_status = 'fetch_failed'
+                bill.message_post(body=self.env._("KSeF XML failed. Reason: %s", str(e)))
+            except Exception:  # noqa: BLE001
+                bill.l10n_pl_edi_status = 'fetch_failed'
+                bill.message_post(body=self.env._("KSeF XML failed. Something went wrong"))
+            finally:
+                if response.get('xml_content'):
+                    attachment = self.env['ir.attachment'].sudo().create({
+                        'description': self.env._('KSeF Fetched Invoice XML'),
+                        'name': f"KSeF-{bill.l10n_pl_edi_number.replace('/', '_')}.xml",
+                        'type': 'binary',
+                        'mimetype': 'application/xml',
+                        'raw': response['xml_content'],
+                        'res_id': bill.id,
+                        'res_model': bill._name,
+                        'res_field': 'l10n_pl_edi_attachment_file',
+                    })
+                    bill.invalidate_recordset(fnames=[
+                        'l10n_pl_edi_attachment_id',
+                        'l10n_pl_edi_attachment_file',
+                    ])
+                    bill.sudo().with_context(no_new_invoice=True).message_post(
+                        body=self.env._("The fetched KSeF XML has been attached."),
+                        attachment_ids=attachment.ids,
+                    )
+            if bill.l10n_pl_edi_status == 'fetched':
+                try:
+                    bill._l10n_pl_edi_store_pdf()
+                except Exception:  # noqa: BLE001
+                    _logger.exception("Could not render the KSeF bill visualization for %s", bill.display_name)
+                    bill.message_post(body=self.env._(
+                        "The KSeF XML was imported, but its PDF visualization could not be generated."
+                    ))
+
+    def _decode_fa3_ksef(self, invoice, file_data, new):
+        xml_content = file_data.get('content')
+        move_vals = self.l10n_pl_edi_get_ksef_bill_vals_from_xml(xml_content)
+
+        if move_vals:
+            invoice.write(move_vals)
+            return True
+
+        return False
+
+    def _get_edi_decoder(self, file_data, new=False):
+        if file_data.get('type') == 'xml' and file_data.get('xml_tree') is not None:
+            tree = file_data['xml_tree']
+            kod_node = tree.find('.//{*}KodFormularza')
+            if kod_node is not None and kod_node.get('kodSystemowy') == 'FA (3)':
+                return self._decode_fa3_ksef
+
+        return super()._get_edi_decoder(file_data, new=new)

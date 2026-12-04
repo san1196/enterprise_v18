@@ -1,26 +1,28 @@
 # Translation of Odoo Server.
 # This file contains the translation of the following modules:
-# 	* sale_commission
+# * sale_commission
 #
 # Translators:
 # brokemeister <work@maltejansen.de>, 2024
 # Wil Odoo, 2025
 # Felix Schubert <felix.schubert@go-erp.com>, 2025
 # Larissa Manderfeld, 2025
-#
+# Weblate <noreply-mt-weblate@weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-12-29 18:50+0000\n"
-"PO-Revision-Date: 2024-09-25 09:44+0000\n"
-"Last-Translator: Larissa Manderfeld, 2025\n"
-"Language-Team: German (https://app.transifex.com/odoo/teams/41243/de/)\n"
+"POT-Creation-Date: 2026-10-24 17:50+0000\n"
+"PO-Revision-Date: 2026-10-27 15:39+0000\n"
+"Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
+"Language-Team: German <https://translate.odoo.com/projects/odoo-18/"
+"sale_commission/de/>\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: sale_commission
 #. odoo-python
@@ -501,12 +503,6 @@ msgid "From"
 msgstr "Von"
 
 #. module: sale_commission
-#. odoo-python
-#: code:addons/sale_commission/model/commission_plan_user.py:0
-msgid "From must be before To"
-msgstr "„Von“ muss vor „bis“ sein"
-
-#. module: sale_commission
 #: model_terms:ir.ui.view,arch_db:sale_commission.sale_achievement_report_view_search
 #: model_terms:ir.ui.view,arch_db:sale_commission.sale_commission_plan_target_forecast_view_search
 #: model_terms:ir.ui.view,arch_db:sale_commission.sale_commission_plan_view_search
@@ -908,10 +904,25 @@ msgstr "Ziele"
 
 #. module: sale_commission
 #. odoo-python
+#: code:addons/sale_commission/model/commission_plan_user.py:0
+msgid "The assignment start date must be before the end date"
+msgstr "Das Startdatum der Zuweisung muss vor dem Enddatum liegen"
+
+#. module: sale_commission
+#. odoo-python
 #: code:addons/sale_commission/model/commission_plan.py:0
 msgid "The plan should have at least one target with an achievement rate of 0%"
 msgstr ""
 "Der Plan sollte mindestens ein Ziel mit einer Erfolgsquote von 0 % haben."
+
+#. module: sale_commission
+#. odoo-python
+#: code:addons/sale_commission/model/commission_plan_user.py:0
+msgid ""
+"The sales person's assignment must be within the commission plan period."
+msgstr ""
+"Die Zuweisung des Vertriebsmitarbeiters muss innerhalb der Dauer des "
+"Provisionsplans liegen."
 
 #. module: sale_commission
 #. odoo-python
@@ -1011,8 +1022,9 @@ msgstr "Der Benutzerzeitraum darf nicht nach dem Plan enden."
 #. module: sale_commission
 #. odoo-python
 #: code:addons/sale_commission/model/commission_plan_user.py:0
-msgid "User period cannot start before the plan."
-msgstr "Der Benutzerzeitraum darf nicht vor dem Plan starten."
+msgid "User period cannot start after the plan."
+msgstr ""
+"Der Zeitraum des Benutzers darf nicht nach Ablauf des Abonnements beginnen."
 
 #. module: sale_commission
 #: model:ir.model.fields,field_description:sale_commission.field_sale_commission_plan__website_message_ids
@@ -1056,3 +1068,9 @@ msgstr "d. h. Provisionsplan 2025"
 #: model_terms:ir.ui.view,arch_db:sale_commission.sale_commission_plan_view_form
 msgid "per"
 msgstr "pro"
+
+#~ msgid "From must be before To"
+#~ msgstr "„Von“ muss vor „bis“ sein"
+
+#~ msgid "User period cannot start before the plan."
+#~ msgstr "Der Benutzerzeitraum darf nicht vor dem Plan starten."

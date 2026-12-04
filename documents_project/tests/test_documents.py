@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 
 import base64
+from unittest.mock import patch
 
 from odoo.exceptions import UserError
 from odoo.tests.common import users
@@ -145,6 +146,32 @@ class TestDocumentsBridgeProject(TestProjectCommon, TransactionCaseDocuments):
         projects.invalidate_recordset()
         self.assertEqual(self.project_pigs.document_count, 2, "The documents linked to the tasks of the project should be taken into account.")
 
+    def test_change_visibility_with_many_task_documents(self):
+        """Project access changes must propagate across batches in both directions."""
+        document_count = 5
+        project = self.project_pigs
+        documents = self.env['documents.document'].create([
+            {
+                'name': f'large-project-document-{index}',
+                'type': 'url',
+                'url': 'https://example.com',
+                'folder_id': project.documents_folder_id.id,
+                'res_model': 'project.task',
+                'res_id': self.task_1.id,
+                'access_internal': 'none',
+            }
+            for index in range(document_count)
+        ])
+        with patch('odoo.addons.documents.models.documents_document.ACCESS_UPDATE_BATCH_SIZE', 2):
+            project.privacy_visibility = 'employees'
+        self.assertEqual(len(project.document_ids), document_count)
+        self.assertEqual(project.documents_folder_id.access_internal, 'edit')
+        self.assertTrue(all(access == 'edit' for access in documents.mapped('access_internal')))
+        with patch('odoo.addons.documents.models.documents_document.ACCESS_UPDATE_BATCH_SIZE', 2):
+            project.privacy_visibility = 'followers'
+        self.assertEqual(project.documents_folder_id.access_internal, 'none')
+        self.assertTrue(all(access == 'none' for access in documents.mapped('access_internal')))
+
     def test_project_document_search(self):
         # 1. Linking documents to projects/tasks
         documents_linked_to_task = self.env['documents.document'].search([('res_model', '=', 'project.task')])
@@ -255,6 +282,29 @@ class TestDocumentsBridgeProject(TestProjectCommon, TransactionCaseDocuments):
         self.assertTrue(project.documents_folder_id, "The project should keep its workspace when disabling the feature")
         project.use_documents = True
         self.assertEqual(documents_folder, project.documents_folder_id, "No workspace should be created when enablind the documents feature if the project already has a workspace")
+
+    def test_change_visibility_updates_document_access(self):
+        """Changing project visibility updates document access when its folder
+        contains a shortcut."""
+        folder = self.project_pigs.documents_folder_id
+        document = self.env['documents.document'].create({
+            'datas': TEXT,
+            'name': 'in_folder.txt',
+            'mimetype': 'text/plain',
+            'folder_id': folder.id,
+        })
+        shortcut = self.document_txt_2.action_create_shortcut(location_folder_id=folder.id)
+        self.assertEqual(shortcut.folder_id, folder)
+        self.assertEqual(folder.access_internal, 'edit')
+        self.assertEqual(document.access_internal, 'edit')
+        self.assertEqual(shortcut.access_internal, 'view')
+        self.assertEqual(self.document_txt_2.access_internal, 'view')
+
+        self.project_pigs.privacy_visibility = 'followers'
+        self.assertEqual(folder.access_internal, 'none')
+        self.assertEqual(document.access_internal, 'none')
+        self.assertEqual(shortcut.access_internal, 'view')
+        self.assertEqual(self.document_txt_2.access_internal, 'view')
 
     def test_project_task_access_document(self):
         """

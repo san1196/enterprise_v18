@@ -15,7 +15,7 @@ export const DocumentsModelMixin = (component) =>
             this.initialLimit = 40;
 
             if (!this.defaultOrderBy?.length) {
-                this.defaultOrderBy = [{ name: "create_date", asc: false }];
+                this.defaultOrderBy = [{ name: "create_date", asc: false }, {name: "id", asc: false}];
             }
         }
 
@@ -27,7 +27,14 @@ export const DocumentsModelMixin = (component) =>
          * Also load the total file size
          * @override
          */
-        async load() {
+        async load(params = {}) {
+            // Empty order means "keep the previous order" for the web model
+            // If we don't have an order when we had one before, clear value set for Recent / Trash
+            const hasSearchOrderBy = !!params.orderBy?.length;
+            if (this.hadSearchOrderBy && !hasSearchOrderBy) {
+                params.orderBy = this.defaultOrderBy;
+            }
+            this.hadSearchOrderBy = hasSearchOrderBy;
             const selection = this.root?.selection;
             if (!this.originalSelection && selection && selection.length > 0) {
                 this.originalSelection = selection.map((rec) => rec.resId);

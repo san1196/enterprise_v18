@@ -14,8 +14,8 @@ msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-02-16 16:38+0000\n"
-"PO-Revision-Date: 2026-04-24 07:53+0000\n"
-"Last-Translator: ERPGo Odoo <erpgo.odoo@gmail.com>\n"
+"PO-Revision-Date: 2026-10-20 16:45+0000\n"
+"Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Azerbaijani <https://translate.odoo.com/projects/odoo-18/base/"
 "az/>\n"
 "Language: az\n"
@@ -23,7 +23,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.17\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_l10n_at_reports
@@ -2166,8 +2166,8 @@ msgstr ""
 "mühasibat modulunun uyğunluğunu və uyğunsuzluğunu əl ilə yoxlaya "
 "bilərsiniz.\n"
 "\n"
-"Siz Uyğunluq Testi yaratmaq üçün sorğu yaza bilərsiniz və Hesabatlıq menyusu "
-"-> Mühasibatlıq Testləri  \n"
+"Siz Uyğunluq Testi yaratmaq üçün sorğu yaza bilərsiniz və Hesabatlıq "
+"menyusu -> Mühasibatlıq Testləri  \n"
 "vasitəsilə əldə edilə bilən PDF formatında test nəticəsini əldə "
 "edəcəksiniz,  \n"
 "sonra testi seçin və yuxarı kolontituldakı Print düyməsini sıxaraq hesabatı "
@@ -7342,7 +7342,8 @@ msgstr ""
 "Bu əlavə şəxsi satış (B2C) ilə bağlı məlumatların dəyişməzliyi, "
 "təhlükəsizliyi, saxlanması və arxivləşdirilməsi ilə bağlı müəyyən meyarlar "
 "təyin edən Fransız CGI art 286, I. 3oc bis texniki tələblərinə uyğun gəlir.\n"
-"-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n"
+"-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------"
+"\n"
 "\n"
 "Fərdi şəxslərə satmaq üçün Satış Nöqtəsi tətbiqindən istifadə edirsinizsə "
 "quraşdırın.\n"
@@ -8622,8 +8623,8 @@ msgstr ""
 "Bu modul sizə Alqı-satqı müqavilənizi idarə etməkdə kömək edir. \n"
 "===========================================================\n"
 "\n"
-"Tender sorğularının idarə edilməsi və ümumi sifarişlər.  Tender "
-"təklifləri, \n"
+"Tender sorğularının idarə edilməsi və ümumi sifarişlər.  Tender təklifləri, "
+"\n"
 "müxtəlif təchizatçılardan rəqib təkliflər almaq və ən yaxşısını seçmək üçün "
 "istifadə olunur. Ümumi sifarişlər,\n"
 " əvvəlcədən təyin olunmuş qiymətdən faydalanmaq üçün təchizatçılarla "
@@ -9606,8 +9607,8 @@ msgid ""
 msgstr ""
 "\n"
 "Bu modul Odoo-nun əsas sertifikatlaşdırma axınını sınaqdan keçirəcəkdir.\n"
-"Bu, elektron təhsil, sorğu və elektron kommersiya üçün əlavələr "
-"quraşdıracaq \n"
+"Bu, elektron təhsil, sorğu və elektron kommersiya üçün əlavələr quraşdıracaq "
+"\n"
 "və alış, sertifikatlaşdırma, uğursuz və uğurlu əməliyyat daxil olmaqla tam "
 "sertifikatlaşdırma axını edəcək.\n"
 
@@ -9682,8 +9683,8 @@ msgid ""
 "Time off documents will be automatically integrated to the Document app.\n"
 msgstr ""
 "\n"
-"Vaxtı bitmiş sənədlər avtomatik olaraq Sənəd əlavəsinə inteqrasiya "
-"olunacaq. \n"
+"Vaxtı bitmiş sənədlər avtomatik olaraq Sənəd əlavəsinə inteqrasiya olunacaq. "
+"\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_product_expiry
@@ -10679,8 +10680,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:base.view_server_action_form
 msgid ""
 "<code>record</code>: record on which the action is triggered; may be be void"
-msgstr ""
-"<code>record</code>: Hərəkətin aktiv edildiyi qeyd; etibarsız ola bilər"
+msgstr "<code>record</code>: Hərəkətin aktiv edildiyi qeyd; etibarsız ola bilər"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_server_action_form
@@ -10874,8 +10874,8 @@ msgstr ""
 "<span colspan=\"2\">Saat 00-&gt;24: %(h24)s</span>\n"
 "                                <span colspan=\"2\">Saat 00-&gt;12: %(h12)s</"
 "span>\n"
-"                                <span colspan=\"2\">Dəqiqə: %(dəq)lər</"
-"span>\n"
+"                                <span colspan=\"2\">Dəqiqə: %(dəq)lər</span>"
+"\n"
 "                                <span colspan=\"2\">Saniyə: %(san)lər</span>"
 
 #. module: base
@@ -11357,8 +11357,7 @@ msgstr ""
 #. module: base
 #: model:ir.module.module,description:base.module_test_inherits
 msgid "A module to verify the inheritance using _inherits."
-msgstr ""
-"_inherits istifadə edərək miraslıq mexanizmini təsdiq etmək üçün modul."
+msgstr "_inherits istifadə edərək miraslıq mexanizmini təsdiq etmək üçün modul."
 
 #. module: base
 #: model:ir.module.module,description:base.module_test_inherit
@@ -11534,7 +11533,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:base.field_res_users__api_key_ids
 #: model_terms:ir.ui.view,arch_db:base.view_users_form_simple_modif
 msgid "API Keys"
-msgstr ""
+msgstr "API Açarları"
 
 #. module: base
 #: model:ir.actions.act_window,name:base.action_apikeys_admin
@@ -11547,6 +11546,9 @@ msgid ""
 "API Keys are used to connect to Odoo from external tools without the need "
 "for a password or Two-factor Authentication."
 msgstr ""
+"API açarları (API Keys) parol və ya iki mərhələli autentifikasiyadan (2FA) "
+"istifadə etmədən xarici alətlər və tətbiqlər vasitəsilə Odoo sisteminə "
+"qoşulmaq üçün istifadə olunur."
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_res_groups__api_key_duration
@@ -12538,8 +12540,8 @@ msgstr ""
 "\n"
 "Odoo LDAP-da parol dəyişikliklərini idarə etmir, buna görə hər hansı bir "
 "parol dəyişikliyi birbaşa \n"
-"LDAP qovluğundakı digər vasitələrlə aparılmalıdır (LDAP istifadəçiləri "
-"üçün).\n"
+"LDAP qovluğundakı digər vasitələrlə aparılmalıdır (LDAP istifadəçiləri üçün)"
+".\n"
 "\n"
 "Verilənlər bazasında yerli Odoo istifadəçilərinin \n"
 "LDAP tərəfindən təsdiqlənmiş istifadəçilərlə birlikdə olması da mümkündür "
@@ -15375,12 +15377,12 @@ msgstr "Avtomatlaşdırma"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_base_automation
 msgid "Automation Rules"
-msgstr ""
+msgstr "Avtomatlaşdırma qaydaları"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_base_automation_hr_contract
 msgid "Automation Rules based on Employee Contracts"
-msgstr ""
+msgstr "İşçi müqavilələrinə əsaslanan avtomatlaşdırma qaydaları"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_automobile
@@ -16541,8 +16543,7 @@ msgstr ""
 #: model:ir.module.module,description:base.module_website_helpdesk
 #: model:ir.module.module,summary:base.module_website_helpdesk
 msgid "Bridge module for helpdesk modules using the website."
-msgstr ""
-"Veb saytdan istifadə edərək dəstək xidməti modulları üçün körpü modulu."
+msgstr "Veb saytdan istifadə edərək dəstək xidməti modulları üçün körpü modulu."
 
 #. module: base
 #: model:ir.module.module,summary:base.module_project_enterprise
@@ -19281,7 +19282,7 @@ msgstr ""
 #. module: base
 #: model:ir.module.category,name:base.module_category_productivity_dashboard
 msgid "Dashboard"
-msgstr "Məlumat Paneli"
+msgstr "İdarə paneli"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_board
@@ -20397,7 +20398,7 @@ msgstr "Gözəl marker şriftini göstərməyin"
 #: model:ir.model.fields.selection,name:base.selection__ir_actions_todo__state__done
 #: model:ir.model.fields.selection,name:base.selection__res_users_deletion__state__done
 msgid "Done"
-msgstr "Hazırdır"
+msgstr "İcra edildi"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.form_res_users_key_show
@@ -23137,7 +23138,7 @@ msgstr ""
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_fr_hr_payroll
 msgid "French Payroll"
-msgstr "Əmək Haqqı (Fransa)"
+msgstr "Əməkhaqqı (Fransa)"
 
 #. module: base
 #: model:res.country,name:base.pf
@@ -23335,7 +23336,7 @@ msgstr ""
 #. module: base
 #: model:ir.module.module,summary:base.module_hr_holidays_gantt
 msgid "Gantt view for Time Off Dashboard"
-msgstr "Nəzarət Panelinin Qeyri-iş Saatı üçün Gant görünüşü"
+msgstr "İdarə panelinin Qeyri-iş Saatı üçün Gant görünüşü"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_gardening
@@ -23494,7 +23495,7 @@ msgstr ""
 #. module: base
 #: model:ir.module.module,summary:base.module_website_sale_dashboard
 msgid "Get a new dashboard view in the Website App"
-msgstr "Veb-Sayt Proqramında nəzarət paneli görünüşünü əldə edin"
+msgstr "Veb-Sayt Proqramında idarə paneli görünüşünü əldə edin"
 
 #. module: base
 #: model:ir.module.module,summary:base.module_social_demo
@@ -24689,8 +24690,8 @@ msgid ""
 "log at DEBUG level (this is very verbose and may include confidential info!)"
 msgstr ""
 "Aktiv edilibsə, SMTP sessiyalarının tam çıxışı server jurnalına SAZLAMA "
-"səviyyəsində yazılacaq "
-"(məlumatlar çoxdur və burada məxfi məlumatlar da mövcud ola bilər!)"
+"səviyyəsində yazılacaq (məlumatlar çoxdur və burada məxfi məlumatlar da "
+"mövcud ola bilər!)"
 
 #. module: base
 #: model:ir.model.fields,help:base.field_ir_actions_report__attachment_use
@@ -25989,7 +25990,7 @@ msgstr ""
 #: model:ir.module.module,shortdesc:base.module_account
 #: model:ir.module.module,shortdesc:base.module_account_accountant
 msgid "Invoicing"
-msgstr "Hesab-faktura göndərilməsi"
+msgstr "Fakturalaşdırma"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_hw_posbox_homepage
@@ -32660,7 +32661,7 @@ msgstr "Veb saytla ödəniş inteqrasiyası"
 #: model:ir.module.category,name:base.module_category_human_resources_payroll
 #: model:ir.module.module,shortdesc:base.module_hr_payroll
 msgid "Payroll"
-msgstr "Əmək Haqqı"
+msgstr "Əməkhaqqı"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_hr_payroll_attendance
@@ -32680,12 +32681,12 @@ msgstr ""
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_hr_payroll_account
 msgid "Payroll Accounting"
-msgstr "Əmək Haqqı Uçotu"
+msgstr "Əməkhaqqı Uçotu"
 
 #. module: base
 #: model:ir.module.category,name:base.module_category_payroll_localization
 msgid "Payroll Localization"
-msgstr "Əmək Haqqı Lokalizasiya "
+msgstr "Əməkhaqqı Lokalizasiya "
 
 #. module: base
 #: model:res.currency,currency_subunit_label:base.FKP
@@ -34840,7 +34841,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:base.res_device_view_kanban
 #: model_terms:ir.ui.view,arch_db:base.res_device_view_tree
 msgid "Revoke"
-msgstr ""
+msgstr "Ləğv edin"
 
 #. module: base
 #: model:ir.model.fields,field_description:base.field_res_device__revoked
@@ -35286,7 +35287,7 @@ msgstr ""
 #: model:ir.module.module,summary:base.module_l10n_be_hr_contract_salary
 #: model:ir.module.module,summary:base.module_l10n_be_hr_contract_salary_mobility_budget
 msgid "Salary Package Configurator"
-msgstr "Əmək haqqı Paketi Konfiquratoru"
+msgstr "Əməkhaqqı Paketi Konfiquratoru"
 
 #. module: base
 #: model:ir.module.category,name:base.module_category_accounting_localizations_sale
@@ -35678,8 +35679,7 @@ msgstr "Tədbir idarə edilməsində SMS-i planlaşdırın"
 #. module: base
 #: model:ir.module.module,summary:base.module_mrp_maintenance
 msgid "Schedule and manage maintenance on machine and tools."
-msgstr ""
-"Maşın və alətlərdə texniki xidmətin planlaşdırılması və idarə edilməsi."
+msgstr "Maşın və alətlərdə texniki xidmətin planlaşdırılması və idarə edilməsi."
 
 #. module: base
 #: model:ir.module.module,summary:base.module_industry_fsm_sale
@@ -38515,8 +38515,8 @@ msgstr ""
 "                                                sahəsindəki dəyəri "
 "hesablamaq üçün Python kodudur. Sahənin dəyəri hər bir qeydə lüğətə bənzər "
 "bir tapşırıqla \n"
-"                                                birlikdə hər qeyd ilə "
-"təyin \n"
+"                                                birlikdə hər qeyd ilə təyin "
+"\n"
 "                                                edilməlidir."
 
 #. module: base
@@ -38555,8 +38555,8 @@ msgstr ""
 "Digər əlaqəli sahələr vasitəsilə \n"
 "                                                əldə edilə bilən sahələrə də "
 "müraciət edə bilərsiniz, məsələn \n"
-"                                                <code>partner_id.company_id.name</"
-"code>."
+"                                                <code>"
+"partner_id.company_id.name</code>."
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_model_fields_form
@@ -39194,8 +39194,8 @@ msgid ""
 "to (soft) reset a broken view."
 msgstr ""
 "Bu sahə `arch_db` ona qeyd edilməzdən öncə yaddaşda saxlayacaq.\n"
-"                                                                         İşləməyən "
-"görüntünün (qismən) sıfırlanması üçün faydalıdır."
+"                                                                         "
+"İşləməyən görüntünün (qismən) sıfırlanması üçün faydalıdır."
 
 #. module: base
 #. odoo-python
@@ -39310,8 +39310,8 @@ msgstr ""
 "Bu, Odoo'da Norveç üçün hesab planını idarə etmək üçün nəzərdə tutulan "
 "moduldur.\n"
 "\n"
-"Odoo 9 üçün Bringsvor Consulting AS tərəfindən yenilənib "
-"<www.bringsvor.com>\n"
+"Odoo 9 üçün Bringsvor Consulting AS tərəfindən yenilənib <www.bringsvor.com>"
+"\n"
 
 #. module: base
 #: model:ir.module.module,summary:base.module_l10n_ph
@@ -41041,8 +41041,7 @@ msgstr "Sistemə daxil olmaq üçün istifadə olundu"
 #. module: base
 #: model:ir.model.fields,help:base.field_res_company__sequence
 msgid "Used to order Companies in the company switcher"
-msgstr ""
-"Şirkət dəyişdiricisindəki şirkətləri sifariş etmək üçün istifadə olunur"
+msgstr "Şirkət dəyişdiricisindəki şirkətləri sifariş etmək üçün istifadə olunur"
 
 #. module: base
 #: model:ir.model.fields,help:base.field_base_language_install__first_lang_id
@@ -41848,7 +41847,7 @@ msgstr ""
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_website_sale_dashboard
 msgid "Website Sales Dashboard"
-msgstr "Veb sayt Satış Nəzarət Paneli"
+msgstr "Veb sayt Satış İdarə paneli"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_website_helpdesk_slides_forum
@@ -42564,8 +42563,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/base/wizard/base_partner_merge.py:0
 msgid "You cannot merge a contact with one of his parent."
-msgstr ""
-"Siz kontaktı onun əsas elementlərindən biri ilə birləşdirə bilməzsiniz."
+msgstr "Siz kontaktı onun əsas elementlərindən biri ilə birləşdirə bilməzsiniz."
 
 #. module: base
 #. odoo-python

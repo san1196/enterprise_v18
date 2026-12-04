@@ -14,7 +14,7 @@ from werkzeug.urls import url_encode, url_join
 from odoo import api, fields, models, _, Command
 from odoo.exceptions import ValidationError
 from odoo.osv import expression
-from odoo.tools import float_compare, frozendict
+from odoo.tools import SQL, float_compare, frozendict
 from odoo.tools.misc import babel_locale_parse, get_lang
 from odoo.addons.base.models.res_partner import _tz_get
 
@@ -1030,6 +1030,38 @@ class AppointmentType(models.Model):
             'user_id': staff_user.id if self.schedule_based_on == 'users' else self.create_uid.id,
         }
 
+    @api.model
+    def _lock_for_booking(self, records):
+        """ Prevent concurrent bookings of the given staff users or resources.
+
+        A booking only inserts rows and nothing in the database enforces
+        capacities. Due to "repeatable read" transaction isolation, two
+        transactions can both assume a resource is available and book it
+        without error.
+
+        Booking a resource is treated as a write on it: its write_date is
+        updated, so that among concurrent transactions booking it, all but one
+        fail with a concurrency error. They are retried (by the framework for a
+        request, on its next run for a cron), and the retry sees the booking
+        that went through and refuses the slot.
+
+        As such a transaction is bound to fail anyway, the lock is taken with
+        NOWAIT, so that it fails at once instead of waiting for the lock.
+
+        :param records: <res.users> or <appointment.resource> to book
+        """
+        if not records:
+            return
+        self.env.cr.execute(SQL(
+            """
+            UPDATE %(table)s
+               SET write_date = write_date
+             WHERE id IN (SELECT id FROM %(table)s WHERE id IN %(ids)s FOR NO KEY UPDATE NOWAIT)
+            """,
+            table=SQL.identifier(records._table),
+            ids=tuple(records.ids),
+        ))
+
     # --------------------------------------
     # Staff Users - Slots Availability
     # --------------------------------------
@@ -1352,7 +1384,7 @@ class AppointmentType(models.Model):
 
         resources_booking_lines = booking_lines.grouped('appointment_resource_id')
         resources_remaining_capacity = {
-            resource: resource.capacity - sum(booking_line.capacity_used for booking_line in resources_booking_lines.get(resource, []))
+            resource: max(0, resource.capacity - sum(booking_line.capacity_used for booking_line in resources_booking_lines.get(resource, [])))
             for resource in all_resources
         }
         resources_remaining_capacity.update(total_remaining_capacity=sum(resources_remaining_capacity.values()))
@@ -1383,18 +1415,13 @@ class AppointmentType(models.Model):
         capacity_needed = asked_capacity - first_resource_selected_capacity
         if capacity_needed > 0:
             # Get the best resources combination based on the capacity we need and the resources available.
-            resource_possible_combinations = available_resources._get_filtered_possible_capacity_combinations(
+            resource_possible_combinations = available_resources._get_best_combination_per_capacity(
                 asked_capacity,
                 capacity_info,
             )
             if not resource_possible_combinations:
                 return self.env['appointment.resource']
-            if asked_capacity <= first_resource_selected_capacity_info['total_remaining_capacity'] - first_resource_selected_capacity:
-                r_ids = first_resource_selected.ids + first_resource_selected.linked_resource_ids.ids
-                resource_possible_combinations = list(filter(lambda cap: any(r_id in r_ids for r_id in cap[0]), resource_possible_combinations))
-            resources_combinations_exact_capacity = list(filter(lambda cap: cap[1] == asked_capacity, resource_possible_combinations))
-            resources_combination_selected = resources_combinations_exact_capacity[0] if resources_combinations_exact_capacity else resource_possible_combinations[0]
-            return available_resources.filtered(lambda resource: resource.id in resources_combination_selected[0])
+            return available_resources.filtered(lambda resource: resource.id in resource_possible_combinations[0][0])
 
         if self.assign_method == 'time_resource':
             return available_resources

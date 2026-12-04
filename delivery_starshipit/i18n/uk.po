@@ -10,9 +10,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-02-05 18:46+0000\n"
-"PO-Revision-Date: 2026-02-27 05:17+0000\n"
-"Last-Translator: Alina Lisnenko <alina.lisnenko@erp.co.ua>\n"
+"POT-Creation-Date: 2026-10-24 17:45+0000\n"
+"PO-Revision-Date: 2026-10-27 15:38+0000\n"
+"Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Ukrainian <https://translate.odoo.com/projects/odoo-18/"
 "delivery_starshipit/uk/>\n"
 "Language: uk\n"
@@ -20,11 +20,10 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=4; plural=(n % 1 == 0 && n % 10 == 1 && n % 100 != 11 "
-"? 0 : n % 1 == 0 && n % 10 >= 2 && n % 10 <= 4 && "
-"(n % 100 < 12 || n % 100 > 14) ? 1 : n % 1 == 0 && "
-"(n % 10 ==0 || (n % 10 >=5 && n % 10 <=9) || (n % 100 >=11 && n % 100 <=14 ))"
-" ? 2: 3);\n"
-"X-Generator: Weblate 5.14.3\n"
+"? 0 : n % 1 == 0 && n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > "
+"14) ? 1 : n % 1 == 0 && (n % 10 ==0 || (n % 10 >=5 && n % 10 <=9) || (n % "
+"100 >=11 && n % 100 <=14 )) ? 2: 3);\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #. module: delivery_starshipit
 #. odoo-python
@@ -63,8 +62,8 @@ msgid ""
 "when printing labels."
 msgstr ""
 "<i class=\"fa fa-exclamation-triangle\"/> В <b>тестовому середовищі</b>, "
-"ваші доставки автоматично <b>архівуються</b> після створення етикетки. <br/>"
-"\n"
+"ваші доставки автоматично <b>архівуються</b> після створення етикетки. <br/"
+">\n"
 "                        Зауважте, що за створення етикеток усе ще може "
 "стягуватися плата, а деякі перевізники можуть автоматично підтверджувати "
 "відправлення під час друку етикеток."
@@ -81,7 +80,8 @@ msgstr ""
 #. module: delivery_starshipit
 #: model_terms:ir.ui.view,arch_db:delivery_starshipit.choose_delivery_carrier_view_form
 msgid "<i class=\"oi oi-arrow-right me-1\"/>Get more delivery methods"
-msgstr "<i class=\"oi oi-arrow-right me-1\"/>Отримайте більше способів доставки"
+msgstr ""
+"<i class=\"oi oi-arrow-right me-1\"/>Отримайте більше способів доставки"
 
 #. module: delivery_starshipit
 #. odoo-python
@@ -169,8 +169,8 @@ msgstr "Назва для відображення"
 msgid ""
 "Error: %(file_name)s file could not be obtained for order %(order_name)s."
 msgstr ""
-"Помилка: %(file_name)s файл не вдалося отримати для замовлення %(order_name)"
-"s."
+"Помилка: %(file_name)s файл не вдалося отримати для замовлення %"
+"(order_name)s."
 
 #. module: delivery_starshipit
 #. odoo-python
@@ -450,8 +450,8 @@ msgid ""
 "price (%(final_carrier_price)s) from transfer %(picking_name)s."
 msgstr ""
 "Starshipit: Вартість доставки переоцінено за замовленням на продаж на основі "
-"оновленої точної ціни(%(final_carrier_price)s) з переміщення %(picking_name)"
-"s."
+"оновленої точної ціни(%(final_carrier_price)s) з переміщення %"
+"(picking_name)s."
 
 #. module: delivery_starshipit
 #. odoo-python
@@ -499,6 +499,17 @@ msgid "The Shipping Cost is being fetched in the background."
 msgstr "Вартість доставки визначається у фоновому режимі."
 
 #. module: delivery_starshipit
+#. odoo-python
+#: code:addons/delivery_starshipit/models/delivery_carrier.py:0
+msgid ""
+"The address of your company/warehouse is incomplete or wrong (Missing "
+"field(s):  \n"
+" %s)"
+msgstr ""
+"Адреса вашої компанії/складу неповна або неправильна (відсутнє поле(я):  \n"
+" %s)"
+
+#. module: delivery_starshipit
 #: model:ir.model.fields,help:delivery_starshipit.field_delivery_carrier__starshipit_carrier_code
 msgid ""
 "The carrier on starshipit used by this carrier. The service code belongs to "
@@ -537,6 +548,16 @@ msgstr ""
 "Послідовність пікінгу %(picking_name)s занадто довга для Starshipit. Будь "
 "ласка, оновіть свою послідовність пікінгу, щоб використовувати щонайбільше "
 "50 символів."
+
+#. module: delivery_starshipit
+#. odoo-python
+#: code:addons/delivery_starshipit/models/delivery_carrier.py:0
+msgid ""
+"The recipient address is incomplete or wrong (Missing field(s):  \n"
+" %s)"
+msgstr ""
+"Адреса одержувача неповна або неправильна (відсутнє поле(я):  \n"
+" %s)"
 
 #. module: delivery_starshipit
 #. odoo-python

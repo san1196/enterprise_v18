@@ -10,5 +10,6 @@
     'depends': ['project_sale_subscription', 'sale_timesheet'],
     'installable': True,
     'auto_install': True,
+    'data': ['views/sale_subscription_portal_timesheet_templates.xml'],
     'license': 'OEEL-1',
 }

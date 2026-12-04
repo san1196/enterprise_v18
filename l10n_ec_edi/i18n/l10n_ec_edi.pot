@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-10 19:07+0000\n"
-"PO-Revision-Date: 2026-04-10 19:07+0000\n"
+"POT-Creation-Date: 2026-10-24 18:03+0000\n"
+"PO-Revision-Date: 2026-10-24 18:03+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -1135,6 +1135,13 @@ msgid "RIMPE taxpayer - Popular Business"
 msgstr ""
 
 #. module: l10n_ec_edi
+#: model:ir.model.fields,help:l10n_ec_edi.field_res_config_settings__l10n_ec_edi_provider_vat
+msgid ""
+"RUC of the provider of the billing software, reported on electronic "
+"documents and their RIDE"
+msgstr ""
+
+#. module: l10n_ec_edi
 #: model_terms:ir.ui.view,arch_db:l10n_ec_edi.report_invoice_document
 #: model_terms:ir.ui.view,arch_db:l10n_ec_edi.report_invoice_header
 #: model_terms:ir.ui.view,arch_db:l10n_ec_edi.report_withhold_document
@@ -1263,6 +1270,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_ec_edi.field_account_bank_statement_line__l10n_show_ec_authorization
 #: model:ir.model.fields,field_description:l10n_ec_edi.field_account_move__l10n_show_ec_authorization
 msgid "Show Authorization"
+msgstr ""
+
+#. module: l10n_ec_edi
+#: model:ir.model.fields,field_description:l10n_ec_edi.field_res_config_settings__l10n_ec_edi_provider_vat
+msgid "Software Provider RUC"
 msgstr ""
 
 #. module: l10n_ec_edi

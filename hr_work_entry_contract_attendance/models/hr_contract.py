@@ -46,7 +46,7 @@ class HrContract(models.Model):
             check_in_tz = attendance.check_in.astimezone(tz)
             check_out_tz = attendance.check_out.astimezone(tz)
             if attendance.overtime_status == 'refused':
-                check_out_tz -= timedelta(hours=attendance.validated_overtime_hours)
+                check_out_tz -= timedelta(hours=attendance.overtime_hours)
             if attendance.employee_id.resource_calendar_id and not attendance.employee_id.resource_calendar_id.flexible_hours:
                 lunch_intervals = attendance.employee_id._employee_attendance_intervals(check_in_tz, check_out_tz, lunch=True)
                 leaves = emp_cal._leave_intervals_batch(check_in_tz, check_out_tz, None)[False] if emp_cal else WorkIntervals([])

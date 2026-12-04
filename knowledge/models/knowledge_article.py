@@ -19,6 +19,8 @@ from odoo.tools import get_lang, is_html_empty, OrderedSet
 from odoo.tools.translate import html_translate
 from odoo.tools.sql import create_index, make_index_name, SQL
 
+from .knowledge_article_member import SELF_MEMBER_CREATE_SENTINEL
+
 ARTICLE_PERMISSION_LEVEL = {'none': 0, 'read': 1, 'write': 2}
 
 
@@ -671,7 +673,7 @@ class Article(models.Model):
             [('user_id', '=', self.env.uid)]
         ))]
 
-    @api.depends('is_article_visible_by_everyone', 'article_member_ids', 'root_article_id.article_member_ids')
+    @api.depends('category', 'is_article_visible_by_everyone', 'article_member_ids', 'root_article_id.article_member_ids')
     @api.depends_context('uid')
     def _compute_is_article_visible(self):
         """Compute if the user can see a specific article.
@@ -680,8 +682,9 @@ class Article(models.Model):
 
         Note: portal users are forced to be members of the articles and do not benefit from 'is_article_visible_by_everyone'
         """
-        visible_articles = self.filtered(lambda article: article.is_article_visible_by_everyone)\
-            if self.env.user._is_internal() else self.env['knowledge.article']
+        visible_articles = self.filtered(
+                lambda article: article.category == 'workspace' and article.is_article_visible_by_everyone
+            ) if self.env.user._is_internal() else self.env['knowledge.article']
         visible_articles.is_article_visible = True
         if visible_articles == self:
             return
@@ -719,7 +722,7 @@ class Article(models.Model):
             if not self.env.user._is_internal():
                 return members_domain
             return expression.OR([
-                [('is_article_visible_by_everyone', '=', True)],
+                [('category', '=', 'workspace'), ('is_article_visible_by_everyone', '=', True)],
                 members_domain
             ])
 
@@ -732,16 +735,16 @@ class Article(models.Model):
             return members_domain
 
         return expression.AND([
-               [('is_article_visible_by_everyone', '=', False)],
+               ['|', ('category', '!=', 'workspace'), ('is_article_visible_by_everyone', '=', False)],
                members_domain
         ])
 
-    @api.depends('root_article_id.is_article_visible_by_everyone')
+    @api.depends('category', 'root_article_id.is_article_visible_by_everyone')
     def _compute_is_article_visible_by_everyone(self):
-        root_articles = self.filtered(lambda article: not article.parent_id)
-        for article in (self - root_articles):
+        non_workspace_articles = self.filtered(lambda article: article.category != 'workspace')
+        for article in (self - non_workspace_articles).filtered('parent_id'):
             article.is_article_visible_by_everyone = article.root_article_id.is_article_visible_by_everyone
-        root_articles.is_article_visible_by_everyone = False # Forces initialization of the field if not already set.
+        non_workspace_articles.is_article_visible_by_everyone = False
 
     @api.depends('to_delete', 'write_date')
     def _compute_deletion_date(self):
@@ -843,16 +846,13 @@ class Article(models.Model):
           * automatically organize articles to be the last of their parent
             children, unless a specific sequence is given;
           * allow creation of private articles for him- or her-self. As creation
-            rights on member model are not granted, we detect private article
-            creation and sudo the creation of those. This requires some data
-            manipulation to sudo only those and keep requested ordering based
-            on vals_list;
+            rights on member model are not granted, the creator's membership is
+            created with sudo permissions;
         """
-        defaults = self.default_get(['article_member_ids', 'internal_permission', 'parent_id'])
-        vals_by_parent_id = {}
-        vals_as_sudo = []
-        parent_ids = set()
+        defaults = self.default_get(['article_member_ids', 'internal_permission', 'parent_id', 'cover_image_id'])
 
+        vals_by_parent_id = {}
+        parent_ids = set()
         for vals in vals_list:
             # Set body to match title if any, or prepare a void header to ease
             # article onboarding.
@@ -860,20 +860,43 @@ class Article(models.Model):
                 vals["body"] = Markup('<h1>%s</h1>') % vals["name"] if vals.get("name") \
                                else Markup('<h1 class="oe-hint"><br></h1>')
 
-            vals.update({
-                'last_edition_date': fields.Datetime.now(),
-                'last_edition_uid': self.env.user.id,
-            })
-
-            can_sudo = False
             # get values from vals or defaults
             member_ids = vals.get('article_member_ids') or defaults.get('article_member_ids') or False
             internal_permission = vals.get('internal_permission') or defaults.get('internal_permission') or False
             parent_id = vals.get('parent_id') or defaults.get('parent_id') or False
+            cover_image_id = vals.get('cover_image_id') or defaults.get('cover_image_id') or False
+
+            if cover_image_id:
+                self.env['knowledge.cover'].browse(cover_image_id).check_access('read')
+
             if parent_id:
                 parent_ids.add(parent_id)
 
             if not self.env.user._is_internal() and not self.env.su:
+                allowed_fields = self._get_portal_write_fields_allowlist() | {'active', 'to_delete', 'parent_id'}
+                write_fields = {
+                    key[len("default_"):] for key in self.env.context if key.startswith("default_")
+                } | set(vals)
+                forbidden_fields = write_fields - allowed_fields
+                if forbidden_fields and (
+                    # A private root requires both its private permission and a membership granting
+                    # its portal creator write access, so allow these two otherwise forbidden fields.
+                    forbidden_fields - {'internal_permission', 'article_member_ids'}
+                    or not (
+                        # Restrict the exception to a new private root with one exact self-membership command.
+                        not parent_id
+                        and internal_permission == 'none'
+                        and member_ids
+                        and len(member_ids) == 1
+                        and member_ids[0][0] == Command.CREATE
+                        and member_ids[0][2] == {
+                            'partner_id': self.env.user.partner_id.id,
+                            'permission': 'write',
+                        }
+                    )
+                ):
+                    raise AccessError(_('Only internal users are allowed to modify this information.'))
+
                 if not parent_id and internal_permission != 'none':
                     raise AccessError(_('Only internal users are allowed to create workspace root articles.'))
 
@@ -881,40 +904,27 @@ class Article(models.Model):
                     # do not let portal specify the visibility, it will inherit from the root article
                     del vals['is_article_visible_by_everyone']
 
+            vals.update({
+                'last_edition_date': fields.Datetime.now(),
+                'last_edition_uid': self.env.user.id,
+            })
+
             # force write permission for workspace articles
             if not parent_id and not internal_permission:
                 vals.update({'internal_permission': 'write',
                              'parent_id': False,  # just be sure we don't grant privileges
                 })
 
-            # We need to check if the article creation needs to be done with sudo permissions and that
-            # it is authorized.
-            # This is authorized if :
-            #   * The user is not the superuser
-            #   * We do not try to create any favorite records or children articles in the same call
-            #   * We do not try to create a child article
-            #   * We want to create a single member that is the user creating the article
-
-            # The reason why we would want to add the creator as a member for all articles is that
-            # with the new visibility logic, when a user creates a new article in the workspace it is
-            # set to only be visible to members.
-            # This means that in order for him to see the article he just created, we add him to the
-            # members, which needs sudo access.
-
-            check_for_sudo = not self.env.su and \
-                             not self.env.user._is_system() and \
-                             not any(fname in vals for fname in ['favorite_ids', 'child_ids']) and \
-                             not parent_id and member_ids and len(member_ids) == 1
-            if check_for_sudo:
-                self_member = member_ids[0][0] == Command.CREATE and \
-                              member_ids[0][2].get('partner_id') == self.env.user.partner_id.id
-                if self_member:
-                    can_sudo = True
+            # Mark the exact self-membership that the member create override is allowed to create with sudo.
+            if not parent_id and member_ids and member_ids[0][0] == Command.CREATE and member_ids[0][2] == {
+                'partner_id': self.env.user.partner_id.id,
+                'permission': 'write',
+            }:
+                member_ids[0][2]['_knowledge_self_member_create'] = SELF_MEMBER_CREATE_SENTINEL
 
             # if no sequence, parent will have to be checked
             if not vals.get('sequence'):
                 vals_by_parent_id.setdefault(parent_id, []).append(vals)
-            vals_as_sudo.append(can_sudo)
 
         # check access to parents
         if parent_ids:
@@ -940,25 +950,7 @@ class Article(models.Model):
                     vals['sequence'] = current_sequence
                     current_sequence += 1
 
-        # check access rights only if all records needs sudo
-        if all(vals_as_sudo):
-            self.check_access('create')
-
-        # sort by sudo / not sudo
-        notsudo_articles = iter(super(Article, self).create([
-            vals for vals, can_sudo in zip(vals_list, vals_as_sudo)
-            if not can_sudo
-        ]))
-        sudo_articles = iter(super(Article, self.sudo()).create([
-            vals for vals, can_sudo in zip(vals_list, vals_as_sudo)
-            if can_sudo
-        ]).with_env(self.env))
-        articles = self.env['knowledge.article']
-        for vals, is_sudo in zip(vals_list, vals_as_sudo):
-            if is_sudo:
-                articles += next(sudo_articles)
-            else:
-                articles += next(notsudo_articles)
+        articles = super().create(vals_list)
 
         if any(articles.mapped('is_template')) and not self.env.user.has_group('base.group_system'):
             raise ValidationError(_('You are not allowed to create a new template.'))
@@ -1008,6 +1000,10 @@ class Article(models.Model):
                 vals['sequence'] = max_sequence + 1
             else:
                 _resequence = True
+
+        cover_image_id = vals.get('cover_image_id')
+        if cover_image_id:
+            self.env['knowledge.cover'].browse(cover_image_id).check_access('read')
 
         result = super(Article, self).write(vals)
 

@@ -124,6 +124,19 @@ class QualityPoint(models.Model):
     # Used with type register_consumed_materials the product raw to encode.
     component_id = fields.Many2one('product.product', 'Product To Register', check_company=True)
 
+    @api.model
+    def default_get(self, fields_list):
+        res = super().default_get(fields_list)
+        if 'sequence' in fields_list and 'sequence' not in res and 'operation_id':
+            previous_point = self.search(
+                [('operation_id', '=', res.get('operation_id', False))],
+                order='sequence DESC',
+                limit=1
+            )
+            next_seq = previous_point.sequence + 10 if previous_point else 10
+            res['sequence'] = next_seq
+        return res
+
     @api.onchange('bom_product_ids', 'is_workorder_step')
     def _onchange_bom_product_ids(self):
         if self.is_workorder_step and self.bom_product_ids:

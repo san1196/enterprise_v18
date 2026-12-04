@@ -1,3 +1,5 @@
+from unittest.mock import patch
+
 from odoo.tests.common import TransactionCase, tagged
 
 
@@ -133,14 +135,19 @@ class CurrencyTestCase(TransactionCase):
     def test_live_currency_update_tcmb(self):
         ytl = self.env.ref('base.TRY')
         ytl.active = True
+        jpy = self.env.ref('base.JPY')
+        jpy.active = True
         self.test_company.write({
             'currency_provider': 'tcmb',
             'currency_id': ytl.id
         })
         rates_count = len(ytl.rate_ids)
+        jpy_rates_count = len(jpy.rate_ids)
         res = self.test_company.update_currency_rates()
         self.assertTrue(res)
         self.assertEqual(len(ytl.rate_ids), rates_count + 1)
+        self.assertEqual(len(jpy.rate_ids), jpy_rates_count + 1)
+        self.assertGreater(jpy.rate_ids[-1].rate, 0.5)
 
     def test_live_currency_update_nbp(self):
         pln = self.env.ref('base.PLN')
@@ -225,3 +232,23 @@ class CurrencyTestCase(TransactionCase):
         self.assertEqual(len(eur.rate_ids), eur_rates_count + 1)
         self.assertEqual(eur.rate_ids[-1].rate, 1.0)
         self.assertEqual(len(usd.rate_ids), usd_rates_count + 1)
+
+
+@tagged('post_install', '-at_install')
+class TestCurrencyRateParsers(TransactionCase):
+
+    def test_mindicador_rates_from_proxy(self):
+        self.env.ref('base.CLP').active = True
+        self.env.ref('base.EUR').active = True
+        company = self.env['res.company'].create({
+            'name': 'CL Company',
+            'currency_id': self.env.ref('base.CLP').id,
+            'currency_provider': 'mindicador',
+        })
+        proxy_data = {'2026-11-20': {'USD': '1008.79'}, '2026-11-19': {'EUR': '1107.59'}}
+        with patch('odoo.addons.currency_rate_live.models.res_config_settings.iap_jsonrpc', return_value=proxy_data):
+            self.assertTrue(company.update_currency_rates())
+        for currency, date, value in (('base.USD', '2026-11-20', 1008.79), ('base.EUR', '2026-11-19', 1107.59)):
+            rate = self.env.ref(currency).rate_ids.filtered(lambda r: r.company_id == company)
+            self.assertEqual(str(rate.name), date)
+            self.assertAlmostEqual(rate.inverse_company_rate, value)

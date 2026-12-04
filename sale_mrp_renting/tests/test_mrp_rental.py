@@ -203,6 +203,46 @@ class TestRentalKits(TestRentalCommon):
         pickup_wizard.apply()
         self.assertEqual(rental.order_line.qty_delivered, 1)
 
+    def test_kit_bom_created_after_picking_creation(self):
+        """
+        With rental transfer enabled confirm a rental order for a product without a BOM
+        add a kit BOM for it and validate the rental transfers.
+        """
+        rental_product = self.component_1
+        rental_product.rent_ok = True
+        rental_order = self.env['sale.order'].with_context(in_rental_app=True).create({
+            'partner_id': self.cust1.id,
+            'rental_start_date': self.rental_start_date,
+            'rental_return_date': self.rental_return_date,
+            'order_line': [Command.create({
+                'product_id': rental_product.id,
+                'product_uom_qty': 1,
+            })],
+        })
+        rental_order.action_confirm()
+        self.env['mrp.bom'].create({
+            'product_tmpl_id': rental_product.product_tmpl_id.id,
+            'product_id': rental_product.id,
+            'product_qty': 1.0,
+            'type': 'phantom',
+            'bom_line_ids': [Command.create({
+                'product_id': self.component_2.id,
+                'product_qty': 1,
+            })],
+        })
+        # invalidate the record to be considered as a kit
+        rental_product.invalidate_recordset()
+        delivery = rental_order.picking_ids[0]
+        self.assertEqual(delivery.move_ids.product_id, rental_product)
+        # try to validate which will explode the kit moves
+        delivery.button_validate()
+        self.assertEqual(delivery.move_ids.product_id, self.component_2)
+        delivery.move_ids.quantity = 1.0
+        delivery.button_validate()
+        self.assertRecordValues(delivery.move_ids, [
+            {'product_id': self.component_2.id, 'state': 'done'}
+        ])
+
     def test_kit_multipick_flow(self):
         """
         Test that confirming a rental order with a kit product whose components
@@ -258,3 +298,33 @@ class TestRentalKits(TestRentalCommon):
 
         picks = rental.picking_ids.filtered(lambda pick: pick.picking_type_id in (pick_operation_copy, self.warehouse_id.pick_type_id))
         self.assertEqual(len(picks), 2)
+
+    def test_rental_variant_without_kit_bom(self):
+        """
+        Check that a rental of a variant without a kit BoM is delivered and
+        returned normally when another variant of the same product is a kit.
+        """
+        attribute = self.env['product.attribute'].create({
+            'name': 'Rental variant',
+            'value_ids': [Command.create({'name': name}) for name in ('A', 'B')],
+        })
+        template = self.product_id.product_tmpl_id
+        attribute_line = self.env['product.template.attribute.line'].create({
+            'product_tmpl_id': template.id,
+            'attribute_id': attribute.id,
+            'value_ids': [Command.set(attribute.value_ids[:1].ids)],
+        })
+        attribute_line.value_ids = [Command.set(attribute.value_ids.ids)]
+        self.env['stock.quant']._update_available_quantity(template.product_variant_ids[1], self.warehouse_id.lot_stock_id, 2)
+        rental_order = self.sale_order_id.copy()
+        rental_order.order_line.write({
+            'product_id': template.product_variant_ids[1].id,
+            'product_uom_qty': 2,
+            'is_rental': True,
+        })
+        rental_order.action_confirm()
+        rental_order.picking_ids.filtered(lambda p: p.picking_type_code == 'outgoing').button_validate()
+        rental_order.picking_ids.filtered(lambda p: p.picking_type_code == 'incoming').button_validate()
+        self.assertRecordValues(rental_order.order_line, [
+            {'product_id': template.product_variant_ids[1].id, 'qty_delivered': 2.0, 'qty_returned': 2.0},
+        ])
